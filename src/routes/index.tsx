@@ -17,6 +17,7 @@ import { motion, useReducedMotion } from "motion/react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { useTranslate } from "@/hooks/useTranslate";
+import { DancingCrew } from "@/components/home/DancingCrew";
 
 export const Route = createFileRoute("/")({
   head: () => ({
