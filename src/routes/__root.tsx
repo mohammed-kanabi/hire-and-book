@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/context/AuthContext";
+import { NotificationProvider } from "@/context/NotificationContext";
 import i18n, { isRtl } from "@/i18n";
 import { useTranslation } from "react-i18next";
 import { Toaster } from "sonner";
@@ -123,10 +124,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <HtmlDirSync />
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
-        <Toaster richColors closeButton position="top-right" />
+        <NotificationProvider>
+          <HtmlDirSync />
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+          <Toaster richColors closeButton position="top-right" />
+        </NotificationProvider>
       </AuthProvider>
     </QueryClientProvider>
   );
