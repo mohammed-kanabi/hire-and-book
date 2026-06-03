@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, TextareaHTMLAttributes } from "react";
 
 export interface FieldBaseProps {
   label?: ReactNode;
@@ -7,8 +7,6 @@ export interface FieldBaseProps {
   required?: boolean;
   containerClassName?: string;
 }
-
-import type { TextareaHTMLAttributes } from "react";
 
 export interface TextAreaProps
   extends TextareaHTMLAttributes<HTMLTextAreaElement>,
