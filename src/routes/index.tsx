@@ -102,7 +102,9 @@ function HomePage() {
           className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.05)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
         />
         {/* Background dancing groups */}
-        <DancingCrew reduce={!!reduce} variant="background" />
+        <div className="hidden sm:block">
+          <DancingCrew reduce={!!reduce} variant="background" />
+        </div>
 
         <div className="relative flex flex-col items-center text-center">
           <motion.div
@@ -188,7 +190,7 @@ function HomePage() {
         {!reduce && (
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-48 sm:h-56 opacity-70 mix-blend-multiply"
+            className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-48 opacity-70 mix-blend-multiply sm:block sm:h-56"
             style={{ transform: "scale(0.6)", transformOrigin: "bottom center" }}
           >
             <DJ reduce={!!reduce} />
