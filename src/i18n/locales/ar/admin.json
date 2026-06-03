@@ -1,0 +1,124 @@
+{
+  "title": "لوحة الإدارة",
+  "metrics": {
+    "users": "المستخدمون",
+    "vendors": "البائعون",
+    "pending_payments": "مدفوعات قيد المراجعة",
+    "pending_vendors": "بائعون قيد التحقق",
+    "revenue": "الإيرادات",
+    "bookings_by_status": "الحجوزات حسب الحالة"
+  },
+  "nav": {
+    "dashboard": "اللوحة",
+    "users": "المستخدمون",
+    "vendors": "البائعون",
+    "verification": "التحقق",
+    "bookings": "الحجوزات",
+    "payments": "المدفوعات",
+    "content": "المحتوى",
+    "settings": "الإعدادات"
+  },
+  "common": {
+    "search": "بحث…",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "approve": "قبول",
+    "reject": "رفض",
+    "view": "عرض",
+    "confirm": "تأكيد",
+    "active": "نشط",
+    "suspended": "معلق",
+    "yes": "نعم",
+    "no": "لا",
+    "recent_activity": "النشاط الأخير"
+  },
+  "users": {
+    "title": "المستخدمون",
+    "name": "الاسم",
+    "email": "البريد",
+    "role": "الدور",
+    "status": "الحالة",
+    "joined": "تاريخ الانضمام",
+    "suspend": "تعليق",
+    "activate": "تفعيل",
+    "make_admin": "تعيين كمسؤول",
+    "make_customer": "تعيين كعميل",
+    "make_vendor": "تعيين كبائع",
+    "confirm_suspend": "هل تريد تعليق هذا المستخدم؟",
+    "confirm_activate": "هل تريد تفعيل هذا المستخدم؟"
+  },
+  "vendors": {
+    "title": "البائعون",
+    "name": "النشاط التجاري",
+    "type": "النوع",
+    "verification": "التحقق",
+    "featured": "مميز",
+    "feature": "تمييز",
+    "unfeature": "إلغاء التمييز",
+    "approve_verification": "قبول",
+    "reject_verification": "رفض",
+    "remove": "إزالة",
+    "confirm_remove": "إزالة هذا البائع نهائيًا؟"
+  },
+  "verification": {
+    "title": "قائمة التحقق من البائعين",
+    "empty": "لا يوجد بائعون قيد التحقق"
+  },
+  "bookings": {
+    "title": "الحجوزات",
+    "filter_status": "تصفية حسب الحالة",
+    "all": "الكل",
+    "advance": "تقدم بالحالة",
+    "reject": "رفض",
+    "cancel": "إلغاء",
+    "view": "عرض",
+    "details": "تفاصيل الحجز"
+  },
+  "payments": {
+    "title": "المدفوعات",
+    "amount": "المبلغ",
+    "status": "الحالة",
+    "receipt": "الإيصال",
+    "view_receipt": "عرض الإيصال",
+    "confirm": "تأكيد الدفع",
+    "reject": "رفض الدفع",
+    "rejection_note": "ملاحظة الرفض",
+    "confirm_question": "هل تريد تأكيد الدفع وإكمال الحجز؟",
+    "no_receipt": "لم يتم رفع إيصال"
+  },
+  "content": {
+    "title": "محتوى الموقع",
+    "categories": "التصنيفات",
+    "add_category": "إضافة تصنيف",
+    "name": "الاسم",
+    "slug": "المعرف",
+    "sort": "الترتيب",
+    "active": "نشط",
+    "homepage": "محتوى الصفحة الرئيسية",
+    "key": "المفتاح",
+    "value_json": "القيمة (JSON)",
+    "save_block": "حفظ"
+  },
+  "settings": {
+    "title": "إعدادات النظام",
+    "key": "المفتاح",
+    "value": "القيمة",
+    "save": "حفظ",
+    "add_setting": "إضافة إعداد"
+  },
+  "status": {
+    "requested": "تم الطلب",
+    "under_discussion": "قيد النقاش",
+    "approved": "تمت الموافقة",
+    "payment_pending": "بانتظار الدفع",
+    "paid": "تم الدفع",
+    "completed": "مكتمل",
+    "rejected": "مرفوض",
+    "cancelled": "ملغى",
+    "pending_review": "قيد المراجعة",
+    "confirmed": "مؤكد",
+    "pending": "قيد الانتظار"
+  }
+}

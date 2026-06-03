@@ -1,0 +1,124 @@
+{
+  "title": "پانێڵی بەڕێوەبردن",
+  "metrics": {
+    "users": "بەکارهێنەران",
+    "vendors": "فرۆشیارەکان",
+    "pending_payments": "پارەدانی چاوەڕوان",
+    "pending_vendors": "فرۆشیاری چاوەڕوان",
+    "revenue": "داهات",
+    "bookings_by_status": "بوکینگەکان بەپێی دۆخ"
+  },
+  "nav": {
+    "dashboard": "داشبۆرد",
+    "users": "بەکارهێنەران",
+    "vendors": "فرۆشیارەکان",
+    "verification": "پشتڕاستکردنەوە",
+    "bookings": "بوکینگ",
+    "payments": "پارەدان",
+    "content": "ناوەڕۆک",
+    "settings": "ڕێکخستن"
+  },
+  "common": {
+    "search": "گەڕان…",
+    "edit": "دەستکاری",
+    "delete": "سڕینەوە",
+    "save": "پاشەکەوت",
+    "cancel": "هەڵوەشاندن",
+    "approve": "ڕەزامەندی",
+    "reject": "ڕەتکردنەوە",
+    "view": "بینین",
+    "confirm": "پشتڕاستکردنەوە",
+    "active": "چالاک",
+    "suspended": "ڕاگیراو",
+    "yes": "بەڵێ",
+    "no": "نەخێر",
+    "recent_activity": "چالاکیی نوێ"
+  },
+  "users": {
+    "title": "بەکارهێنەران",
+    "name": "ناو",
+    "email": "ئیمەیڵ",
+    "role": "ڕۆڵ",
+    "status": "دۆخ",
+    "joined": "بەشداربوون",
+    "suspend": "ڕاگرتن",
+    "activate": "چالاککردن",
+    "make_admin": "بەرز بکە بۆ ئەدمین",
+    "make_customer": "وەک کڕیار",
+    "make_vendor": "وەک فرۆشیار",
+    "confirm_suspend": "بەکارهێنەرە ڕابگرە؟",
+    "confirm_activate": "بەکارهێنەرە چالاک بکە؟"
+  },
+  "vendors": {
+    "title": "فرۆشیارەکان",
+    "name": "بازرگانی",
+    "type": "جۆر",
+    "verification": "پشتڕاستکردنەوە",
+    "featured": "تایبەت",
+    "feature": "تایبەتکردن",
+    "unfeature": "لابردنی تایبەتی",
+    "approve_verification": "قبوڵ",
+    "reject_verification": "ڕەتکردنەوە",
+    "remove": "سڕینەوە",
+    "confirm_remove": "ئەم فرۆشیارە بەتەواوی بسڕیتەوە؟"
+  },
+  "verification": {
+    "title": "ڕیزی پشتڕاستکردنەوەی فرۆشیاران",
+    "empty": "هیچ فرۆشیارێکی چاوەڕوان نییە"
+  },
+  "bookings": {
+    "title": "بوکینگەکان",
+    "filter_status": "پاڵاوتن بەپێی دۆخ",
+    "all": "هەموو",
+    "advance": "بەرەو پێشەوە",
+    "reject": "ڕەتکردنەوە",
+    "cancel": "هەڵوەشاندن",
+    "view": "بینین",
+    "details": "وردەکاری بوکینگ"
+  },
+  "payments": {
+    "title": "پارەدانەکان",
+    "amount": "بڕ",
+    "status": "دۆخ",
+    "receipt": "وەسڵ",
+    "view_receipt": "بینینی وەسڵ",
+    "confirm": "پشتڕاستکردنەوەی پارەدان",
+    "reject": "ڕەتکردنەوەی پارەدان",
+    "rejection_note": "تێبینی ڕەتکردنەوە",
+    "confirm_question": "پارەدانە پشتڕاست بکە و بوکینگ تەواو بکە؟",
+    "no_receipt": "وەسڵ بارنەکراوە"
+  },
+  "content": {
+    "title": "ناوەڕۆکی سایت",
+    "categories": "بەشەکان",
+    "add_category": "زیادکردنی بەش",
+    "name": "ناو",
+    "slug": "ناسێنەر",
+    "sort": "ڕیزبەندی",
+    "active": "چالاک",
+    "homepage": "ناوەڕۆکی پەڕەی سەرەکی",
+    "key": "کلیل",
+    "value_json": "نرخ (JSON)",
+    "save_block": "پاشەکەوت"
+  },
+  "settings": {
+    "title": "ڕێکخستنەکانی سیستەم",
+    "key": "کلیل",
+    "value": "نرخ",
+    "save": "پاشەکەوت",
+    "add_setting": "زیادکردنی ڕێکخستن"
+  },
+  "status": {
+    "requested": "داواکراوە",
+    "under_discussion": "لە گفتوگۆدا",
+    "approved": "پەسەندکراوە",
+    "payment_pending": "چاوەڕوانی پارەدان",
+    "paid": "پارەدراوە",
+    "completed": "تەواوبووە",
+    "rejected": "ڕەتکراوەتەوە",
+    "cancelled": "هەڵوەشێندراوەتەوە",
+    "pending_review": "لە چاودێریدایە",
+    "confirmed": "پشتڕاستکراو",
+    "pending": "چاوەڕوان"
+  }
+}
