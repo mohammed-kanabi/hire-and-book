@@ -1,17 +1,30 @@
 import { motion } from "motion/react";
 
-export function DancingCrew({ reduce }: { reduce: boolean }) {
+export function DancingCrew({
+  reduce,
+  variant = "all",
+}: {
+  reduce: boolean;
+  variant?: "all" | "background" | "main";
+}) {
   // Kurdish Govend / Halparke: a line of dancers holding hands,
   // 3-step + kick rhythm with a subtle wave traveling down the line.
   const palette = ["#dc2626", "#16a34a", "#f59e0b", "#3b82f6", "#a855f7", "#ec4899"];
   const skins = ["#fcd5b4", "#f6c4a0", "#e8b48a", "#fcd5b4", "#f6c4a0", "#e8b48a"];
   // Main foreground line + smaller background groups scattered behind.
-  const groups = [
-    { count: 6, tempo: 1.8, scale: 1,    left: "0%",  right: "0%",  bottom: "8%",  opacity: 0.8,  z: 3, swing: 22, offset: 0 },
+  const allGroups = [
+    { count: 6, tempo: 1.8, scale: 1.25, left: "0%",  right: "0%",  bottom: "8%",  opacity: 0.9,  z: 3, swing: 22, offset: 0 },
     { count: 4, tempo: 2.2, scale: 0.55, left: "2%",  right: "62%", bottom: "62%", opacity: 0.45, z: 1, swing: 12, offset: 0.3 },
     { count: 4, tempo: 2.0, scale: 0.6,  left: "60%", right: "2%",  bottom: "68%", opacity: 0.45, z: 1, swing: 14, offset: 0.6 },
     { count: 3, tempo: 2.4, scale: 0.4,  left: "38%", right: "38%", bottom: "82%", opacity: 0.35, z: 0, swing: 8,  offset: 0.9 },
   ];
+  const groups =
+    variant === "background"
+      ? allGroups.slice(1)
+      : variant === "main"
+      ? allGroups.slice(0, 1)
+      : allGroups;
+  const showConfetti = variant !== "main";
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -62,7 +75,7 @@ export function DancingCrew({ reduce }: { reduce: boolean }) {
           ))}
         </motion.div>
       ))}
-      {Array.from({ length: 14 }).map((_, i) => {
+      {showConfetti && Array.from({ length: 14 }).map((_, i) => {
         const c = palette[i % palette.length];
         const left = `${(i * 7.3) % 100}%`;
         const delay = (i % 5) * 0.4;
