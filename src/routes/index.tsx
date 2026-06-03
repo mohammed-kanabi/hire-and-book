@@ -18,6 +18,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { AppShell } from "@/components/layout/AppShell";
 import { useTranslate } from "@/hooks/useTranslate";
 import { DancingCrew } from "@/components/home/DancingCrew";
+import { DJ } from "@/components/home/DJ";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -206,6 +207,7 @@ function HomePage() {
 
       {/* ===== DANCING CREW BAND ===== */}
       <section className="relative overflow-hidden h-80 sm:h-96">
+        <DJ reduce={!!reduce} />
         <DancingCrew reduce={!!reduce} variant="main" />
       </section>
 
