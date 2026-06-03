@@ -15,8 +15,8 @@ import { useAuth } from "@/hooks/useAuth";
 import {
   useCreateVendor,
   useVendorByUser,
-  vendorsApi,
-} from "@/services/queries/useVendors"; // re-exported below
+} from "@/services/queries/useVendors";
+import { vendorsApi } from "@/services/api/vendors.api";
 import {
   BUSINESS_TYPES,
   vendorBusinessSchema,
