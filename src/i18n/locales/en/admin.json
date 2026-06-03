@@ -1,0 +1,124 @@
+{
+  "title": "Admin Panel",
+  "metrics": {
+    "users": "Users",
+    "vendors": "Vendors",
+    "pending_payments": "Pending Payments",
+    "pending_vendors": "Pending Vendors",
+    "revenue": "Revenue",
+    "bookings_by_status": "Bookings by status"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "vendors": "Vendors",
+    "verification": "Verification",
+    "bookings": "Bookings",
+    "payments": "Payments",
+    "content": "Content",
+    "settings": "Settings"
+  },
+  "common": {
+    "search": "Search…",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "approve": "Approve",
+    "reject": "Reject",
+    "view": "View",
+    "confirm": "Confirm",
+    "active": "Active",
+    "suspended": "Suspended",
+    "yes": "Yes",
+    "no": "No",
+    "recent_activity": "Recent activity"
+  },
+  "users": {
+    "title": "Users",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "status": "Status",
+    "joined": "Joined",
+    "suspend": "Suspend",
+    "activate": "Activate",
+    "make_admin": "Make admin",
+    "make_customer": "Make customer",
+    "make_vendor": "Make vendor",
+    "confirm_suspend": "Suspend this user?",
+    "confirm_activate": "Activate this user?"
+  },
+  "vendors": {
+    "title": "Vendors",
+    "name": "Business",
+    "type": "Type",
+    "verification": "Verification",
+    "featured": "Featured",
+    "feature": "Feature",
+    "unfeature": "Unfeature",
+    "approve_verification": "Approve",
+    "reject_verification": "Reject",
+    "remove": "Remove",
+    "confirm_remove": "Remove this vendor permanently?"
+  },
+  "verification": {
+    "title": "Vendor Verification Queue",
+    "empty": "No pending vendors"
+  },
+  "bookings": {
+    "title": "Bookings",
+    "filter_status": "Filter by status",
+    "all": "All",
+    "advance": "Advance status",
+    "reject": "Reject",
+    "cancel": "Cancel",
+    "view": "View",
+    "details": "Booking details"
+  },
+  "payments": {
+    "title": "Payments",
+    "amount": "Amount",
+    "status": "Status",
+    "receipt": "Receipt",
+    "view_receipt": "View receipt",
+    "confirm": "Confirm payment",
+    "reject": "Reject payment",
+    "rejection_note": "Rejection note",
+    "confirm_question": "Confirm this payment and mark booking completed?",
+    "no_receipt": "No receipt uploaded"
+  },
+  "content": {
+    "title": "Site Content",
+    "categories": "Categories",
+    "add_category": "Add category",
+    "name": "Name",
+    "slug": "Slug",
+    "sort": "Sort",
+    "active": "Active",
+    "homepage": "Homepage content",
+    "key": "Key",
+    "value_json": "Value (JSON)",
+    "save_block": "Save block"
+  },
+  "settings": {
+    "title": "System Settings",
+    "key": "Key",
+    "value": "Value",
+    "save": "Save",
+    "add_setting": "Add setting"
+  },
+  "status": {
+    "requested": "Requested",
+    "under_discussion": "Under discussion",
+    "approved": "Approved",
+    "payment_pending": "Payment pending",
+    "paid": "Paid",
+    "completed": "Completed",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled",
+    "pending_review": "Pending review",
+    "confirmed": "Confirmed",
+    "pending": "Pending"
+  }
+}

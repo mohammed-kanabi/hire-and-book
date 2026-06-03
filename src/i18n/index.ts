@@ -14,20 +14,23 @@ import {
 import enCommon from "./locales/en/common.json";
 import enAuth from "./locales/en/auth.json";
 import enVendors from "./locales/en/vendors.json";
+import enAdmin from "./locales/en/admin.json";
 import arCommon from "./locales/ar/common.json";
 import arAuth from "./locales/ar/auth.json";
 import arVendors from "./locales/ar/vendors.json";
+import arAdmin from "./locales/ar/admin.json";
 import ckbCommon from "./locales/ckb/common.json";
 import ckbAuth from "./locales/ckb/auth.json";
 import ckbVendors from "./locales/ckb/vendors.json";
+import ckbAdmin from "./locales/ckb/admin.json";
 
 export { SUPPORTED_LANGUAGES, isRtl };
 export type { SupportedLanguage } from "./config";
 
 const resources = {
-  en: { common: enCommon, auth: enAuth, vendors: enVendors },
-  ar: { common: arCommon, auth: arAuth, vendors: arVendors },
-  ckb: { common: ckbCommon, auth: ckbAuth, vendors: ckbVendors },
+  en: { common: enCommon, auth: enAuth, vendors: enVendors, admin: enAdmin },
+  ar: { common: arCommon, auth: arAuth, vendors: arVendors, admin: arAdmin },
+  ckb: { common: ckbCommon, auth: ckbAuth, vendors: ckbVendors, admin: ckbAdmin },
 } as const;
 
 if (!i18n.isInitialized) {
