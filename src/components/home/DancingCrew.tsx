@@ -1,30 +1,45 @@
 import { motion } from "motion/react";
 
 export function DancingCrew({ reduce }: { reduce: boolean }) {
-  const dancers = [
-    { x: "6%",  y: "58%", scale: 0.7, hue: "#6366f1", skin: "#fcd5b4", delay: 0.0, tempo: 1.0 },
-    { x: "72%", y: "16%", scale: 0.55, hue: "#ec4899", skin: "#f6c4a0", delay: 0.2, tempo: 1.3 },
-    { x: "86%", y: "66%", scale: 0.6, hue: "#f59e0b", skin: "#fcd5b4", delay: 0.45, tempo: 1.1 },
-    { x: "28%", y: "10%", scale: 0.5,  hue: "#10b981", skin: "#e8b48a", delay: 0.8, tempo: 1.5 },
-    { x: "50%", y: "78%", scale: 0.55,  hue: "#3b82f6", skin: "#f6c4a0", delay: 1.1, tempo: 1.2 },
-  ];
-  const colors = ["#6366f1", "#ec4899", "#f59e0b", "#10b981", "#3b82f6"];
+  // Kurdish Govend / Halparke: a line of dancers holding hands,
+  // synchronized side-step with knee bounce and shoulder sway.
+  const palette = ["#dc2626", "#16a34a", "#f59e0b", "#3b82f6", "#a855f7", "#ec4899"];
+  const skins = ["#fcd5b4", "#f6c4a0", "#e8b48a", "#fcd5b4", "#f6c4a0", "#e8b48a"];
+  const count = 6;
+  const tempo = 1.6;
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      {dancers.map((d, i) => (
-        <motion.div
-          key={i}
-          className="absolute"
-          style={{ left: d.x, top: d.y, scale: d.scale }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 0.6, y: 0 }}
-          transition={{ duration: 0.8, delay: d.delay }}
-        >
-          <Dancer color={d.hue} skin={d.skin} reduce={reduce} delay={d.delay} tempo={d.tempo} variant={i % 3} />
-        </motion.div>
-      ))}
+      <motion.div
+        className="absolute left-0 right-0 bottom-[8%] flex items-end justify-center gap-1 sm:gap-2"
+        initial={{ opacity: 0, y: 24 }}
+        animate={
+          reduce
+            ? { opacity: 0.75, y: 0 }
+            : { opacity: 0.75, y: 0, x: [-16, 16, -16] }
+        }
+        transition={
+          reduce
+            ? { duration: 0.8 }
+            : {
+                opacity: { duration: 0.8 },
+                y: { duration: 0.8 },
+                x: { duration: tempo * 2, repeat: Infinity, ease: "easeInOut", repeatType: "mirror" },
+              }
+        }
+      >
+        {Array.from({ length: count }).map((_, i) => (
+          <Dancer
+            key={i}
+            color={palette[i % palette.length]}
+            skin={skins[i % skins.length]}
+            reduce={reduce}
+            tempo={tempo}
+            handkerchief={i === 0 || i === count - 1}
+          />
+        ))}
+      </motion.div>
       {Array.from({ length: 14 }).map((_, i) => {
-        const c = colors[i % colors.length];
+        const c = palette[i % palette.length];
         const left = `${(i * 7.3) % 100}%`;
         const delay = (i % 5) * 0.4;
         return (
@@ -50,42 +65,24 @@ function Dancer({
   color,
   skin,
   reduce,
-  delay,
   tempo = 1.0,
-  variant = 0,
+  handkerchief = false,
 }: {
   color: string;
   skin: string;
   reduce: boolean;
-  delay: number;
   tempo?: number;
-  variant?: number;
+  handkerchief?: boolean;
 }) {
-  const dur = tempo;
-  const t = { duration: dur, repeat: Infinity, ease: "easeInOut" as const, delay, repeatType: "mirror" as const };
-  const tLong = { duration: dur * 2, repeat: Infinity, ease: "easeInOut" as const, delay };
+  // Shared delay=0 so the whole line moves in unison (halparke).
+  const t = { duration: tempo, repeat: Infinity, ease: "easeInOut" as const, repeatType: "mirror" as const };
+  const tStep = { duration: tempo / 2, repeat: Infinity, ease: "easeInOut" as const, repeatType: "mirror" as const };
 
-  const bodyAnim = reduce
-    ? undefined
-    : variant === 1
-    ? { y: [0, -6, 0], x: [0, 4, -4, 0], rotate: [-3, 3, -3] }
-    : variant === 2
-    ? { y: [0, -8, 0], rotate: [0, 5, -5, 0] }
-    : { y: [0, -6, 0, -3, 0], rotate: [-1.5, 1.5, -1.5] };
-
-  const headAnim = reduce ? undefined : { rotate: [-4, 4, -4], y: [0, -1, 0] };
-  const armL = reduce
-    ? undefined
-    : variant === 2
-    ? { rotate: [-24, 36, -24] }
-    : { rotate: [-18, 27, -18] };
-  const armR = reduce
-    ? undefined
-    : variant === 2
-    ? { rotate: [36, -24, 36] }
-    : { rotate: [27, -18, 27] };
-  const legL = reduce ? undefined : { rotate: [-7, 11, -7], y: [0, -1, 0] };
-  const legR = reduce ? undefined : { rotate: [11, -7, 11], y: [0, -1, 0] };
+  const bodyAnim = reduce ? undefined : { y: [0, -3, 0], rotate: [-1.5, 1.5, -1.5] };
+  const headAnim = reduce ? undefined : { rotate: [-3, 3, -3] };
+  const armSwing = reduce ? undefined : { rotate: [-4, 4, -4] };
+  const legL = reduce ? undefined : { y: [0, -2, 0], rotate: [-4, 2, -4] };
+  const legR = reduce ? undefined : { y: [-2, 0, -2], rotate: [2, -4, 2] };
 
   return (
     <motion.svg
@@ -96,67 +93,59 @@ function Dancer({
       transition={t}
       style={{ originX: "50%", originY: "100%" }}
     >
-      {/* shadow */}
       <motion.ellipse
         cx="30" cy="79" rx="12" ry="2" fill="#0f172a" opacity="0.18"
-        animate={reduce ? undefined : { rx: [12, 8, 12], opacity: [0.18, 0.08, 0.18] }}
+        animate={reduce ? undefined : { rx: [12, 9, 12], opacity: [0.18, 0.1, 0.18] }}
         transition={t}
       />
-      {/* head */}
       <motion.g animate={headAnim} transition={t} style={{ originX: "30px", originY: "19px" }}>
         <circle cx="30" cy="13" r="8" fill={skin} stroke={color} strokeWidth="2" />
-        {/* hair tuft */}
-        <path d="M23 10 Q30 2 37 10" fill={color} opacity="0.85" />
-        {/* eyes */}
+        <path d="M22 9 Q30 0 38 9 L38 12 L22 12 Z" fill={color} opacity="0.9" />
         <circle cx="27" cy="13" r="0.8" fill="#1e293b" />
         <circle cx="33" cy="13" r="0.8" fill="#1e293b" />
-        {/* smile */}
         <path d="M26 16 Q30 19 34 16" fill="none" stroke="#1e293b" strokeWidth="1.6" strokeLinecap="round" />
       </motion.g>
-      {/* body */}
       <rect x="24" y="22" width="12" height="22" rx="5" fill={color} />
-      {/* belt accent */}
       <rect x="24" y="40" width="12" height="2" rx="1" fill="#1e293b" opacity="0.25" />
-      {/* left arm */}
+      {/* arms held outward, linked with neighbors */}
       <motion.rect
-        x="19" y="23" width="4" height="18" rx="2" fill={color}
-        style={{ originX: "22px", originY: "24px" }}
-        animate={armL} transition={t}
+        x="6" y="22" width="18" height="4" rx="2" fill={color}
+        style={{ originX: "24px", originY: "24px" }}
+        animate={armSwing} transition={t}
       />
-      {/* right arm */}
       <motion.rect
-        x="37" y="23" width="4" height="18" rx="2" fill={color}
-        style={{ originX: "38px", originY: "24px" }}
-        animate={armR} transition={t}
+        x="36" y="22" width="18" height="4" rx="2" fill={color}
+        style={{ originX: "36px", originY: "24px" }}
+        animate={armSwing} transition={t}
       />
-      {/* legs */}
+      {/* legs — alternating step */}
       <motion.rect
         x="25" y="43" width="4" height="19" rx="2" fill="#334155"
         style={{ originX: "27px", originY: "43px" }}
-        animate={legL} transition={t}
+        animate={legL} transition={tStep}
       />
       <motion.rect
         x="31" y="43" width="4" height="19" rx="2" fill="#334155"
         style={{ originX: "32px", originY: "43px" }}
-        animate={legR} transition={t}
+        animate={legR} transition={tStep}
       />
-      {/* shoes */}
       <motion.ellipse
         cx="27" cy="64" rx="4" ry="2" fill="#0f172a"
         style={{ originX: "27px", originY: "62px" }}
-        animate={legL} transition={t}
+        animate={legL} transition={tStep}
       />
       <motion.ellipse
         cx="32" cy="64" rx="4" ry="2" fill="#0f172a"
         style={{ originX: "32px", originY: "62px" }}
-        animate={legR} transition={t}
+        animate={legR} transition={tStep}
       />
-      {/* musical sparkle */}
-      {!reduce && (
-        <motion.circle
-          cx="47" cy="12" r="1.2" fill={color}
-          animate={{ y: [0, -5, 0], opacity: [0, 1, 0] }}
-          transition={tLong}
+      {/* leader's handkerchief (govend) */}
+      {handkerchief && !reduce && (
+        <motion.rect
+          x="50" y="14" width="6" height="6" rx="1" fill={color} opacity="0.9"
+          style={{ originX: "53px", originY: "20px" }}
+          animate={{ rotate: [-25, 25, -25], y: [0, -3, 0] }}
+          transition={{ duration: tempo / 1.5, repeat: Infinity, ease: "easeInOut", repeatType: "mirror" }}
         />
       )}
     </motion.svg>
