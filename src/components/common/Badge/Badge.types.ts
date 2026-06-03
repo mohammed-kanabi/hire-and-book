@@ -6,14 +6,23 @@ export type BadgeVariant =
   | "warning"
   | "danger"
   | "info"
-  | "muted";
+  | "muted"
+  | "indigo"
+  | "pink"
+  | "slate";
 
 export type BookingStatus =
+  | "requested"
+  | "under_discussion"
+  | "approved"
+  | "payment_pending"
+  | "paid"
+  | "completed"
+  | "rejected"
+  | "cancelled"
+  /* legacy aliases — kept for backward compat with older data */
   | "pending"
   | "confirmed"
-  | "completed"
-  | "cancelled"
-  | "rejected"
   | "in_progress";
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
