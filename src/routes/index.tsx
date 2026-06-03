@@ -101,6 +101,9 @@ function HomePage() {
           aria-hidden
           className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.05)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
         />
+        {/* Background dancing groups */}
+        <DancingCrew reduce={!!reduce} variant="background" />
+
         <div className="relative flex flex-col items-center text-center">
           <motion.div
             className="mx-auto max-w-3xl"
@@ -182,14 +185,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ===== DANCING CREW BAND ===== */}
-      <section className="relative overflow-hidden h-80 sm:h-96">
-        <DJ reduce={!!reduce} />
-        <Newlyweds reduce={!!reduce} />
-        <DancingCrew reduce={!!reduce} variant="background" />
-        <DancingCrew reduce={!!reduce} variant="main" />
-      </section>
-
       {/* ===== STATS ===== */}
       <section className="relative py-10">
         <div className="grid grid-cols-2 gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-card sm:grid-cols-4">
@@ -209,6 +204,13 @@ function HomePage() {
             </motion.div>
           ))}
         </div>
+      </section>
+
+      {/* ===== DANCING CREW BAND ===== */}
+      <section className="relative overflow-hidden h-80 sm:h-96">
+        <DJ reduce={!!reduce} />
+        <Newlyweds reduce={!!reduce} />
+        <DancingCrew reduce={!!reduce} variant="main" />
       </section>
 
       {/* ===== CATEGORIES ===== */}
