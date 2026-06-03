@@ -5,40 +5,63 @@ export function DancingCrew({ reduce }: { reduce: boolean }) {
   // 3-step + kick rhythm with a subtle wave traveling down the line.
   const palette = ["#dc2626", "#16a34a", "#f59e0b", "#3b82f6", "#a855f7", "#ec4899"];
   const skins = ["#fcd5b4", "#f6c4a0", "#e8b48a", "#fcd5b4", "#f6c4a0", "#e8b48a"];
-  const count = 6;
-  const tempo = 1.8;
+  // Main foreground line + smaller background groups scattered behind.
+  const groups = [
+    { count: 6, tempo: 1.8, scale: 1,    left: "0%",  right: "0%",  bottom: "8%",  opacity: 0.8,  z: 3, swing: 22, offset: 0 },
+    { count: 4, tempo: 2.2, scale: 0.55, left: "2%",  right: "62%", bottom: "62%", opacity: 0.45, z: 1, swing: 12, offset: 0.3 },
+    { count: 4, tempo: 2.0, scale: 0.6,  left: "60%", right: "2%",  bottom: "68%", opacity: 0.45, z: 1, swing: 14, offset: 0.6 },
+    { count: 3, tempo: 2.4, scale: 0.4,  left: "38%", right: "38%", bottom: "82%", opacity: 0.35, z: 0, swing: 8,  offset: 0.9 },
+  ];
+
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <motion.div
-        className="absolute left-0 right-0 bottom-[8%] flex items-end justify-center gap-1 sm:gap-2"
-        initial={{ opacity: 0, y: 24 }}
-        animate={
-          reduce
-            ? { opacity: 0.75, y: 0 }
-            : { opacity: 0.8, y: 0, x: [-22, -8, 8, 22, 8, -8, -22] }
-        }
-        transition={
-          reduce
-            ? { duration: 0.8 }
-            : {
-                opacity: { duration: 0.8 },
-                y: { duration: 0.8 },
-                x: { duration: tempo * 2, repeat: Infinity, ease: "easeInOut", times: [0, 0.18, 0.36, 0.5, 0.64, 0.82, 1] },
-              }
-        }
-      >
-        {Array.from({ length: count }).map((_, i) => (
-          <Dancer
-            key={i}
-            color={palette[i % palette.length]}
-            skin={skins[i % skins.length]}
-            reduce={reduce}
-            tempo={tempo}
-            delay={i * 0.08}
-            handkerchief={i === 0 || i === count - 1}
-          />
-        ))}
-      </motion.div>
+      {groups.map((g, gi) => (
+        <motion.div
+          key={gi}
+          className="absolute flex items-end justify-center gap-1 sm:gap-2"
+          style={{
+            left: g.left,
+            right: g.right,
+            bottom: g.bottom,
+            scale: g.scale,
+            zIndex: g.z,
+            transformOrigin: "bottom center",
+          }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={
+            reduce
+              ? { opacity: g.opacity, y: 0 }
+              : { opacity: g.opacity, y: 0, x: [-g.swing, -g.swing / 3, g.swing / 3, g.swing, g.swing / 3, -g.swing / 3, -g.swing] }
+          }
+          transition={
+            reduce
+              ? { duration: 0.8, delay: g.offset }
+              : {
+                  opacity: { duration: 0.8, delay: g.offset },
+                  y: { duration: 0.8, delay: g.offset },
+                  x: {
+                    duration: g.tempo * 2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: g.offset,
+                    times: [0, 0.18, 0.36, 0.5, 0.64, 0.82, 1],
+                  },
+                }
+          }
+        >
+          {Array.from({ length: g.count }).map((_, i) => (
+            <Dancer
+              key={i}
+              color={palette[(i + gi * 2) % palette.length]}
+              skin={skins[(i + gi) % skins.length]}
+              reduce={reduce}
+              tempo={g.tempo}
+              delay={i * 0.08 + g.offset}
+              handkerchief={i === 0 || i === g.count - 1}
+            />
+          ))}
+        </motion.div>
+      ))}
       {Array.from({ length: 14 }).map((_, i) => {
         const c = palette[i % palette.length];
         const left = `${(i * 7.3) % 100}%`;
