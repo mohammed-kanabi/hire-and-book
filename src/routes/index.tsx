@@ -185,6 +185,13 @@ function HomePage() {
         </div>
       </section>
 
+      {/* ===== DANCING CREW BAND ===== */}
+      <section className="relative overflow-hidden h-80 sm:h-96">
+        <DJ reduce={!!reduce} />
+        <Newlyweds reduce={!!reduce} />
+        <DancingCrew reduce={!!reduce} variant="main" />
+      </section>
+
       {/* ===== STATS ===== */}
       <section className="relative py-10">
         <div className="grid grid-cols-2 gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-card sm:grid-cols-4">
@@ -204,13 +211,6 @@ function HomePage() {
             </motion.div>
           ))}
         </div>
-      </section>
-
-      {/* ===== DANCING CREW BAND ===== */}
-      <section className="relative overflow-hidden h-80 sm:h-96">
-        <DJ reduce={!!reduce} />
-        <Newlyweds reduce={!!reduce} />
-        <DancingCrew reduce={!!reduce} variant="main" />
       </section>
 
       {/* ===== CATEGORIES ===== */}
