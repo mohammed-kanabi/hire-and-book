@@ -1,0 +1,139 @@
+{
+  "page_title": "Vendors",
+  "page_subtitle": "Browse trusted vendors for your next event.",
+  "filters": {
+    "search_placeholder": "Search vendor names…",
+    "category": "Category",
+    "all_categories": "All categories",
+    "city": "City",
+    "city_placeholder": "Any city",
+    "min_rating": "Min rating",
+    "any_rating": "Any",
+    "sort": "Sort by",
+    "sort_rating": "Highest rated",
+    "sort_newest": "Newest",
+    "sort_name": "Name (A–Z)",
+    "reset": "Reset filters"
+  },
+  "card": {
+    "view_profile": "View profile",
+    "reviews_count": "{{count}} reviews",
+    "no_reviews": "No reviews yet",
+    "featured": "Featured",
+    "verified": "Verified"
+  },
+  "list": {
+    "results": "{{count}} vendors",
+    "loading": "Loading vendors…",
+    "empty_title": "No vendors match your filters",
+    "empty_description": "Try clearing some filters or searching another category."
+  },
+  "profile": {
+    "about": "About",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "availability": "Availability",
+    "reviews": "Reviews",
+    "no_description": "This vendor hasn't added a description yet.",
+    "no_services": "No services listed yet.",
+    "no_portfolio": "No portfolio items yet.",
+    "no_availability": "No availability shared yet.",
+    "no_reviews": "No reviews yet — be the first.",
+    "request_booking": "Request booking",
+    "message_vendor": "Message vendor",
+    "save": "Save",
+    "saved": "Saved",
+    "share": "Share",
+    "website": "Website",
+    "from_price": "From {{amount}}",
+    "rating_summary": "{{rating}} ({{count}} reviews)",
+    "available_dates": "Available dates",
+    "unavailable_dates": "Unavailable dates"
+  },
+  "registration": {
+    "title": "Become a vendor",
+    "subtitle": "Tell us about your business — verification typically takes 1–2 business days.",
+    "step": "Step {{current}} of {{total}}",
+    "step_business": "Business info",
+    "step_services": "Initial services",
+    "step_review": "Review & submit",
+    "next": "Continue",
+    "back": "Back",
+    "submit": "Submit application",
+    "pending_title": "Application submitted",
+    "pending_subtitle": "Your vendor profile is pending verification. You'll receive an email once it's approved.",
+    "already_vendor": "You already have a vendor profile.",
+    "go_to_management": "Go to vendor management",
+    "add_another_service": "Add another service",
+    "skip_services_hint": "You can add more services later from vendor management.",
+    "success_toast": "Vendor profile created!"
+  },
+  "management": {
+    "title": "Vendor management",
+    "subtitle": "Manage your services, portfolio, availability, and incoming bookings.",
+    "tabs": {
+      "overview": "Overview",
+      "services": "Services",
+      "portfolio": "Portfolio",
+      "availability": "Availability",
+      "bookings": "Incoming bookings"
+    },
+    "status": {
+      "pending": "Pending verification",
+      "approved": "Approved",
+      "rejected": "Verification rejected"
+    },
+    "services": {
+      "title": "Services",
+      "add": "Add service",
+      "edit": "Edit service",
+      "delete_confirm": "Delete this service?",
+      "name": "Name",
+      "description": "Description",
+      "price": "Price",
+      "duration": "Duration",
+      "duration_placeholder": "e.g. 2 hours",
+      "save": "Save service",
+      "deleted": "Service deleted",
+      "created": "Service added",
+      "updated": "Service updated"
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "add": "Upload photo",
+      "caption": "Caption (optional)",
+      "delete_confirm": "Delete this photo?",
+      "uploaded": "Photo added",
+      "deleted": "Photo removed",
+      "uploading": "Uploading…",
+      "drop_or_click": "Drop an image or click to upload"
+    },
+    "availability": {
+      "title": "Availability calendar",
+      "add_date": "Mark a date",
+      "pick_date": "Pick a date",
+      "available": "Available",
+      "unavailable": "Unavailable",
+      "remove": "Remove",
+      "added": "Availability updated",
+      "removed": "Date removed"
+    },
+    "bookings": {
+      "title": "Incoming bookings",
+      "empty": "No bookings yet.",
+      "view": "View",
+      "customer": "Customer",
+      "date": "Date",
+      "amount": "Amount",
+      "status": "Status"
+    }
+  },
+  "business_types": {
+    "catering": "Catering",
+    "photography": "Photography",
+    "decoration": "Decoration",
+    "venue": "Venue",
+    "entertainment": "Entertainment",
+    "other": "Other"
+  }
+}
