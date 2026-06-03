@@ -35,8 +35,7 @@ function HomePage() {
 
         <div className="relative max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-            {t("hero.welcome_to") ?? "Welcome to"}{" "}
-            <span className="text-gradient-brand">Evently</span>
+            Welcome to <span className="text-gradient-brand">Evently</span>
           </h1>
           <p className="mt-4 text-lg text-slate-500 sm:text-xl">
             {t("tagline_full")}
