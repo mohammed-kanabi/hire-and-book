@@ -1,33 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useTranslation } from "react-i18next";
 
 import { AppShell } from "@/components/layout/AppShell";
+import { Card } from "@/components/common/Card";
 import { useAuth } from "@/hooks/useAuth";
+import { useTranslate } from "@/hooks/useTranslate";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({
-    meta: [{ title: "Dashboard — Evently" }],
-  }),
+  head: () => ({ meta: [{ title: "Dashboard — Evently" }] }),
   component: DashboardPage,
 });
 
 function DashboardPage() {
-  const { t } = useTranslation();
+  const { t } = useTranslate("common");
   const { profile, user } = useAuth();
   return (
-    <AppShell>
-      <div className="space-y-4">
-        <h1 className="text-3xl font-semibold">{t("nav.dashboard")}</h1>
-        <div className="rounded-xl border border-border bg-card p-6">
+    <AppShell withSidebar>
+      <div className="space-y-6">
+        <h1 className="text-3xl font-bold">{t("nav.dashboard")}</h1>
+        <Card>
           <p className="text-sm text-muted-foreground">Signed in as</p>
-          <p className="text-lg font-medium">
-            {profile?.first_name ?? ""} {profile?.last_name ?? ""}
+          <p className="text-lg font-semibold">
+            {[profile?.first_name, profile?.last_name].filter(Boolean).join(" ") || user?.email}
           </p>
           <p className="text-sm text-muted-foreground">{user?.email}</p>
           <p className="mt-3 text-xs text-muted-foreground">
             Role: <span className="font-mono">{profile?.role ?? "—"}</span>
           </p>
-        </div>
+        </Card>
       </div>
     </AppShell>
   );
