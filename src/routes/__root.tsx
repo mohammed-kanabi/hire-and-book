@@ -11,6 +11,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { AuthProvider } from "@/context/AuthContext";
+import i18n, { isRtl } from "@/i18n";
+import { useTranslation } from "react-i18next";
 
 function NotFoundComponent() {
   return (
@@ -118,8 +121,31 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <AuthProvider>
+        <HtmlDirSync />
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </AuthProvider>
     </QueryClientProvider>
   );
+}
+
+/** Keeps <html lang> + dir in sync with the active i18n language. */
+function HtmlDirSync() {
+  const { i18n: i18nInstance } = useTranslation();
+  useEffect(() => {
+    const apply = (lng: string) => {
+      if (typeof document === "undefined") return;
+      document.documentElement.lang = lng;
+      document.documentElement.dir = isRtl(lng) ? "rtl" : "ltr";
+    };
+    apply(i18nInstance.resolvedLanguage ?? "en");
+    i18nInstance.on("languageChanged", apply);
+    return () => {
+      i18nInstance.off("languageChanged", apply);
+    };
+  }, [i18nInstance]);
+  // Touch i18n to ensure init side effects run on the client.
+  void i18n;
+  return null;
 }
