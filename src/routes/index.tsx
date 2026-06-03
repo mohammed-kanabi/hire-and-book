@@ -183,13 +183,17 @@ function HomePage() {
 
           </motion.div>
         </div>
-      </section>
 
-      {/* ===== DANCING CREW BAND ===== */}
-      <section className="relative overflow-hidden h-80 sm:h-96">
-        <DJ reduce={!!reduce} />
-        <Newlyweds reduce={!!reduce} />
-        <DancingCrew reduce={!!reduce} variant="main" />
+        {/* Dancing band blended into hero background */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-48 sm:h-56 opacity-70 mix-blend-multiply"
+          style={{ transform: "scale(0.6)", transformOrigin: "bottom center" }}
+        >
+          <DJ reduce={!!reduce} />
+          <Newlyweds reduce={!!reduce} />
+          <DancingCrew reduce={!!reduce} variant="main" />
+        </div>
       </section>
 
       {/* ===== STATS ===== */}
