@@ -207,6 +207,7 @@ function HomePage() {
       <section className="relative overflow-hidden h-80 sm:h-96">
         <DJ reduce={!!reduce} />
         <Newlyweds reduce={!!reduce} />
+        <DancingCrew reduce={!!reduce} variant="background" />
         <DancingCrew reduce={!!reduce} variant="main" />
       </section>
 
