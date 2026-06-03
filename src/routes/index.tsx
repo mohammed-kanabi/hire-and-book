@@ -206,13 +206,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ===== DANCING CREW BAND ===== */}
-      <section className="relative overflow-hidden h-80 sm:h-96">
-        <DJ reduce={!!reduce} />
-        <Newlyweds reduce={!!reduce} />
-        <DancingCrew reduce={!!reduce} variant="main" />
-      </section>
-
       {/* ===== CATEGORIES ===== */}
       <section className="py-20">
         <motion.div
