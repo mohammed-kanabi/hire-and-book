@@ -17,6 +17,7 @@ import { motion, useReducedMotion } from "motion/react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { useTranslate } from "@/hooks/useTranslate";
+import dancingCharacter from "@/assets/dancing-character.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -79,6 +80,23 @@ function HomePage() {
     <AppShell>
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden py-20 lg:py-28">
+        {/* Dancing character background video */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <video
+            src={dancingCharacter.url}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="absolute end-0 top-0 h-full w-full object-cover opacity-25 mix-blend-multiply lg:w-1/2 lg:opacity-40"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-50 via-slate-50/80 to-transparent" />
+        </div>
+
         {/* Animated background blobs */}
         <motion.div
           aria-hidden
