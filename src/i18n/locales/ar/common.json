@@ -1,42 +1,67 @@
 {
-  "app": {
-    "name": "إيفنتلي",
-    "tagline": "خطط للحظات لا تُنسى مع موردين موثوقين"
-  },
+  "app_name": "إيفنتلي",
+  "tagline": "خطط للحظات لا تُنسى مع موردين موثوقين",
+  "save": "حفظ",
+  "cancel": "إلغاء",
+  "delete": "حذف",
+  "edit": "تعديل",
+  "confirm": "تأكيد",
+  "close": "إغلاق",
+  "back": "رجوع",
+  "next": "التالي",
+  "previous": "السابق",
+  "submit": "إرسال",
+  "search": "بحث",
+  "filter": "تصفية",
+  "clear": "مسح",
+  "loading": "جارٍ التحميل…",
+  "no_results": "لا توجد نتائج",
+  "yes": "نعم",
+  "no": "لا",
+  "actions": "إجراءات",
+  "more": "المزيد",
+  "view_all": "عرض الكل",
+  "language": "اللغة",
+  "required": "مطلوب",
+  "optional": "اختياري",
   "nav": {
     "home": "الرئيسية",
     "vendors": "الموردون",
     "dashboard": "لوحة التحكم",
+    "bookings": "الحجوزات",
+    "messages": "الرسائل",
+    "profile": "الملف الشخصي",
     "admin": "المسؤول",
     "sign_in": "تسجيل الدخول",
     "sign_up": "إنشاء حساب",
     "sign_out": "تسجيل الخروج"
   },
-  "auth": {
-    "sign_in_title": "مرحبًا بعودتك",
-    "sign_up_title": "أنشئ حسابك",
-    "forgot_title": "إعادة تعيين كلمة المرور",
-    "reset_title": "اختر كلمة مرور جديدة",
-    "email": "البريد الإلكتروني",
-    "password": "كلمة المرور",
-    "first_name": "الاسم الأول",
-    "last_name": "اسم العائلة",
-    "submit_sign_in": "تسجيل الدخول",
-    "submit_sign_up": "إنشاء الحساب",
-    "submit_forgot": "إرسال رابط الإعادة",
-    "submit_reset": "تحديث كلمة المرور",
-    "continue_with_google": "المتابعة باستخدام Google",
-    "have_account": "لديك حساب بالفعل؟",
-    "no_account": "ليس لديك حساب؟",
-    "forgot_password": "هل نسيت كلمة المرور؟",
-    "or": "أو",
-    "check_email": "تحقق من بريدك الإلكتروني للتأكيد.",
-    "reset_sent": "إذا كان البريد موجودًا، فسيتم إرسال رابط الإعادة.",
-    "password_updated": "تم تحديث كلمة المرور. يمكنك تسجيل الدخول الآن.",
-    "error_generic": "حدث خطأ ما. حاول مرة أخرى."
+  "status": {
+    "pending": "قيد الانتظار",
+    "confirmed": "مؤكد",
+    "completed": "مكتمل",
+    "cancelled": "ملغى",
+    "rejected": "مرفوض",
+    "in_progress": "قيد التنفيذ"
   },
-  "common": {
-    "loading": "جارٍ التحميل…",
-    "language": "اللغة"
+  "empty": {
+    "title": "لا يوجد شيء هنا بعد",
+    "description": "عندما تكون لديك عناصر، ستظهر هنا."
+  },
+  "pagination": {
+    "page": "صفحة",
+    "of": "من",
+    "showing": "عرض {{from}}–{{to}} من {{total}}"
+  },
+  "upload": {
+    "drag_drop": "اسحب وأفلت الملفات هنا، أو انقر للتصفح",
+    "max_size": "الحد الأقصى للحجم: {{size}}",
+    "remove": "إزالة",
+    "uploading": "جارٍ الرفع…"
+  },
+  "errors": {
+    "generic": "حدث خطأ ما. حاول مرة أخرى.",
+    "network": "خطأ في الشبكة. تحقق من اتصالك.",
+    "unauthorized": "غير مسموح لك بفعل ذلك."
   }
 }
