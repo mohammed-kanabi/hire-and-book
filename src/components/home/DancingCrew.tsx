@@ -5,8 +5,6 @@ export function DancingCrew({ reduce }: { reduce: boolean }) {
   // 3-step + kick rhythm with a subtle wave traveling down the line.
   const palette = ["#dc2626", "#16a34a", "#f59e0b", "#3b82f6", "#a855f7", "#ec4899"];
   const skins = ["#fcd5b4", "#f6c4a0", "#e8b48a", "#fcd5b4", "#f6c4a0", "#e8b48a"];
-  const tempo = 1.8;
-
   // Main foreground line + smaller background groups scattered behind.
   const groups = [
     { count: 6, tempo: 1.8, scale: 1,    left: "0%",  right: "0%",  bottom: "8%",  opacity: 0.8,  z: 3, swing: 22, offset: 0 },
