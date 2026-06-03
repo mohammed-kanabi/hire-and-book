@@ -1,54 +1,80 @@
-import { useState, type FormEvent } from "react";
-import { Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { Mail } from "lucide-react";
+import { toast } from "sonner";
+import { z } from "zod";
 
-import { AppShell } from "@/components/layout/AppShell";
+import { AuthLayout } from "@/components/layout/AuthLayout";
 import { Input } from "@/components/forms";
 import { Button } from "@/components/common/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
-
-import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_public/forgot-password")({
   head: () => ({ meta: [{ title: "Forgot password — Evently" }] }),
   component: ForgotPage,
 });
 
-function ForgotPage() {
-  const { t } = useTranslate(["common", "auth"]);
-  const { resetPassword } = useAuth();
-  const [email, setEmail] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
+const schema = z.object({ email: z.string().email() });
+type FormValues = z.infer<typeof schema>;
 
-  async function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    setError(null); setInfo(null); setBusy(true);
+function ForgotPage() {
+  const { t } = useTranslate(["auth", "common"]);
+  const { resetPassword } = useAuth();
+  const [sent, setSent] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: { email: "" },
+  });
+
+  const onSubmit = handleSubmit(async ({ email }) => {
     try {
       await resetPassword(email);
-      setInfo(t("auth:reset_sent"));
+      setSent(true);
+      toast.success(t("auth:reset_sent"));
     } catch (err) {
-      setError(err instanceof Error ? err.message : t("common:errors.generic"));
-    } finally { setBusy(false); }
-  }
+      toast.error(err instanceof Error ? err.message : t("common:errors.generic"));
+    }
+  });
 
   return (
-    <AppShell>
-      <div className="mx-auto max-w-md py-10">
-        <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
-          <h1 className="mb-6 text-2xl font-semibold">{t("auth:reset_password")}</h1>
-          <form onSubmit={onSubmit} className="space-y-4">
-            <Input label={t("auth:email")} type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-            {error && <p className="text-sm text-destructive">{error}</p>}
-            {info && <p className="text-sm text-primary">{info}</p>}
-            <Button type="submit" fullWidth isLoading={busy}>{t("auth:send_reset_link")}</Button>
-          </form>
-          <p className="mt-6 text-center text-sm text-muted-foreground">
-            <Link to="/login" className="text-primary hover:underline">{t("auth:sign_in")}</Link>
-          </p>
+    <AuthLayout
+      title={t("auth:reset_password")}
+      subtitle={t("auth:forgot_intro")}
+      footer={
+        <Link to="/login" className="font-medium text-primary hover:underline">
+          ← {t("auth:back_to_login")}
+        </Link>
+      }
+    >
+      {sent ? (
+        <div className="rounded-md border border-border bg-card p-6 text-center">
+          <Mail className="mx-auto mb-2 h-8 w-8 text-primary" aria-hidden />
+          <p className="text-sm text-muted-foreground">{t("auth:reset_sent")}</p>
         </div>
-      </div>
-    </AppShell>
+      ) : (
+        <form onSubmit={onSubmit} className="space-y-4" noValidate>
+          <Input
+            label={t("auth:email")}
+            type="email"
+            autoComplete="email"
+            leftIcon={<Mail className="h-4 w-4" />}
+            error={errors.email && t("auth:validation.email_invalid")}
+            required
+            {...register("email")}
+          />
+          <Button type="submit" fullWidth isLoading={isSubmitting}>
+            {t("auth:send_reset_link")}
+          </Button>
+        </form>
+      )}
+    </AuthLayout>
   );
 }
