@@ -1,68 +1,114 @@
-import { useState, type FormEvent } from "react";
-import { Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { Mail, Lock } from "lucide-react";
+import { toast } from "sonner";
+import { z } from "zod";
 
-import { AppShell } from "@/components/layout/AppShell";
+import { AuthLayout } from "@/components/layout/AuthLayout";
 import { Input } from "@/components/forms";
+import { Checkbox } from "@/components/forms/Checkbox";
 import { Button } from "@/components/common/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
-
-import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_public/login")({
   head: () => ({ meta: [{ title: "Sign in — Evently" }] }),
   component: LoginPage,
 });
 
-function LoginPage() {
-  const { t } = useTranslate(["common", "auth"]);
-  const { signIn, signInWithGoogle } = useAuth();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+const schema = z.object({
+  email: z.string().email(),
+  password: z.string().min(1),
+  remember: z.boolean().optional(),
+});
+type FormValues = z.infer<typeof schema>;
 
-  async function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    setError(null);
-    setBusy(true);
+function LoginPage() {
+  const { t } = useTranslate(["auth", "common"]);
+  const { signIn, signInWithGoogle } = useAuth();
+  const navigate = useNavigate();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: { email: "", password: "", remember: true },
+  });
+
+  const onSubmit = handleSubmit(async (values) => {
     try {
-      await signIn(email, password);
+      await signIn(values.email, values.password);
+      toast.success(t("auth:welcome_back"));
+      navigate({ to: "/dashboard" });
     } catch (err) {
-      setError(err instanceof Error ? err.message : t("auth:validation.email_invalid"));
-    } finally {
-      setBusy(false);
+      toast.error(err instanceof Error ? err.message : t("common:errors.generic"));
     }
-  }
+  });
+
+  const onGoogle = async () => {
+    try {
+      await signInWithGoogle();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : t("common:errors.generic"));
+    }
+  };
 
   return (
-    <AppShell>
-      <div className="mx-auto max-w-md py-10">
-        <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
-          <h1 className="mb-6 text-2xl font-semibold">{t("auth:welcome_back")}</h1>
-          <Button variant="outline" fullWidth onClick={() => void signInWithGoogle()}>
-            {t("auth:continue_with_google")}
-          </Button>
-          <div className="my-4 flex items-center gap-3 text-xs text-muted-foreground">
-            <span className="h-px flex-1 bg-border" />{t("auth:or")}<span className="h-px flex-1 bg-border" />
-          </div>
-          <form onSubmit={onSubmit} className="space-y-4">
-            <Input label={t("auth:email")} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-            <Input label={t("auth:password")} type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-            {error && <p className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" fullWidth isLoading={busy}>{t("auth:sign_in")}</Button>
-          </form>
-          <div className="mt-6 space-y-2 text-center text-sm text-muted-foreground">
-            <Link to="/forgot-password" className="text-primary hover:underline block">
-              {t("auth:forgot_password")}
-            </Link>
-            <div>
-              {t("auth:no_account")}{" "}
-              <Link to="/register" className="text-primary hover:underline">{t("auth:sign_up")}</Link>
-            </div>
-          </div>
-        </div>
+    <AuthLayout
+      title={t("auth:welcome_back")}
+      subtitle={t("auth:sign_in_to_continue")}
+      footer={
+        <>
+          {t("auth:no_account")}{" "}
+          <Link to="/register" className="font-medium text-primary hover:underline">
+            {t("auth:sign_up")}
+          </Link>
+        </>
+      }
+    >
+      <Button variant="outline" fullWidth onClick={onGoogle} type="button">
+        {t("auth:continue_with_google")}
+      </Button>
+      <div className="my-2 flex items-center gap-3 text-xs text-muted-foreground">
+        <span className="h-px flex-1 bg-border" />
+        {t("auth:or")}
+        <span className="h-px flex-1 bg-border" />
       </div>
-    </AppShell>
+      <form onSubmit={onSubmit} className="space-y-4" noValidate>
+        <Input
+          label={t("auth:email")}
+          type="email"
+          autoComplete="email"
+          leftIcon={<Mail className="h-4 w-4" />}
+          error={errors.email && t("auth:validation.email_invalid")}
+          required
+          {...register("email")}
+        />
+        <Input
+          label={t("auth:password")}
+          type="password"
+          autoComplete="current-password"
+          leftIcon={<Lock className="h-4 w-4" />}
+          error={errors.password && t("auth:validation.password_required")}
+          required
+          {...register("password")}
+        />
+        <div className="flex items-center justify-between">
+          <Checkbox label={t("auth:remember_me")} {...register("remember")} />
+          <Link
+            to="/forgot-password"
+            className="text-sm font-medium text-primary hover:underline"
+          >
+            {t("auth:forgot_password")}
+          </Link>
+        </div>
+        <Button type="submit" fullWidth isLoading={isSubmitting}>
+          {t("auth:sign_in")}
+        </Button>
+      </form>
+    </AuthLayout>
   );
 }
