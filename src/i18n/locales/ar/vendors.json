@@ -1,0 +1,139 @@
+{
+  "page_title": "المورّدون",
+  "page_subtitle": "تصفّح مزوّدين موثوقين لمناسبتك القادمة.",
+  "filters": {
+    "search_placeholder": "ابحث باسم المورّد…",
+    "category": "الفئة",
+    "all_categories": "كل الفئات",
+    "city": "المدينة",
+    "city_placeholder": "أي مدينة",
+    "min_rating": "أدنى تقييم",
+    "any_rating": "أي",
+    "sort": "ترتيب",
+    "sort_rating": "الأعلى تقييمًا",
+    "sort_newest": "الأحدث",
+    "sort_name": "الاسم (أ–ي)",
+    "reset": "إعادة ضبط الفلاتر"
+  },
+  "card": {
+    "view_profile": "عرض الملف",
+    "reviews_count": "{{count}} مراجعة",
+    "no_reviews": "لا توجد مراجعات بعد",
+    "featured": "مميّز",
+    "verified": "موثّق"
+  },
+  "list": {
+    "results": "{{count}} مورّد",
+    "loading": "جارٍ تحميل المورّدين…",
+    "empty_title": "لا يوجد مورّدون مطابقون",
+    "empty_description": "جرّب إزالة بعض الفلاتر أو فئة أخرى."
+  },
+  "profile": {
+    "about": "نبذة",
+    "services": "الخدمات",
+    "portfolio": "أعمال سابقة",
+    "availability": "التوفر",
+    "reviews": "المراجعات",
+    "no_description": "لم يضف هذا المورّد وصفًا بعد.",
+    "no_services": "لا توجد خدمات بعد.",
+    "no_portfolio": "لا توجد أعمال سابقة بعد.",
+    "no_availability": "لم يشارك المورّد جدول توفّره بعد.",
+    "no_reviews": "لا توجد مراجعات بعد — كن أول مراجع.",
+    "request_booking": "طلب حجز",
+    "message_vendor": "مراسلة المورّد",
+    "save": "حفظ",
+    "saved": "محفوظ",
+    "share": "مشاركة",
+    "website": "الموقع الإلكتروني",
+    "from_price": "ابتداءً من {{amount}}",
+    "rating_summary": "{{rating}} ({{count}} مراجعة)",
+    "available_dates": "أيام التوفّر",
+    "unavailable_dates": "أيام غير متوفّرة"
+  },
+  "registration": {
+    "title": "كن مورّدًا",
+    "subtitle": "حدّثنا عن نشاطك — التحقّق يستغرق عادةً 1–2 يوم عمل.",
+    "step": "خطوة {{current}} من {{total}}",
+    "step_business": "بيانات النشاط",
+    "step_services": "الخدمات الأولية",
+    "step_review": "مراجعة وإرسال",
+    "next": "متابعة",
+    "back": "السابق",
+    "submit": "إرسال الطلب",
+    "pending_title": "تم إرسال الطلب",
+    "pending_subtitle": "ملفّك قيد التحقّق. ستصلك رسالة عند الموافقة.",
+    "already_vendor": "لديك ملف مورّد بالفعل.",
+    "go_to_management": "اذهب إلى لوحة المورّد",
+    "add_another_service": "أضف خدمة أخرى",
+    "skip_services_hint": "يمكنك إضافة المزيد لاحقًا من لوحة المورّد.",
+    "success_toast": "تم إنشاء ملف المورّد!"
+  },
+  "management": {
+    "title": "إدارة المورّد",
+    "subtitle": "أدر خدماتك، أعمالك، توفرك، والطلبات الواردة.",
+    "tabs": {
+      "overview": "نظرة عامة",
+      "services": "الخدمات",
+      "portfolio": "أعمال سابقة",
+      "availability": "التوفّر",
+      "bookings": "طلبات واردة"
+    },
+    "status": {
+      "pending": "بانتظار التحقّق",
+      "approved": "تمت الموافقة",
+      "rejected": "رفض التحقّق"
+    },
+    "services": {
+      "title": "الخدمات",
+      "add": "إضافة خدمة",
+      "edit": "تعديل الخدمة",
+      "delete_confirm": "حذف هذه الخدمة؟",
+      "name": "الاسم",
+      "description": "الوصف",
+      "price": "السعر",
+      "duration": "المدة",
+      "duration_placeholder": "مثل: ساعتان",
+      "save": "حفظ الخدمة",
+      "deleted": "تم حذف الخدمة",
+      "created": "تمت إضافة الخدمة",
+      "updated": "تم تحديث الخدمة"
+    },
+    "portfolio": {
+      "title": "أعمال سابقة",
+      "add": "رفع صورة",
+      "caption": "وصف (اختياري)",
+      "delete_confirm": "حذف هذه الصورة؟",
+      "uploaded": "تم إضافة الصورة",
+      "deleted": "تم حذف الصورة",
+      "uploading": "جارٍ الرفع…",
+      "drop_or_click": "اسحب صورة أو انقر للرفع"
+    },
+    "availability": {
+      "title": "تقويم التوفّر",
+      "add_date": "حدّد تاريخًا",
+      "pick_date": "اختر تاريخًا",
+      "available": "متاح",
+      "unavailable": "غير متاح",
+      "remove": "حذف",
+      "added": "تم تحديث التوفّر",
+      "removed": "تم حذف التاريخ"
+    },
+    "bookings": {
+      "title": "الطلبات الواردة",
+      "empty": "لا توجد طلبات بعد.",
+      "view": "عرض",
+      "customer": "العميل",
+      "date": "التاريخ",
+      "amount": "المبلغ",
+      "status": "الحالة"
+    }
+  },
+  "business_types": {
+    "catering": "تموين الطعام",
+    "photography": "تصوير",
+    "decoration": "ديكور",
+    "venue": "قاعة",
+    "entertainment": "ترفيه",
+    "other": "أخرى"
+  }
+}

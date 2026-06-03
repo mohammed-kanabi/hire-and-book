@@ -13,18 +13,21 @@ import {
 
 import enCommon from "./locales/en/common.json";
 import enAuth from "./locales/en/auth.json";
+import enVendors from "./locales/en/vendors.json";
 import arCommon from "./locales/ar/common.json";
 import arAuth from "./locales/ar/auth.json";
+import arVendors from "./locales/ar/vendors.json";
 import ckbCommon from "./locales/ckb/common.json";
 import ckbAuth from "./locales/ckb/auth.json";
+import ckbVendors from "./locales/ckb/vendors.json";
 
 export { SUPPORTED_LANGUAGES, isRtl };
 export type { SupportedLanguage } from "./config";
 
 const resources = {
-  en: { common: enCommon, auth: enAuth },
-  ar: { common: arCommon, auth: arAuth },
-  ckb: { common: ckbCommon, auth: ckbAuth },
+  en: { common: enCommon, auth: enAuth, vendors: enVendors },
+  ar: { common: arCommon, auth: arAuth, vendors: arVendors },
+  ckb: { common: ckbCommon, auth: ckbAuth, vendors: ckbVendors },
 } as const;
 
 if (!i18n.isInitialized) {
