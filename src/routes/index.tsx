@@ -179,28 +179,6 @@ function HomePage() {
               </Link>
             </motion.div>
 
-            <motion.div
-              variants={fadeUp}
-              transition={{ duration: 0.55 }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm text-slate-500"
-            >
-              <div className="flex -space-x-2">
-                {["#6366f1", "#ec4899", "#f59e0b", "#10b981"].map((c) => (
-                  <span
-                    key={c}
-                    className="inline-block h-8 w-8 rounded-full border-2 border-white"
-                    style={{ background: c }}
-                  />
-                ))}
-              </div>
-              <div className="flex items-center gap-1">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
-                ))}
-                <span className="ms-2 font-semibold text-slate-900">4.9</span>
-                <span>from 3,200+ reviews</span>
-              </div>
-            </motion.div>
           </motion.div>
         </div>
       </section>
