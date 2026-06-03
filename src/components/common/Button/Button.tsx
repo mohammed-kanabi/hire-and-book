@@ -7,23 +7,25 @@ import type { ButtonProps, ButtonSize, ButtonVariant } from "./Button.types";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-primary/40",
+    "bg-primary text-primary-foreground hover:bg-[#4338ca] shadow-sm hover:shadow-md hover:-translate-y-px focus-visible:ring-primary/40",
   secondary:
-    "bg-secondary text-secondary-foreground hover:bg-secondary/80 focus-visible:ring-secondary/40",
+    "bg-secondary text-secondary-foreground hover:bg-[#db2777] shadow-sm hover:shadow-md hover:-translate-y-px focus-visible:ring-secondary/40",
   outline:
-    "border border-border bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring/40",
+    "border border-primary text-primary bg-transparent hover:bg-primary/10 focus-visible:ring-ring/40",
   ghost:
     "bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring/40",
   destructive:
     "bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/40",
   link: "bg-transparent text-primary underline-offset-4 hover:underline focus-visible:ring-ring/40 p-0 h-auto",
+  gradient:
+    "bg-gradient-brand text-white shadow-sm hover:shadow-md hover:-translate-y-px focus-visible:ring-primary/40",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-sm rounded-md",
-  md: "h-10 px-4 text-sm rounded-md",
+  sm: "h-8 px-3 text-sm rounded-lg",
+  md: "h-10 px-4 text-sm rounded-lg",
   lg: "h-12 px-6 text-base rounded-lg",
-  icon: "h-10 w-10 rounded-md",
+  icon: "h-10 w-10 rounded-lg",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -50,7 +52,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={disabled || isLoading}
         aria-busy={isLoading || undefined}
         className={cn(
-          "inline-flex items-center justify-center gap-2 font-medium transition-colors",
+          "inline-flex items-center justify-center gap-2 font-medium transition-all duration-200",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "disabled:opacity-50 disabled:pointer-events-none",
           VARIANT_CLASSES[variant],

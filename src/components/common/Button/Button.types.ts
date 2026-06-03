@@ -6,7 +6,8 @@ export type ButtonVariant =
   | "outline"
   | "ghost"
   | "destructive"
-  | "link";
+  | "link"
+  | "gradient";
 export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
