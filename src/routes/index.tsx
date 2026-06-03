@@ -102,9 +102,9 @@ function HomePage() {
           className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.05)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
         />
 
-        <div className="relative grid items-center gap-12 lg:grid-cols-12">
+        <div className="relative flex flex-col items-center text-center">
           <motion.div
-            className="lg:col-span-7"
+            className="mx-auto max-w-3xl"
             initial="hidden"
             animate="show"
             variants={{ show: { transition: { staggerChildren: 0.12 } } }}
@@ -154,7 +154,7 @@ function HomePage() {
             <motion.p
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-6 max-w-xl text-lg text-slate-500 sm:text-xl"
+              className="mt-6 mx-auto max-w-xl text-lg text-slate-500 sm:text-xl"
             >
               {t("tagline_full")}
             </motion.p>
@@ -162,7 +162,7 @@ function HomePage() {
             <motion.div
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-8 flex flex-wrap gap-3"
+              className="mt-8 flex flex-wrap justify-center gap-3"
             >
               <Link
                 to="/vendors"
@@ -182,7 +182,7 @@ function HomePage() {
             <motion.div
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-8 flex items-center gap-4 text-sm text-slate-500"
+              className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm text-slate-500"
             >
               <div className="flex -space-x-2">
                 {["#6366f1", "#ec4899", "#f59e0b", "#10b981"].map((c) => (
@@ -203,12 +203,12 @@ function HomePage() {
             </motion.div>
           </motion.div>
 
-          {/* Hero visual: floating cards */}
+          {/* Hero visual: floating cards — centered below text */}
           <motion.div
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-            className="relative lg:col-span-5"
+            className="relative mt-14 w-full max-w-lg mx-auto"
           >
             <div className="relative mx-auto aspect-square max-w-md">
               <div className="absolute inset-6 rounded-3xl bg-gradient-brand opacity-90 shadow-card-hover" />
