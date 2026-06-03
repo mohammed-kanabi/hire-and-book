@@ -80,8 +80,6 @@ function HomePage() {
     <AppShell>
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden py-20 lg:py-28">
-        {/* Dancing characters (pure SVG + motion) */}
-        <DancingCrew reduce={!!reduce} />
 
         {/* Animated background blobs */}
         <motion.div
@@ -202,6 +200,11 @@ function HomePage() {
             </motion.div>
           ))}
         </div>
+      </section>
+
+      {/* ===== DANCING CREW BAND ===== */}
+      <section className="relative overflow-hidden py-12">
+        <DancingCrew reduce={!!reduce} />
       </section>
 
       {/* ===== CATEGORIES ===== */}
