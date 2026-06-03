@@ -81,7 +81,7 @@ function HomePage() {
   return (
     <AppShell>
       {/* ===== HERO ===== */}
-      <section className="relative overflow-hidden pt-10 pb-44 sm:py-16 lg:py-28">
+      <section className="relative overflow-hidden py-20 lg:py-28">
 
         {/* Animated background blobs */}
         <motion.div
@@ -123,7 +123,7 @@ function HomePage() {
             <motion.h1
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl"
+              className="mt-5 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl"
             >
               Plan moments that{" "}
               <span className="relative inline-block">
@@ -156,7 +156,7 @@ function HomePage() {
             <motion.p
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-4 sm:mt-6 mx-auto max-w-xl text-base text-slate-500 sm:text-xl"
+              className="mt-6 mx-auto max-w-xl text-lg text-slate-500 sm:text-xl"
             >
               {t("tagline_full")}
             </motion.p>
@@ -164,18 +164,18 @@ function HomePage() {
             <motion.div
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-6 sm:mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center"
+              className="mt-8 flex flex-wrap justify-center gap-3"
             >
               <Link
                 to="/vendors"
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-brand px-6 py-3 text-sm font-semibold text-white shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover sm:w-auto"
+                className="group inline-flex items-center gap-2 rounded-lg bg-gradient-brand px-6 py-3 text-sm font-semibold text-white shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover"
               >
                 <Search className="h-4 w-4" /> Explore vendors
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <Link
                 to="/register"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-card sm:w-auto"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-card"
               >
                 Become a vendor
               </Link>
@@ -188,8 +188,8 @@ function HomePage() {
         {!reduce && (
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-36 opacity-70 mix-blend-multiply sm:h-56"
-            style={{ transform: "scale(0.55)", transformOrigin: "bottom center" }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-48 sm:h-56 opacity-70 mix-blend-multiply"
+            style={{ transform: "scale(0.6)", transformOrigin: "bottom center" }}
           >
             <DJ reduce={!!reduce} />
             <Newlyweds reduce={!!reduce} />
@@ -199,8 +199,8 @@ function HomePage() {
       </section>
 
       {/* ===== STATS ===== */}
-      <section className="relative py-6 sm:py-10">
-        <div className="grid grid-cols-2 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:gap-4 sm:p-6 sm:grid-cols-4">
+      <section className="relative py-10">
+        <div className="grid grid-cols-2 gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-card sm:grid-cols-4">
           {stats.map((s, i) => (
             <motion.div
               key={s.label}
@@ -210,8 +210,8 @@ function HomePage() {
               transition={{ duration: 0.5, delay: i * 0.08 }}
               className="text-center"
             >
-              <p className="text-2xl font-bold text-gradient-brand sm:text-3xl">{s.value}</p>
-              <p className="mt-1 text-[11px] font-medium uppercase tracking-wide text-slate-500 sm:text-xs">
+              <p className="text-3xl font-bold text-gradient-brand">{s.value}</p>
+              <p className="mt-1 text-xs font-medium uppercase tracking-wide text-slate-500">
                 {s.label}
               </p>
             </motion.div>
@@ -220,23 +220,23 @@ function HomePage() {
       </section>
 
       {/* ===== CATEGORIES ===== */}
-      <section className="py-10 sm:py-16 lg:py-20">
+      <section className="py-20">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-6 sm:mb-10 max-w-2xl"
+          className="mb-10 max-w-2xl"
         >
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Every vendor your event needs
           </h2>
-          <p className="mt-2 text-sm text-slate-500 sm:mt-3 sm:text-base">
+          <p className="mt-3 text-slate-500">
             Hand-picked categories, verified portfolios, transparent pricing.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((c, i) => (
             <motion.div
               key={c.label}
@@ -245,19 +245,19 @@ function HomePage() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.06 }}
               whileHover={{ y: -4 }}
-              className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-card transition-shadow hover:shadow-card-hover sm:p-6"
+              className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-card transition-shadow hover:shadow-card-hover"
             >
               <div className="absolute -end-10 -top-10 h-32 w-32 rounded-full bg-gradient-brand-soft opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
               <div className="relative flex items-start justify-between">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-brand text-white shadow-card sm:h-12 sm:w-12">
-                  <c.icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-brand text-white shadow-card">
+                  <c.icon className="h-6 w-6" />
                 </span>
                 <span className="text-xs font-semibold text-slate-400">{c.count}</span>
               </div>
-              <p className="relative mt-4 text-base font-semibold text-slate-900 sm:mt-5 sm:text-lg">{c.label}</p>
+              <p className="relative mt-5 text-lg font-semibold text-slate-900">{c.label}</p>
               <Link
                 to="/vendors"
-                className="relative mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary transition-all group-hover:gap-2 sm:mt-3 sm:text-sm"
+                className="relative mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary transition-all group-hover:gap-2"
               >
                 Browse <ArrowRight className="h-4 w-4" />
               </Link>
@@ -267,17 +267,17 @@ function HomePage() {
       </section>
 
       {/* ===== HOW IT WORKS ===== */}
-      <section className="py-10 sm:py-16 lg:py-20">
+      <section className="py-20">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-6 text-2xl font-bold tracking-tight text-slate-900 sm:mb-12 sm:text-3xl lg:text-4xl"
+          className="mb-12 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl"
         >
           From idea to celebration in 3 steps
         </motion.h2>
-        <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           {[
             { i: Search, t: "Discover", d: "Search and filter vendors by category, price, and rating." },
             { i: CalendarCheck, t: "Book", d: "Chat directly, agree on details, and lock your date." },
@@ -289,7 +289,7 @@ function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="relative rounded-2xl border border-slate-200 bg-white p-5 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover sm:p-7"
+              className="relative rounded-2xl border border-slate-200 bg-white p-7 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover"
             >
               <span className="absolute end-5 top-5 text-5xl font-bold text-slate-100">
                 0{i + 1}
@@ -297,7 +297,7 @@ function HomePage() {
               <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-brand-soft text-primary">
                 <s.i className="h-6 w-6" />
               </span>
-              <p className="mt-4 text-lg font-semibold text-slate-900 sm:mt-5 sm:text-xl">{s.t}</p>
+              <p className="mt-5 text-xl font-semibold text-slate-900">{s.t}</p>
               <p className="mt-2 text-sm text-slate-500">{s.d}</p>
             </motion.div>
           ))}
@@ -305,17 +305,17 @@ function HomePage() {
       </section>
 
       {/* ===== TESTIMONIALS ===== */}
-      <section className="py-10 sm:py-16 lg:py-20">
+      <section className="py-20">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-6 text-2xl font-bold tracking-tight text-slate-900 sm:mb-12 sm:text-3xl lg:text-4xl"
+          className="mb-12 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl"
         >
           Loved by hosts everywhere
         </motion.h2>
-        <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           {testimonials.map((q, i) => (
             <motion.figure
               key={q.name}
@@ -346,35 +346,35 @@ function HomePage() {
       </section>
 
       {/* ===== CTA ===== */}
-      <section className="py-10 sm:py-16">
+      <section className="py-16">
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-brand p-6 text-center shadow-card-hover sm:p-10 lg:p-16"
+          className="relative overflow-hidden rounded-3xl bg-gradient-brand p-10 text-center shadow-card-hover sm:p-16"
         >
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_20%_20%,white_1px,transparent_1px),radial-gradient(circle_at_80%_60%,white_1px,transparent_1px)] [background-size:40px_40px]"
           />
           <div className="relative">
-            <h2 className="text-2xl font-bold text-white sm:text-3xl lg:text-5xl">
+            <h2 className="text-3xl font-bold text-white sm:text-5xl">
               Your event deserves the best
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-white/90 sm:mt-4 sm:text-base">
+            <p className="mx-auto mt-4 max-w-xl text-white/90">
               Join thousands planning weddings, birthdays, and corporate events the easy way.
             </p>
-            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:justify-center">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
                 to="/vendors"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-primary shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover sm:w-auto"
+                className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-primary shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover"
               >
                 Get started <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/register"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10 sm:w-auto"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10"
               >
                 List your services
               </Link>
