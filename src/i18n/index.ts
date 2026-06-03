@@ -2,38 +2,46 @@ import i18n from "i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
 
-import ar from "./locales/ar/common.json";
-import ckb from "./locales/ckb/common.json";
-import en from "./locales/en/common.json";
+import {
+  DEFAULT_NAMESPACE,
+  FALLBACK_LANGUAGE,
+  LANGUAGE_STORAGE_KEY,
+  NAMESPACES,
+  SUPPORTED_LANGUAGES,
+  isRtl,
+} from "./config";
 
-export const SUPPORTED_LANGUAGES = ["en", "ar", "ckb"] as const;
-export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
+import enCommon from "./locales/en/common.json";
+import enAuth from "./locales/en/auth.json";
+import arCommon from "./locales/ar/common.json";
+import arAuth from "./locales/ar/auth.json";
+import ckbCommon from "./locales/ckb/common.json";
+import ckbAuth from "./locales/ckb/auth.json";
 
-export const RTL_LANGUAGES: readonly SupportedLanguage[] = ["ar", "ckb"];
+export { SUPPORTED_LANGUAGES, isRtl };
+export type { SupportedLanguage } from "./config";
 
-export function isRtl(lang: string): boolean {
-  return (RTL_LANGUAGES as readonly string[]).includes(lang);
-}
+const resources = {
+  en: { common: enCommon, auth: enAuth },
+  ar: { common: arCommon, auth: arAuth },
+  ckb: { common: ckbCommon, auth: ckbAuth },
+} as const;
 
 if (!i18n.isInitialized) {
   void i18n
     .use(LanguageDetector)
     .use(initReactI18next)
     .init({
-      resources: {
-        en: { common: en },
-        ar: { common: ar },
-        ckb: { common: ckb },
-      },
-      fallbackLng: "en",
+      resources,
+      fallbackLng: FALLBACK_LANGUAGE,
       supportedLngs: [...SUPPORTED_LANGUAGES],
-      defaultNS: "common",
-      ns: ["common"],
+      defaultNS: DEFAULT_NAMESPACE,
+      ns: [...NAMESPACES],
       interpolation: { escapeValue: false },
       detection: {
         order: ["localStorage", "navigator", "htmlTag"],
         caches: ["localStorage"],
-        lookupLocalStorage: "evently_lang",
+        lookupLocalStorage: LANGUAGE_STORAGE_KEY,
       },
       react: { useSuspense: false },
     });
