@@ -33,7 +33,7 @@ export function VendorCard({ vendor }: { vendor: Vendor }) {
               </Badge>
             )}
             {vendor.verification_status === "approved" && (
-              <Badge variant="secondary" className="gap-1">
+              <Badge variant="info" className="gap-1">
                 <ShieldCheck className="h-3 w-3" />
                 {t("card.verified")}
               </Badge>

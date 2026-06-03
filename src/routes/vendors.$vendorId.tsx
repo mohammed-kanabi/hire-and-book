@@ -67,7 +67,7 @@ function VendorProfilePage() {
                 {vendor.business_name}
               </h1>
               <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                <Badge variant="secondary">
+                <Badge variant="info">
                   {t(`business_types.${vendor.business_type}`)}
                 </Badge>
                 {vendor.city && (
@@ -235,7 +235,7 @@ function VendorProfilePage() {
                     <ul className="flex flex-wrap gap-1.5">
                       {available.map((a) => (
                         <li key={a.id}>
-                          <Badge variant="secondary">{a.date}</Badge>
+                          <Badge variant="info">{a.date}</Badge>
                         </li>
                       ))}
                     </ul>
@@ -249,7 +249,7 @@ function VendorProfilePage() {
                     <ul className="flex flex-wrap gap-1.5">
                       {unavailable.map((a) => (
                         <li key={a.id}>
-                          <Badge variant="destructive">{a.date}</Badge>
+                          <Badge variant="danger">{a.date}</Badge>
                         </li>
                       ))}
                     </ul>

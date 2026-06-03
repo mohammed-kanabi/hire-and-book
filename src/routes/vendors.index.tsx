@@ -64,7 +64,7 @@ function VendorsPage() {
 
   const update = (patch: Partial<VendorFilters>) =>
     navigate({
-      search: (prev) => ({
+      search: (prev: Search) => ({
         ...prev,
         q: patch.query ?? prev.q,
         cat: (patch.category as string | undefined) ?? prev.cat,
