@@ -206,6 +206,13 @@ function HomePage() {
         </div>
       </section>
 
+      {/* ===== DANCING CREW BAND ===== */}
+      <section className="relative overflow-hidden h-80 sm:h-96">
+        <DJ reduce={!!reduce} />
+        <Newlyweds reduce={!!reduce} />
+        <DancingCrew reduce={!!reduce} variant="main" />
+      </section>
+
       {/* ===== CATEGORIES ===== */}
       <section className="py-20">
         <motion.div
@@ -334,12 +341,6 @@ function HomePage() {
 
       {/* ===== CTA ===== */}
       <section className="py-16">
-        {/* Dancing crew band sitting just above the footer */}
-        <div className="relative overflow-hidden h-80 sm:h-96 mb-8">
-          <DJ reduce={!!reduce} />
-          <Newlyweds reduce={!!reduce} />
-          <DancingCrew reduce={!!reduce} variant="main" />
-        </div>
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           whileInView={{ opacity: 1, scale: 1 }}
