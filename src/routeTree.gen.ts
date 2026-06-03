@@ -9,18 +9,80 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as UnauthorizedRouteImport } from './routes/unauthorized'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as PublicRouteImport } from './routes/_public'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as AdminRouteImport } from './routes/_admin'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as PublicAuthRouteImport } from './routes/_public.auth'
+import { Route as VendorsIndexRouteImport } from './routes/vendors.index'
+import { Route as SearchIndexRouteImport } from './routes/search.index'
+import { Route as VendorsVendorIdRouteImport } from './routes/vendors.$vendorId'
+import { Route as SearchAdvancedRouteImport } from './routes/search.advanced'
+import { Route as ReviewsVendorIdRouteImport } from './routes/reviews.$vendorId'
+import { Route as PublicVerifyEmailRouteImport } from './routes/_public.verify-email'
+import { Route as PublicRegisterRouteImport } from './routes/_public.register'
+import { Route as PublicLoginRouteImport } from './routes/_public.login'
+import { Route as PublicForgotPasswordRouteImport } from './routes/_public.forgot-password'
+import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated.settings'
+import { Route as AuthenticatedSavedRouteImport } from './routes/_authenticated.saved'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated.profile'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated.dashboard'
 import { Route as AdminAdminRouteImport } from './routes/_admin.admin'
+import { Route as AuthenticatedMessagesIndexRouteImport } from './routes/_authenticated.messages.index'
+import { Route as AuthenticatedBookingsIndexRouteImport } from './routes/_authenticated.bookings.index'
+import { Route as AuthenticatedVendorRegisterRouteImport } from './routes/_authenticated.vendor.register'
+import { Route as AuthenticatedVendorManageRouteImport } from './routes/_authenticated.vendor.manage'
+import { Route as AuthenticatedMessagesConversationIdRouteImport } from './routes/_authenticated.messages.$conversationId'
+import { Route as AuthenticatedBookingsNewRouteImport } from './routes/_authenticated.bookings.new'
+import { Route as AuthenticatedBookingsBookingIdRouteImport } from './routes/_authenticated.bookings.$bookingId'
+import { Route as AdminAdminVerificationRouteImport } from './routes/_admin.admin.verification'
+import { Route as AdminAdminVendorsRouteImport } from './routes/_admin.admin.vendors'
+import { Route as AdminAdminUsersRouteImport } from './routes/_admin.admin.users'
+import { Route as AdminAdminSettingsRouteImport } from './routes/_admin.admin.settings'
+import { Route as AdminAdminPaymentsRouteImport } from './routes/_admin.admin.payments'
+import { Route as AdminAdminContentRouteImport } from './routes/_admin.admin.content'
+import { Route as AdminAdminBookingsRouteImport } from './routes/_admin.admin.bookings'
+import { Route as AuthenticatedReviewsWriteVendorIdRouteImport } from './routes/_authenticated.reviews.write.$vendorId'
 
+const UnauthorizedRoute = UnauthorizedRouteImport.update({
+  id: '/unauthorized',
+  path: '/unauthorized',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublicRoute = PublicRouteImport.update({
@@ -40,10 +102,65 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PublicAuthRoute = PublicAuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const VendorsIndexRoute = VendorsIndexRouteImport.update({
+  id: '/vendors/',
+  path: '/vendors/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchIndexRoute = SearchIndexRouteImport.update({
+  id: '/search/',
+  path: '/search/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorsVendorIdRoute = VendorsVendorIdRouteImport.update({
+  id: '/vendors/$vendorId',
+  path: '/vendors/$vendorId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchAdvancedRoute = SearchAdvancedRouteImport.update({
+  id: '/search/advanced',
+  path: '/search/advanced',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsVendorIdRoute = ReviewsVendorIdRouteImport.update({
+  id: '/reviews/$vendorId',
+  path: '/reviews/$vendorId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicVerifyEmailRoute = PublicVerifyEmailRouteImport.update({
+  id: '/verify-email',
+  path: '/verify-email',
   getParentRoute: () => PublicRoute,
+} as any)
+const PublicRegisterRoute = PublicRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicLoginRoute = PublicLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicForgotPasswordRoute = PublicForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => PublicRoute,
+} as any)
+const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedSavedRoute = AuthenticatedSavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
@@ -55,20 +172,167 @@ const AdminAdminRoute = AdminAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AdminRoute,
 } as any)
+const AuthenticatedMessagesIndexRoute =
+  AuthenticatedMessagesIndexRouteImport.update({
+    id: '/messages/',
+    path: '/messages/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedBookingsIndexRoute =
+  AuthenticatedBookingsIndexRouteImport.update({
+    id: '/bookings/',
+    path: '/bookings/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedVendorRegisterRoute =
+  AuthenticatedVendorRegisterRouteImport.update({
+    id: '/vendor/register',
+    path: '/vendor/register',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedVendorManageRoute =
+  AuthenticatedVendorManageRouteImport.update({
+    id: '/vendor/manage',
+    path: '/vendor/manage',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedMessagesConversationIdRoute =
+  AuthenticatedMessagesConversationIdRouteImport.update({
+    id: '/messages/$conversationId',
+    path: '/messages/$conversationId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedBookingsNewRoute =
+  AuthenticatedBookingsNewRouteImport.update({
+    id: '/bookings/new',
+    path: '/bookings/new',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedBookingsBookingIdRoute =
+  AuthenticatedBookingsBookingIdRouteImport.update({
+    id: '/bookings/$bookingId',
+    path: '/bookings/$bookingId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AdminAdminVerificationRoute = AdminAdminVerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
+  getParentRoute: () => AdminAdminRoute,
+} as any)
+const AdminAdminVendorsRoute = AdminAdminVendorsRouteImport.update({
+  id: '/vendors',
+  path: '/vendors',
+  getParentRoute: () => AdminAdminRoute,
+} as any)
+const AdminAdminUsersRoute = AdminAdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminAdminRoute,
+} as any)
+const AdminAdminSettingsRoute = AdminAdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminAdminRoute,
+} as any)
+const AdminAdminPaymentsRoute = AdminAdminPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AdminAdminRoute,
+} as any)
+const AdminAdminContentRoute = AdminAdminContentRouteImport.update({
+  id: '/content',
+  path: '/content',
+  getParentRoute: () => AdminAdminRoute,
+} as any)
+const AdminAdminBookingsRoute = AdminAdminBookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => AdminAdminRoute,
+} as any)
+const AuthenticatedReviewsWriteVendorIdRoute =
+  AuthenticatedReviewsWriteVendorIdRouteImport.update({
+    id: '/reviews/write/$vendorId',
+    path: '/reviews/write/$vendorId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/help': typeof HelpRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/admin': typeof AdminAdminRoute
+  '/terms': typeof TermsRoute
+  '/unauthorized': typeof UnauthorizedRoute
+  '/admin': typeof AdminAdminRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/auth': typeof PublicAuthRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/saved': typeof AuthenticatedSavedRoute
+  '/settings': typeof AuthenticatedSettingsRoute
+  '/forgot-password': typeof PublicForgotPasswordRoute
+  '/login': typeof PublicLoginRoute
+  '/register': typeof PublicRegisterRoute
+  '/verify-email': typeof PublicVerifyEmailRoute
+  '/reviews/$vendorId': typeof ReviewsVendorIdRoute
+  '/search/advanced': typeof SearchAdvancedRoute
+  '/vendors/$vendorId': typeof VendorsVendorIdRoute
+  '/search/': typeof SearchIndexRoute
+  '/vendors/': typeof VendorsIndexRoute
+  '/admin/bookings': typeof AdminAdminBookingsRoute
+  '/admin/content': typeof AdminAdminContentRoute
+  '/admin/payments': typeof AdminAdminPaymentsRoute
+  '/admin/settings': typeof AdminAdminSettingsRoute
+  '/admin/users': typeof AdminAdminUsersRoute
+  '/admin/vendors': typeof AdminAdminVendorsRoute
+  '/admin/verification': typeof AdminAdminVerificationRoute
+  '/bookings/$bookingId': typeof AuthenticatedBookingsBookingIdRoute
+  '/bookings/new': typeof AuthenticatedBookingsNewRoute
+  '/messages/$conversationId': typeof AuthenticatedMessagesConversationIdRoute
+  '/vendor/manage': typeof AuthenticatedVendorManageRoute
+  '/vendor/register': typeof AuthenticatedVendorRegisterRoute
+  '/bookings/': typeof AuthenticatedBookingsIndexRoute
+  '/messages/': typeof AuthenticatedMessagesIndexRoute
+  '/reviews/write/$vendorId': typeof AuthenticatedReviewsWriteVendorIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/help': typeof HelpRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/admin': typeof AdminAdminRoute
+  '/terms': typeof TermsRoute
+  '/unauthorized': typeof UnauthorizedRoute
+  '/admin': typeof AdminAdminRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/auth': typeof PublicAuthRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/saved': typeof AuthenticatedSavedRoute
+  '/settings': typeof AuthenticatedSettingsRoute
+  '/forgot-password': typeof PublicForgotPasswordRoute
+  '/login': typeof PublicLoginRoute
+  '/register': typeof PublicRegisterRoute
+  '/verify-email': typeof PublicVerifyEmailRoute
+  '/reviews/$vendorId': typeof ReviewsVendorIdRoute
+  '/search/advanced': typeof SearchAdvancedRoute
+  '/vendors/$vendorId': typeof VendorsVendorIdRoute
+  '/search': typeof SearchIndexRoute
+  '/vendors': typeof VendorsIndexRoute
+  '/admin/bookings': typeof AdminAdminBookingsRoute
+  '/admin/content': typeof AdminAdminContentRoute
+  '/admin/payments': typeof AdminAdminPaymentsRoute
+  '/admin/settings': typeof AdminAdminSettingsRoute
+  '/admin/users': typeof AdminAdminUsersRoute
+  '/admin/vendors': typeof AdminAdminVendorsRoute
+  '/admin/verification': typeof AdminAdminVerificationRoute
+  '/bookings/$bookingId': typeof AuthenticatedBookingsBookingIdRoute
+  '/bookings/new': typeof AuthenticatedBookingsNewRoute
+  '/messages/$conversationId': typeof AuthenticatedMessagesConversationIdRoute
+  '/vendor/manage': typeof AuthenticatedVendorManageRoute
+  '/vendor/register': typeof AuthenticatedVendorRegisterRoute
+  '/bookings': typeof AuthenticatedBookingsIndexRoute
+  '/messages': typeof AuthenticatedMessagesIndexRoute
+  '/reviews/write/$vendorId': typeof AuthenticatedReviewsWriteVendorIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -76,26 +340,164 @@ export interface FileRoutesById {
   '/_admin': typeof AdminRouteWithChildren
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/_public': typeof PublicRouteWithChildren
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/help': typeof HelpRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/_admin/admin': typeof AdminAdminRoute
+  '/terms': typeof TermsRoute
+  '/unauthorized': typeof UnauthorizedRoute
+  '/_admin/admin': typeof AdminAdminRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
-  '/_public/auth': typeof PublicAuthRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/saved': typeof AuthenticatedSavedRoute
+  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/_public/forgot-password': typeof PublicForgotPasswordRoute
+  '/_public/login': typeof PublicLoginRoute
+  '/_public/register': typeof PublicRegisterRoute
+  '/_public/verify-email': typeof PublicVerifyEmailRoute
+  '/reviews/$vendorId': typeof ReviewsVendorIdRoute
+  '/search/advanced': typeof SearchAdvancedRoute
+  '/vendors/$vendorId': typeof VendorsVendorIdRoute
+  '/search/': typeof SearchIndexRoute
+  '/vendors/': typeof VendorsIndexRoute
+  '/_admin/admin/bookings': typeof AdminAdminBookingsRoute
+  '/_admin/admin/content': typeof AdminAdminContentRoute
+  '/_admin/admin/payments': typeof AdminAdminPaymentsRoute
+  '/_admin/admin/settings': typeof AdminAdminSettingsRoute
+  '/_admin/admin/users': typeof AdminAdminUsersRoute
+  '/_admin/admin/vendors': typeof AdminAdminVendorsRoute
+  '/_admin/admin/verification': typeof AdminAdminVerificationRoute
+  '/_authenticated/bookings/$bookingId': typeof AuthenticatedBookingsBookingIdRoute
+  '/_authenticated/bookings/new': typeof AuthenticatedBookingsNewRoute
+  '/_authenticated/messages/$conversationId': typeof AuthenticatedMessagesConversationIdRoute
+  '/_authenticated/vendor/manage': typeof AuthenticatedVendorManageRoute
+  '/_authenticated/vendor/register': typeof AuthenticatedVendorRegisterRoute
+  '/_authenticated/bookings/': typeof AuthenticatedBookingsIndexRoute
+  '/_authenticated/messages/': typeof AuthenticatedMessagesIndexRoute
+  '/_authenticated/reviews/write/$vendorId': typeof AuthenticatedReviewsWriteVendorIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/reset-password' | '/admin' | '/dashboard' | '/auth'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/help'
+    | '/privacy'
+    | '/reset-password'
+    | '/terms'
+    | '/unauthorized'
+    | '/admin'
+    | '/dashboard'
+    | '/profile'
+    | '/saved'
+    | '/settings'
+    | '/forgot-password'
+    | '/login'
+    | '/register'
+    | '/verify-email'
+    | '/reviews/$vendorId'
+    | '/search/advanced'
+    | '/vendors/$vendorId'
+    | '/search/'
+    | '/vendors/'
+    | '/admin/bookings'
+    | '/admin/content'
+    | '/admin/payments'
+    | '/admin/settings'
+    | '/admin/users'
+    | '/admin/vendors'
+    | '/admin/verification'
+    | '/bookings/$bookingId'
+    | '/bookings/new'
+    | '/messages/$conversationId'
+    | '/vendor/manage'
+    | '/vendor/register'
+    | '/bookings/'
+    | '/messages/'
+    | '/reviews/write/$vendorId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/reset-password' | '/admin' | '/dashboard' | '/auth'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/help'
+    | '/privacy'
+    | '/reset-password'
+    | '/terms'
+    | '/unauthorized'
+    | '/admin'
+    | '/dashboard'
+    | '/profile'
+    | '/saved'
+    | '/settings'
+    | '/forgot-password'
+    | '/login'
+    | '/register'
+    | '/verify-email'
+    | '/reviews/$vendorId'
+    | '/search/advanced'
+    | '/vendors/$vendorId'
+    | '/search'
+    | '/vendors'
+    | '/admin/bookings'
+    | '/admin/content'
+    | '/admin/payments'
+    | '/admin/settings'
+    | '/admin/users'
+    | '/admin/vendors'
+    | '/admin/verification'
+    | '/bookings/$bookingId'
+    | '/bookings/new'
+    | '/messages/$conversationId'
+    | '/vendor/manage'
+    | '/vendor/register'
+    | '/bookings'
+    | '/messages'
+    | '/reviews/write/$vendorId'
   id:
     | '__root__'
     | '/'
     | '/_admin'
     | '/_authenticated'
     | '/_public'
+    | '/about'
+    | '/contact'
+    | '/help'
+    | '/privacy'
     | '/reset-password'
+    | '/terms'
+    | '/unauthorized'
     | '/_admin/admin'
     | '/_authenticated/dashboard'
-    | '/_public/auth'
+    | '/_authenticated/profile'
+    | '/_authenticated/saved'
+    | '/_authenticated/settings'
+    | '/_public/forgot-password'
+    | '/_public/login'
+    | '/_public/register'
+    | '/_public/verify-email'
+    | '/reviews/$vendorId'
+    | '/search/advanced'
+    | '/vendors/$vendorId'
+    | '/search/'
+    | '/vendors/'
+    | '/_admin/admin/bookings'
+    | '/_admin/admin/content'
+    | '/_admin/admin/payments'
+    | '/_admin/admin/settings'
+    | '/_admin/admin/users'
+    | '/_admin/admin/vendors'
+    | '/_admin/admin/verification'
+    | '/_authenticated/bookings/$bookingId'
+    | '/_authenticated/bookings/new'
+    | '/_authenticated/messages/$conversationId'
+    | '/_authenticated/vendor/manage'
+    | '/_authenticated/vendor/register'
+    | '/_authenticated/bookings/'
+    | '/_authenticated/messages/'
+    | '/_authenticated/reviews/write/$vendorId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -103,16 +505,69 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   PublicRoute: typeof PublicRouteWithChildren
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  HelpRoute: typeof HelpRoute
+  PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  TermsRoute: typeof TermsRoute
+  UnauthorizedRoute: typeof UnauthorizedRoute
+  ReviewsVendorIdRoute: typeof ReviewsVendorIdRoute
+  SearchAdvancedRoute: typeof SearchAdvancedRoute
+  VendorsVendorIdRoute: typeof VendorsVendorIdRoute
+  SearchIndexRoute: typeof SearchIndexRoute
+  VendorsIndexRoute: typeof VendorsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/unauthorized': {
+      id: '/unauthorized'
+      path: '/unauthorized'
+      fullPath: '/unauthorized'
+      preLoaderRoute: typeof UnauthorizedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_public': {
@@ -143,12 +598,89 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_public/auth': {
-      id: '/_public/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof PublicAuthRouteImport
+    '/vendors/': {
+      id: '/vendors/'
+      path: '/vendors'
+      fullPath: '/vendors/'
+      preLoaderRoute: typeof VendorsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search/': {
+      id: '/search/'
+      path: '/search'
+      fullPath: '/search/'
+      preLoaderRoute: typeof SearchIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendors/$vendorId': {
+      id: '/vendors/$vendorId'
+      path: '/vendors/$vendorId'
+      fullPath: '/vendors/$vendorId'
+      preLoaderRoute: typeof VendorsVendorIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search/advanced': {
+      id: '/search/advanced'
+      path: '/search/advanced'
+      fullPath: '/search/advanced'
+      preLoaderRoute: typeof SearchAdvancedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews/$vendorId': {
+      id: '/reviews/$vendorId'
+      path: '/reviews/$vendorId'
+      fullPath: '/reviews/$vendorId'
+      preLoaderRoute: typeof ReviewsVendorIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_public/verify-email': {
+      id: '/_public/verify-email'
+      path: '/verify-email'
+      fullPath: '/verify-email'
+      preLoaderRoute: typeof PublicVerifyEmailRouteImport
       parentRoute: typeof PublicRoute
+    }
+    '/_public/register': {
+      id: '/_public/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof PublicRegisterRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/login': {
+      id: '/_public/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof PublicLoginRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/forgot-password': {
+      id: '/_public/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof PublicForgotPasswordRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/saved': {
+      id: '/_authenticated/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof AuthenticatedSavedRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
@@ -164,25 +696,178 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAdminRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_authenticated/messages/': {
+      id: '/_authenticated/messages/'
+      path: '/messages'
+      fullPath: '/messages/'
+      preLoaderRoute: typeof AuthenticatedMessagesIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/bookings/': {
+      id: '/_authenticated/bookings/'
+      path: '/bookings'
+      fullPath: '/bookings/'
+      preLoaderRoute: typeof AuthenticatedBookingsIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/vendor/register': {
+      id: '/_authenticated/vendor/register'
+      path: '/vendor/register'
+      fullPath: '/vendor/register'
+      preLoaderRoute: typeof AuthenticatedVendorRegisterRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/vendor/manage': {
+      id: '/_authenticated/vendor/manage'
+      path: '/vendor/manage'
+      fullPath: '/vendor/manage'
+      preLoaderRoute: typeof AuthenticatedVendorManageRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/messages/$conversationId': {
+      id: '/_authenticated/messages/$conversationId'
+      path: '/messages/$conversationId'
+      fullPath: '/messages/$conversationId'
+      preLoaderRoute: typeof AuthenticatedMessagesConversationIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/bookings/new': {
+      id: '/_authenticated/bookings/new'
+      path: '/bookings/new'
+      fullPath: '/bookings/new'
+      preLoaderRoute: typeof AuthenticatedBookingsNewRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/bookings/$bookingId': {
+      id: '/_authenticated/bookings/$bookingId'
+      path: '/bookings/$bookingId'
+      fullPath: '/bookings/$bookingId'
+      preLoaderRoute: typeof AuthenticatedBookingsBookingIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_admin/admin/verification': {
+      id: '/_admin/admin/verification'
+      path: '/verification'
+      fullPath: '/admin/verification'
+      preLoaderRoute: typeof AdminAdminVerificationRouteImport
+      parentRoute: typeof AdminAdminRoute
+    }
+    '/_admin/admin/vendors': {
+      id: '/_admin/admin/vendors'
+      path: '/vendors'
+      fullPath: '/admin/vendors'
+      preLoaderRoute: typeof AdminAdminVendorsRouteImport
+      parentRoute: typeof AdminAdminRoute
+    }
+    '/_admin/admin/users': {
+      id: '/_admin/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminAdminUsersRouteImport
+      parentRoute: typeof AdminAdminRoute
+    }
+    '/_admin/admin/settings': {
+      id: '/_admin/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminAdminSettingsRouteImport
+      parentRoute: typeof AdminAdminRoute
+    }
+    '/_admin/admin/payments': {
+      id: '/_admin/admin/payments'
+      path: '/payments'
+      fullPath: '/admin/payments'
+      preLoaderRoute: typeof AdminAdminPaymentsRouteImport
+      parentRoute: typeof AdminAdminRoute
+    }
+    '/_admin/admin/content': {
+      id: '/_admin/admin/content'
+      path: '/content'
+      fullPath: '/admin/content'
+      preLoaderRoute: typeof AdminAdminContentRouteImport
+      parentRoute: typeof AdminAdminRoute
+    }
+    '/_admin/admin/bookings': {
+      id: '/_admin/admin/bookings'
+      path: '/bookings'
+      fullPath: '/admin/bookings'
+      preLoaderRoute: typeof AdminAdminBookingsRouteImport
+      parentRoute: typeof AdminAdminRoute
+    }
+    '/_authenticated/reviews/write/$vendorId': {
+      id: '/_authenticated/reviews/write/$vendorId'
+      path: '/reviews/write/$vendorId'
+      fullPath: '/reviews/write/$vendorId'
+      preLoaderRoute: typeof AuthenticatedReviewsWriteVendorIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
+interface AdminAdminRouteChildren {
+  AdminAdminBookingsRoute: typeof AdminAdminBookingsRoute
+  AdminAdminContentRoute: typeof AdminAdminContentRoute
+  AdminAdminPaymentsRoute: typeof AdminAdminPaymentsRoute
+  AdminAdminSettingsRoute: typeof AdminAdminSettingsRoute
+  AdminAdminUsersRoute: typeof AdminAdminUsersRoute
+  AdminAdminVendorsRoute: typeof AdminAdminVendorsRoute
+  AdminAdminVerificationRoute: typeof AdminAdminVerificationRoute
+}
+
+const AdminAdminRouteChildren: AdminAdminRouteChildren = {
+  AdminAdminBookingsRoute: AdminAdminBookingsRoute,
+  AdminAdminContentRoute: AdminAdminContentRoute,
+  AdminAdminPaymentsRoute: AdminAdminPaymentsRoute,
+  AdminAdminSettingsRoute: AdminAdminSettingsRoute,
+  AdminAdminUsersRoute: AdminAdminUsersRoute,
+  AdminAdminVendorsRoute: AdminAdminVendorsRoute,
+  AdminAdminVerificationRoute: AdminAdminVerificationRoute,
+}
+
+const AdminAdminRouteWithChildren = AdminAdminRoute._addFileChildren(
+  AdminAdminRouteChildren,
+)
+
 interface AdminRouteChildren {
-  AdminAdminRoute: typeof AdminAdminRoute
+  AdminAdminRoute: typeof AdminAdminRouteWithChildren
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
-  AdminAdminRoute: AdminAdminRoute,
+  AdminAdminRoute: AdminAdminRouteWithChildren,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface AuthenticatedRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedSavedRoute: typeof AuthenticatedSavedRoute
+  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+  AuthenticatedBookingsBookingIdRoute: typeof AuthenticatedBookingsBookingIdRoute
+  AuthenticatedBookingsNewRoute: typeof AuthenticatedBookingsNewRoute
+  AuthenticatedMessagesConversationIdRoute: typeof AuthenticatedMessagesConversationIdRoute
+  AuthenticatedVendorManageRoute: typeof AuthenticatedVendorManageRoute
+  AuthenticatedVendorRegisterRoute: typeof AuthenticatedVendorRegisterRoute
+  AuthenticatedBookingsIndexRoute: typeof AuthenticatedBookingsIndexRoute
+  AuthenticatedMessagesIndexRoute: typeof AuthenticatedMessagesIndexRoute
+  AuthenticatedReviewsWriteVendorIdRoute: typeof AuthenticatedReviewsWriteVendorIdRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedSavedRoute: AuthenticatedSavedRoute,
+  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+  AuthenticatedBookingsBookingIdRoute: AuthenticatedBookingsBookingIdRoute,
+  AuthenticatedBookingsNewRoute: AuthenticatedBookingsNewRoute,
+  AuthenticatedMessagesConversationIdRoute:
+    AuthenticatedMessagesConversationIdRoute,
+  AuthenticatedVendorManageRoute: AuthenticatedVendorManageRoute,
+  AuthenticatedVendorRegisterRoute: AuthenticatedVendorRegisterRoute,
+  AuthenticatedBookingsIndexRoute: AuthenticatedBookingsIndexRoute,
+  AuthenticatedMessagesIndexRoute: AuthenticatedMessagesIndexRoute,
+  AuthenticatedReviewsWriteVendorIdRoute:
+    AuthenticatedReviewsWriteVendorIdRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
@@ -190,11 +875,17 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
 )
 
 interface PublicRouteChildren {
-  PublicAuthRoute: typeof PublicAuthRoute
+  PublicForgotPasswordRoute: typeof PublicForgotPasswordRoute
+  PublicLoginRoute: typeof PublicLoginRoute
+  PublicRegisterRoute: typeof PublicRegisterRoute
+  PublicVerifyEmailRoute: typeof PublicVerifyEmailRoute
 }
 
 const PublicRouteChildren: PublicRouteChildren = {
-  PublicAuthRoute: PublicAuthRoute,
+  PublicForgotPasswordRoute: PublicForgotPasswordRoute,
+  PublicLoginRoute: PublicLoginRoute,
+  PublicRegisterRoute: PublicRegisterRoute,
+  PublicVerifyEmailRoute: PublicVerifyEmailRoute,
 }
 
 const PublicRouteWithChildren =
@@ -205,8 +896,29 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   PublicRoute: PublicRouteWithChildren,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  HelpRoute: HelpRoute,
+  PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  TermsRoute: TermsRoute,
+  UnauthorizedRoute: UnauthorizedRoute,
+  ReviewsVendorIdRoute: ReviewsVendorIdRoute,
+  SearchAdvancedRoute: SearchAdvancedRoute,
+  VendorsVendorIdRoute: VendorsVendorIdRoute,
+  SearchIndexRoute: SearchIndexRoute,
+  VendorsIndexRoute: VendorsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

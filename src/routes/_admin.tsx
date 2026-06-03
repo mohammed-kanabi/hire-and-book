@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_admin")({
   beforeLoad: async ({ location }) => {
     const { data: userRes, error: userErr } = await supabase.auth.getUser();
     if (userErr || !userRes.user) {
-      throw redirect({ to: "/auth", search: { redirect: location.href } });
+      throw redirect({ to: "/login", search: { redirect: location.href } });
     }
     const { data: profile } = await supabase
       .from("profiles")

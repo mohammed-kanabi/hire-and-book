@@ -1,52 +1,60 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Link } from "@tanstack/react-router";
-import { useTranslation } from "react-i18next";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Search, CalendarCheck, ShieldCheck } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
+import { useTranslate } from "@/hooks/useTranslate";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Evently — Vendor marketplace & bookings" },
-      {
-        name: "description",
-        content:
-          "Browse trusted vendors and request bookings in minutes — catering, photography, venues, decoration and more.",
-      },
+      { name: "description", content: "Browse trusted vendors and book in minutes." },
       { property: "og:title", content: "Evently — Vendor marketplace & bookings" },
-      {
-        property: "og:description",
-        content:
-          "Browse trusted vendors and request bookings in minutes — catering, photography, venues, decoration and more.",
-      },
+      { property: "og:description", content: "Browse trusted vendors and book in minutes." },
     ],
   }),
-  component: Index,
+  component: HomePage,
 });
 
-function Index() {
-  const { t } = useTranslation();
+function HomePage() {
+  const { t } = useTranslate("common");
   return (
     <AppShell>
-      <section className="flex flex-col items-start gap-6 py-12">
-        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-          {t("app.name")}
-        </h1>
-        <p className="max-w-2xl text-lg text-muted-foreground">
-          {t("app.tagline")}
-        </p>
-        <div className="flex gap-3">
-          <Link
-            to="/auth"
-            className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
-          >
-            {t("nav.sign_in")}
-          </Link>
+      <section className="py-12 lg:py-20">
+        <div className="max-w-3xl">
+          <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+            {t("app_name")}
+          </h1>
+          <p className="mt-4 text-lg text-muted-foreground sm:text-xl">
+            {t("tagline_full")}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              to="/vendors"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+            >
+              <Search className="h-4 w-4" /> {t("nav.vendors")}
+            </Link>
+            <Link
+              to="/register"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-3 text-sm font-semibold hover:bg-accent"
+            >
+              {t("nav.sign_up")}
+            </Link>
+          </div>
         </div>
-        <p className="text-xs text-muted-foreground">
-          Real vendor browsing arrives in Step 4. The backend, auth, route
-          guards, i18n (en / ar / ckb) and design tokens are live now.
-        </p>
+        <div className="mt-16 grid gap-6 sm:grid-cols-3">
+          {[
+            { i: Search, t: t("links.vendors") },
+            { i: CalendarCheck, t: t("nav.my_bookings") },
+            { i: ShieldCheck, t: t("pages.vendor_verification") },
+          ].map(({ i: Icon, t: title }) => (
+            <div key={title} className="rounded-xl border border-border bg-card p-6">
+              <Icon className="h-6 w-6 text-primary" aria-hidden />
+              <p className="mt-3 font-semibold">{title}</p>
+            </div>
+          ))}
+        </div>
       </section>
     </AppShell>
   );
