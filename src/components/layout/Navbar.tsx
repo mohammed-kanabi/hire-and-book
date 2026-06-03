@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X, User, LogOut, ChevronDown } from "lucide-react";
 
@@ -20,7 +20,34 @@ export function Navbar() {
   const { isAuthenticated, signOut, profile, user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  // Hide on scroll down, show on scroll up. Always visible at top / when mobile menu open.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (mobileOpen || y < 8) {
+        setHidden(false);
+      } else if (y > lastY.current + 4) {
+        setHidden(true);
+      } else if (y < lastY.current - 4) {
+        setHidden(false);
+      }
+      lastY.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [mobileOpen]);
+
+  const scrollTopIfSame = (to: string) => () => {
+    setMobileOpen(false);
+    if (pathname === to && typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   const links: NavLink[] = [
     { to: "/", label: t("nav.home") },
@@ -38,15 +65,26 @@ export function Navbar() {
     "";
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-30 border-b border-border bg-white/95 backdrop-blur transition-transform duration-300 supports-[backdrop-filter]:bg-white/80",
+        hidden && !mobileOpen ? "-translate-y-full" : "translate-y-0",
+      )}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4">
         <div className="flex items-center gap-6">
           <Link
             to="/"
-            className="text-lg font-bold text-primary"
-            onClick={() => setMobileOpen(false)}
+            className="flex items-center gap-2"
+            onClick={scrollTopIfSame("/")}
+            aria-label="Evently — home"
           >
-            {t("app_name")}
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-brand text-base shadow-card">
+              <span aria-hidden>🎉</span>
+            </span>
+            <span className="text-lg font-bold tracking-tight text-slate-900">
+              Evently
+            </span>
           </Link>
           <nav className="hidden items-center gap-1 md:flex">
             {visible.map((l) => {
@@ -55,10 +93,11 @@ export function Navbar() {
                 <Link
                   key={l.to}
                   to={l.to}
+                  onClick={scrollTopIfSame(l.to)}
                   className={cn(
-                    "rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                    "relative rounded-md px-3 py-2 text-sm font-medium transition-colors",
                     active
-                      ? "text-foreground bg-accent"
+                      ? "text-primary after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary"
                       : "text-muted-foreground hover:text-foreground hover:bg-accent/60",
                   )}
                 >
