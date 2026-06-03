@@ -2,11 +2,11 @@ import { motion } from "motion/react";
 
 export function DancingCrew({ reduce }: { reduce: boolean }) {
   // Kurdish Govend / Halparke: a line of dancers holding hands,
-  // synchronized side-step with knee bounce and shoulder sway.
+  // 3-step + kick rhythm with a subtle wave traveling down the line.
   const palette = ["#dc2626", "#16a34a", "#f59e0b", "#3b82f6", "#a855f7", "#ec4899"];
   const skins = ["#fcd5b4", "#f6c4a0", "#e8b48a", "#fcd5b4", "#f6c4a0", "#e8b48a"];
   const count = 6;
-  const tempo = 1.6;
+  const tempo = 1.8;
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       <motion.div
@@ -15,7 +15,7 @@ export function DancingCrew({ reduce }: { reduce: boolean }) {
         animate={
           reduce
             ? { opacity: 0.75, y: 0 }
-            : { opacity: 0.75, y: 0, x: [-16, 16, -16] }
+            : { opacity: 0.8, y: 0, x: [-22, -8, 8, 22, 8, -8, -22] }
         }
         transition={
           reduce
@@ -23,7 +23,7 @@ export function DancingCrew({ reduce }: { reduce: boolean }) {
             : {
                 opacity: { duration: 0.8 },
                 y: { duration: 0.8 },
-                x: { duration: tempo * 2, repeat: Infinity, ease: "easeInOut", repeatType: "mirror" },
+                x: { duration: tempo * 2, repeat: Infinity, ease: "easeInOut", times: [0, 0.18, 0.36, 0.5, 0.64, 0.82, 1] },
               }
         }
       >
@@ -34,6 +34,7 @@ export function DancingCrew({ reduce }: { reduce: boolean }) {
             skin={skins[i % skins.length]}
             reduce={reduce}
             tempo={tempo}
+            delay={i * 0.08}
             handkerchief={i === 0 || i === count - 1}
           />
         ))}
@@ -66,23 +67,45 @@ function Dancer({
   skin,
   reduce,
   tempo = 1.0,
+  delay = 0,
   handkerchief = false,
 }: {
   color: string;
   skin: string;
   reduce: boolean;
   tempo?: number;
+  delay?: number;
   handkerchief?: boolean;
 }) {
-  // Shared delay=0 so the whole line moves in unison (halparke).
-  const t = { duration: tempo, repeat: Infinity, ease: "easeInOut" as const, repeatType: "mirror" as const };
-  const tStep = { duration: tempo / 2, repeat: Infinity, ease: "easeInOut" as const, repeatType: "mirror" as const };
+  // Halparke phrasing: step-step-step-KICK (4 beats per measure).
+  // We use a full measure for all body parts and time the kick to beat 4.
+  const easeOut = [0.22, 1, 0.36, 1] as const; // snappy "ease-out-back-ish"
+  const measure = tempo * 2;
+  const t = {
+    duration: measure,
+    repeat: Infinity,
+    ease: easeOut,
+    delay,
+    times: [0, 0.25, 0.5, 0.75, 1],
+  };
+  const tBounce = { duration: tempo, repeat: Infinity, ease: "easeInOut" as const, delay, repeatType: "mirror" as const };
 
-  const bodyAnim = reduce ? undefined : { y: [0, -3, 0], rotate: [-1.5, 1.5, -1.5] };
-  const headAnim = reduce ? undefined : { rotate: [-3, 3, -3] };
-  const armSwing = reduce ? undefined : { rotate: [-4, 4, -4] };
-  const legL = reduce ? undefined : { y: [0, -2, 0], rotate: [-4, 2, -4] };
-  const legR = reduce ? undefined : { y: [-2, 0, -2], rotate: [2, -4, 2] };
+  // body: tiny knee bounce on each step + bigger hop on the kick beat.
+  const bodyAnim = reduce
+    ? undefined
+    : { y: [0, -2, 0, -2, -7, 0], rotate: [-1, 1, -1, 1, 0, -1] };
+  const headAnim = reduce ? undefined : { rotate: [-2, 2, -2, 2, -4, -2], y: [0, 0, 0, 0, -1, 0] };
+  // arms pump UP on the kick beat (beat 4) and settle back.
+  const armSwing = reduce
+    ? undefined
+    : { rotate: [-3, 3, -3, 3, -14, -3] };
+  // alternating step (LRLR) ending with a sharp right-foot kick on beat 4.
+  const legL = reduce
+    ? undefined
+    : { y: [0, -3, 0, 0, 0, 0], rotate: [0, -10, 0, 4, 6, 0] };
+  const legR = reduce
+    ? undefined
+    : { y: [0, 0, 0, -3, -8, 0], rotate: [0, 4, 0, -10, -28, 0] };
 
   return (
     <motion.svg
@@ -95,7 +118,7 @@ function Dancer({
     >
       <motion.ellipse
         cx="30" cy="79" rx="12" ry="2" fill="#0f172a" opacity="0.18"
-        animate={reduce ? undefined : { rx: [12, 9, 12], opacity: [0.18, 0.1, 0.18] }}
+        animate={reduce ? undefined : { rx: [12, 11, 12, 11, 7, 12], opacity: [0.18, 0.15, 0.18, 0.15, 0.08, 0.18] }}
         transition={t}
       />
       <motion.g animate={headAnim} transition={t} style={{ originX: "30px", originY: "19px" }}>
@@ -118,34 +141,34 @@ function Dancer({
         style={{ originX: "36px", originY: "24px" }}
         animate={armSwing} transition={t}
       />
-      {/* legs — alternating step */}
+      {/* legs — step-step-step-KICK */}
       <motion.rect
         x="25" y="43" width="4" height="19" rx="2" fill="#334155"
         style={{ originX: "27px", originY: "43px" }}
-        animate={legL} transition={tStep}
+        animate={legL} transition={t}
       />
       <motion.rect
         x="31" y="43" width="4" height="19" rx="2" fill="#334155"
         style={{ originX: "32px", originY: "43px" }}
-        animate={legR} transition={tStep}
+        animate={legR} transition={t}
       />
       <motion.ellipse
         cx="27" cy="64" rx="4" ry="2" fill="#0f172a"
         style={{ originX: "27px", originY: "62px" }}
-        animate={legL} transition={tStep}
+        animate={legL} transition={t}
       />
       <motion.ellipse
         cx="32" cy="64" rx="4" ry="2" fill="#0f172a"
         style={{ originX: "32px", originY: "62px" }}
-        animate={legR} transition={tStep}
+        animate={legR} transition={t}
       />
       {/* leader's handkerchief (govend) */}
       {handkerchief && !reduce && (
         <motion.rect
           x="50" y="14" width="6" height="6" rx="1" fill={color} opacity="0.9"
           style={{ originX: "53px", originY: "20px" }}
-          animate={{ rotate: [-25, 25, -25], y: [0, -3, 0] }}
-          transition={{ duration: tempo / 1.5, repeat: Infinity, ease: "easeInOut", repeatType: "mirror" }}
+          animate={{ rotate: [-30, 30, -30], y: [0, -5, 0], scale: [1, 1.15, 1] }}
+          transition={{ duration: tempo, repeat: Infinity, ease: "easeInOut", repeatType: "mirror", delay }}
         />
       )}
     </motion.svg>
