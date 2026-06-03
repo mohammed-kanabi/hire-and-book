@@ -76,8 +76,10 @@ export const useAdminSettings = () =>
   useQuery({ queryKey: adminKeys.settings(), queryFn: adminApi.listSettings });
 
 /* mutations */
-const invalidate = (qc: ReturnType<typeof useQueryClient>, keys: readonly unknown[][]) =>
-  keys.forEach((k) => qc.invalidateQueries({ queryKey: k }));
+const invalidate = (
+  qc: ReturnType<typeof useQueryClient>,
+  keys: ReadonlyArray<readonly unknown[]>,
+) => keys.forEach((k) => qc.invalidateQueries({ queryKey: k }));
 
 export const useSetUserActive = () => {
   const qc = useQueryClient();
