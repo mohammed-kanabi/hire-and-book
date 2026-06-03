@@ -99,6 +99,8 @@ function HomePage() {
           aria-hidden
           className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.05)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
         />
+        {/* Background dancing groups */}
+        <DancingCrew reduce={!!reduce} variant="background" />
 
         <div className="relative flex flex-col items-center text-center">
           <motion.div
@@ -203,8 +205,8 @@ function HomePage() {
       </section>
 
       {/* ===== DANCING CREW BAND ===== */}
-      <section className="relative overflow-hidden py-12">
-        <DancingCrew reduce={!!reduce} />
+      <section className="relative overflow-hidden h-80 sm:h-96">
+        <DancingCrew reduce={!!reduce} variant="main" />
       </section>
 
       {/* ===== CATEGORIES ===== */}
