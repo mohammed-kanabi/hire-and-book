@@ -225,7 +225,7 @@ function HomePage() {
         {!reduce && (
           <motion.div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center translate-x-6"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.6 }}
