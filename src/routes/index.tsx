@@ -302,268 +302,219 @@ function HomePage() {
       </section>
 
       {/* ===== STATS — minimal divided row ===== */}
-      <section className="relative border-y border-slate-200/70 bg-white/60 backdrop-blur">
-        <div className="grid grid-cols-2 divide-slate-200/70 sm:grid-cols-4 sm:divide-x">
-          {stats.map((s, i) => (
-            <motion.div
-              key={s.label}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: i * 0.06 }}
-              className="px-6 py-10 text-center"
-            >
-              <p className="font-display text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-                {s.value}
-              </p>
-              <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.18em] text-slate-500">
-                {s.label}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+      <section className="grid grid-cols-2 gap-8 border-y border-slate-200 py-12 md:grid-cols-4">
+        {stats.map((s, i) => (
+          <motion.div
+            key={s.label}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5, delay: i * 0.06 }}
+            className="text-center md:text-left"
+          >
+            <p className="font-display text-4xl font-bold text-slate-900">{s.value}</p>
+            <p className="mt-2 text-xs font-medium uppercase tracking-[0.18em] text-slate-400">
+              {s.label}
+            </p>
+          </motion.div>
+        ))}
       </section>
 
-      {/* ===== CATEGORIES — airy list with hover reveal ===== */}
+      {/* ===== CATEGORIES — bento cards ===== */}
       <section className="py-24 sm:py-28">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-14 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end"
+          className="mb-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end"
         >
-          <div className="max-w-2xl">
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-primary">
-              Categories
-            </p>
-            <h2 className="mt-3 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-              Every vendor your event needs
+          <div className="max-w-md">
+            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Explore by Category
             </h2>
-            <p className="mt-4 max-w-lg text-base text-slate-500">
-              Hand-picked categories, verified portfolios, and transparent pricing — all in one place.
+            <p className="mt-4 text-lg text-slate-500">
+              Hand-picked professionals for every type of celebration.
             </p>
           </div>
           <Link
             to="/vendors"
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-slate-900 hover:text-primary"
+            className="group hidden items-center gap-2 font-semibold text-primary transition-colors hover:text-[var(--primary-hover)] md:flex"
           >
             Browse all
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </motion.div>
 
-        <div className="divide-y divide-slate-200/80 border-y border-slate-200/80">
-          {categories.map((c, i) => (
-            <motion.div
-              key={c.label}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: i * 0.04 }}
-            >
-              <Link
-                to="/vendors"
-                className="group flex items-center justify-between gap-6 py-6 transition-colors hover:bg-slate-50/70 sm:py-7"
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {categories.map((c, i) => {
+            const accents = [
+              { tint: "bg-indigo-50", text: "text-indigo-600", hoverBg: "group-hover:bg-indigo-600" },
+              { tint: "bg-pink-50", text: "text-pink-600", hoverBg: "group-hover:bg-pink-600" },
+              { tint: "bg-blue-50", text: "text-blue-600", hoverBg: "group-hover:bg-blue-600" },
+              { tint: "bg-amber-50", text: "text-amber-600", hoverBg: "group-hover:bg-amber-600" },
+              { tint: "bg-emerald-50", text: "text-emerald-600", hoverBg: "group-hover:bg-emerald-600" },
+              { tint: "bg-violet-50", text: "text-violet-600", hoverBg: "group-hover:bg-violet-600" },
+            ];
+            const a = accents[i % accents.length];
+            return (
+              <motion.div
+                key={c.label}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: i * 0.06 }}
               >
-                <div className="flex items-center gap-5">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition-all group-hover:border-primary group-hover:bg-primary group-hover:text-white">
-                    <c.icon className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
-                      {c.label}
-                    </p>
-                    <p className="mt-1 text-sm text-slate-500">{c.count} verified vendors</p>
+                <Link
+                  to="/vendors"
+                  className="group relative block overflow-hidden rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/5"
+                >
+                  <div
+                    className={`mb-6 flex h-12 w-12 items-center justify-center rounded-xl ${a.tint} ${a.text} transition-colors ${a.hoverBg} group-hover:text-white`}
+                  >
+                    <c.icon className="h-6 w-6" />
                   </div>
-                </div>
-                <ArrowRight className="h-5 w-5 text-slate-300 transition-all group-hover:translate-x-1 group-hover:text-primary" />
-              </Link>
-            </motion.div>
-          ))}
+                  <h3 className="mb-1 text-xl font-bold text-slate-900">{c.label}</h3>
+                  <p className="text-slate-500">{c.count} verified vendors</p>
+                  <div className="absolute bottom-8 right-8 opacity-0 transition-opacity group-hover:opacity-100">
+                    <ArrowRight className={`h-5 w-5 ${a.text}`} />
+                  </div>
+                </Link>
+              </motion.div>
+            );
+          })}
         </div>
       </section>
 
-      {/* ===== HOW IT WORKS — connected step rail ===== */}
-      <section className="relative py-24 sm:py-28">
+      {/* ===== HOW IT WORKS — dark feature block ===== */}
+      <section className="py-12">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-16 max-w-2xl"
+          transition={{ duration: 0.55 }}
+          className="relative overflow-hidden rounded-[2.5rem] bg-slate-900 p-10 text-white sm:p-16 lg:p-20"
         >
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-primary">
-            How it works
-          </p>
-          <h2 className="mt-3 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-            From idea to celebration in three steps
-          </h2>
-        </motion.div>
-
-        <div className="relative grid gap-10 md:grid-cols-3">
-          {/* dotted connecting line on desktop */}
           <div
             aria-hidden
-            className="absolute left-0 right-0 top-6 hidden h-px md:block"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, rgb(203 213 225) 50%, transparent 50%)",
-              backgroundSize: "10px 1px",
-            }}
+            className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-indigo-600/20 blur-3xl"
           />
-          {[
-            { i: Search, t: "Discover", d: "Search and filter vendors by category, price, and rating." },
-            { i: CalendarCheck, t: "Book", d: "Chat directly, agree on details, and lock your date." },
-            { i: ShieldCheck, t: "Celebrate", d: "Pay securely and enjoy a verified, reviewed experience." },
-          ].map((s, i) => (
-            <motion.div
-              key={s.t}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="relative"
-            >
-              <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-primary shadow-sm">
-                <s.i className="h-5 w-5" />
-              </div>
-              <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.2em] text-slate-400">
-                Step 0{i + 1}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-pink-500/10 blur-3xl"
+          />
+          <div className="relative">
+            <div className="mb-14 text-center">
+              <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Booking made simple</h2>
+              <p className="mx-auto max-w-lg text-slate-400">
+                Three easy steps to secure the best talent for your event.
               </p>
-              <p className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
-                {s.t}
-              </p>
-              <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-500">{s.d}</p>
-            </motion.div>
-          ))}
-        </div>
+            </div>
+            <div className="grid gap-12 md:grid-cols-3">
+              {[
+                { i: Search, t: "Discover", d: "Browse thousands of portfolios and verified reviews." },
+                { i: CalendarCheck, t: "Book", d: "Secure your date with transparent pricing and contracts." },
+                { i: ShieldCheck, t: "Celebrate", d: "Relax knowing your event is in professional hands." },
+              ].map((s, i) => (
+                <motion.div
+                  key={s.t}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  className="text-center"
+                >
+                  <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-white/20 bg-white/10 text-xl font-bold backdrop-blur-md">
+                    {i + 1}
+                  </div>
+                  <h4 className="mb-2 text-xl font-bold">{s.t}</h4>
+                  <p className="text-slate-400">{s.d}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </section>
 
-      {/* ===== TESTIMONIALS — featured + supporting quotes ===== */}
+      {/* ===== TESTIMONIALS ===== */}
       <section className="py-24 sm:py-28">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-14 max-w-2xl"
+          className="mb-14 text-center"
         >
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-primary">
-            Testimonials
-          </p>
-          <h2 className="mt-3 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-            Loved by hosts everywhere
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            What our hosts say
           </h2>
         </motion.div>
 
-        <div className="grid gap-6 lg:grid-cols-5">
-          {/* Featured quote */}
-          <motion.figure
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.55 }}
-            className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white p-10 lg:col-span-3"
-          >
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-gradient-brand-soft blur-3xl"
-            />
-            <div className="relative">
-              <div className="flex items-center gap-1 text-amber-400">
+        <div className="grid gap-8 md:grid-cols-3">
+          {testimonials.map((q, i) => (
+            <motion.figure
+              key={q.name}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="rounded-2xl border border-slate-200 bg-white p-8"
+            >
+              <div className="mb-4 flex items-center gap-1 text-amber-400">
                 {Array.from({ length: 5 }).map((_, k) => (
                   <Star key={k} className="h-4 w-4 fill-current" />
                 ))}
               </div>
-              <blockquote className="mt-6 font-display text-2xl font-medium leading-snug tracking-tight text-slate-900 sm:text-3xl">
-                "{testimonials[0].quote}"
-              </blockquote>
-            </div>
-            <figcaption className="relative mt-10 flex items-center gap-4">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-brand font-semibold text-white">
-                {testimonials[0].name[0]}
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-slate-900">{testimonials[0].name}</p>
-                <p className="text-xs text-slate-500">{testimonials[0].role}</p>
-              </div>
-            </figcaption>
-          </motion.figure>
-
-          {/* Supporting quotes */}
-          <div className="grid gap-6 lg:col-span-2">
-            {testimonials.slice(1).map((q, i) => (
-              <motion.figure
-                key={q.name}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: 0.1 + i * 0.08 }}
-                className="flex h-full flex-col justify-between rounded-3xl border border-slate-200 bg-white p-7"
-              >
+              <blockquote className="mb-6 italic text-slate-700">"{q.quote}"</blockquote>
+              <figcaption className="flex items-center gap-3">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-brand text-sm font-semibold text-white">
+                  {q.name[0]}
+                </span>
                 <div>
-                  <div className="flex items-center gap-1 text-amber-400">
-                    {Array.from({ length: 5 }).map((_, k) => (
-                      <Star key={k} className="h-3.5 w-3.5 fill-current" />
-                    ))}
-                  </div>
-                  <blockquote className="mt-4 text-sm leading-relaxed text-slate-700">
-                    "{q.quote}"
-                  </blockquote>
+                  <p className="text-sm font-bold text-slate-900">{q.name}</p>
+                  <p className="text-xs text-slate-500">{q.role}</p>
                 </div>
-                <figcaption className="mt-6 flex items-center gap-3">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-sm font-semibold text-slate-700">
-                    {q.name[0]}
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">{q.name}</p>
-                    <p className="text-xs text-slate-500">{q.role}</p>
-                  </div>
-                </figcaption>
-              </motion.figure>
-            ))}
-          </div>
+              </figcaption>
+            </motion.figure>
+          ))}
         </div>
       </section>
 
-      {/* ===== CTA — quiet card on white ===== */}
-      <section className="py-20">
+      {/* ===== CTA — indigo gradient ===== */}
+      <section className="py-16">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, scale: 0.97 }}
+          whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
-          className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white px-8 py-16 text-center sm:px-16 sm:py-20"
+          className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-indigo-600 to-indigo-800 p-10 text-center text-white sm:p-16 lg:p-20"
         >
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-64 w-[32rem] rounded-full bg-gradient-brand-soft blur-3xl"
+            className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10"
           />
-          <div className="relative mx-auto max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              Ready when you are
-            </span>
-            <h2 className="mt-6 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-              Your event deserves <span className="text-gradient-brand">the best</span>
-            </h2>
-            <p className="mx-auto mt-5 max-w-lg text-base text-slate-500">
-              Join thousands planning weddings, birthdays, and corporate events — the easy way.
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_20%_20%,white_1px,transparent_1px),radial-gradient(circle_at_80%_60%,white_1px,transparent_1px)] [background-size:40px_40px]"
+          />
+          <div className="relative">
+            <h2 className="text-4xl font-bold sm:text-5xl">Your event deserves the best.</h2>
+            <p className="mx-auto mt-6 max-w-xl text-lg text-indigo-100">
+              Join thousands of happy hosts and book your dream team today.
             </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
               <Link
                 to="/vendors"
-                className="group inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-slate-800"
+                className="group inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-bold text-indigo-600 shadow-xl shadow-indigo-900/20 transition-all hover:-translate-y-0.5 hover:bg-indigo-50"
               >
-                Get started
+                Start Planning
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <Link
                 to="/register"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-8 py-4 text-base font-bold text-white transition-all hover:bg-white/10"
               >
-                List your services
+                Become a Vendor
               </Link>
             </div>
           </div>
