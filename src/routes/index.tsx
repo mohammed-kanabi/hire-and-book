@@ -16,6 +16,7 @@ import { useTranslate } from "@/hooks/useTranslate";
 import { DancingCrew } from "@/components/home/DancingCrew";
 import { DJ } from "@/components/home/DJ";
 import { Newlyweds } from "@/components/home/Newlyweds";
+import Stack from "@/components/home/Stack";
 
 export const Route = createFileRoute("/")({
   head: () => ({
