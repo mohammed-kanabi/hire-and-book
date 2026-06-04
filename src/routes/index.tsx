@@ -60,7 +60,7 @@ function HomePage() {
   return (
     <AppShell>
       {/* ===== HERO ===== */}
-      <section className="relative overflow-hidden py-12 lg:py-16">
+      <section className="relative overflow-hidden py-20 lg:py-28">
         {/* === Modern wedding hall === */}
         {/* Warm ivory atmosphere */}
         <div
@@ -279,22 +279,13 @@ function HomePage() {
             variants={{ show: { transition: { staggerChildren: 0.12 } } }}
           >
 
-            <motion.div
-              variants={fadeUp}
-              transition={{ duration: 0.5 }}
-              className="mx-auto inline-flex items-center gap-2 rounded-full border border-amber-200/70 bg-white/60 px-4 py-1.5 text-xs font-medium tracking-wide text-amber-900 shadow-sm backdrop-blur"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-              <span className="uppercase">Curated wedding & event vendors</span>
-            </motion.div>
-
             <motion.h1
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-4 font-serif text-5xl font-semibold leading-[1.05] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl"
+              className="mt-5 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl"
             >
               Plan moments that{" "}
-              <span className="relative inline-block italic">
+              <span className="relative inline-block">
                 <span className="text-gradient-brand">feel unforgettable</span>
                 <motion.svg
                   aria-hidden
@@ -324,7 +315,7 @@ function HomePage() {
             <motion.p
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-5 mx-auto max-w-xl text-base text-slate-600 sm:text-lg"
+              className="mt-6 mx-auto max-w-xl text-lg text-slate-500 sm:text-xl"
             >
               {t("tagline_full")}
             </motion.p>
@@ -332,7 +323,7 @@ function HomePage() {
             <motion.div
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-7 flex flex-wrap justify-center gap-3"
+              className="mt-8 flex flex-wrap justify-center gap-3"
             >
               <Link
                 to="/vendors"
