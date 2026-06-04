@@ -245,6 +245,7 @@ function HomePage() {
             <div className="flex h-full w-full items-end justify-between gap-2 px-2 sm:px-4">
               {/* DJ on the left */}
               <div
+                ref={djRef}
                 className="relative h-full w-1/3 max-w-[32%] flex-shrink-0"
                 style={{ transform: "scale(0.42)", transformOrigin: "bottom left" }}
               >
@@ -252,13 +253,15 @@ function HomePage() {
               </div>
               {/* Dancers in the center */}
               <div
+                ref={dancerRef}
                 className="relative h-full w-1/3 max-w-[32%] flex-shrink-0 flex items-end justify-center"
-                style={{ transform: "scale(1.15)", transformOrigin: "bottom center" }}
+                style={{ transform: `scale(${dancerScale})`, transformOrigin: "bottom center", transition: "transform 200ms ease-out" }}
               >
                 <DancingCrew reduce={!!reduce} variant="main" />
               </div>
               {/* Newlyweds on the right */}
               <div
+                ref={newlywedsRef}
                 className="relative h-full w-1/3 max-w-[32%] flex-shrink-0 flex items-end justify-end"
                 style={{ transform: "scale(0.42)", transformOrigin: "bottom right" }}
               >
