@@ -222,18 +222,13 @@ function HomePage() {
             {!reduce && (
               <motion.div
                 aria-hidden
-                className="pointer-events-none mt-10 flex justify-center"
+                className="pointer-events-none mt-6 flex justify-center"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.8, duration: 0.6 }}
               >
-                <div className="relative h-24 w-44 overflow-visible sm:h-28 sm:w-52">
-                  <div
-                    className="absolute left-1/2 top-0"
-                    style={{ transform: "translateX(-50%) scale(0.45)", transformOrigin: "top center" }}
-                  >
-                    <Newlyweds reduce={!!reduce} />
-                  </div>
+                <div style={{ transform: "scale(0.45)", transformOrigin: "top center" }}>
+                  <Newlyweds reduce={!!reduce} />
                 </div>
               </motion.div>
             )}
