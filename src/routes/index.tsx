@@ -157,78 +157,79 @@ function HomePage() {
   return (
     <AppShell>
       {/* ===== HERO ===== */}
-      <section className="relative overflow-hidden py-20 lg:py-28 mx-2 sm:mx-4 my-4 rounded-[2rem] bg-gradient-to-b from-[#fbf6ed] via-white to-[#fbf6ed] shadow-[0_30px_80px_-40px_rgba(120,80,30,0.25)]">
-        {/* Refined double gold frame */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-[2rem]"
-          style={{
-            background:
-              "linear-gradient(135deg,#d4af37 0%,#f5e6a8 25%,#b8860b 50%,#f5e6a8 75%,#d4af37 100%)",
-            padding: "1.5px",
-            WebkitMask:
-              "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
-            WebkitMaskComposite: "xor",
-            maskComposite: "exclude",
-          }}
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-[10px] rounded-[1.65rem] border border-[#c9a961]/40"
-        />
+      <section className="relative overflow-hidden py-20 lg:py-28 mx-2 sm:mx-4 my-4 rounded-[2rem] border-2 border-amber-300/70 bg-gradient-to-b from-rose-50/40 via-white to-amber-50/40 shadow-[0_0_0_1px_rgba(217,119,6,0.25)_inset,0_20px_60px_-30px_rgba(190,24,93,0.35)]">
+        {/* Wedding-hall ornamental border */}
+        <div aria-hidden className="pointer-events-none absolute inset-3 rounded-[1.5rem] border border-amber-400/50" />
+        <div aria-hidden className="pointer-events-none absolute inset-5 rounded-[1.25rem] border border-dashed border-rose-300/60" />
 
-        {/* Art-deco corner ornaments */}
+        {/* Corner flourishes */}
         {([
-          { pos: "top-3 left-3", t: "" },
-          { pos: "top-3 right-3", t: "scale(-1,1)" },
-          { pos: "bottom-3 left-3", t: "scale(1,-1)" },
-          { pos: "bottom-3 right-3", t: "scale(-1,-1)" },
-        ] as const).map((c) => (
+          "top-2 left-2 rotate-0",
+          "top-2 right-2 rotate-90",
+          "bottom-2 right-2 rotate-180",
+          "bottom-2 left-2 -rotate-90",
+        ] as const).map((pos) => (
           <svg
-            key={c.pos}
+            key={pos}
             aria-hidden
-            viewBox="0 0 80 80"
-            className={`pointer-events-none absolute h-14 w-14 sm:h-20 sm:w-20 ${c.pos}`}
+            viewBox="0 0 60 60"
+            className={`pointer-events-none absolute h-12 w-12 sm:h-16 sm:w-16 text-amber-500 ${pos}`}
           >
-            <defs>
-              <linearGradient id={`g-${c.pos.replace(/\s/g, "")}`} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#b8860b" />
-                <stop offset="50%" stopColor="#f3d27a" />
-                <stop offset="100%" stopColor="#9a7416" />
-              </linearGradient>
-            </defs>
-            <g
-              transform={c.t ? `translate(80 80) ${c.t} translate(-80 -80) translate(0,0)` : undefined}
-              style={c.t ? { transformOrigin: "40px 40px" } : undefined}
-              fill="none"
-              stroke={`url(#g-${c.pos.replace(/\s/g, "")})`}
-              strokeWidth="1"
-              strokeLinecap="round"
-            >
-              {/* sweeping vine */}
-              <path d="M6 6 C 30 6 50 14 60 30 C 66 42 60 56 46 60" />
-              <path d="M6 6 C 6 30 14 50 30 60 C 42 66 56 60 60 46" opacity="0.85" />
-              {/* inner curl */}
-              <path d="M14 14 C 28 14 40 22 44 36" opacity="0.7" />
-              <path d="M14 14 C 14 28 22 40 36 44" opacity="0.7" />
-              {/* tiny leaves */}
-              <path d="M30 8 q 4 -4 10 -2 q -2 6 -10 6 z" fill={`url(#g-${c.pos.replace(/\s/g, "")})`} stroke="none" opacity="0.85" />
-              <path d="M8 30 q -4 4 -2 10 q 6 -2 6 -10 z" fill={`url(#g-${c.pos.replace(/\s/g, "")})`} stroke="none" opacity="0.85" />
-              <circle cx="46" cy="46" r="1.6" fill={`url(#g-${c.pos.replace(/\s/g, "")})`} stroke="none" />
+            <g fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
+              <path d="M4 4 Q 30 4 30 30" />
+              <path d="M4 4 Q 4 30 30 30" />
+              <path d="M10 10 Q 22 10 22 22" opacity="0.7" />
+              <circle cx="30" cy="30" r="2.5" fill="currentColor" />
+              <path d="M14 6 q 4 2 6 6" opacity="0.6" />
+              <path d="M6 14 q 2 4 6 6" opacity="0.6" />
+            </g>
+            <g fill="currentColor" opacity="0.85">
+              <circle cx="20" cy="4" r="1.2" />
+              <circle cx="4" cy="20" r="1.2" />
+              <circle cx="26" cy="14" r="1" />
+              <circle cx="14" cy="26" r="1" />
             </g>
           </svg>
         ))}
 
-        {/* Subtle damask paper texture */}
-        <div
+        {/* Top floral garland */}
+        <svg
           aria-hidden
-          className="pointer-events-none absolute inset-[10px] rounded-[1.65rem] opacity-[0.04]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 25% 25%, #6b4a1a 1px, transparent 1.5px), radial-gradient(circle at 75% 75%, #6b4a1a 1px, transparent 1.5px)",
-            backgroundSize: "32px 32px",
-          }}
-        />
+          viewBox="0 0 400 40"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute left-16 right-16 top-3 h-6 text-rose-400/80"
+        >
+          <path d="M0 20 Q 100 0 200 20 T 400 20" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <g fill="currentColor">
+            {[40, 100, 160, 200, 240, 300, 360].map((x, i) => (
+              <g key={i} transform={`translate(${x} ${i % 2 === 0 ? 14 : 22})`}>
+                <circle r="2.4" />
+                <circle cx="4" cy="-2" r="1.4" opacity="0.7" />
+                <circle cx="-4" cy="-2" r="1.4" opacity="0.7" />
+                <circle cx="0" cy="4" r="1.4" opacity="0.7" />
+              </g>
+            ))}
+          </g>
+        </svg>
+        {/* Bottom floral garland */}
+        <svg
+          aria-hidden
+          viewBox="0 0 400 40"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute left-16 right-16 bottom-3 h-6 rotate-180 text-rose-400/80"
+        >
+          <path d="M0 20 Q 100 0 200 20 T 400 20" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <g fill="currentColor">
+            {[40, 100, 160, 200, 240, 300, 360].map((x, i) => (
+              <g key={i} transform={`translate(${x} ${i % 2 === 0 ? 14 : 22})`}>
+                <circle r="2.4" />
+                <circle cx="4" cy="-2" r="1.4" opacity="0.7" />
+                <circle cx="-4" cy="-2" r="1.4" opacity="0.7" />
+                <circle cx="0" cy="4" r="1.4" opacity="0.7" />
+              </g>
+            ))}
+          </g>
+        </svg>
 
         {/* Animated background blobs */}
         <motion.div
