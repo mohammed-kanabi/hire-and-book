@@ -190,26 +190,29 @@ function HomePage() {
             aria-hidden
             className="pointer-events-none absolute inset-x-0 bottom-0 h-40 sm:h-48 opacity-70"
           >
-            {/* DJ on the left */}
-            <div
-              className="absolute bottom-0 left-0 w-1/3 h-full"
-              style={{ transform: "scale(0.42)", transformOrigin: "bottom left" }}
-            >
-              <DJ reduce={!!reduce} />
-            </div>
-            {/* Dancers in the center */}
-            <div
-              className="absolute bottom-0 left-[57%] -translate-x-1/2 w-[30%] h-full"
-              style={{ transform: "translateX(-50%) scale(1.15)", transformOrigin: "bottom center" }}
-            >
-              <DancingCrew reduce={!!reduce} variant="main" />
-            </div>
-            {/* Newlyweds on the right */}
-            <div
-              className="absolute bottom-0 right-0 w-1/3 h-full"
-              style={{ transform: "scale(0.42)", transformOrigin: "bottom right" }}
-            >
-              <Newlyweds reduce={!!reduce} />
+            {/* Flex row keeps each figure in its own column so they cannot overlap at any viewport width */}
+            <div className="flex h-full w-full items-end justify-between gap-2 px-2 sm:px-4">
+              {/* DJ on the left */}
+              <div
+                className="relative h-full w-1/3 max-w-[32%] flex-shrink-0"
+                style={{ transform: "scale(0.42)", transformOrigin: "bottom left" }}
+              >
+                <DJ reduce={!!reduce} />
+              </div>
+              {/* Dancers in the center */}
+              <div
+                className="relative h-full w-1/3 max-w-[32%] flex-shrink-0 flex items-end justify-center"
+                style={{ transform: "scale(1.15)", transformOrigin: "bottom center" }}
+              >
+                <DancingCrew reduce={!!reduce} variant="main" />
+              </div>
+              {/* Newlyweds on the right */}
+              <div
+                className="relative h-full w-1/3 max-w-[32%] flex-shrink-0 flex items-end justify-end"
+                style={{ transform: "scale(0.42)", transformOrigin: "bottom right" }}
+              >
+                <Newlyweds reduce={!!reduce} />
+              </div>
             </div>
           </div>
         )}
