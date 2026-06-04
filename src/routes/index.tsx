@@ -218,23 +218,23 @@ function HomePage() {
               </Link>
             </motion.div>
 
-            {/* Newlyweds animation — centered & smaller */}
-            {!reduce && (
-              <motion.div
-                aria-hidden
-                className="pointer-events-none mt-6 flex justify-center"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8, duration: 0.6 }}
-              >
-                <div style={{ transform: "scale(0.45)", transformOrigin: "top center" }}>
-                  <Newlyweds reduce={!!reduce} />
-                </div>
-              </motion.div>
-            )}
-
           </motion.div>
         </div>
+
+        {/* Newlyweds animation — centered on the bottom aisle band */}
+        {!reduce && (
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, duration: 0.6 }}
+          >
+            <div style={{ transform: "scale(0.5)", transformOrigin: "bottom center" }}>
+              <Newlyweds reduce={!!reduce} />
+            </div>
+          </motion.div>
+        )}
       </section>
 
       {/* ===== CATEGORIES — bento with imagery ===== */}
