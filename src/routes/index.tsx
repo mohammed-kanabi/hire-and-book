@@ -605,7 +605,7 @@ function HomePage() {
             "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=700",
             "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&q=80&w=700",
             "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&q=80&w=700",
-          ].map((src, i) => (
+          ].map((src) => (
             <div
               key={src}
               className="relative aspect-square overflow-hidden rounded-2xl bg-slate-100"
