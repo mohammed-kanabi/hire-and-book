@@ -9,13 +9,9 @@ import {
   Zap,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { useTranslate } from "@/hooks/useTranslate";
-import { DancingCrew } from "@/components/home/DancingCrew";
-import { DJ } from "@/components/home/DJ";
-import { Newlyweds } from "@/components/home/Newlyweds";
 import Stack from "@/components/home/Stack";
 
 export const Route = createFileRoute("/")({
@@ -33,80 +29,6 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   const { t } = useTranslate("common");
   const reduce = useReducedMotion();
-
-  // Runtime overlap detection: if the dancer's bounding box collides with
-  // DJ or newlyweds at any viewport width, shrink the dancer scale to recover space.
-  const djRef = useRef<HTMLDivElement>(null);
-  const dancerRef = useRef<HTMLDivElement>(null);
-  const newlywedsRef = useRef<HTMLDivElement>(null);
-  const [dancerScale, setDancerScale] = useState(1.15);
-
-  useEffect(() => {
-    if (reduce) return;
-    const dj = djRef.current;
-    const dancer = dancerRef.current;
-    const nw = newlywedsRef.current;
-    if (!dj || !dancer || !nw) return;
-
-    let raf = 0;
-    let debounceTimer: ReturnType<typeof setTimeout> | null = null;
-    // Tuned to minimize jitter during fast resizing:
-    // - Longer debounce so we only react after the user pauses dragging.
-    // - Hysteresis: shrink as soon as we collide, but require a much larger
-    //   gap before growing back. This prevents flip-flop near the boundary.
-    // - Smaller grow step than shrink step keeps recovery gentle.
-    const DEBOUNCE_MS = 220;
-    const EASE_STEP_SHRINK = 0.05;
-    const EASE_STEP_GROW = 0.02;
-    const COLLISION_TOLERANCE = 2; // px — ignore sub-pixel rounding noise
-    const GROW_GAP_THRESHOLD = 56; // px — must clear this on BOTH sides to grow
-    const MIN_DELTA = 0.015; // skip updates smaller than this to avoid re-render churn
-
-    const check = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const a = dj.getBoundingClientRect();
-        const b = dancer.getBoundingClientRect();
-        const c = nw.getBoundingClientRect();
-        const overlapsLeft = b.left < a.right - COLLISION_TOLERANCE;
-        const overlapsRight = b.right > c.left + COLLISION_TOLERANCE;
-        if (overlapsLeft || overlapsRight) {
-          setDancerScale((s) => {
-            const next = Math.max(0.6, +(s - EASE_STEP_SHRINK).toFixed(3));
-            return Math.abs(next - s) < MIN_DELTA ? s : next;
-          });
-        } else if (b.width > 0) {
-          // Only grow when both sides have ample clearance (hysteresis).
-          const gapLeft = b.left - a.right;
-          const gapRight = c.left - b.right;
-          if (gapLeft > GROW_GAP_THRESHOLD && gapRight > GROW_GAP_THRESHOLD) {
-            setDancerScale((s) => {
-              const next = Math.min(1.15, +(s + EASE_STEP_GROW).toFixed(3));
-              return Math.abs(next - s) < MIN_DELTA ? s : next;
-            });
-          }
-        }
-      });
-    };
-
-    const debouncedCheck = () => {
-      if (debounceTimer) clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(check, DEBOUNCE_MS);
-    };
-
-    const ro = new ResizeObserver(debouncedCheck);
-    ro.observe(dj);
-    ro.observe(dancer);
-    ro.observe(nw);
-    window.addEventListener("resize", debouncedCheck);
-    check();
-    return () => {
-      cancelAnimationFrame(raf);
-      if (debounceTimer) clearTimeout(debounceTimer);
-      ro.disconnect();
-      window.removeEventListener("resize", debouncedCheck);
-    };
-  }, [reduce]);
 
   const fadeUp = {
     hidden: { opacity: 0, y: reduce ? 0 : 24 },
@@ -218,10 +140,31 @@ function HomePage() {
           aria-hidden
           className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.05)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
         />
-        {/* Background dancing groups */}
-        <DancingCrew reduce={!!reduce} variant="background" />
-
+        {/* Wedly animated wordmark — centered */}
         <div className="relative flex flex-col items-center text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92, y: 8 }}
+            animate={reduce ? { opacity: 1, scale: 1, y: 0 } : { opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="mb-8 inline-flex items-center gap-3"
+          >
+            <motion.span
+              aria-hidden
+              animate={reduce ? undefined : { rotate: [0, -8, 8, 0], scale: [1, 1.1, 1] }}
+              transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+              className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-brand text-white shadow-card"
+            >
+              <Heart className="h-6 w-6 fill-white" />
+            </motion.span>
+            <motion.span
+              className="bg-gradient-brand bg-clip-text text-5xl font-extrabold tracking-tight text-transparent sm:text-6xl"
+              animate={reduce ? undefined : { backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              style={{ backgroundSize: "200% 200%" }}
+            >
+              Wedly
+            </motion.span>
+          </motion.div>
           <motion.div
             className="mx-auto max-w-3xl"
             initial="hidden"
@@ -300,46 +243,6 @@ function HomePage() {
 
           </motion.div>
         </div>
-
-        {/* Dancing band blended into hero background — hidden when reduced motion is preferred */}
-        {!reduce && (
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-40 sm:h-48 opacity-70"
-          >
-            {/* Flex row keeps each figure in its own column so they cannot overlap at any viewport width */}
-            <div className="flex h-full w-full items-end justify-between gap-2 px-2 sm:px-4">
-              {/* DJ on the left */}
-              <div
-                ref={djRef}
-                className="relative h-full w-1/3 max-w-[32%] flex-shrink-0"
-                style={{ transform: "scale(0.42)", transformOrigin: "bottom left" }}
-              >
-                <DJ reduce={!!reduce} />
-              </div>
-              {/* Dancers in the center */}
-              <div
-                ref={dancerRef}
-                className="relative h-full w-1/3 max-w-[32%] flex-shrink-0 flex items-end justify-center"
-                style={{
-                  transform: `scale(${dancerScale})`,
-                  transformOrigin: "bottom center",
-                  transition: reduce ? "none" : "transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1)",
-                }}
-              >
-                <DancingCrew reduce={!!reduce} variant="main" />
-              </div>
-              {/* Newlyweds on the right */}
-              <div
-                ref={newlywedsRef}
-                className="relative h-full w-1/3 max-w-[32%] flex-shrink-0 flex items-end justify-end"
-                style={{ transform: "scale(0.42)", transformOrigin: "bottom right" }}
-              >
-                <Newlyweds reduce={!!reduce} />
-              </div>
-            </div>
-          </div>
-        )}
       </section>
 
       {/* ===== CATEGORIES — bento with imagery ===== */}
