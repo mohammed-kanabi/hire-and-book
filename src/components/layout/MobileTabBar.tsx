@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Home, Store, CalendarCheck, MessageCircle, User } from "lucide-react";
+import { Home, Store, Search, CalendarCheck, User } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import { useAuth } from "@/hooks/useAuth";
@@ -10,13 +10,9 @@ interface Tab {
   to: string;
   label: string;
   icon: LucideIcon;
-  authOnly?: boolean;
 }
 
-/**
- * App-like fixed bottom tab bar shown only on phones (below md).
- * Always visible — gives one-thumb access to the primary destinations.
- */
+/** Native-app-style fixed bottom navigation. Always visible. */
 export function MobileTabBar() {
   const { t } = useTranslate("common");
   const { isAuthenticated } = useAuth();
@@ -25,14 +21,18 @@ export function MobileTabBar() {
   const tabs: Tab[] = [
     { to: "/", label: t("nav.home"), icon: Home },
     { to: "/vendors", label: t("nav.vendors"), icon: Store },
-    { to: "/bookings", label: t("nav.my_bookings"), icon: CalendarCheck, authOnly: true },
-    { to: "/messages", label: t("nav.messages"), icon: MessageCircle, authOnly: true },
+    { to: "/search", label: t("nav.search", { defaultValue: "Search" }), icon: Search },
+    {
+      to: isAuthenticated ? "/bookings" : "/login",
+      label: t("nav.my_bookings"),
+      icon: CalendarCheck,
+    },
     {
       to: isAuthenticated ? "/profile" : "/login",
       label: isAuthenticated ? t("nav.profile") : t("nav.sign_in"),
       icon: User,
     },
-  ].filter((tab) => !tab.authOnly || isAuthenticated);
+  ];
 
   const isActive = (to: string) =>
     to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(to + "/");
@@ -40,9 +40,9 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 safe-bottom md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[430px] border-t border-border/60 bg-white/70 backdrop-blur-xl supports-[backdrop-filter]:bg-white/60 safe-bottom"
     >
-      <ul className="mx-auto flex max-w-7xl items-stretch justify-around">
+      <ul className="flex items-stretch justify-around px-2">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const active = isActive(tab.to);
@@ -51,12 +51,24 @@ export function MobileTabBar() {
               <Link
                 to={tab.to}
                 className={cn(
-                  "flex min-h-11 flex-col items-center justify-center gap-0.5 px-2 py-1.5 text-[10px] font-medium",
+                  "relative flex min-h-12 flex-col items-center justify-center gap-0.5 px-2 py-2 text-[10px] font-medium transition-all duration-200",
                   active ? "text-primary" : "text-muted-foreground hover:text-foreground",
                 )}
                 aria-current={active ? "page" : undefined}
               >
-                <Icon className={cn("h-5 w-5", active && "text-primary")} aria-hidden />
+                {active && (
+                  <span
+                    aria-hidden
+                    className="absolute -top-px left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-gradient-brand"
+                  />
+                )}
+                <Icon
+                  className={cn(
+                    "h-5 w-5 transition-transform duration-200",
+                    active && "scale-110 text-primary",
+                  )}
+                  aria-hidden
+                />
                 <span className="truncate">{tab.label}</span>
               </Link>
             </li>
