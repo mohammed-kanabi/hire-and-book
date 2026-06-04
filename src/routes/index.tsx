@@ -16,6 +16,7 @@ import { useTranslate } from "@/hooks/useTranslate";
 import { DancingCrew } from "@/components/home/DancingCrew";
 import { DJ } from "@/components/home/DJ";
 import { Newlyweds } from "@/components/home/Newlyweds";
+import Stack from "@/components/home/Stack";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -587,36 +588,64 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ===== MOMENTS — inspiration mosaic ===== */}
+      {/* ===== MOMENTS — interactive stack ===== */}
       <section className="pt-24">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.55 }}
-          className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4"
-        >
-          {[
-            "https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&q=80&w=700",
-            "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=700",
-            "https://images.unsplash.com/photo-1530023367847-a683933f4172?auto=format&fit=crop&q=80&w=700",
-            "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=700",
-            "https://images.unsplash.com/photo-1525772764200-be829a350797?auto=format&fit=crop&q=80&w=700",
-            "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=700",
-            "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&q=80&w=700",
-            "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&q=80&w=700",
-          ].map((src) => (
-            <div
-              key={src}
-              className="relative aspect-square overflow-hidden rounded-2xl bg-slate-100"
+        <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.55 }}
+          >
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600">
+              Real moments
+            </span>
+            <h3 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Swipe through celebrations made on Evently.
+            </h3>
+            <p className="mt-4 max-w-md text-slate-600">
+              Drag or tap the top card to flip through real weddings, dinners and parties — each one planned with vendors from our marketplace.
+            </p>
+            <Link
+              to="/vendors"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-indigo-600"
             >
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-110"
-                style={{ backgroundImage: `url(${src})` }}
+              Start your own <ArrowRight className="h-4 w-4" />
+            </Link>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.55 }}
+            className="flex justify-center"
+          >
+            <div style={{ width: 320, height: 380 }}>
+              <Stack
+                randomRotation
+                sensitivity={140}
+                sendToBackOnClick
+                autoplay
+                autoplayDelay={3200}
+                pauseOnHover
+                cards={[
+                  "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=700",
+                  "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=700",
+                  "https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&q=80&w=700",
+                  "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=700",
+                  "https://images.unsplash.com/photo-1525772764200-be829a350797?auto=format&fit=crop&q=80&w=700",
+                ].map((src, i) => (
+                  <img
+                    key={i}
+                    src={src}
+                    alt={`moment-${i + 1}`}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                ))}
               />
             </div>
-          ))}
-        </motion.div>
+          </motion.div>
+        </div>
       </section>
 
       {/* ===== TESTIMONIALS — soft cards with stars ===== */}
