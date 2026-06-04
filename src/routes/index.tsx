@@ -13,6 +13,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { AppShell } from "@/components/layout/AppShell";
 import { useTranslate } from "@/hooks/useTranslate";
 import Stack from "@/components/home/Stack";
+import { Newlyweds } from "@/components/home/Newlyweds";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -140,31 +141,7 @@ function HomePage() {
           aria-hidden
           className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.05)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
         />
-        {/* Wedly animated wordmark — centered */}
         <div className="relative flex flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92, y: 8 }}
-            animate={reduce ? { opacity: 1, scale: 1, y: 0 } : { opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="mb-8 inline-flex items-center gap-3"
-          >
-            <motion.span
-              aria-hidden
-              animate={reduce ? undefined : { rotate: [0, -8, 8, 0], scale: [1, 1.1, 1] }}
-              transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-              className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-brand text-white shadow-card"
-            >
-              <Heart className="h-6 w-6 fill-white" />
-            </motion.span>
-            <motion.span
-              className="bg-gradient-brand bg-clip-text text-5xl font-extrabold tracking-tight text-transparent sm:text-6xl"
-              animate={reduce ? undefined : { backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              style={{ backgroundSize: "200% 200%" }}
-            >
-              Wedly
-            </motion.span>
-          </motion.div>
           <motion.div
             className="mx-auto max-w-3xl"
             initial="hidden"
@@ -243,6 +220,18 @@ function HomePage() {
 
           </motion.div>
         </div>
+
+        {/* Newlyweds animation — centered at the bottom of the hero */}
+        {!reduce && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 flex h-40 items-end justify-center sm:h-48"
+          >
+            <div style={{ transform: "scale(0.7)", transformOrigin: "bottom center" }}>
+              <Newlyweds reduce={!!reduce} />
+            </div>
+          </div>
+        )}
       </section>
 
       {/* ===== CATEGORIES — bento with imagery ===== */}
