@@ -157,27 +157,7 @@ function HomePage() {
   return (
     <AppShell>
       {/* ===== HERO ===== */}
-      <section className="relative overflow-hidden rounded-3xl border-2 border-amber-200/60 py-20 shadow-[inset_0_0_120px_rgba(180,130,60,0.15)] lg:py-28">
-        {/* Hall background: warm wooden floor + draped walls + chandelier glow */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,#f3e3c7_0%,#ead2a8_55%,#a87544_55%,#8b5a2b_100%)]"
-        />
-        {/* Wall drapery panels */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-[55%] [background-image:repeating-linear-gradient(to_right,rgba(255,255,255,0.12)_0_2px,transparent_2px_60px),repeating-linear-gradient(to_right,rgba(120,70,30,0.08)_0_1px,transparent_1px_30px)]"
-        />
-        {/* Wooden floor planks */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] [background-image:repeating-linear-gradient(to_right,rgba(60,30,10,0.18)_0_1px,transparent_1px_80px),repeating-linear-gradient(to_bottom,rgba(60,30,10,0.10)_0_1px,transparent_1px_20px)]"
-        />
-        {/* Chandelier warm glow */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-amber-200/50 blur-3xl"
-        />
+      <section className="relative overflow-hidden py-20 lg:py-28">
 
         {/* Animated background blobs */}
         <motion.div
