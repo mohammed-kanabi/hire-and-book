@@ -141,10 +141,31 @@ function HomePage() {
           aria-hidden
           className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.05)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
         />
-        {/* Background dancing groups */}
-        <DancingCrew reduce={!!reduce} variant="background" />
-
+        {/* Wedly animated wordmark — centered */}
         <div className="relative flex flex-col items-center text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92, y: 8 }}
+            animate={reduce ? { opacity: 1, scale: 1, y: 0 } : { opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="mb-8 inline-flex items-center gap-3"
+          >
+            <motion.span
+              aria-hidden
+              animate={reduce ? undefined : { rotate: [0, -8, 8, 0], scale: [1, 1.1, 1] }}
+              transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+              className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-brand text-white shadow-card"
+            >
+              <Heart className="h-6 w-6 fill-white" />
+            </motion.span>
+            <motion.span
+              className="bg-gradient-brand bg-clip-text text-5xl font-extrabold tracking-tight text-transparent sm:text-6xl"
+              animate={reduce ? undefined : { backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              style={{ backgroundSize: "200% 200%" }}
+            >
+              Wedly
+            </motion.span>
+          </motion.div>
           <motion.div
             className="mx-auto max-w-3xl"
             initial="hidden"
@@ -223,46 +244,6 @@ function HomePage() {
 
           </motion.div>
         </div>
-
-        {/* Dancing band blended into hero background — hidden when reduced motion is preferred */}
-        {!reduce && (
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-40 sm:h-48 opacity-70"
-          >
-            {/* Flex row keeps each figure in its own column so they cannot overlap at any viewport width */}
-            <div className="flex h-full w-full items-end justify-between gap-2 px-2 sm:px-4">
-              {/* DJ on the left */}
-              <div
-                ref={djRef}
-                className="relative h-full w-1/3 max-w-[32%] flex-shrink-0"
-                style={{ transform: "scale(0.42)", transformOrigin: "bottom left" }}
-              >
-                <DJ reduce={!!reduce} />
-              </div>
-              {/* Dancers in the center */}
-              <div
-                ref={dancerRef}
-                className="relative h-full w-1/3 max-w-[32%] flex-shrink-0 flex items-end justify-center"
-                style={{
-                  transform: `scale(${dancerScale})`,
-                  transformOrigin: "bottom center",
-                  transition: reduce ? "none" : "transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1)",
-                }}
-              >
-                <DancingCrew reduce={!!reduce} variant="main" />
-              </div>
-              {/* Newlyweds on the right */}
-              <div
-                ref={newlywedsRef}
-                className="relative h-full w-1/3 max-w-[32%] flex-shrink-0 flex items-end justify-end"
-                style={{ transform: "scale(0.42)", transformOrigin: "bottom right" }}
-              >
-                <Newlyweds reduce={!!reduce} />
-              </div>
-            </div>
-          </div>
-        )}
       </section>
 
       {/* ===== CATEGORIES — bento with imagery ===== */}
