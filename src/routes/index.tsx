@@ -282,7 +282,7 @@ function HomePage() {
             <motion.h1
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl text-balance leading-[1.1]"
+              className="mt-5 text-[clamp(1.75rem,5.2vw,3.75rem)] font-bold tracking-tight text-slate-900 text-balance leading-[1.08]"
             >
               Plan moments that{" "}
               <span className="relative inline-block">
@@ -315,7 +315,7 @@ function HomePage() {
             <motion.p
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-5 mx-auto max-w-xl text-base text-slate-500 sm:text-lg text-balance"
+              className="mt-5 mx-auto max-w-xl text-[clamp(0.95rem,1.4vw,1.125rem)] text-slate-500 text-balance leading-relaxed"
             >
               {t("tagline_full")}
             </motion.p>
@@ -323,12 +323,13 @@ function HomePage() {
             <motion.div
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-7 flex flex-wrap justify-center gap-3"
+              className="relative z-20 mt-7 flex flex-wrap justify-center gap-3"
             >
               <Link
                 to="/vendors"
-                className="group inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-xl bg-gradient-brand px-6 text-sm font-semibold text-white shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover"
+                className="group relative inline-flex h-12 min-w-[180px] items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-brand px-6 text-sm font-semibold text-white shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover"
               >
+                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" aria-hidden />
                 <Search className="h-4 w-4" /> Explore vendors
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
@@ -347,12 +348,12 @@ function HomePage() {
         {!reduce && (
           <motion.div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center translate-x-12"
+            className="pointer-events-none absolute inset-x-0 -bottom-4 z-0 hidden justify-center md:flex"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.6 }}
           >
-            <div style={{ transform: "scale(0.5)", transformOrigin: "bottom center" }}>
+            <div style={{ transform: "scale(0.42)", transformOrigin: "bottom center" }}>
               <Newlyweds reduce={!!reduce} />
             </div>
           </motion.div>
