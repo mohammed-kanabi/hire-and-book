@@ -266,7 +266,11 @@ function HomePage() {
               <div
                 ref={dancerRef}
                 className="relative h-full w-1/3 max-w-[32%] flex-shrink-0 flex items-end justify-center"
-                style={{ transform: `scale(${dancerScale})`, transformOrigin: "bottom center", transition: "transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1)" }}
+                style={{
+                  transform: `scale(${dancerScale})`,
+                  transformOrigin: "bottom center",
+                  transition: reduce ? "none" : "transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+                }}
               >
                 <DancingCrew reduce={!!reduce} variant="main" />
               </div>
