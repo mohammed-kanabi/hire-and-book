@@ -512,6 +512,115 @@ function HomePage() {
         </motion.div>
       </section>
 
+      {/* ===== FEATURED VENDORS — image strip ===== */}
+      <section className="pt-24">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600">
+              Editor's picks
+            </span>
+            <h3 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              This week's standout vendors
+            </h3>
+          </div>
+          <Link
+            to="/vendors"
+            className="group inline-flex items-center gap-2 text-sm font-semibold text-slate-900 hover:text-indigo-600"
+          >
+            See all <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              name: "Aurora Studio",
+              tag: "Photography · Berlin",
+              price: "from $1,200",
+              img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=900",
+            },
+            {
+              name: "Maison Floret",
+              tag: "Florals · Paris",
+              price: "from $480",
+              img: "https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&q=80&w=900",
+            },
+            {
+              name: "Beat Society",
+              tag: "DJ Collective · NYC",
+              price: "from $900",
+              img: "https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?auto=format&fit=crop&q=80&w=900",
+            },
+          ].map((v, i) => (
+            <motion.div
+              key={v.name}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+            >
+              <Link
+                to="/vendors"
+                className="group block overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
+              >
+                <div className="relative h-64 overflow-hidden">
+                  <div
+                    className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    style={{ backgroundImage: `url(${v.img})` }}
+                  />
+                  <div className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-slate-900 backdrop-blur">
+                    {v.price}
+                  </div>
+                </div>
+                <div className="flex items-center justify-between p-6">
+                  <div>
+                    <p className="font-bold text-slate-900">{v.name}</p>
+                    <p className="text-sm text-slate-500">{v.tag}</p>
+                  </div>
+                  <div className="flex items-center gap-1 text-sm font-semibold text-indigo-600">
+                    <Star className="h-4 w-4 fill-current" />
+                    4.9
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== MOMENTS — inspiration mosaic ===== */}
+      <section className="pt-24">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.55 }}
+          className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4"
+        >
+          {[
+            "https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&q=80&w=700",
+            "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=700",
+            "https://images.unsplash.com/photo-1530023367847-a683933f4172?auto=format&fit=crop&q=80&w=700",
+            "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=700",
+            "https://images.unsplash.com/photo-1525772764200-be829a350797?auto=format&fit=crop&q=80&w=700",
+            "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=700",
+            "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&q=80&w=700",
+            "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&q=80&w=700",
+          ].map((src, i) => (
+            <div
+              key={src}
+              className={`relative overflow-hidden rounded-2xl bg-slate-100 ${
+                i === 0 || i === 5 ? "row-span-2 aspect-[3/4] md:aspect-auto" : "aspect-square"
+              }`}
+            >
+              <div
+                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-110"
+                style={{ backgroundImage: `url(${src})` }}
+              />
+            </div>
+          ))}
+        </motion.div>
+      </section>
+
       {/* ===== TESTIMONIALS — soft cards with stars ===== */}
       <section className="border-y border-slate-100 bg-white py-24">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
