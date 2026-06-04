@@ -53,6 +53,11 @@ function HomePage() {
     if (!dj || !dancer || !nw) return;
 
     let raf = 0;
+    let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+    const DEBOUNCE_MS = 150;
+    const EASE_STEP_SHRINK = 0.06;
+    const EASE_STEP_GROW = 0.03;
+
     const check = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
@@ -62,28 +67,34 @@ function HomePage() {
         const overlapsLeft = b.left < a.right;
         const overlapsRight = b.right > c.left;
         if (overlapsLeft || overlapsRight) {
-          setDancerScale((s) => Math.max(0.6, +(s - 0.1).toFixed(2)));
+          setDancerScale((s) => Math.max(0.6, +(s - EASE_STEP_SHRINK).toFixed(2)));
         } else if (b.width > 0) {
           // room to grow back toward target 1.15 without colliding
           const gapLeft = b.left - a.right;
           const gapRight = c.left - b.right;
-          if (gapLeft > 24 && gapRight > 24) {
-            setDancerScale((s) => Math.min(1.15, +(s + 0.05).toFixed(2)));
+          if (gapLeft > 32 && gapRight > 32) {
+            setDancerScale((s) => Math.min(1.15, +(s + EASE_STEP_GROW).toFixed(2)));
           }
         }
       });
     };
 
-    const ro = new ResizeObserver(check);
+    const debouncedCheck = () => {
+      if (debounceTimer) clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(check, DEBOUNCE_MS);
+    };
+
+    const ro = new ResizeObserver(debouncedCheck);
     ro.observe(dj);
     ro.observe(dancer);
     ro.observe(nw);
-    window.addEventListener("resize", check);
+    window.addEventListener("resize", debouncedCheck);
     check();
     return () => {
       cancelAnimationFrame(raf);
+      if (debounceTimer) clearTimeout(debounceTimer);
       ro.disconnect();
-      window.removeEventListener("resize", check);
+      window.removeEventListener("resize", debouncedCheck);
     };
   }, [reduce]);
 
