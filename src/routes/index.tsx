@@ -329,13 +329,13 @@ function HomePage() {
               label: "Caterers",
               sub: "56 Verified Pros",
               img: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=800",
-              span: "lg:col-span-2 h-96",
+              span: "lg:col-span-2 h-80",
             },
             {
               label: "Florists",
               sub: "42 Verified Pros",
               img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=800",
-              span: "lg:col-span-2 h-96",
+              span: "lg:col-span-2 h-80",
             },
             {
               label: "Wedding Planners",
@@ -346,7 +346,7 @@ function HomePage() {
             },
           ];
           return (
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:grid-cols-4">
               {tiles.map((c, i) => (
                 <motion.div
                   key={c.label}
