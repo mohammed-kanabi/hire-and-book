@@ -13,7 +13,7 @@ export interface AppShellProps {
 
 export function AppShell({ children, withSidebar = false, fullBleed = false }: AppShellProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground pt-16 pb-16 md:pb-0">
+    <div className="flex min-h-screen flex-col bg-background text-foreground pt-16 pb-16">
       <Navbar />
       <div className="flex flex-1">
         {withSidebar && <Sidebar />}
