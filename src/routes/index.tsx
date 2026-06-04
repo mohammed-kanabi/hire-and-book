@@ -278,14 +278,6 @@ function HomePage() {
             animate="show"
             variants={{ show: { transition: { staggerChildren: 0.12 } } }}
           >
-            <motion.span
-              variants={fadeUp}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs font-medium text-slate-600 shadow-sm backdrop-blur"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              New · 2,000+ verified vendors live
-            </motion.span>
 
             <motion.h1
               variants={fadeUp}
