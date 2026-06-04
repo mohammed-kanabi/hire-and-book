@@ -94,13 +94,8 @@ function HomePage() {
           animate={reduce ? undefined : { x: [0, -30, 0], y: [0, -25, 0] }}
           transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
         />
-        {/* Grid backdrop */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.05)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
-        />
-        {/* Background dancing groups */}
-        <DancingCrew reduce={!!reduce} variant="background" />
+        {/* Wedding hall decor */}
+        <WeddingHall reduce={!!reduce} />
 
         <div className="relative flex flex-col items-center text-center">
           <motion.div
@@ -182,45 +177,6 @@ function HomePage() {
           </motion.div>
         </div>
 
-        {/* Dancing band blended into hero background — hidden when reduced motion is preferred */}
-        {!reduce && (
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-40 sm:h-48 opacity-70"
-          >
-            {/* Flex row keeps each figure in its own column so they cannot overlap at any viewport width */}
-            <div className="flex h-full w-full items-end justify-between gap-2 px-2 sm:px-4">
-              {/* DJ on the left */}
-              <div
-                ref={djRef}
-                className="relative h-full w-1/3 max-w-[32%] flex-shrink-0"
-                style={{ transform: "scale(0.42)", transformOrigin: "bottom left" }}
-              >
-                <DJ reduce={!!reduce} />
-              </div>
-              {/* Dancers in the center */}
-              <div
-                ref={dancerRef}
-                className="relative h-full w-1/3 max-w-[32%] flex-shrink-0 flex items-end justify-center"
-                style={{
-                  transform: `scale(${dancerScale})`,
-                  transformOrigin: "bottom center",
-                  transition: reduce ? "none" : "transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1)",
-                }}
-              >
-                <DancingCrew reduce={!!reduce} variant="main" />
-              </div>
-              {/* Newlyweds on the right */}
-              <div
-                ref={newlywedsRef}
-                className="relative h-full w-1/3 max-w-[32%] flex-shrink-0 flex items-end justify-end"
-                style={{ transform: "scale(0.42)", transformOrigin: "bottom right" }}
-              >
-                <Newlyweds reduce={!!reduce} />
-              </div>
-            </div>
-          </div>
-        )}
       </section>
 
       {/* ===== STATS ===== */}
