@@ -188,12 +188,29 @@ function HomePage() {
         {!reduce && (
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-36 sm:h-44 opacity-50 mix-blend-multiply"
-            style={{ transform: "scale(0.38)", transformOrigin: "bottom center" }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-40 sm:h-48 opacity-70"
           >
-            <DJ reduce={!!reduce} />
-            <Newlyweds reduce={!!reduce} />
-            <DancingCrew reduce={!!reduce} variant="main" />
+            {/* DJ on the left */}
+            <div
+              className="absolute bottom-0 left-0 w-1/3 h-full"
+              style={{ transform: "scale(0.42)", transformOrigin: "bottom left" }}
+            >
+              <DJ reduce={!!reduce} />
+            </div>
+            {/* Dancers in the center */}
+            <div
+              className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/3 h-full"
+              style={{ transform: "translateX(-50%) scale(0.42)", transformOrigin: "bottom center" }}
+            >
+              <DancingCrew reduce={!!reduce} variant="main" />
+            </div>
+            {/* Newlyweds on the right */}
+            <div
+              className="absolute bottom-0 right-0 w-1/3 h-full"
+              style={{ transform: "scale(0.42)", transformOrigin: "bottom right" }}
+            >
+              <Newlyweds reduce={!!reduce} />
+            </div>
           </div>
         )}
       </section>
