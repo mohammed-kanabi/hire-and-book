@@ -271,7 +271,7 @@ function HomePage() {
 
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white via-white/60 to-transparent" />
 
-        <div className="relative flex flex-col items-center text-center">
+        <div className="relative flex flex-col items-center text-center py-6">
           <motion.div
             className="mx-auto max-w-3xl"
             initial="hidden"
