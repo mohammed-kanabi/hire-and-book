@@ -138,13 +138,29 @@ function HomePage() {
     <AppShell>
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden py-20 lg:py-28">
-        {/* Wedding hall background image */}
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(/src/assets/hero-wedding-hall.jpg)` }}
-        />
-        <div className="absolute inset-0 bg-slate-900/50" />
+        {/* Wedding hall — pure CSS illustration */}
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-indigo-50 via-rose-50 to-amber-50" />
+        {/* Floor */}
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-rose-200/70 via-rose-100/40 to-transparent" />
+        {/* Arches */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-1/3 flex justify-center gap-6 opacity-60">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div
+              key={i}
+              className="h-64 w-24 rounded-t-full border-2 border-amber-300/60 bg-gradient-to-b from-amber-100/40 to-transparent shadow-[0_0_40px_rgba(251,191,36,0.25)]"
+            />
+          ))}
+        </div>
+        {/* Chandelier dots / fairy lights */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-10 flex justify-around">
+          {Array.from({ length: 14 }).map((_, i) => (
+            <span
+              key={i}
+              className="h-2 w-2 rounded-full bg-amber-300 shadow-[0_0_12px_4px_rgba(251,191,36,0.6)]"
+              style={{ marginTop: `${(i % 3) * 14}px` }}
+            />
+          ))}
+        </div>
 
         {/* Animated background blobs */}
         <motion.div
