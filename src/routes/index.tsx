@@ -61,86 +61,91 @@ function HomePage() {
     <AppShell>
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden py-20 lg:py-28">
-        {/* Wedding hall — pristine white ballroom */}
-        <div aria-hidden className="absolute inset-0 bg-white" />
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(251,191,36,0.10),transparent_55%),radial-gradient(ellipse_at_bottom,rgba(244,114,182,0.08),transparent_60%)]" />
-        {/* Dotted marble floor */}
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-1/2 opacity-40 [mask-image:linear-gradient(to_top,black,transparent)]"
-          style={{
-            backgroundImage: "radial-gradient(circle, #e7e5e4 1px, transparent 1px)",
-            backgroundSize: "36px 36px",
-          }}
-        />
-        {/* Cathedral arches — soft white */}
-        <svg
-          aria-hidden
-          viewBox="0 0 800 400"
-          preserveAspectRatio="xMidYMax slice"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[88%] w-full"
-          fill="none"
-        >
-          <defs>
-            <linearGradient id="archFill" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path d="M20 400V210C20 176.863 46.8629 150 80 150V400Z" fill="url(#archFill)" stroke="#e5e7eb" strokeWidth="1" />
-          <path d="M150 400V180C150 135.817 185.817 100 230 100V400Z" fill="url(#archFill)" stroke="#e5e7eb" strokeWidth="1" />
-          <path d="M300 400V150C300 94.77 344.77 50 400 50C455.23 50 500 94.77 500 150V400Z" fill="url(#archFill)" stroke="#d1d5db" strokeWidth="1.4" />
-          <path d="M650 400V180C650 135.817 614.183 100 570 100V400Z" fill="url(#archFill)" stroke="#e5e7eb" strokeWidth="1" />
-          <path d="M780 400V210C780 176.863 753.137 150 720 150V400Z" fill="url(#archFill)" stroke="#e5e7eb" strokeWidth="1" />
-        </svg>
-        {/* Crystal chandelier */}
-        <svg
-          aria-hidden
-          viewBox="0 0 200 110"
-          className="pointer-events-none absolute left-1/2 top-0 w-[55%] max-w-md -translate-x-1/2"
-          fill="none"
-        >
-          <path d="M100 0V18M70 34L100 18L130 34M50 52L100 18L150 52M30 72L100 18L170 72" stroke="#cbd5e1" strokeWidth="0.6" />
-          <circle cx="100" cy="18" r="2.5" fill="#fef9c3" stroke="#fde68a" strokeWidth="0.5" />
-          {[[70,34],[130,34],[50,52],[150,52],[30,72],[170,72],[90,80],[110,80]].map(([x,y],i)=>(
-            <circle key={i} cx={x} cy={y} r="1.6" fill="#ffffff" stroke="#fde68a" strokeWidth="0.4" />
-          ))}
-        </svg>
-        {/* Twinkling fairy lights — white/cream */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-12 top-10 flex justify-around">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <motion.span
-              key={i}
-              className="h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_14px_3px_rgba(255,255,255,0.9),0_0_22px_6px_rgba(251,191,36,0.35)]"
-              style={{ marginTop: `${(i % 3) * 10}px` }}
-              animate={reduce ? undefined : { opacity: [0.5, 1, 0.5] }}
-              transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.15 }}
-            />
-          ))}
-        </div>
-        {/* Aisle runner */}
-        <div aria-hidden className="pointer-events-none absolute left-1/2 bottom-0 h-2/5 w-[60%] -translate-x-1/2 [clip-path:polygon(40%_0,60%_0,100%_100%,0_100%)] bg-gradient-to-t from-white via-white/70 to-transparent" />
-        {/* White haze */}
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-white via-white/70 to-transparent" />
+        {/* === Aurora liquid-mesh background === */}
+        {/* Base ivory canvas */}
+        <div aria-hidden className="absolute inset-0 bg-[#fbfaf7]" />
 
-        {/* Animated background blobs */}
+        {/* Rotating conic aurora */}
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute -top-32 -start-24 h-96 w-96 rounded-full bg-gradient-brand opacity-25 blur-3xl"
-          animate={reduce ? undefined : { x: [0, 40, 0], y: [0, 20, 0] }}
-          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -inset-[20%] opacity-[0.55] blur-3xl"
+          style={{
+            backgroundImage:
+              "conic-gradient(from 0deg at 50% 50%, #c7d2fe, #fbcfe8, #fde68a, #a7f3d0, #bae6fd, #ddd6fe, #c7d2fe)",
+          }}
+          animate={reduce ? undefined : { rotate: 360 }}
+          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+        />
+
+        {/* Drifting plasma blobs (mesh feel) */}
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute left-[10%] top-[15%] h-[28rem] w-[28rem] rounded-full opacity-60 mix-blend-multiply blur-3xl"
+          style={{ background: "radial-gradient(circle, #f0abfc 0%, transparent 65%)" }}
+          animate={reduce ? undefined : { x: [0, 60, -20, 0], y: [0, 30, -40, 0] }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute -bottom-40 -end-24 h-[28rem] w-[28rem] rounded-full bg-gradient-brand-soft opacity-70 blur-3xl"
-          animate={reduce ? undefined : { x: [0, -30, 0], y: [0, -25, 0] }}
-          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute right-[5%] top-[35%] h-[30rem] w-[30rem] rounded-full opacity-60 mix-blend-multiply blur-3xl"
+          style={{ background: "radial-gradient(circle, #93c5fd 0%, transparent 65%)" }}
+          animate={reduce ? undefined : { x: [0, -50, 30, 0], y: [0, 40, -20, 0] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
         />
-        {/* Grid backdrop */}
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute left-[30%] bottom-[5%] h-[26rem] w-[26rem] rounded-full opacity-60 mix-blend-multiply blur-3xl"
+          style={{ background: "radial-gradient(circle, #fcd34d 0%, transparent 65%)" }}
+          animate={reduce ? undefined : { x: [0, 40, -30, 0], y: [0, -30, 20, 0] }}
+          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+        />
+
+        {/* Floating glass prisms */}
+        {!reduce && (
+          <div aria-hidden className="pointer-events-none absolute inset-0">
+            {[
+              { l: "12%", t: "22%", s: 90, r: 18, d: 12 },
+              { l: "78%", t: "18%", s: 64, r: -24, d: 14 },
+              { l: "85%", t: "62%", s: 110, r: 32, d: 16 },
+              { l: "8%", t: "70%", s: 72, r: -12, d: 13 },
+              { l: "45%", t: "12%", s: 50, r: 45, d: 11 },
+            ].map((p, i) => (
+              <motion.div
+                key={i}
+                className="absolute rounded-2xl border border-white/60 bg-white/30 backdrop-blur-md shadow-[0_8px_32px_rgba(99,102,241,0.15)]"
+                style={{
+                  left: p.l,
+                  top: p.t,
+                  width: p.s,
+                  height: p.s,
+                  transform: `rotate(${p.r}deg)`,
+                }}
+                animate={{ y: [0, -18, 0], rotate: [p.r, p.r + 8, p.r] }}
+                transition={{ duration: p.d, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* SVG grain noise for premium texture */}
+        <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.18] mix-blend-overlay">
+          <filter id="hero-noise">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#hero-noise)" />
+        </svg>
+
+        {/* Fine grid lines for structure */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.05)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+          className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(15,23,42,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.04)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_80%)]"
         />
+
+        {/* Soft top vignette + bottom fade into page */}
+        <div aria-hidden className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white/70 to-transparent" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white via-white/60 to-transparent" />
+
         <div className="relative flex flex-col items-center text-center">
           <motion.div
             className="mx-auto max-w-3xl"
