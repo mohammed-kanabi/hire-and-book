@@ -200,7 +200,7 @@ function HomePage() {
             {/* Dancers in the center */}
             <div
               className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/3 h-full"
-              style={{ transform: "translateX(-50%) scale(0.42)", transformOrigin: "bottom center" }}
+              style={{ transform: "translateX(-50%) scale(0.85)", transformOrigin: "bottom center" }}
             >
               <DancingCrew reduce={!!reduce} variant="main" />
             </div>
