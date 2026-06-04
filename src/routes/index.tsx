@@ -126,13 +126,6 @@ function HomePage() {
     { icon: PartyPopper, label: "Venues", count: "260+" },
   ];
 
-  const stats = [
-    { value: "2k+", label: "Trusted vendors" },
-    { value: "15k", label: "Events planned" },
-    { value: "4.9", label: "Average rating" },
-    { value: "24h", label: "Avg. reply time" },
-  ];
-
   const testimonials = [
     {
       name: "Lana M.",
@@ -299,25 +292,6 @@ function HomePage() {
             </div>
           </div>
         )}
-      </section>
-
-      {/* ===== STATS — minimal divided row ===== */}
-      <section className="grid grid-cols-2 gap-8 border-y border-slate-200 py-12 md:grid-cols-4">
-        {stats.map((s, i) => (
-          <motion.div
-            key={s.label}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, delay: i * 0.06 }}
-            className="text-center md:text-left"
-          >
-            <p className="font-display text-4xl font-bold text-slate-900">{s.value}</p>
-            <p className="mt-2 text-xs font-medium uppercase tracking-[0.18em] text-slate-400">
-              {s.label}
-            </p>
-          </motion.div>
-        ))}
       </section>
 
       {/* ===== CATEGORIES — bento cards ===== */}
