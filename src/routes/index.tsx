@@ -61,89 +61,141 @@ function HomePage() {
     <AppShell>
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden py-20 lg:py-28">
-        {/* === Aurora liquid-mesh background === */}
-        {/* Base ivory canvas */}
-        <div aria-hidden className="absolute inset-0 bg-[#fbfaf7]" />
-
-        {/* Rotating conic aurora */}
-        <motion.div
+        {/* === Modern wedding hall === */}
+        {/* Warm ivory atmosphere */}
+        <div
           aria-hidden
-          className="pointer-events-none absolute -inset-[20%] opacity-[0.55] blur-3xl"
+          className="absolute inset-0"
           style={{
-            backgroundImage:
-              "conic-gradient(from 0deg at 50% 50%, #c7d2fe, #fbcfe8, #fde68a, #a7f3d0, #bae6fd, #ddd6fe, #c7d2fe)",
+            background:
+              "radial-gradient(ellipse 90% 60% at 50% 0%, #fff7ed 0%, #fdf4ff 45%, #faf5ff 100%)",
           }}
-          animate={reduce ? undefined : { rotate: 360 }}
-          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
         />
 
-        {/* Drifting plasma blobs (mesh feel) */}
+        {/* Soft uplighting — warm gold + blush */}
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute left-[10%] top-[15%] h-[28rem] w-[28rem] rounded-full opacity-60 mix-blend-multiply blur-3xl"
-          style={{ background: "radial-gradient(circle, #f0abfc 0%, transparent 65%)" }}
-          animate={reduce ? undefined : { x: [0, 60, -20, 0], y: [0, 30, -40, 0] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute left-1/2 top-[10%] h-[42rem] w-[42rem] -translate-x-1/2 rounded-full blur-3xl"
+          style={{ background: "radial-gradient(circle, rgba(251,191,36,0.35) 0%, transparent 60%)" }}
+          animate={reduce ? undefined : { opacity: [0.6, 0.9, 0.6], scale: [1, 1.05, 1] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         />
-        <motion.div
+        <div
           aria-hidden
-          className="pointer-events-none absolute right-[5%] top-[35%] h-[30rem] w-[30rem] rounded-full opacity-60 mix-blend-multiply blur-3xl"
-          style={{ background: "radial-gradient(circle, #93c5fd 0%, transparent 65%)" }}
-          animate={reduce ? undefined : { x: [0, -50, 30, 0], y: [0, 40, -20, 0] }}
-          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -left-20 bottom-0 h-[30rem] w-[30rem] rounded-full blur-3xl opacity-60"
+          style={{ background: "radial-gradient(circle, rgba(244,114,182,0.30) 0%, transparent 65%)" }}
         />
-        <motion.div
+        <div
           aria-hidden
-          className="pointer-events-none absolute left-[30%] bottom-[5%] h-[26rem] w-[26rem] rounded-full opacity-60 mix-blend-multiply blur-3xl"
-          style={{ background: "radial-gradient(circle, #fcd34d 0%, transparent 65%)" }}
-          animate={reduce ? undefined : { x: [0, 40, -30, 0], y: [0, -30, 20, 0] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -right-20 bottom-0 h-[30rem] w-[30rem] rounded-full blur-3xl opacity-60"
+          style={{ background: "radial-gradient(circle, rgba(167,139,250,0.30) 0%, transparent 65%)" }}
         />
 
-        {/* Floating glass prisms */}
-        {!reduce && (
-          <div aria-hidden className="pointer-events-none absolute inset-0">
+        {/* Cathedral arches — modern thin lines */}
+        <svg
+          aria-hidden
+          viewBox="0 0 1200 600"
+          preserveAspectRatio="xMidYMax slice"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[92%] w-full"
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="archGlass" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.85" />
+              <stop offset="60%" stopColor="#fef3c7" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="archStroke" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stopColor="#fcd34d" stopOpacity="0.8" />
+              <stop offset="100%" stopColor="#e9d5ff" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+          {/* Far arches */}
+          <path d="M40 600V300C40 245 85 200 140 200V600Z" fill="url(#archGlass)" stroke="url(#archStroke)" strokeWidth="1" />
+          <path d="M1160 600V300C1160 245 1115 200 1060 200V600Z" fill="url(#archGlass)" stroke="url(#archStroke)" strokeWidth="1" />
+          {/* Mid arches */}
+          <path d="M210 600V260C210 195 265 140 330 140V600Z" fill="url(#archGlass)" stroke="url(#archStroke)" strokeWidth="1.2" />
+          <path d="M990 600V260C990 195 935 140 870 140V600Z" fill="url(#archGlass)" stroke="url(#archStroke)" strokeWidth="1.2" />
+          {/* Hero central arch */}
+          <path d="M420 600V210C420 110 500 30 600 30C700 30 780 110 780 210V600Z" fill="url(#archGlass)" stroke="url(#archStroke)" strokeWidth="1.6" />
+          {/* Inner detail line */}
+          <path d="M450 600V220C450 130 517 60 600 60C683 60 750 130 750 220V600Z" stroke="url(#archStroke)" strokeWidth="0.6" opacity="0.5" />
+        </svg>
+
+        {/* Modern minimal chandelier */}
+        <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2">
+          <svg aria-hidden viewBox="0 0 240 160" className="w-[260px] sm:w-[320px]" fill="none">
+            <defs>
+              <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#fff8e1" stopOpacity="1" />
+                <stop offset="60%" stopColor="#fde68a" stopOpacity="0.6" />
+                <stop offset="100%" stopColor="#fbbf24" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            {/* Suspension cord */}
+            <line x1="120" y1="0" x2="120" y2="30" stroke="#cbd5e1" strokeWidth="0.6" />
+            {/* Concentric rings (modern) */}
+            <ellipse cx="120" cy="60" rx="90" ry="10" stroke="#e2cfa3" strokeWidth="0.8" />
+            <ellipse cx="120" cy="85" rx="65" ry="7" stroke="#e2cfa3" strokeWidth="0.8" />
+            <ellipse cx="120" cy="105" rx="40" ry="5" stroke="#e2cfa3" strokeWidth="0.8" />
+            {/* Hanging bulbs */}
             {[
-              { l: "12%", t: "22%", s: 90, r: 18, d: 12 },
-              { l: "78%", t: "18%", s: 64, r: -24, d: 14 },
-              { l: "85%", t: "62%", s: 110, r: 32, d: 16 },
-              { l: "8%", t: "70%", s: 72, r: -12, d: 13 },
-              { l: "45%", t: "12%", s: 50, r: 45, d: 11 },
-            ].map((p, i) => (
-              <motion.div
+              [30,60],[60,60],[90,60],[120,60],[150,60],[180,60],[210,60],
+              [60,85],[90,85],[120,85],[150,85],[180,85],
+              [95,105],[120,105],[145,105],
+              [120,125],
+            ].map(([x,y],i)=>(
+              <g key={i}>
+                <circle cx={x} cy={y+8} r="8" fill="url(#bulbGlow)" />
+                <circle cx={x} cy={y+8} r="1.8" fill="#fff8e1" />
+                <line x1={x} y1={y} x2={x} y2={y+6} stroke="#cbd5e1" strokeWidth="0.4" />
+              </g>
+            ))}
+          </svg>
+        </div>
+
+        {/* Twinkling string lights across the ceiling */}
+        {!reduce && (
+          <div aria-hidden className="pointer-events-none absolute inset-x-8 top-6 flex justify-between">
+            {Array.from({ length: 14 }).map((_, i) => (
+              <motion.span
                 key={i}
-                className="absolute rounded-2xl border border-white/60 bg-white/30 backdrop-blur-md shadow-[0_8px_32px_rgba(99,102,241,0.15)]"
-                style={{
-                  left: p.l,
-                  top: p.t,
-                  width: p.s,
-                  height: p.s,
-                  transform: `rotate(${p.r}deg)`,
-                }}
-                animate={{ y: [0, -18, 0], rotate: [p.r, p.r + 8, p.r] }}
-                transition={{ duration: p.d, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
+                className="h-1.5 w-1.5 rounded-full bg-amber-200 shadow-[0_0_12px_3px_rgba(253,224,71,0.7)]"
+                style={{ marginTop: `${(i % 4) * 6}px` }}
+                animate={{ opacity: [0.4, 1, 0.4] }}
+                transition={{ duration: 2.6, repeat: Infinity, delay: i * 0.18 }}
               />
             ))}
           </div>
         )}
 
-        {/* SVG grain noise for premium texture */}
-        <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.18] mix-blend-overlay">
-          <filter id="hero-noise">
-            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
-            <feColorMatrix type="saturate" values="0" />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#hero-noise)" />
-        </svg>
-
-        {/* Fine grid lines for structure */}
+        {/* Marble floor — perspective dots */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(15,23,42,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.04)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_80%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 opacity-50 [mask-image:linear-gradient(to_top,black_20%,transparent_95%)]"
+          style={{
+            backgroundImage: "radial-gradient(circle, #d6d3d1 1px, transparent 1.4px)",
+            backgroundSize: "40px 40px",
+          }}
         />
 
-        {/* Soft top vignette + bottom fade into page */}
-        <div aria-hidden className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white/70 to-transparent" />
+        {/* Red-carpet aisle running toward the altar */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 bottom-0 h-[55%] w-[70%] -translate-x-1/2"
+          style={{
+            clipPath: "polygon(42% 0, 58% 0, 100% 100%, 0 100%)",
+            background:
+              "linear-gradient(to top, rgba(244,114,182,0.18) 0%, rgba(251,191,36,0.10) 60%, transparent 100%)",
+          }}
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 bottom-0 h-[55%] w-[70%] -translate-x-1/2 border-x border-amber-200/40"
+          style={{ clipPath: "polygon(42% 0, 58% 0, 100% 100%, 0 100%)" }}
+        />
+
+        {/* Bottom haze to blend into page */}
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white via-white/60 to-transparent" />
 
         <div className="relative flex flex-col items-center text-center">
