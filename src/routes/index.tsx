@@ -14,6 +14,7 @@ import {
   PartyPopper,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { useTranslate } from "@/hooks/useTranslate";
@@ -36,6 +37,56 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   const { t } = useTranslate("common");
   const reduce = useReducedMotion();
+
+  // Runtime overlap detection: if the dancer's bounding box collides with
+  // DJ or newlyweds at any viewport width, shrink the dancer scale to recover space.
+  const djRef = useRef<HTMLDivElement>(null);
+  const dancerRef = useRef<HTMLDivElement>(null);
+  const newlywedsRef = useRef<HTMLDivElement>(null);
+  const [dancerScale, setDancerScale] = useState(1.15);
+
+  useEffect(() => {
+    if (reduce) return;
+    const dj = djRef.current;
+    const dancer = dancerRef.current;
+    const nw = newlywedsRef.current;
+    if (!dj || !dancer || !nw) return;
+
+    let raf = 0;
+    const check = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const a = dj.getBoundingClientRect();
+        const b = dancer.getBoundingClientRect();
+        const c = nw.getBoundingClientRect();
+        const overlapsLeft = b.left < a.right;
+        const overlapsRight = b.right > c.left;
+        if (overlapsLeft || overlapsRight) {
+          setDancerScale((s) => Math.max(0.6, +(s - 0.1).toFixed(2)));
+        } else if (b.width > 0) {
+          // room to grow back toward target 1.15 without colliding
+          const gapLeft = b.left - a.right;
+          const gapRight = c.left - b.right;
+          if (gapLeft > 24 && gapRight > 24) {
+            setDancerScale((s) => Math.min(1.15, +(s + 0.05).toFixed(2)));
+          }
+        }
+      });
+    };
+
+    const ro = new ResizeObserver(check);
+    ro.observe(dj);
+    ro.observe(dancer);
+    ro.observe(nw);
+    window.addEventListener("resize", check);
+    check();
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      window.removeEventListener("resize", check);
+    };
+  }, [reduce]);
+
   const fadeUp = {
     hidden: { opacity: 0, y: reduce ? 0 : 24 },
     show: { opacity: 1, y: 0 },
