@@ -60,7 +60,7 @@ function HomePage() {
   return (
     <AppShell>
       {/* ===== HERO ===== */}
-      <section className="relative overflow-hidden py-12 sm:py-14 lg:py-16">
+      <section className="relative overflow-hidden py-16 sm:py-20 lg:py-24">
         {/* === Modern wedding hall === */}
         {/* Warm ivory atmosphere */}
         <div
