@@ -312,13 +312,6 @@ function HomePage() {
               </span>
             </motion.h1>
 
-            <motion.p
-              variants={fadeUp}
-              transition={{ duration: 0.55 }}
-              className="mt-5 mx-auto max-w-xl text-base text-slate-500 sm:text-lg text-balance"
-            >
-              {t("tagline_full")}
-            </motion.p>
 
             <motion.div
               variants={fadeUp}
