@@ -7,7 +7,7 @@ export function DJ({ reduce }: { reduce: boolean }) {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute bottom-[18%] left-[3%] sm:left-[5%]"
+      className="pointer-events-none absolute bottom-[14%] left-[1%] sm:left-[2%]"
       style={{ width: 150, height: 170 }}
     >
       {/* music notes */}
