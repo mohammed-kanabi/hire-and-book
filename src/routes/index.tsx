@@ -76,19 +76,30 @@ function HomePage() {
         <motion.div
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-[10%] h-[42rem] w-[42rem] -translate-x-1/2 rounded-full blur-3xl"
-          style={{ background: "radial-gradient(circle, rgba(251,191,36,0.35) 0%, transparent 60%)" }}
-          animate={reduce ? undefined : { opacity: [0.6, 0.9, 0.6], scale: [1, 1.05, 1] }}
+          style={{ background: "radial-gradient(circle, rgba(251,191,36,0.75) 0%, rgba(244,114,182,0.35) 45%, transparent 70%)" }}
+          animate={reduce ? undefined : { opacity: [0.85, 1, 0.85], scale: [1, 1.06, 1] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -left-20 bottom-0 h-[30rem] w-[30rem] rounded-full blur-3xl opacity-60"
-          style={{ background: "radial-gradient(circle, rgba(244,114,182,0.30) 0%, transparent 65%)" }}
+          className="pointer-events-none absolute -left-20 bottom-0 h-[34rem] w-[34rem] rounded-full blur-3xl opacity-90"
+          style={{ background: "radial-gradient(circle, rgba(244,114,182,0.65) 0%, transparent 65%)" }}
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-20 bottom-0 h-[30rem] w-[30rem] rounded-full blur-3xl opacity-60"
-          style={{ background: "radial-gradient(circle, rgba(167,139,250,0.30) 0%, transparent 65%)" }}
+          className="pointer-events-none absolute -right-20 bottom-0 h-[34rem] w-[34rem] rounded-full blur-3xl opacity-90"
+          style={{ background: "radial-gradient(circle, rgba(167,139,250,0.65) 0%, transparent 65%)" }}
+        />
+        {/* Bold spotlight beam on the aisle */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-0 h-full w-[55%] -translate-x-1/2"
+          style={{
+            clipPath: "polygon(45% 0, 55% 0, 95% 100%, 5% 100%)",
+            background:
+              "linear-gradient(to bottom, rgba(253,224,71,0.55) 0%, rgba(251,191,36,0.30) 40%, rgba(244,114,182,0.18) 100%)",
+            filter: "blur(8px)",
+          }}
         />
 
         {/* Cathedral arches — modern thin lines */}
