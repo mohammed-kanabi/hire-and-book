@@ -282,7 +282,7 @@ function HomePage() {
             <motion.h1
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl lg:text-5xl text-balance leading-[1.15]"
+              className="mt-8 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl lg:text-5xl text-balance leading-[1.15]"
             >
               Plan moments that{" "}
               <span className="relative inline-block">
