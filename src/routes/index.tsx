@@ -188,8 +188,8 @@ function HomePage() {
         {!reduce && (
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-48 sm:h-56 opacity-70 mix-blend-multiply"
-            style={{ transform: "scale(0.6)", transformOrigin: "bottom center" }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-36 sm:h-44 opacity-50 mix-blend-multiply"
+            style={{ transform: "scale(0.38)", transformOrigin: "bottom center" }}
           >
             <DJ reduce={!!reduce} />
             <Newlyweds reduce={!!reduce} />
