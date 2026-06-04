@@ -21,6 +21,7 @@ import { useTranslate } from "@/hooks/useTranslate";
 import { DancingCrew } from "@/components/home/DancingCrew";
 import { DJ } from "@/components/home/DJ";
 import { Newlyweds } from "@/components/home/Newlyweds";
+import weddingHallHero from "@/assets/wedding-hall-hero.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -158,6 +159,17 @@ function HomePage() {
     <AppShell>
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden py-20 lg:py-28">
+
+        {/* Wedding hall background image */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${weddingHallHero})` }}
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/80 via-white/70 to-white/85"
+        />
 
         {/* Animated background blobs */}
         <motion.div
