@@ -329,13 +329,13 @@ function HomePage() {
               label: "Caterers",
               sub: "56 Verified Pros",
               img: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=800",
-              span: "md:col-span-2 h-72",
+              span: "h-72",
             },
             {
               label: "Florists",
               sub: "42 Verified Pros",
               img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=800",
-              span: "md:col-span-2 h-72",
+              span: "h-72",
             },
             {
               label: "Wedding Planners",
