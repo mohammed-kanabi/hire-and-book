@@ -4,6 +4,9 @@ import {
   Sparkles,
   ArrowRight,
   Star,
+  ShieldCheck,
+  Heart,
+  Zap,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -444,6 +447,69 @@ function HomePage() {
             </motion.div>
           ))}
         </div>
+      </section>
+
+      {/* ===== TESTIMONIALS — soft cards with stars ===== */}
+      {/* ===== TRUST / HIGHLIGHTS — bento container ===== */}
+      <section className="pb-8">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.55 }}
+          className="relative overflow-hidden rounded-[2.5rem] border border-slate-100 bg-gradient-to-br from-white via-indigo-50/40 to-white p-10 shadow-sm md:p-16"
+        >
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-indigo-200/40 blur-3xl"
+          />
+          <div className="relative grid grid-cols-1 gap-12 md:grid-cols-2 md:items-center">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-indigo-600">
+                <Sparkles className="h-3.5 w-3.5" /> Why Evently
+              </span>
+              <h3 className="mt-5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                Every vendor, verified. Every booking, protected.
+              </h3>
+              <p className="mt-4 max-w-md text-slate-600">
+                We obsess over the details so you don't have to — from background checks to escrow payments and 24/7 concierge support.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {[
+                {
+                  icon: ShieldCheck,
+                  title: "Verified Pros",
+                  desc: "Every vendor passes a 12-point quality review.",
+                },
+                {
+                  icon: Zap,
+                  title: "Instant Booking",
+                  desc: "Lock your date in minutes, not weeks.",
+                },
+                {
+                  icon: Heart,
+                  title: "Loved by 10k+",
+                  desc: "Couples and hosts rate us 4.9 / 5.",
+                },
+                {
+                  icon: Star,
+                  title: "Secure Escrow",
+                  desc: "Funds released only when you're delighted.",
+                },
+              ].map((f) => (
+                <div
+                  key={f.title}
+                  className="rounded-2xl border border-slate-100 bg-white p-5 transition-all hover:-translate-y-0.5 hover:shadow-md"
+                >
+                  <f.icon className="h-6 w-6 text-indigo-600" />
+                  <p className="mt-3 font-semibold text-slate-900">{f.title}</p>
+                  <p className="mt-1 text-sm text-slate-500">{f.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </section>
 
       {/* ===== TESTIMONIALS — soft cards with stars ===== */}
