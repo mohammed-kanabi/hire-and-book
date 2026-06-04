@@ -271,33 +271,22 @@ function HomePage() {
 
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white via-white/60 to-transparent" />
 
-        <div className="relative flex flex-col items-center text-center px-4">
+        <div className="relative flex flex-col items-center text-center">
           <motion.div
-            className="mx-auto max-w-2xl"
+            className="mx-auto max-w-3xl"
             initial="hidden"
             animate="show"
             variants={{ show: { transition: { staggerChildren: 0.12 } } }}
           >
-            <motion.span
-              variants={fadeUp}
-              transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#C9A04E]"
-            >
-              <span className="h-px w-6 bg-[#C9A04E]/60" />
-              Vendor marketplace
-              <span className="h-px w-6 bg-[#C9A04E]/60" />
-            </motion.span>
+
             <motion.h1
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-2 text-[2rem] font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl text-balance leading-[1.05]"
+              className="mt-5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl lg:text-5xl text-balance leading-[1.15]"
             >
-              <span className="block">Plan moments that</span>
-              <span
-                className="relative mt-2 inline-block italic font-medium text-gradient-brand"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-              >
-                feel unforgettable
+              Plan moments that{" "}
+              <span className="relative inline-block">
+                <span className="text-gradient-brand">feel unforgettable</span>
                 <motion.svg
                   aria-hidden
                   viewBox="0 0 300 14"
@@ -315,8 +304,8 @@ function HomePage() {
                   />
                   <defs>
                     <linearGradient id="u" x1="0" x2="1">
-                      <stop offset="0%" stopColor="#6B2D5C" />
-                      <stop offset="100%" stopColor="#C9A04E" />
+                      <stop offset="0%" stopColor="#6366f1" />
+                      <stop offset="100%" stopColor="#ec4899" />
                     </linearGradient>
                   </defs>
                 </motion.svg>
@@ -326,7 +315,7 @@ function HomePage() {
             <motion.p
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-6 mx-auto max-w-lg text-sm text-slate-500 sm:text-base text-balance leading-relaxed"
+              className="mt-5 mx-auto max-w-xl text-base text-slate-500 sm:text-lg text-balance"
             >
               {t("tagline_full")}
             </motion.p>
@@ -334,7 +323,7 @@ function HomePage() {
             <motion.div
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-3"
+              className="mt-7 flex flex-wrap justify-center gap-3"
             >
               <Link
                 to="/vendors"
