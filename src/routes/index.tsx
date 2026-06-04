@@ -378,7 +378,7 @@ function HomePage() {
                       </>
                     ) : (
                       <>
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent mx-0" />
                         <div className="absolute bottom-6 left-6 text-white">
                           {c.variant === "featured" && (
                             <span className="mb-3 inline-block rounded-full bg-indigo-600 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
