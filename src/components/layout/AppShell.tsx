@@ -1,8 +1,5 @@
 import type { ReactNode } from "react";
 
-import { Navbar } from "./Navbar";
-import { Footer } from "./Footer";
-import { Sidebar } from "./Sidebar";
 import { MobileTabBar } from "./MobileTabBar";
 
 export interface AppShellProps {
@@ -11,20 +8,18 @@ export interface AppShellProps {
   fullBleed?: boolean;
 }
 
-export function AppShell({ children, withSidebar = false, fullBleed = false }: AppShellProps) {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function AppShell({ children, withSidebar: _withSidebar = false, fullBleed = false }: AppShellProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground pt-16 pb-16 md:pb-0">
-      <Navbar />
-      <div className="flex flex-1">
-        {withSidebar && <Sidebar />}
-        <main className="flex-1 min-w-0">
-          <div className={fullBleed ? "" : "mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10"}>
+    <div className="min-h-screen bg-muted/30">
+      <div className="relative mx-auto flex min-h-screen w-full max-w-[430px] flex-col bg-background text-foreground shadow-xl">
+        <main className="flex-1 min-w-0 pb-20">
+          <div className={fullBleed ? "" : "px-4 py-6"}>
             {children}
           </div>
         </main>
+        <MobileTabBar />
       </div>
-      <Footer />
-      <MobileTabBar />
     </div>
   );
 }
