@@ -13,9 +13,6 @@ import { useEffect, useRef, useState } from "react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { useTranslate } from "@/hooks/useTranslate";
-import { DancingCrew } from "@/components/home/DancingCrew";
-import { DJ } from "@/components/home/DJ";
-import { Newlyweds } from "@/components/home/Newlyweds";
 import Stack from "@/components/home/Stack";
 
 export const Route = createFileRoute("/")({
@@ -33,80 +30,6 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   const { t } = useTranslate("common");
   const reduce = useReducedMotion();
-
-  // Runtime overlap detection: if the dancer's bounding box collides with
-  // DJ or newlyweds at any viewport width, shrink the dancer scale to recover space.
-  const djRef = useRef<HTMLDivElement>(null);
-  const dancerRef = useRef<HTMLDivElement>(null);
-  const newlywedsRef = useRef<HTMLDivElement>(null);
-  const [dancerScale, setDancerScale] = useState(1.15);
-
-  useEffect(() => {
-    if (reduce) return;
-    const dj = djRef.current;
-    const dancer = dancerRef.current;
-    const nw = newlywedsRef.current;
-    if (!dj || !dancer || !nw) return;
-
-    let raf = 0;
-    let debounceTimer: ReturnType<typeof setTimeout> | null = null;
-    // Tuned to minimize jitter during fast resizing:
-    // - Longer debounce so we only react after the user pauses dragging.
-    // - Hysteresis: shrink as soon as we collide, but require a much larger
-    //   gap before growing back. This prevents flip-flop near the boundary.
-    // - Smaller grow step than shrink step keeps recovery gentle.
-    const DEBOUNCE_MS = 220;
-    const EASE_STEP_SHRINK = 0.05;
-    const EASE_STEP_GROW = 0.02;
-    const COLLISION_TOLERANCE = 2; // px — ignore sub-pixel rounding noise
-    const GROW_GAP_THRESHOLD = 56; // px — must clear this on BOTH sides to grow
-    const MIN_DELTA = 0.015; // skip updates smaller than this to avoid re-render churn
-
-    const check = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const a = dj.getBoundingClientRect();
-        const b = dancer.getBoundingClientRect();
-        const c = nw.getBoundingClientRect();
-        const overlapsLeft = b.left < a.right - COLLISION_TOLERANCE;
-        const overlapsRight = b.right > c.left + COLLISION_TOLERANCE;
-        if (overlapsLeft || overlapsRight) {
-          setDancerScale((s) => {
-            const next = Math.max(0.6, +(s - EASE_STEP_SHRINK).toFixed(3));
-            return Math.abs(next - s) < MIN_DELTA ? s : next;
-          });
-        } else if (b.width > 0) {
-          // Only grow when both sides have ample clearance (hysteresis).
-          const gapLeft = b.left - a.right;
-          const gapRight = c.left - b.right;
-          if (gapLeft > GROW_GAP_THRESHOLD && gapRight > GROW_GAP_THRESHOLD) {
-            setDancerScale((s) => {
-              const next = Math.min(1.15, +(s + EASE_STEP_GROW).toFixed(3));
-              return Math.abs(next - s) < MIN_DELTA ? s : next;
-            });
-          }
-        }
-      });
-    };
-
-    const debouncedCheck = () => {
-      if (debounceTimer) clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(check, DEBOUNCE_MS);
-    };
-
-    const ro = new ResizeObserver(debouncedCheck);
-    ro.observe(dj);
-    ro.observe(dancer);
-    ro.observe(nw);
-    window.addEventListener("resize", debouncedCheck);
-    check();
-    return () => {
-      cancelAnimationFrame(raf);
-      if (debounceTimer) clearTimeout(debounceTimer);
-      ro.disconnect();
-      window.removeEventListener("resize", debouncedCheck);
-    };
-  }, [reduce]);
 
   const fadeUp = {
     hidden: { opacity: 0, y: reduce ? 0 : 24 },
