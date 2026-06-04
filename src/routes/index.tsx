@@ -605,12 +605,10 @@ function HomePage() {
             "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=700",
             "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&q=80&w=700",
             "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&q=80&w=700",
-          ].map((src, i) => (
+          ].map((src) => (
             <div
               key={src}
-              className={`relative overflow-hidden rounded-2xl bg-slate-100 ${
-                i === 0 || i === 5 ? "row-span-2 aspect-[3/4] md:aspect-auto" : "aspect-square"
-              }`}
+              className="relative aspect-square overflow-hidden rounded-2xl bg-slate-100"
             >
               <div
                 className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-110"
