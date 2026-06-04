@@ -196,6 +196,68 @@ function HomePage() {
         />
 
         {/* Bottom haze to blend into page */}
+        {/* Banquet tables — reception layout in perspective */}
+        <svg
+          aria-hidden
+          viewBox="0 0 1200 400"
+          preserveAspectRatio="xMidYMax slice"
+          className="pointer-events-none absolute inset-x-0 bottom-12 h-[55%] w-full"
+          fill="none"
+        >
+          <defs>
+            <radialGradient id="tableTop" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+              <stop offset="70%" stopColor="#fef3c7" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#e7d3a3" stopOpacity="0.7" />
+            </radialGradient>
+            <radialGradient id="centerpiece" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#fde68a" stopOpacity="1" />
+              <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          {[
+            // back row (smaller, further away)
+            { cx: 220, cy: 110, rx: 38, ry: 11, chairs: 6 },
+            { cx: 980, cy: 110, rx: 38, ry: 11, chairs: 6 },
+            // middle row
+            { cx: 140, cy: 210, rx: 54, ry: 16, chairs: 7 },
+            { cx: 1060, cy: 210, rx: 54, ry: 16, chairs: 7 },
+            // front row (largest, closer)
+            { cx: 90, cy: 340, rx: 72, ry: 22, chairs: 8 },
+            { cx: 1110, cy: 340, rx: 72, ry: 22, chairs: 8 },
+          ].map((t, i) => (
+            <g key={i}>
+              {/* Chairs around the table */}
+              {Array.from({ length: t.chairs }).map((_, c) => {
+                const angle = (c / t.chairs) * Math.PI * 2;
+                const x = t.cx + Math.cos(angle) * (t.rx + 8);
+                const y = t.cy + Math.sin(angle) * (t.ry + 4);
+                return (
+                  <rect
+                    key={c}
+                    x={x - 4}
+                    y={y - 4}
+                    width="8"
+                    height="8"
+                    rx="1.5"
+                    fill="#a78bfa"
+                    opacity="0.55"
+                  />
+                );
+              })}
+              {/* Tablecloth drape (under) */}
+              <ellipse cx={t.cx} cy={t.cy + t.ry * 0.5} rx={t.rx} ry={t.ry} fill="#ffffff" opacity="0.4" />
+              {/* Table top */}
+              <ellipse cx={t.cx} cy={t.cy} rx={t.rx} ry={t.ry} fill="url(#tableTop)" stroke="#e9d5af" strokeWidth="0.8" />
+              {/* Centerpiece glow */}
+              <circle cx={t.cx} cy={t.cy} r={t.rx * 0.28} fill="url(#centerpiece)" />
+              {/* Candle */}
+              <rect x={t.cx - 1} y={t.cy - 6} width="2" height="6" fill="#fef3c7" />
+              <circle cx={t.cx} cy={t.cy - 7} r="1.4" fill="#fbbf24" />
+            </g>
+          ))}
+        </svg>
+
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white via-white/60 to-transparent" />
 
         <div className="relative flex flex-col items-center text-center">
