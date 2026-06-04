@@ -138,6 +138,13 @@ function HomePage() {
     <AppShell>
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden py-20 lg:py-28">
+        {/* Wedding hall background image */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(/src/assets/hero-wedding-hall.jpg)` }}
+        />
+        <div className="absolute inset-0 bg-slate-900/50" />
 
         {/* Animated background blobs */}
         <motion.div
