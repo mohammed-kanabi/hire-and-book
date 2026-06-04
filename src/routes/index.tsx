@@ -1,17 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Search,
-  CalendarCheck,
-  ShieldCheck,
   Sparkles,
   ArrowRight,
   Star,
-  Music,
-  Camera,
-  UtensilsCrossed,
-  Cake,
-  Flower2,
-  PartyPopper,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -116,15 +108,6 @@ function HomePage() {
     hidden: { opacity: 0, y: reduce ? 0 : 24 },
     show: { opacity: 1, y: 0 },
   };
-
-  const categories = [
-    { icon: Camera, label: "Photographers", count: "320+" },
-    { icon: UtensilsCrossed, label: "Catering", count: "180+" },
-    { icon: Music, label: "DJs & Bands", count: "210+" },
-    { icon: Cake, label: "Bakeries", count: "95+" },
-    { icon: Flower2, label: "Florists", count: "140+" },
-    { icon: PartyPopper, label: "Venues", count: "260+" },
-  ];
 
   const testimonials = [
     {
