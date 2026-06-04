@@ -7,7 +7,7 @@ export function Newlyweds({ reduce }: { reduce: boolean }) {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute bottom-[18%] right-[3%] sm:right-[5%]"
+      className="pointer-events-none absolute bottom-[14%] right-[1%] sm:right-[2%]"
       style={{ width: 180, height: 190 }}
     >
       {/* floating hearts above the couple */}
