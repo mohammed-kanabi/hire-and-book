@@ -271,9 +271,9 @@ function HomePage() {
 
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white via-white/60 to-transparent" />
 
-        <div className="relative flex flex-col items-center text-center">
+        <div className="relative flex flex-col items-center text-center px-4">
           <motion.div
-            className="mx-auto max-w-3xl"
+            className="mx-auto max-w-2xl"
             initial="hidden"
             animate="show"
             variants={{ show: { transition: { staggerChildren: 0.12 } } }}
@@ -282,10 +282,10 @@ function HomePage() {
             <motion.h1
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl lg:text-5xl text-balance leading-[1.15]"
+              className="mt-4 text-[1.75rem] font-bold tracking-tight text-slate-900 sm:text-4xl md:text-[2.75rem] lg:text-5xl text-balance leading-[1.1]"
             >
-              Plan moments that{" "}
-              <span className="relative inline-block">
+              <span className="block">Plan moments that</span>
+              <span className="relative mt-1 inline-block">
                 <span className="text-gradient-brand">feel unforgettable</span>
                 <motion.svg
                   aria-hidden
@@ -315,7 +315,7 @@ function HomePage() {
             <motion.p
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-5 mx-auto max-w-xl text-base text-slate-500 sm:text-lg text-balance"
+              className="mt-6 mx-auto max-w-lg text-sm text-slate-500 sm:text-base text-balance leading-relaxed"
             >
               {t("tagline_full")}
             </motion.p>
@@ -323,7 +323,7 @@ function HomePage() {
             <motion.div
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-7 flex flex-wrap justify-center gap-3"
+              className="mt-8 flex flex-wrap items-center justify-center gap-3"
             >
               <Link
                 to="/vendors"
