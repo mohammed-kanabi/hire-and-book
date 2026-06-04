@@ -54,9 +54,17 @@ function HomePage() {
 
     let raf = 0;
     let debounceTimer: ReturnType<typeof setTimeout> | null = null;
-    const DEBOUNCE_MS = 150;
-    const EASE_STEP_SHRINK = 0.06;
-    const EASE_STEP_GROW = 0.03;
+    // Tuned to minimize jitter during fast resizing:
+    // - Longer debounce so we only react after the user pauses dragging.
+    // - Hysteresis: shrink as soon as we collide, but require a much larger
+    //   gap before growing back. This prevents flip-flop near the boundary.
+    // - Smaller grow step than shrink step keeps recovery gentle.
+    const DEBOUNCE_MS = 220;
+    const EASE_STEP_SHRINK = 0.05;
+    const EASE_STEP_GROW = 0.02;
+    const COLLISION_TOLERANCE = 2; // px — ignore sub-pixel rounding noise
+    const GROW_GAP_THRESHOLD = 56; // px — must clear this on BOTH sides to grow
+    const MIN_DELTA = 0.015; // skip updates smaller than this to avoid re-render churn
 
     const check = () => {
       cancelAnimationFrame(raf);
@@ -64,16 +72,22 @@ function HomePage() {
         const a = dj.getBoundingClientRect();
         const b = dancer.getBoundingClientRect();
         const c = nw.getBoundingClientRect();
-        const overlapsLeft = b.left < a.right;
-        const overlapsRight = b.right > c.left;
+        const overlapsLeft = b.left < a.right - COLLISION_TOLERANCE;
+        const overlapsRight = b.right > c.left + COLLISION_TOLERANCE;
         if (overlapsLeft || overlapsRight) {
-          setDancerScale((s) => Math.max(0.6, +(s - EASE_STEP_SHRINK).toFixed(2)));
+          setDancerScale((s) => {
+            const next = Math.max(0.6, +(s - EASE_STEP_SHRINK).toFixed(3));
+            return Math.abs(next - s) < MIN_DELTA ? s : next;
+          });
         } else if (b.width > 0) {
-          // room to grow back toward target 1.15 without colliding
+          // Only grow when both sides have ample clearance (hysteresis).
           const gapLeft = b.left - a.right;
           const gapRight = c.left - b.right;
-          if (gapLeft > 32 && gapRight > 32) {
-            setDancerScale((s) => Math.min(1.15, +(s + EASE_STEP_GROW).toFixed(2)));
+          if (gapLeft > GROW_GAP_THRESHOLD && gapRight > GROW_GAP_THRESHOLD) {
+            setDancerScale((s) => {
+              const next = Math.min(1.15, +(s + EASE_STEP_GROW).toFixed(3));
+              return Math.abs(next - s) < MIN_DELTA ? s : next;
+            });
           }
         }
       });
