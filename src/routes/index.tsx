@@ -608,9 +608,7 @@ function HomePage() {
           ].map((src, i) => (
             <div
               key={src}
-              className={`relative overflow-hidden rounded-2xl bg-slate-100 ${
-                i === 0 || i === 5 ? "row-span-2 aspect-[3/4] md:aspect-auto" : "aspect-square"
-              }`}
+              className="relative aspect-square overflow-hidden rounded-2xl bg-slate-100"
             >
               <div
                 className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-110"
