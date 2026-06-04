@@ -138,29 +138,60 @@ function HomePage() {
     <AppShell>
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden py-20 lg:py-28">
-        {/* Wedding hall — pure CSS illustration */}
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-indigo-50 via-rose-50 to-amber-50" />
-        {/* Floor */}
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-rose-200/70 via-rose-100/40 to-transparent" />
-        {/* Arches */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-1/3 flex justify-center gap-6 opacity-60">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <div
+        {/* Wedding hall — pure CSS/SVG illustration (Grand arched ballroom) */}
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-rose-50 via-white to-amber-50" />
+        {/* Dotted floor texture */}
+        <div
+          aria-hidden
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage: "radial-gradient(circle, #e7e5e4 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
+          }}
+        />
+        {/* Layered architectural arches */}
+        <svg
+          aria-hidden
+          viewBox="0 0 800 400"
+          preserveAspectRatio="xMidYMax slice"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[85%] w-full opacity-70"
+          fill="none"
+        >
+          <path d="M20 400V210C20 176.863 46.8629 150 80 150V400" stroke="#f5f5f4" strokeWidth="1.2" />
+          <path d="M150 400V180C150 135.817 185.817 100 230 100V400" stroke="#e7e5e4" strokeWidth="1.2" />
+          <path d="M300 400V150C300 94.7715 344.772 50 400 50C455.228 50 500 94.7715 500 150V400" stroke="#d4d4d8" strokeWidth="1.5" />
+          <path d="M650 400V180C650 135.817 614.183 100 570 100V400" stroke="#e7e5e4" strokeWidth="1.2" />
+          <path d="M780 400V210C780 176.863 753.137 150 720 150V400" stroke="#f5f5f4" strokeWidth="1.2" />
+        </svg>
+        {/* Chandelier SVG */}
+        <svg
+          aria-hidden
+          viewBox="0 0 200 100"
+          className="pointer-events-none absolute left-1/2 top-0 w-[60%] max-w-xl -translate-x-1/2 opacity-70"
+          fill="none"
+        >
+          <path d="M100 0V20M80 30L100 20L120 30M60 45L100 20L140 45M40 65L100 20L160 65" stroke="#f59e0b" strokeWidth="0.5" />
+          <circle cx="100" cy="20" r="2" fill="#fde68a" />
+          <circle cx="80" cy="30" r="1.5" fill="#fef3c7" />
+          <circle cx="120" cy="30" r="1.5" fill="#fef3c7" />
+          <circle cx="60" cy="45" r="1.5" fill="#fef3c7" />
+          <circle cx="140" cy="45" r="1.5" fill="#fef3c7" />
+          <circle cx="40" cy="65" r="1.5" fill="#fef3c7" />
+          <circle cx="160" cy="65" r="1.5" fill="#fef3c7" />
+        </svg>
+        {/* Fairy lights row */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-12 top-12 flex justify-around">
+          {Array.from({ length: 7 }).map((_, i) => (
+            <motion.span
               key={i}
-              className="h-64 w-24 rounded-t-full border-2 border-amber-300/60 bg-gradient-to-b from-amber-100/40 to-transparent shadow-[0_0_40px_rgba(251,191,36,0.25)]"
+              className="h-1.5 w-1.5 rounded-full bg-amber-300 shadow-[0_0_15px_rgba(251,191,36,0.8)]"
+              animate={reduce ? undefined : { opacity: [0.6, 1, 0.6] }}
+              transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.18 }}
             />
           ))}
         </div>
-        {/* Chandelier dots / fairy lights */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-10 flex justify-around">
-          {Array.from({ length: 14 }).map((_, i) => (
-            <span
-              key={i}
-              className="h-2 w-2 rounded-full bg-amber-300 shadow-[0_0_12px_4px_rgba(251,191,36,0.6)]"
-              style={{ marginTop: `${(i % 3) * 14}px` }}
-            />
-          ))}
-        </div>
+        {/* Soft romantic haze at bottom */}
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-white via-white/60 to-transparent" />
 
         {/* Animated background blobs */}
         <motion.div
