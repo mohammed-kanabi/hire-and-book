@@ -282,11 +282,14 @@ function HomePage() {
             <motion.h1
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-4 text-[1.75rem] font-bold tracking-tight text-slate-900 sm:text-4xl md:text-[2.75rem] lg:text-5xl text-balance leading-[1.1]"
+              className="mt-2 text-[2rem] font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl text-balance leading-[1.05]"
             >
               <span className="block">Plan moments that</span>
-              <span className="relative mt-1 inline-block">
-                <span className="text-gradient-brand">feel unforgettable</span>
+              <span
+                className="relative mt-2 inline-block italic font-medium text-gradient-brand"
+                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              >
+                feel unforgettable
                 <motion.svg
                   aria-hidden
                   viewBox="0 0 300 14"
@@ -304,8 +307,8 @@ function HomePage() {
                   />
                   <defs>
                     <linearGradient id="u" x1="0" x2="1">
-                      <stop offset="0%" stopColor="#6366f1" />
-                      <stop offset="100%" stopColor="#ec4899" />
+                      <stop offset="0%" stopColor="#6B2D5C" />
+                      <stop offset="100%" stopColor="#C9A04E" />
                     </linearGradient>
                   </defs>
                 </motion.svg>
