@@ -294,137 +294,178 @@ function HomePage() {
         )}
       </section>
 
-      {/* ===== CATEGORIES — bento cards ===== */}
-      <section className="py-24 sm:py-28">
+      {/* ===== CATEGORIES — bento with imagery ===== */}
+      <section className="pt-24 selection:bg-indigo-100">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end"
+          className="mb-16 flex flex-col items-center text-center"
         >
-          <div className="max-w-md">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              Explore by Category
-            </h2>
-            <p className="mt-4 text-lg text-slate-500">
-              Hand-picked professionals for every type of celebration.
-            </p>
-          </div>
-          <Link
-            to="/vendors"
-            className="group hidden items-center gap-2 font-semibold text-primary transition-colors hover:text-[var(--primary-hover)] md:flex"
-          >
-            Browse all
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
+          <h2 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+            Find your perfect team
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg text-slate-600">
+            Explore our curated collection of verified industry professionals ready to make your vision a reality.
+          </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {categories.map((c, i) => {
-            const accents = [
-              { tint: "bg-indigo-50", text: "text-indigo-600", hoverBg: "group-hover:bg-indigo-600" },
-              { tint: "bg-pink-50", text: "text-pink-600", hoverBg: "group-hover:bg-pink-600" },
-              { tint: "bg-blue-50", text: "text-blue-600", hoverBg: "group-hover:bg-blue-600" },
-              { tint: "bg-amber-50", text: "text-amber-600", hoverBg: "group-hover:bg-amber-600" },
-              { tint: "bg-emerald-50", text: "text-emerald-600", hoverBg: "group-hover:bg-emerald-600" },
-              { tint: "bg-violet-50", text: "text-violet-600", hoverBg: "group-hover:bg-violet-600" },
-            ];
-            const a = accents[i % accents.length];
-            return (
-              <motion.div
-                key={c.label}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: i * 0.06 }}
-              >
-                <Link
-                  to="/vendors"
-                  className="group relative block overflow-hidden rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/5"
-                >
-                  <div
-                    className={`mb-6 flex h-12 w-12 items-center justify-center rounded-xl ${a.tint} ${a.text} transition-colors ${a.hoverBg} group-hover:text-white`}
-                  >
-                    <c.icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="mb-1 text-xl font-bold text-slate-900">{c.label}</h3>
-                  <p className="text-slate-500">{c.count} verified vendors</p>
-                  <div className="absolute bottom-8 right-8 opacity-0 transition-opacity group-hover:opacity-100">
-                    <ArrowRight className={`h-5 w-5 ${a.text}`} />
-                  </div>
-                </Link>
-              </motion.div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ===== HOW IT WORKS — dark feature block ===== */}
-      <section className="py-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          className="relative overflow-hidden rounded-[2.5rem] bg-slate-900 p-10 text-white sm:p-16 lg:p-20"
-        >
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-indigo-600/20 blur-3xl"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-pink-500/10 blur-3xl"
-          />
-          <div className="relative">
-            <div className="mb-14 text-center">
-              <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Booking made simple</h2>
-              <p className="mx-auto max-w-lg text-slate-400">
-                Three easy steps to secure the best talent for your event.
-              </p>
-            </div>
-            <div className="grid gap-12 md:grid-cols-3">
-              {[
-                { i: Search, t: "Discover", d: "Browse thousands of portfolios and verified reviews." },
-                { i: CalendarCheck, t: "Book", d: "Secure your date with transparent pricing and contracts." },
-                { i: ShieldCheck, t: "Celebrate", d: "Relax knowing your event is in professional hands." },
-              ].map((s, i) => (
+        {(() => {
+          const tiles: Array<{
+            label: string;
+            sub: string;
+            img: string;
+            span: string;
+            variant?: "featured" | "wide" | "default";
+          }> = [
+            {
+              label: "Photographers",
+              sub: "124 Verified Pros",
+              img: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&q=80&w=800",
+              span: "h-72",
+            },
+            {
+              label: "Stunning Venues",
+              sub: "From historic estates to modern lofts.",
+              img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1200",
+              span: "md:col-span-2 md:row-span-2 min-h-[576px] md:min-h-0",
+              variant: "featured",
+            },
+            {
+              label: "DJs & Music",
+              sub: "89 Verified Pros",
+              img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=800",
+              span: "h-72",
+            },
+            {
+              label: "Caterers",
+              sub: "56 Verified Pros",
+              img: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=800",
+              span: "h-72",
+            },
+            {
+              label: "Florists",
+              sub: "42 Verified Pros",
+              img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=800",
+              span: "h-72",
+            },
+            {
+              label: "Wedding Planners",
+              sub: "The masterminds behind every seamless celebration.",
+              img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1200",
+              span: "md:col-span-2 h-72",
+              variant: "wide",
+            },
+          ];
+          return (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:grid-cols-4">
+              {tiles.map((c, i) => (
                 <motion.div
-                  key={s.t}
+                  key={c.label}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="text-center"
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: i * 0.06 }}
+                  className={c.span}
                 >
-                  <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-white/20 bg-white/10 text-xl font-bold backdrop-blur-md">
-                    {i + 1}
-                  </div>
-                  <h4 className="mb-2 text-xl font-bold">{s.t}</h4>
-                  <p className="text-slate-400">{s.d}</p>
+                  <Link
+                    to="/vendors"
+                    className="group relative block h-full w-full overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  >
+                    <div
+                      className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                      style={{ backgroundImage: `url(${c.img})` }}
+                    />
+                    {c.variant === "wide" ? (
+                      <>
+                        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-slate-900/40 to-transparent" />
+                        <div className="absolute inset-0 flex flex-col justify-center px-10 text-white">
+                          <p className="text-2xl font-bold">{c.label}</p>
+                          <p className="max-w-xs text-white/80">{c.sub}</p>
+                          <div className="mt-4 flex items-center gap-2 text-sm font-medium text-indigo-300">
+                            <span>View all planners</span>
+                            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent" />
+                        <div className="absolute bottom-6 left-6 text-white">
+                          {c.variant === "featured" && (
+                            <span className="mb-3 inline-block rounded-full bg-indigo-600 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                              Most Popular
+                            </span>
+                          )}
+                          <p
+                            className={`font-semibold ${
+                              c.variant === "featured" ? "text-3xl font-bold" : "text-xl"
+                            }`}
+                          >
+                            {c.label}
+                          </p>
+                          <p
+                            className={`text-white/80 ${
+                              c.variant === "featured" ? "text-lg" : "text-sm"
+                            }`}
+                          >
+                            {c.sub}
+                          </p>
+                        </div>
+                      </>
+                    )}
+                  </Link>
                 </motion.div>
               ))}
             </div>
-          </div>
-        </motion.div>
+          );
+        })()}
       </section>
 
-      {/* ===== TESTIMONIALS ===== */}
-      <section className="py-24 sm:py-28">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-14 text-center"
-        >
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            What our hosts say
-          </h2>
-        </motion.div>
+      {/* ===== HOW IT WORKS — editorial step numbers ===== */}
+      <section className="py-32">
+        <div className="grid grid-cols-1 gap-16 md:grid-cols-3">
+          {[
+            {
+              n: "01",
+              t: "Explore & Shortlist",
+              d: "Browse through thousands of verified vendors. Filter by style, price, and availability to find your perfect matches.",
+            },
+            {
+              n: "02",
+              t: "Secure Booking",
+              d: "Communicate directly through our secure platform. Pay a deposit via our escrow system to guarantee your date.",
+            },
+            {
+              n: "03",
+              t: "Celebrate Together",
+              d: "Enjoy your special day knowing every detail is handled by top-tier professionals vetted by our team.",
+            },
+          ].map((s, i) => (
+            <motion.div
+              key={s.n}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="relative"
+            >
+              <div className="absolute -left-4 -top-10 text-6xl font-bold text-indigo-600/10">
+                {s.n}
+              </div>
+              <div className="relative">
+                <h4 className="mb-4 text-xl font-bold text-slate-900">{s.t}</h4>
+                <p className="leading-relaxed text-slate-600">{s.d}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
 
-        <div className="grid gap-8 md:grid-cols-3">
+      {/* ===== TESTIMONIALS — soft cards with stars ===== */}
+      <section className="border-y border-slate-100 bg-white py-24">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
           {testimonials.map((q, i) => (
             <motion.figure
               key={q.name}
@@ -432,63 +473,57 @@ function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="rounded-2xl border border-slate-200 bg-white p-8"
+              className="flex flex-col gap-6 rounded-2xl bg-[#fafbfc] p-8"
             >
-              <div className="mb-4 flex items-center gap-1 text-amber-400">
+              <div className="flex gap-1 text-indigo-600">
                 {Array.from({ length: 5 }).map((_, k) => (
-                  <Star key={k} className="h-4 w-4 fill-current" />
+                  <Star key={k} className="h-5 w-5 fill-current" />
                 ))}
               </div>
-              <blockquote className="mb-6 italic text-slate-700">"{q.quote}"</blockquote>
-              <figcaption className="flex items-center gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-brand text-sm font-semibold text-white">
-                  {q.name[0]}
-                </span>
-                <div>
-                  <p className="text-sm font-bold text-slate-900">{q.name}</p>
-                  <p className="text-xs text-slate-500">{q.role}</p>
-                </div>
+              <blockquote className="italic leading-relaxed text-slate-800">
+                "{q.quote}"
+              </blockquote>
+              <figcaption className="mt-auto">
+                <p className="font-bold text-slate-900">{q.name}</p>
+                <p className="text-xs text-slate-500">{q.role}</p>
               </figcaption>
             </motion.figure>
           ))}
         </div>
       </section>
 
-      {/* ===== CTA — indigo gradient ===== */}
-      <section className="py-16">
+      {/* ===== CTA — dark rounded with radial glow ===== */}
+      <section className="mt-32 pb-16">
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
-          className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-indigo-600 to-indigo-800 p-10 text-center text-white sm:p-16 lg:p-20"
+          className="relative mx-auto max-w-5xl overflow-hidden rounded-[3rem] bg-slate-900 p-12 text-center md:p-24"
         >
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_20%_20%,white_1px,transparent_1px),radial-gradient(circle_at_80%_60%,white_1px,transparent_1px)] [background-size:40px_40px]"
+            className="pointer-events-none absolute inset-0 [background:radial-gradient(circle_at_50%_0%,#4f46e555,transparent)]"
           />
           <div className="relative">
-            <h2 className="text-4xl font-bold sm:text-5xl">Your event deserves the best.</h2>
-            <p className="mx-auto mt-6 max-w-xl text-lg text-indigo-100">
-              Join thousands of happy hosts and book your dream team today.
+            <h2 className="mb-6 text-4xl font-bold tracking-tight text-white md:text-5xl">
+              Ready to bring your dream event to life?
+            </h2>
+            <p className="mx-auto mb-10 max-w-2xl text-lg text-slate-300 md:text-xl">
+              Join over 10,000 couples who have found their perfect wedding team through our verified marketplace.
             </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <div className="flex flex-col justify-center gap-4 sm:flex-row">
               <Link
                 to="/vendors"
-                className="group inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-bold text-indigo-600 shadow-xl shadow-indigo-900/20 transition-all hover:-translate-y-0.5 hover:bg-indigo-50"
+                className="inline-block rounded-full bg-indigo-600 px-10 py-5 font-bold text-white transition-all duration-200 hover:scale-105 hover:bg-indigo-500"
               >
-                Start Planning
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                Start Browsing
               </Link>
               <Link
                 to="/register"
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-8 py-4 text-base font-bold text-white transition-all hover:bg-white/10"
+                className="inline-block rounded-full bg-white/10 px-10 py-5 font-bold text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/20"
               >
-                Become a Vendor
+                Are you a vendor?
               </Link>
             </div>
           </div>
