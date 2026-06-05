@@ -1,0 +1,58 @@
+import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { Moon, Sun, Sparkles } from "lucide-react";
+
+import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
+import { NotificationBell } from "@/components/common/NotificationBell";
+
+function useTheme() {
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
+  useEffect(() => {
+    const stored = (localStorage.getItem("theme") as "light" | "dark" | null);
+    const initial =
+      stored ??
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    setTheme(initial);
+    document.documentElement.classList.toggle("dark", initial === "dark");
+  }, []);
+
+  const toggle = () => {
+    setTheme((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      document.documentElement.classList.toggle("dark", next === "dark");
+      localStorage.setItem("theme", next);
+      return next;
+    });
+  };
+
+  return { theme, toggle };
+}
+
+export function AppBar() {
+  const { theme, toggle } = useTheme();
+
+  return (
+    <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-border bg-background/80 px-4 py-3 backdrop-blur-md">
+      <Link to="/" className="inline-flex items-center gap-2 font-semibold text-foreground">
+        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+          <Sparkles className="h-4 w-4" />
+        </span>
+        <span className="text-base tracking-tight">Evently</span>
+      </Link>
+
+      <div className="flex items-center gap-1">
+        <LanguageSwitcher />
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label="Toggle theme"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-md text-foreground transition-colors hover:bg-accent"
+        >
+          {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+        </button>
+        <NotificationBell />
+      </div>
+    </header>
+  );
+}
