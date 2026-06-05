@@ -87,9 +87,11 @@ export function LanguageSwitcher() {
         <button
           type="button"
           aria-label={active.label}
-          className="relative h-6 w-6 overflow-hidden rounded-full ring-1 ring-border hover:ring-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-md text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          {active.svg}
+          <span className="relative h-6 w-6 overflow-hidden rounded-full ring-1 ring-border">
+            {active.svg}
+          </span>
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-[12rem] rounded-xl p-2">
