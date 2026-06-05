@@ -1,11 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  Sparkles,
   ArrowRight,
   Star,
-  ShieldCheck,
-  Heart,
-  Zap,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
@@ -548,111 +544,6 @@ function HomePage() {
 
       {/* ===== HOW IT WORKS — editorial step numbers ===== */}
       {/* ===== HOW IT WORKS — editorial zigzag ===== */}
-      <section className="py-28">
-        <div className="mb-16 max-w-3xl">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-indigo-600">
-            The Process
-          </span>
-          <h3 className="mt-4 text-4xl tracking-tight text-slate-900 sm:text-5xl" style={{ fontFamily: "var(--font-editorial)" }}>
-            Three quiet steps,{" "}
-            <em className="text-indigo-600">one unforgettable day.</em>
-          </h3>
-        </div>
-        <div className="space-y-20">
-          {[
-            {
-              n: "01",
-              t: "Explore & Shortlist",
-              d: "Browse thousands of verified vendors. Filter by style, price and availability — then save your favourites to a private moodboard.",
-              img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=900",
-            },
-            {
-              n: "02",
-              t: "Secure Booking",
-              d: "Message vendors directly through the platform and lock dates with a small deposit, held safely in escrow until the day arrives.",
-              img: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=900",
-            },
-            {
-              n: "03",
-              t: "Celebrate Together",
-              d: "Enjoy the day knowing every detail is handled by professionals we've personally vetted. Funds release only when you're delighted.",
-              img: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=900",
-            },
-          ].map((s, i) => (
-            <motion.div
-              key={s.n}
-              initial={{ opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.6 }}
-              className={`grid grid-cols-1 items-center gap-10 md:grid-cols-12 ${
-                i % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""
-              }`}
-            >
-              <div className="md:col-span-5">
-                <div className="aspect-[4/5] overflow-hidden rounded-[2rem]">
-                  <img
-                    src={s.img}
-                    alt={s.t}
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                </div>
-              </div>
-              <div className="md:col-span-7 md:px-6">
-                <span className="text-7xl text-indigo-600/30 sm:text-8xl" style={{ fontFamily: "var(--font-editorial)" }}>
-                  {s.n}
-                </span>
-                <h4 className="mt-2 text-3xl tracking-tight text-slate-900 sm:text-4xl" style={{ fontFamily: "var(--font-editorial)" }}>
-                  {s.t}
-                </h4>
-                <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-600">
-                  {s.d}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* ===== TRUST / HIGHLIGHTS — editorial manifesto ===== */}
-      <section className="py-24">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6 }}
-          className="rounded-[2.5rem] bg-[#f5f1ea] p-10 md:p-20"
-        >
-          <div className="max-w-4xl">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-indigo-600">
-              <Sparkles className="h-3.5 w-3.5" /> Why Evently
-            </span>
-            <h3 className="mt-5 text-4xl leading-[1.05] tracking-tight text-slate-900 sm:text-6xl" style={{ fontFamily: "var(--font-editorial)" }}>
-              Every vendor, <em className="text-indigo-600">verified.</em> Every booking, <em className="text-indigo-600">protected.</em>
-            </h3>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
-              We obsess over the details so you don't have to — from background checks to escrow payments and 24/7 concierge support.
-            </p>
-          </div>
-          <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-slate-200/70 md:grid-cols-4">
-            {[
-              { icon: ShieldCheck, title: "Verified Pros", desc: "12-point quality review" },
-              { icon: Zap, title: "Instant Booking", desc: "Lock dates in minutes" },
-              { icon: Heart, title: "Loved by 10k+", desc: "Rated 4.9 / 5" },
-              { icon: Star, title: "Secure Escrow", desc: "Released on approval" },
-            ].map((f) => (
-              <div key={f.title} className="bg-[#f5f1ea] p-6 transition-colors hover:bg-white">
-                <f.icon className="h-6 w-6 text-indigo-600" strokeWidth={1.5} />
-                <p className="mt-4 text-lg text-slate-900" style={{ fontFamily: "var(--font-editorial)" }}>
-                  {f.title}
-                </p>
-                <p className="mt-1 text-sm text-slate-500">{f.desc}</p>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-      </section>
-
       {/* ===== FEATURED VENDORS — magazine index ===== */}
       <section className="py-24">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6 border-b border-slate-900/10 pb-6">
