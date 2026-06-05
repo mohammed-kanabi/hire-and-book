@@ -60,7 +60,7 @@ function HomePage() {
   return (
     <AppShell>
       {/* ===== HERO ===== */}
-      <section className="relative overflow-hidden py-12 sm:py-14 lg:py-16">
+      <section className="relative overflow-hidden py-16 sm:py-20 lg:py-24">
         {/* === Modern wedding hall === */}
         {/* Warm ivory atmosphere */}
         <div
@@ -271,7 +271,7 @@ function HomePage() {
 
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white via-white/60 to-transparent" />
 
-        <div className="relative flex flex-col items-center text-center">
+        <div className="relative flex flex-col items-center text-center py-6">
           <motion.div
             className="mx-auto max-w-3xl"
             initial="hidden"
@@ -282,7 +282,7 @@ function HomePage() {
             <motion.h1
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl lg:text-5xl text-balance leading-[1.15]"
+              className="mt-8 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl lg:text-5xl text-balance leading-[1.15]"
             >
               Plan moments that{" "}
               <span className="relative inline-block">
@@ -316,7 +316,7 @@ function HomePage() {
             <motion.div
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-7 flex flex-wrap justify-center gap-3"
+              className="mt-10 flex flex-wrap justify-center gap-4"
             >
               <Link
                 to="/vendors"
