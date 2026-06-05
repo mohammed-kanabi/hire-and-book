@@ -13,13 +13,16 @@ const FLAGS: Record<SupportedLanguage, { label: string; svg: React.ReactNode }> 
     label: "English",
     svg: (
       <svg viewBox="0 0 36 36" className="h-full w-full">
-        <circle cx="18" cy="18" r="18" fill="#00247d" />
-        <path d="M18 0v36M0 18h36" stroke="#fff" strokeWidth="7.2" />
-        <path d="M18 0v36M0 18h36" stroke="#cf142b" strokeWidth="4.8" />
-        <path d="M0 0l36 36M36 0L0 36" stroke="#fff" strokeWidth="12" />
-        <path d="M0 0l36 36M36 0L0 36" stroke="#cf142b" strokeWidth="7.2" />
-        <path d="M18 0v36M0 18h36" stroke="#fff" strokeWidth="7.2" />
-        <path d="M18 0v36M0 18h36" stroke="#cf142b" strokeWidth="4.8" />
+        <defs>
+          <clipPath id="ukClip"><circle cx="18" cy="18" r="18" /></clipPath>
+        </defs>
+        <g clipPath="url(#ukClip)">
+          <rect width="36" height="36" fill="#012169" />
+          <path d="M0,0 L36,36 M36,0 L0,36" stroke="#fff" strokeWidth="7" />
+          <path d="M0,0 L36,36 M36,0 L0,36" stroke="#C8102E" strokeWidth="4" clipPath="url(#ukClip)" />
+          <path d="M18,0 V36 M0,18 H36" stroke="#fff" strokeWidth="10" />
+          <path d="M18,0 V36 M0,18 H36" stroke="#C8102E" strokeWidth="5" />
+        </g>
       </svg>
     ),
   },
@@ -27,15 +30,14 @@ const FLAGS: Record<SupportedLanguage, { label: string; svg: React.ReactNode }> 
     label: "العربية",
     svg: (
       <svg viewBox="0 0 36 36" className="h-full w-full">
-        <circle cx="18" cy="18" r="18" fill="#fff" />
-        <clipPath id="iraqClip">
-          <circle cx="18" cy="18" r="18" />
-        </clipPath>
-        <g clipPath="url(#iraqClip)">
-          <rect x="0" y="0" width="36" height="12" fill="#000" />
-          <rect x="0" y="12" width="36" height="12" fill="#fff" />
-          <rect x="0" y="24" width="36" height="12" fill="#007a3d" />
-          <path d="M20 14.5l1.2 3.7h3.8l-3 2.2 1.1 3.6-3.1-2.3-3.1 2.3 1.1-3.6-3-2.2h3.8z" fill="#cf142b" />
+        <defs>
+          <clipPath id="iqClip"><circle cx="18" cy="18" r="18" /></clipPath>
+        </defs>
+        <g clipPath="url(#iqClip)">
+          <rect width="36" height="12" y="0" fill="#CE1126" />
+          <rect width="36" height="12" y="12" fill="#fff" />
+          <rect width="36" height="12" y="24" fill="#000" />
+          <text x="18" y="17.5" textAnchor="middle" fontSize="6" fill="#007A3D" fontWeight="700" fontFamily="serif">الله أكبر</text>
         </g>
       </svg>
     ),
@@ -44,24 +46,31 @@ const FLAGS: Record<SupportedLanguage, { label: string; svg: React.ReactNode }> 
     label: "کوردی",
     svg: (
       <svg viewBox="0 0 36 36" className="h-full w-full">
-        <circle cx="18" cy="18" r="18" fill="#d92223" />
-        <g transform="translate(18,18)">
-          {Array.from({ length: 21 }).map((_, i) => {
-            const angle = (i * 360) / 21;
-            return (
-              <line
-                key={i}
-                x1="0"
-                y1="-11"
-                x2="0"
-                y2="-6.5"
-                stroke="#f9d71c"
-                strokeWidth="1.6"
-                transform={`rotate(${angle})`}
-              />
-            );
-          })}
-          <circle r="5" fill="#f9d71c" />
+        <defs>
+          <clipPath id="krClip"><circle cx="18" cy="18" r="18" /></clipPath>
+        </defs>
+        <g clipPath="url(#krClip)">
+          <rect width="36" height="12" y="0" fill="#ED2024" />
+          <rect width="36" height="12" y="12" fill="#fff" />
+          <rect width="36" height="12" y="24" fill="#268F45" />
+          <g transform="translate(18,18)">
+            {Array.from({ length: 21 }).map((_, i) => {
+              const angle = (i * 360) / 21 - 90;
+              return (
+                <line
+                  key={i}
+                  x1="0"
+                  y1="0"
+                  x2="7"
+                  y2="0"
+                  stroke="#FEBD11"
+                  strokeWidth="1.2"
+                  transform={`rotate(${angle})`}
+                />
+              );
+            })}
+            <circle r="3.2" fill="#FEBD11" />
+          </g>
         </g>
       </svg>
     ),
