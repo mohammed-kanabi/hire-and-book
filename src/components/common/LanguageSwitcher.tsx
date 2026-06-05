@@ -1,5 +1,12 @@
 import { useTranslate } from "@/hooks/useTranslate";
 import type { SupportedLanguage } from "@/i18n/config";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Check } from "lucide-react";
 
 const FLAGS: Record<SupportedLanguage, { label: string; svg: React.ReactNode }> = {
   en: {
@@ -63,28 +70,43 @@ const FLAGS: Record<SupportedLanguage, { label: string; svg: React.ReactNode }> 
 
 export function LanguageSwitcher() {
   const { currentLang, changeLanguage } = useTranslate("common");
+  const active = FLAGS[currentLang as SupportedLanguage] ?? FLAGS.en;
 
   return (
-    <div className="flex items-center gap-2">
-      {(Object.keys(FLAGS) as SupportedLanguage[]).map((lang) => {
-        const isActive = currentLang === lang;
-        return (
-          <button
-            key={lang}
-            type="button"
-            onClick={() => void changeLanguage(lang)}
-            aria-label={FLAGS[lang].label}
-            title={FLAGS[lang].label}
-            className={`relative h-7 w-7 overflow-hidden rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              isActive
-                ? "ring-2 ring-primary ring-offset-1 ring-offset-background scale-110"
-                : "opacity-60 hover:opacity-100 hover:scale-105"
-            }`}
-          >
-            {FLAGS[lang].svg}
-          </button>
-        );
-      })}
-    </div>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          aria-label={active.label}
+          className="relative h-8 w-8 overflow-hidden rounded-full ring-2 ring-border hover:ring-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {active.svg}
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-[12rem] rounded-xl p-2">
+        {(Object.keys(FLAGS) as SupportedLanguage[]).map((lang) => {
+          const isActive = currentLang === lang;
+          return (
+            <DropdownMenuItem
+              key={lang}
+              onClick={() => void changeLanguage(lang)}
+              className="flex items-center justify-between gap-3 rounded-lg px-2 py-2 cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                {isActive ? (
+                  <Check className="h-4 w-4 text-primary" />
+                ) : (
+                  <span className="h-4 w-4" />
+                )}
+                <span className="text-sm font-medium">{FLAGS[lang].label}</span>
+              </span>
+              <span className="h-6 w-6 overflow-hidden rounded-full ring-1 ring-border">
+                {FLAGS[lang].svg}
+              </span>
+            </DropdownMenuItem>
+          );
+        })}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
