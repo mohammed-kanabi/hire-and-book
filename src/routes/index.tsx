@@ -316,7 +316,7 @@ function HomePage() {
             <motion.div
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-7 flex flex-wrap justify-center gap-3"
+              className="mt-10 flex flex-wrap justify-center gap-4"
             >
               <Link
                 to="/vendors"
