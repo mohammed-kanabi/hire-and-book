@@ -437,7 +437,7 @@ function HomePage() {
                     {c.variant === "wide" ? (
                       <>
                         <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-slate-900/40" />
-                        <div className="absolute inset-0 flex flex-col justify-between gap-6 p-10 text-white sm:flex-row sm:items-center">
+                        <div className="absolute inset-0 flex flex-col justify-between gap-6 p-10 text-white sm:flex-row sm:items-end">
                           <div className="max-w-xl">
                             <span className="mb-3 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider backdrop-blur">
                               Featured
