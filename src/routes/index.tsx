@@ -524,57 +524,114 @@ function HomePage() {
       {/* ===== HOW IT WORKS — editorial step numbers ===== */}
       {/* ===== HOW IT WORKS — editorial zigzag ===== */}
       {/* ===== FEATURED VENDORS — magazine index ===== */}
-      <section className="py-24">
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-6 border-b border-slate-900/10 pb-6">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-indigo-600">
-              Issue Nº 12 — Editor's Picks
-            </span>
-            <h3 className="mt-3 text-4xl tracking-tight text-slate-900 sm:text-5xl" style={{ fontFamily: "var(--font-editorial)" }}>
-              This week's standout vendors
+      <section className="py-28">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.5 }}
+          className="mb-16 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+        >
+          <div className="max-w-xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-indigo-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" />
+              Editor's Picks
+            </div>
+            <h3
+              className="mt-5 text-4xl leading-[1.05] tracking-tight text-slate-900 sm:text-6xl"
+              style={{ fontFamily: "var(--font-editorial)" }}
+            >
+              Hand-picked vendors,<br />
+              <em className="text-indigo-600">curated weekly.</em>
             </h3>
           </div>
           <Link
             to="/vendors"
-            className="group inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-slate-900 hover:text-indigo-600"
+            className="group inline-flex h-12 items-center gap-2 self-start rounded-full bg-slate-900 px-6 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-indigo-600 md:self-auto"
           >
-            View all <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            Browse all vendors
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
-        </div>
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        </motion.div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
           {[
-            { name: "Aurora Studio", tag: "Photography · Berlin", price: "from $1,200", img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=900" },
-            { name: "Maison Floret", tag: "Florals · Paris", price: "from $480", img: "https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&q=80&w=900" },
-            { name: "Beat Society", tag: "DJ Collective · NYC", price: "from $900", img: "https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?auto=format&fit=crop&q=80&w=900" },
+            {
+              name: "Aurora Studio",
+              tag: "Photography · Berlin",
+              price: "from $1,200",
+              rating: "4.9",
+              feature: true,
+              img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=1400",
+            },
+            {
+              name: "Maison Floret",
+              tag: "Florals · Paris",
+              price: "from $480",
+              rating: "4.8",
+              img: "https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&q=80&w=900",
+            },
+            {
+              name: "Beat Society",
+              tag: "DJ Collective · NYC",
+              price: "from $900",
+              rating: "4.9",
+              img: "https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?auto=format&fit=crop&q=80&w=900",
+            },
           ].map((v, i) => (
             <motion.div
               key={v.name}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.55, delay: i * 0.08 }}
+              className={v.feature ? "lg:col-span-7 lg:row-span-2" : "lg:col-span-5"}
             >
-              <Link to="/vendors" className="group block">
-                <div className="relative overflow-hidden rounded-[1.5rem]">
-                  <div className="aspect-[4/5] overflow-hidden">
-                    <img src={v.img} alt={v.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  </div>
-                  <span className="absolute left-5 top-5 text-3xl text-white drop-shadow" style={{ fontFamily: "var(--font-editorial)" }}>
-                    0{i + 1}
-                  </span>
+              <Link
+                to="/vendors"
+                className="group relative block h-full overflow-hidden rounded-[2rem] bg-slate-900"
+              >
+                <div className={v.feature ? "aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[640px]" : "aspect-[16/10] lg:aspect-[16/9]"}>
+                  <img
+                    src={v.img}
+                    alt={v.name}
+                    className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.08]"
+                  />
                 </div>
-                <div className="mt-5 flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-2xl tracking-tight text-slate-900" style={{ fontFamily: "var(--font-editorial)" }}>
+                {/* gradient veil */}
+                <div
+                  aria-hidden
+                  className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"
+                />
+                {/* rating chip */}
+                <div className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-slate-900 shadow-lg backdrop-blur">
+                  <Star className="h-3 w-3 fill-indigo-600 text-indigo-600" />
+                  {v.rating}
+                </div>
+                {/* index number */}
+                <span
+                  className="absolute left-6 top-5 text-sm font-semibold uppercase tracking-[0.25em] text-white/80"
+                >
+                  0{i + 1} / 03
+                </span>
+                {/* content */}
+                <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-indigo-200">
+                    {v.tag}
+                  </p>
+                  <div className="mt-2 flex items-end justify-between gap-4">
+                    <h4
+                      className={`tracking-tight text-white ${v.feature ? "text-4xl md:text-5xl" : "text-3xl"}`}
+                      style={{ fontFamily: "var(--font-editorial)" }}
+                    >
                       {v.name}
-                    </p>
-                    <p className="mt-1 text-sm uppercase tracking-wider text-slate-500">{v.tag}</p>
+                    </h4>
+                    <span className="shrink-0 text-sm font-semibold text-white/90">
+                      {v.price}
+                    </span>
                   </div>
-                  <div className="text-right">
-                    <div className="flex items-center justify-end gap-1 text-sm font-semibold text-indigo-600">
-                      <Star className="h-3.5 w-3.5 fill-current" /> 4.9
-                    </div>
-                    <p className="mt-1 text-xs text-slate-500">{v.price}</p>
+                  <div className="mt-5 inline-flex translate-y-2 items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white opacity-0 backdrop-blur transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                    View profile <ArrowRight className="h-3.5 w-3.5" />
                   </div>
                 </div>
               </Link>
@@ -583,44 +640,88 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ===== CTA — warm editorial close ===== */}
-      <section className="mt-16 pb-20">
+      {/* ===== CTA — modern gradient close ===== */}
+      <section className="pb-24 pt-8">
         <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-[3rem] bg-slate-900 px-8 py-20 md:px-20 md:py-28"
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7 }}
+          className="relative overflow-hidden rounded-[2.5rem] px-6 py-20 md:px-16 md:py-28"
+          style={{
+            background:
+              "radial-gradient(120% 80% at 20% 0%, #6366f1 0%, #4338ca 40%, #1e1b4b 100%)",
+          }}
         >
+          {/* mesh accents */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 [background:radial-gradient(circle_at_20%_20%,#4f46e544,transparent_60%)]"
+            className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full opacity-60 blur-3xl"
+            style={{ background: "radial-gradient(circle, #ec4899 0%, transparent 65%)" }}
           />
-          <div className="relative grid grid-cols-1 gap-12 md:grid-cols-12 md:items-end">
-            <div className="md:col-span-8">
-              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-indigo-300">
-                Begin your story
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-40 left-1/3 h-[26rem] w-[26rem] rounded-full opacity-50 blur-3xl"
+            style={{ background: "radial-gradient(circle, #fbbf24 0%, transparent 65%)" }}
+          />
+          {/* grid texture */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:60px_60px]"
+          />
+
+          <div className="relative mx-auto max-w-4xl text-center">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-white backdrop-blur"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-300 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-400" />
               </span>
-              <h2 className="mt-5 text-5xl leading-[1.05] tracking-tight text-white md:text-7xl" style={{ fontFamily: "var(--font-editorial)" }}>
-                Ready to bring your <em className="text-indigo-300">dream event</em> to life?
-              </h2>
-              <p className="mt-6 max-w-xl text-lg text-slate-300">
-                Join over 10,000 couples and hosts who've found their perfect team through our verified marketplace.
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 md:col-span-4 md:items-end">
+              Begin your story
+            </motion.div>
+
+            <h2
+              className="mt-8 text-5xl leading-[1.02] tracking-tight text-white md:text-7xl lg:text-8xl"
+              style={{ fontFamily: "var(--font-editorial)" }}
+            >
+              Your dream event,<br />
+              <em className="bg-gradient-to-r from-amber-200 via-pink-200 to-indigo-200 bg-clip-text text-transparent">
+                one click away.
+              </em>
+            </h2>
+
+            <p className="mx-auto mt-7 max-w-xl text-base text-indigo-100/90 md:text-lg">
+              Join 10,000+ hosts who built unforgettable celebrations with our hand-vetted vendor marketplace.
+            </p>
+
+            <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
                 to="/vendors"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-slate-900 transition-all hover:-translate-y-0.5 hover:bg-indigo-300"
+                className="group relative inline-flex h-14 min-w-[200px] items-center justify-center gap-2 overflow-hidden rounded-full bg-white px-8 text-sm font-bold uppercase tracking-wider text-slate-900 transition-all hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-white/20"
               >
-                Start browsing <ArrowRight className="h-4 w-4" />
+                <span className="relative z-10">Start browsing</span>
+                <ArrowRight className="relative z-10 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/register"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-8 py-4 text-sm font-semibold text-white transition-all hover:bg-white/10"
+                className="inline-flex h-14 min-w-[200px] items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-8 text-sm font-bold uppercase tracking-wider text-white backdrop-blur transition-all hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/10"
               >
-                Are you a vendor?
+                I'm a vendor
               </Link>
+            </div>
+
+            {/* trust strip */}
+            <div className="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs uppercase tracking-[0.2em] text-white/60">
+              <span>✓ Verified pros</span>
+              <span className="hidden h-1 w-1 rounded-full bg-white/40 sm:block" />
+              <span>✓ Secure escrow</span>
+              <span className="hidden h-1 w-1 rounded-full bg-white/40 sm:block" />
+              <span>✓ 24/7 concierge</span>
             </div>
           </div>
         </motion.div>
