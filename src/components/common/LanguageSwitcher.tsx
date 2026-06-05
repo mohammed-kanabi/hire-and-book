@@ -109,7 +109,7 @@ export function LanguageSwitcher() {
                 )}
                 <span className="text-sm font-medium">{FLAGS[lang].label}</span>
               </span>
-              <span className="h-6 w-6 overflow-hidden rounded-full ring-1 ring-border">
+              <span className="h-5 w-5 overflow-hidden rounded-full ring-1 ring-border">
                 {FLAGS[lang].svg}
               </span>
             </DropdownMenuItem>
