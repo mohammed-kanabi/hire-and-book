@@ -214,26 +214,6 @@
   box-shadow: var(--shadow-card-hover);
 }
 
-/* ===== Experimental motion ===== */
-@keyframes marquee-x {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-@utility animate-marquee {
-  animation: marquee-x 28s linear infinite;
-}
-@utility animate-marquee-slow {
-  animation: marquee-x 60s linear infinite;
-}
-@utility text-stroke-cream {
-  -webkit-text-stroke: 2px #f5f1ea;
-  color: transparent;
-}
-@utility text-stroke-ink {
-  -webkit-text-stroke: 2px #0d0d0d;
-  color: transparent;
-}
-
 /* ===== Mobile / safe-area utilities ===== */
 @utility safe-pt {
   padding-top: env(safe-area-inset-top);
