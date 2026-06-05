@@ -229,3 +229,8 @@
   /* Pad above the iOS home indicator on fixed bottom bars */
   padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem);
 }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
