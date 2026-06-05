@@ -31,27 +31,6 @@ function HomePage() {
     show: { opacity: 1, y: 0 },
   };
 
-  const testimonials = [
-    {
-      name: "Lana M.",
-      role: "Bride, June 2026",
-      quote:
-        "Booked our photographer, florist and DJ in one afternoon. The reviews were spot on — our day was magical.",
-    },
-    {
-      name: "Omar K.",
-      role: "Corporate planner",
-      quote:
-        "Evently took the chaos out of vendor sourcing. Transparent pricing, real portfolios, and instant chat.",
-    },
-    {
-      name: "Sara A.",
-      role: "Birthday host",
-      quote:
-        "From bakery to balloons — every vendor was vetted. It actually felt like a celebration, not a project.",
-    },
-  ];
-
   return (
     <AppShell>
       {/* ===== HERO ===== */}
