@@ -1,11 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  Sparkles,
   ArrowRight,
   Star,
-  ShieldCheck,
-  Heart,
-  Zap,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
