@@ -1,6 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { HouseLine, Storefront, MagnifyingGlass, CalendarCheck, UserCircle } from "@phosphor-icons/react";
-import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
+import { Home, Store, Search, CalendarCheck, User } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import { useAuth } from "@/hooks/useAuth";
@@ -10,7 +9,7 @@ import { cn } from "@/lib/utils";
 interface Tab {
   to: string;
   label: string;
-  icon: PhosphorIcon;
+  icon: LucideIcon;
 }
 
 /** Native-app-style fixed bottom navigation. Always visible. */
@@ -20,9 +19,9 @@ export function MobileTabBar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   const tabs: Tab[] = [
-    { to: "/", label: t("nav.home"), icon: HouseLine },
-    { to: "/vendors", label: t("nav.vendors"), icon: Storefront },
-    { to: "/search", label: t("nav.search", { defaultValue: "Search" }), icon: MagnifyingGlass },
+    { to: "/", label: t("nav.home"), icon: Home },
+    { to: "/vendors", label: t("nav.vendors"), icon: Store },
+    { to: "/search", label: t("nav.search", { defaultValue: "Search" }), icon: Search },
     {
       to: isAuthenticated ? "/bookings" : "/login",
       label: t("nav.my_bookings"),
@@ -31,7 +30,7 @@ export function MobileTabBar() {
     {
       to: isAuthenticated ? "/profile" : "/login",
       label: isAuthenticated ? t("nav.profile") : t("nav.sign_in"),
-      icon: UserCircle,
+      icon: User,
     },
   ];
 
@@ -69,9 +68,8 @@ export function MobileTabBar() {
                   )}
                 >
                   <Icon
-                    size={20}
-                    weight={active ? "fill" : "regular"}
-                    className="transition-transform duration-300"
+                    className="h-[1.15rem] w-[1.15rem] transition-transform duration-300"
+                    strokeWidth={active ? 2.5 : 2}
                   />
                 </span>
                 <span
