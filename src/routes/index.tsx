@@ -411,7 +411,7 @@ function HomePage() {
               label: "Wedding Planners",
               sub: "The masterminds behind every seamless celebration.",
               img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1200",
-              span: "md:col-span-2 h-72",
+              span: "md:col-span-3 lg:col-span-4 h-80",
               variant: "wide",
             },
           ];
@@ -436,13 +436,18 @@ function HomePage() {
                     />
                     {c.variant === "wide" ? (
                       <>
-                        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-slate-900/40 to-transparent" />
-                        <div className="absolute inset-0 flex flex-col justify-center px-10 text-white">
-                          <p className="text-2xl font-bold">{c.label}</p>
-                          <p className="max-w-xs text-white/80">{c.sub}</p>
-                          <div className="mt-4 flex items-center gap-2 text-sm font-medium text-indigo-300">
+                        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-slate-900/40" />
+                        <div className="absolute inset-0 flex flex-col justify-between gap-6 p-10 text-white sm:flex-row sm:items-center">
+                          <div className="max-w-xl">
+                            <span className="mb-3 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider backdrop-blur">
+                              Featured
+                            </span>
+                            <p className="text-3xl font-bold sm:text-4xl">{c.label}</p>
+                            <p className="mt-2 text-white/80">{c.sub}</p>
+                          </div>
+                          <div className="inline-flex items-center gap-2 self-start rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-lg transition-transform group-hover:translate-x-1 sm:self-auto">
                             <span>View all planners</span>
-                            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                            <ArrowRight className="h-4 w-4" />
                           </div>
                         </div>
                       </>
