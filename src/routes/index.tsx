@@ -545,22 +545,19 @@ function HomePage() {
           {[
             {
               name: "Aurora Studio",
-              tag: "Photography · Berlin",
-              price: "from $1,200",
+              category: "Photography",
               rating: "4.9",
               img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=900",
             },
             {
               name: "Maison Floret",
-              tag: "Florals · Paris",
-              price: "from $480",
+              category: "Florals",
               rating: "4.8",
               img: "https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&q=80&w=900",
             },
             {
               name: "Beat Society",
-              tag: "DJ Collective · NYC",
-              price: "from $900",
+              category: "DJ",
               rating: "4.9",
               img: "https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?auto=format&fit=crop&q=80&w=900",
             },
@@ -568,29 +565,24 @@ function HomePage() {
             <Link
               key={v.name}
               to="/vendors"
-              className="group block overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200 transition-all hover:-translate-y-1 hover:shadow-xl hover:ring-slate-300"
+              className="group block"
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100">
                 <img
                   src={v.img}
                   alt={v.name}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-slate-900 shadow-sm">
+                <div className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-slate-900 shadow-sm backdrop-blur">
                   <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                   {v.rating}
                 </div>
               </div>
-              <div className="p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h4 className="text-lg font-semibold text-slate-900">{v.name}</h4>
-                    <p className="mt-0.5 text-sm text-slate-500">{v.tag}</p>
-                  </div>
-                  <span className="shrink-0 text-sm font-semibold text-slate-900">
-                    {v.price}
-                  </span>
-                </div>
+              <div className="pt-4">
+                <h4 className="text-base font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                  {v.name}
+                </h4>
+                <p className="mt-1 text-sm text-slate-500">{v.category}</p>
               </div>
             </Link>
           ))}
