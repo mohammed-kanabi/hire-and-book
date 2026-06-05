@@ -41,7 +41,7 @@ export function AppBar() {
         <span className="text-base tracking-tight">Evently</span>
       </Link>
 
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-2 sm:gap-3">
         <LanguageSwitcher />
         <button
           type="button"
