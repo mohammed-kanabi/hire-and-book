@@ -604,56 +604,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ===== TESTIMONIALS — featured pull quote ===== */}
-      <section className="py-24">
-        <div className="grid grid-cols-1 gap-16 md:grid-cols-12 md:items-end">
-          <motion.figure
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6 }}
-            className="md:col-span-8"
-          >
-            <div className="flex gap-1 text-indigo-600">
-              {Array.from({ length: 5 }).map((_, k) => (
-                <Star key={k} className="h-4 w-4 fill-current" />
-              ))}
-            </div>
-            <blockquote className="mt-6 text-3xl leading-[1.2] tracking-tight text-slate-900 sm:text-5xl" style={{ fontFamily: "var(--font-editorial)" }}>
-              <span className="text-indigo-600">"</span>
-              {testimonials[0]?.quote}
-              <span className="text-indigo-600">"</span>
-            </blockquote>
-            <figcaption className="mt-8 flex items-center gap-4">
-              <div className="h-px w-12 bg-slate-900/30" />
-              <div>
-                <p className="font-semibold text-slate-900">{testimonials[0]?.name}</p>
-                <p className="text-sm text-slate-500">{testimonials[0]?.role}</p>
-              </div>
-            </figcaption>
-          </motion.figure>
-          <div className="space-y-8 md:col-span-4">
-            {testimonials.slice(1, 3).map((q, i) => (
-              <motion.figure
-                key={q.name}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: 0.1 + i * 0.1 }}
-                className="border-t border-slate-900/10 pt-6"
-              >
-                <blockquote className="text-lg leading-relaxed text-slate-700" style={{ fontFamily: "var(--font-editorial)" }}>
-                  "{q.quote}"
-                </blockquote>
-                <figcaption className="mt-3 text-xs uppercase tracking-wider text-slate-500">
-                  {q.name} — {q.role}
-                </figcaption>
-              </motion.figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ===== CTA — warm editorial close ===== */}
       <section className="mt-16 pb-20">
         <motion.div
