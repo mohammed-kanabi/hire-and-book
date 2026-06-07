@@ -133,24 +133,25 @@ function VendorDashboard({ userId }: { userId: string }) {
     queryKey: ["vendor-stats", vendor?.id],
     queryFn: async () => {
       const head = { count: "exact" as const, head: true };
-      const [svc, port, bookings, pending] = await Promise.all([
-        supabase.from("vendor_services").select("*", head).eq("vendor_id", vendor!.id),
-        supabase.from("vendor_portfolio").select("*", head).eq("vendor_id", vendor!.id),
-        supabase.from("bookings").select("*", head).eq("vendor_id", vendor!.id),
-        supabase
-          .from("bookings")
-          .select("*", head)
-          .eq("vendor_id", vendor!.id)
-          .eq("status", "requested"),
-      ]);
-      return {
-        services: svc.count ?? 0,
-        portfolio: port.count ?? 0,
-        bookings: bookings.count ?? 0,
-        pending: pending.count ?? 0,
+      const safe = async (p: PromiseLike<{ count: number | null }>) => {
+        try { return (await p).count ?? 0; } catch { return 0; }
       };
+      const [services, portfolio, bookings, pending] = await Promise.all([
+        safe(supabase.from("vendor_services").select("*", head).eq("vendor_id", vendor!.id)),
+        safe(supabase.from("vendor_portfolio").select("*", head).eq("vendor_id", vendor!.id)),
+        safe(supabase.from("bookings" as never).select("*", head).eq("vendor_id", vendor!.id)),
+        safe(
+          supabase
+            .from("bookings" as never)
+            .select("*", head)
+            .eq("vendor_id", vendor!.id)
+            .eq("status", "requested"),
+        ),
+      ]);
+      return { services, portfolio, bookings, pending };
     },
   });
+
 
   if (vendorQ.isLoading) {
     return (
