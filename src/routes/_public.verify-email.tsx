@@ -14,7 +14,7 @@ const searchSchema = z.object({
 });
 
 export const Route = createFileRoute("/_public/verify-email")({
-  head: () => ({ meta: [{ title: "Verify email — Silav" }] }),
+  head: () => ({ meta: [{ title: "Verify email — Silav Weddings" }] }),
   validateSearch: (s) => searchSchema.parse(s),
   component: VerifyEmailPage,
 });
