@@ -52,14 +52,8 @@ function HomePage() {
     <AppShell>
       {/* ===== HERO ===== */}
       <section
-        className="relative overflow-hidden bg-hero text-primary-foreground font-['Outfit',sans-serif]"
+        className="relative overflow-hidden bg-background text-foreground font-['Outfit',sans-serif]"
       >
-        {/* Ambient purple wash */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[140%] w-[140%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-hero-ambient"
-        />
-
         {/* Full-bleed DomeGallery — fills the entire hero */}
         <motion.div
           initial={{ opacity: 0, scale: 1.05 }}
@@ -561,7 +555,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
         type="button"
         onClick={toggleAutoplay}
         aria-label={prefs.autoplay ? "Pause gallery" : "Play gallery"}
-        className="absolute right-5 top-5 z-20 inline-flex items-center gap-2 rounded-full border border-primary-foreground/15 bg-primary-foreground/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-primary-foreground backdrop-blur-md transition hover:bg-primary-foreground/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground/60"
+        className="absolute right-5 top-5 z-20 inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-foreground/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-foreground backdrop-blur-md transition hover:bg-foreground/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/60"
       >
         {prefs.autoplay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
         {prefs.autoplay ? "Pause" : "Play"}
@@ -576,7 +570,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
         <div
           role="tablist"
           aria-label="Gallery rotation"
-          className="flex select-none items-center gap-2 rounded-full border border-primary-foreground/10 bg-primary-foreground/5 px-3 py-2 backdrop-blur-md"
+          className="flex select-none items-center gap-2 rounded-full border border-foreground/10 bg-foreground/5 px-3 py-2 backdrop-blur-md"
         >
           {Array.from({ length: STEP_COUNT }).map((_, i) => {
             const isActive = i === activeStep;
@@ -588,10 +582,10 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
                 aria-selected={isActive}
                 aria-label={`Go to step ${i + 1} of ${STEP_COUNT}`}
                 onClick={() => goToStep(i)}
-                className={`rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground/70 ${
+                className={`rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/70 ${
                   isActive
                     ? "h-2 w-6 bg-primary"
-                    : "h-2 w-2 bg-primary-foreground/30 hover:bg-primary-foreground/60"
+                    : "h-2 w-2 bg-foreground/30 hover:bg-foreground/60"
                 }`}
               />
             );
