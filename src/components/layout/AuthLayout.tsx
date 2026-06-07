@@ -36,9 +36,9 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           <Heart className="h-3.5 w-3.5 fill-current" /> 10k+ happy events
         </div>
 
-        <Link to="/" className="relative z-10 inline-flex items-center text-lg font-semibold">
+        <Link to="/" className="relative z-10 inline-flex min-w-0 items-center text-lg font-semibold">
           <span className="inline-flex items-center rounded-xl bg-white/95 px-3 py-2 ring-1 ring-white/25 backdrop-blur-md">
-            <img src={silavLockup} alt="Silav Weddings" className="h-9 w-auto object-contain" />
+            <img src={silavLockup} alt="Silav Weddings" className="h-9 max-w-[160px] object-contain lg:h-10 lg:max-w-[200px]" />
           </span>
         </Link>
 
