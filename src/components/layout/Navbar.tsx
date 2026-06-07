@@ -234,6 +234,15 @@ export function Navbar() {
                 >
                   {t("nav.dashboard")}
                 </Link>
+                {isAdmin && (
+                  <Link
+                    to="/admin"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-primary hover:bg-accent"
+                  >
+                    <ShieldCheck className="h-4 w-4" /> Admin Dashboard
+                  </Link>
+                )}
                 <Link
                   to="/profile"
                   onClick={() => setMobileOpen(false)}
