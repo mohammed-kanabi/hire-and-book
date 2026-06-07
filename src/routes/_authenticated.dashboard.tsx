@@ -50,22 +50,22 @@ function UserDashboard({ userId }: { userId: string }) {
     queryKey: ["user-dashboard", userId],
     queryFn: async () => {
       const head = { count: "exact" as const, head: true };
-      const [bookings, saved, unread] = await Promise.all([
+      const [bookings, saved, convos] = await Promise.all([
         supabase.from("bookings").select("*", head).eq("user_id", userId),
         supabase.from("saved_vendors").select("*", head).eq("user_id", userId),
         supabase
-          .from("messages")
+          .from("conversations")
           .select("*", head)
-          .eq("recipient_id", userId)
-          .eq("is_read", false),
+          .or(`user_id.eq.${userId},vendor_user_id.eq.${userId}`),
       ]);
       return {
         bookings: bookings.count ?? 0,
         saved: saved.count ?? 0,
-        unread: unread.count ?? 0,
+        unread: convos.count ?? 0,
       };
     },
   });
+
 
   const name =
     [profile?.first_name, profile?.last_name].filter(Boolean).join(" ") ||
