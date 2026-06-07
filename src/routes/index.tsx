@@ -304,82 +304,75 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ===== HOW IT WORKS — editorial step numbers ===== */}
-      {/* ===== HOW IT WORKS — editorial zigzag ===== */}
-      {/* ===== FEATURED VENDORS — magazine index ===== */}
-      <section className="py-12">
-        <div className="mb-8 flex items-end justify-between gap-6">
-          <div>
-            <p className="text-sm font-medium text-primary">Editor's Picks</p>
-            <h3 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              Top vendors this week
-            </h3>
-          </div>
-          <Link
-            to="/vendors"
-            className="group hidden items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium text-foreground/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 sm:inline-flex"
-          >
-            View all
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              name: "Aurora Studio",
-              category: "Photography",
-              rating: "4.9",
-              img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=900",
-            },
-            {
-              name: "Maison Floret",
-              category: "Florals",
-              rating: "4.8",
-              img: "https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&q=80&w=900",
-            },
-            {
-              name: "Beat Society",
-              category: "DJ",
-              rating: "4.9",
-              img: "https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?auto=format&fit=crop&q=80&w=900",
-            },
-          ].map((v) => (
+      {/* ===== FEATURED VENDORS — real data ===== */}
+      {featuredVendors.length > 0 && (
+        <section className="py-12">
+          <div className="mb-8 flex items-end justify-between gap-6">
+            <div>
+              <p className="text-sm font-medium text-primary">Editor's Picks</p>
+              <h3 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                Top vendors this week
+              </h3>
+            </div>
             <Link
-              key={v.name}
               to="/vendors"
-              className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
+              className="group hidden items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium text-foreground/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 sm:inline-flex"
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-                <img
-                  src={v.img}
-                  alt={v.name}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-card/95 px-2.5 py-1 text-xs font-semibold text-foreground shadow-sm backdrop-blur">
-                  <Star className="h-3 w-3 fill-secondary text-secondary" />
-                  {v.rating}
-                </div>
-              </div>
-              <div className="pt-3">
-                <h4 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">
-                  {v.name}
-                </h4>
-                <p className="mt-0.5 text-sm text-muted-foreground">{v.category}</p>
-              </div>
+              View all
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
-          ))}
-        </div>
+          </div>
 
-        <div className="mt-6 text-center sm:hidden">
-          <Link
-            to="/vendors"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
-          >
-            View all vendors <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredVendors.map((v: Vendor) => (
+              <Link
+                key={v.id}
+                to="/vendors/$vendorId"
+                params={{ vendorId: v.id }}
+                className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+                  {v.cover_image_url ? (
+                    <img
+                      src={v.cover_image_url}
+                      alt={v.business_name}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/15 via-secondary/15 to-rose/15">
+                      <span className="text-xl font-bold text-foreground/30">{v.business_name.slice(0, 1)}</span>
+                    </div>
+                  )}
+                  {Number(v.rating) > 0 && (
+                    <div className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-card/95 px-2.5 py-1 text-xs font-semibold text-foreground shadow-sm backdrop-blur">
+                      <Star className="h-3 w-3 fill-secondary text-secondary" />
+                      {Number(v.rating).toFixed(1)}
+                    </div>
+                  )}
+                </div>
+                <div className="pt-3">
+                  <h4 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">
+                    {v.business_name}
+                  </h4>
+                  <p className="mt-0.5 text-sm text-muted-foreground capitalize">
+                    {v.business_type}
+                    {v.city ? ` · ${v.city}` : ""}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-6 text-center sm:hidden">
+            <Link
+              to="/vendors"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
+            >
+              View all vendors <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* ===== CTA — simple ===== */}
       <section className="pb-24">
