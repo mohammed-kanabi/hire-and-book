@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
+  CalendarDays,
   Pause,
   Play,
   Star,
@@ -341,26 +342,55 @@ function HomePage() {
 
       {/* ===== CTA — simple ===== */}
       <section className="pb-24">
-        <div className="rounded-3xl bg-foreground px-8 py-16 text-center md:px-12 md:py-20">
-          <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-background sm:text-4xl md:text-5xl">
-            Ready to plan your event?
-          </h2>
-          <p className="mx-auto mt-4 max-w-lg text-base text-background/70">
-            Browse trusted vendors and book in minutes.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link
-              to="/vendors"
-              className="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full bg-background px-6 text-sm font-semibold text-foreground transition-all hover:bg-background/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
-            >
-              Get started <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/register"
-              className="inline-flex h-12 min-w-[180px] items-center justify-center rounded-full border border-background/20 px-6 text-sm font-semibold text-background transition-all hover:bg-background/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
-            >
-              Become a vendor
-            </Link>
+        <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-[40px] border border-border bg-card p-8 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)]">
+          {/* Soft atmospheric accents */}
+          <div className="pointer-events-none absolute -right-12 -top-24 h-64 w-64 rounded-full bg-secondary/25 blur-[80px]" />
+          <div className="pointer-events-none absolute -bottom-24 -left-12 h-64 w-64 rounded-full bg-secondary/15 blur-[80px]" />
+
+          <div className="relative z-10 flex flex-col items-center text-center">
+            {/* Icon container */}
+            <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary/15 ring-1 ring-secondary/30 shadow-[0_8px_16px_-4px_color-mix(in_oklch,var(--secondary)_25%,transparent)]">
+              <CalendarDays className="h-7 w-7 text-secondary" strokeWidth={1.75} />
+            </div>
+
+            <h2 className="text-3xl font-extrabold leading-[1.15] tracking-tight text-foreground">
+              Ready to plan{" "}
+              <span className="bg-gradient-to-r from-secondary to-rose bg-clip-text text-transparent">
+                your event?
+              </span>
+            </h2>
+
+            <p className="mt-4 text-[15px] font-medium leading-relaxed text-muted-foreground">
+              Browse trusted vendors and book your perfect venue in minutes.
+            </p>
+
+            <div className="mt-10 flex w-full flex-col gap-3">
+              <Link
+                to="/vendors"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-foreground px-6 py-4 text-base font-bold text-background transition-all hover:bg-foreground/90 hover:shadow-xl active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
+              >
+                Get started
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+
+              <Link
+                to="/register"
+                className="inline-flex w-full items-center justify-center rounded-2xl border border-border bg-card px-6 py-4 text-base font-bold text-foreground transition-all hover:border-foreground/20 hover:bg-muted active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
+              >
+                Become a vendor
+              </Link>
+            </div>
+
+            <div className="mt-10 flex items-center gap-3">
+              <div className="flex -space-x-2">
+                <div className="h-8 w-8 rounded-full border-2 border-card bg-muted shadow-sm ring-1 ring-border" />
+                <div className="h-8 w-8 rounded-full border-2 border-card bg-secondary/40 shadow-sm ring-1 ring-border" />
+                <div className="h-8 w-8 rounded-full border-2 border-card bg-primary/40 shadow-sm ring-1 ring-border" />
+              </div>
+              <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                2k+ active hosts
+              </span>
+            </div>
           </div>
         </div>
       </section>
