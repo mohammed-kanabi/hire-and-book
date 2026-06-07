@@ -112,6 +112,10 @@ export default function DomeGallery({
   imageBorderRadius = "30px",
   openedImageBorderRadius = "30px",
   grayscale = true,
+  autoplay = false,
+  autoplaySpeed = 3,
+  pauseOnHover = true,
+  pauseOnTouch = true,
 }: DomeGalleryProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const mainRef = useRef<HTMLElement | null>(null);
