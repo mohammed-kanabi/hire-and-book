@@ -437,7 +437,7 @@ function HomePage() {
                           )}
                           <p
                             className={`font-semibold ${
-                              c.variant === "featured" ? "text-sm font-bold leading-tight sm:text-3xl" : "text-sm leading-tight sm:text-xl"
+                              c.variant === "featured" ? "text-xs font-bold leading-tight sm:text-3xl" : "text-xs leading-tight sm:text-xl"
                             }`}
                           >
                             {c.label}
