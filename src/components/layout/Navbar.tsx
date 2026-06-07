@@ -83,6 +83,7 @@ export function Navbar() {
           <img
             src={silavLockup}
             alt="Silav Weddings"
+            dir="ltr"
             className="h-9 max-w-[140px] object-contain sm:h-10 sm:max-w-[180px] md:max-w-[220px]"
           />
         </Link>
