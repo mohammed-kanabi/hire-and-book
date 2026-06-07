@@ -101,7 +101,6 @@ function VendorRegisterPage() {
         state: bv.state || null,
         country: bv.country || null,
         postal_code: bv.postal_code || null,
-        website: bv.website || null,
       });
       // Insert collected services sequentially.
       for (const s of services) {
