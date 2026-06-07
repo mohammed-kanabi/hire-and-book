@@ -1,9 +1,22 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import {
+  CalendarCheck,
+  Heart,
+  MessageCircle,
+  Settings as SettingsIcon,
+  Search,
+  Store,
+  ShieldCheck,
+} from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { Card } from "@/components/common/Card";
+import { Button } from "@/components/common/Button";
+import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { useAuth } from "@/hooks/useAuth";
-import { useTranslate } from "@/hooks/useTranslate";
+import { supabase } from "@/lib/supabase";
+import { vendorsApi } from "@/services/api/vendors.api";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: "Dashboard — Silav Weddings" }] }),
@@ -11,23 +24,253 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 });
 
 function DashboardPage() {
-  const { t } = useTranslate("common");
+  const { user, profile, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <AppShell withSidebar>
+        <div className="flex h-64 items-center justify-center">
+          <LoadingSpinner />
+        </div>
+      </AppShell>
+    );
+  }
+
+  if (profile?.role === "admin") return <Navigate to="/admin" />;
+  if (profile?.role === "vendor") return <VendorDashboard userId={user!.id} />;
+  return <UserDashboard userId={user!.id} />;
+}
+
+/* ----------------------------- User dashboard ---------------------------- */
+
+function UserDashboard({ userId }: { userId: string }) {
   const { profile, user } = useAuth();
+
+  const counts = useQuery({
+    queryKey: ["user-dashboard", userId],
+    queryFn: async () => {
+      const head = { count: "exact" as const, head: true };
+      const [bookings, saved, unread] = await Promise.all([
+        supabase.from("bookings").select("*", head).eq("user_id", userId),
+        supabase.from("saved_vendors").select("*", head).eq("user_id", userId),
+        supabase
+          .from("messages")
+          .select("*", head)
+          .eq("recipient_id", userId)
+          .eq("is_read", false),
+      ]);
+      return {
+        bookings: bookings.count ?? 0,
+        saved: saved.count ?? 0,
+        unread: unread.count ?? 0,
+      };
+    },
+  });
+
+  const name =
+    [profile?.first_name, profile?.last_name].filter(Boolean).join(" ") ||
+    user?.email;
+
   return (
     <AppShell withSidebar>
       <div className="space-y-6">
-        <h1 className="text-3xl font-bold">{t("nav.dashboard")}</h1>
+        <div>
+          <p className="text-sm text-muted-foreground">Welcome back</p>
+          <h1 className="text-3xl font-bold">{name}</h1>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          <StatCard
+            icon={<CalendarCheck className="h-5 w-5 text-primary" />}
+            label="My bookings"
+            value={counts.data?.bookings ?? 0}
+            to="/bookings"
+          />
+          <StatCard
+            icon={<Heart className="h-5 w-5 text-rose-500" />}
+            label="Saved vendors"
+            value={counts.data?.saved ?? 0}
+            to="/saved"
+          />
+          <StatCard
+            icon={<MessageCircle className="h-5 w-5 text-emerald-600" />}
+            label="Unread messages"
+            value={counts.data?.unread ?? 0}
+            to="/messages"
+          />
+        </div>
+
         <Card>
-          <p className="text-sm text-muted-foreground">Signed in as</p>
-          <p className="text-lg font-semibold">
-            {[profile?.first_name, profile?.last_name].filter(Boolean).join(" ") || user?.email}
-          </p>
-          <p className="text-sm text-muted-foreground">{user?.email}</p>
-          <p className="mt-3 text-xs text-muted-foreground">
-            Role: <span className="font-mono">{profile?.role ?? "—"}</span>
-          </p>
+          <h2 className="mb-3 text-lg font-semibold">Quick actions</h2>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild>
+              <Link to="/vendors">
+                <Search className="mr-2 h-4 w-4" /> Browse vendors
+              </Link>
+            </Button>
+            <Button variant="outline" asChild>
+              <Link to="/bookings/new">
+                <CalendarCheck className="mr-2 h-4 w-4" /> New booking
+              </Link>
+            </Button>
+            <Button variant="outline" asChild>
+              <Link to="/vendor/register">
+                <Store className="mr-2 h-4 w-4" /> Become a vendor
+              </Link>
+            </Button>
+            <Button variant="ghost" asChild>
+              <Link to="/settings">
+                <SettingsIcon className="mr-2 h-4 w-4" /> Settings
+              </Link>
+            </Button>
+          </div>
         </Card>
       </div>
     </AppShell>
   );
+}
+
+/* ---------------------------- Vendor dashboard --------------------------- */
+
+function VendorDashboard({ userId }: { userId: string }) {
+  const vendorQ = useQuery({
+    queryKey: ["vendor", "byUser", userId],
+    queryFn: () => vendorsApi.getByUser(userId),
+  });
+
+  const vendor = vendorQ.data;
+
+  const stats = useQuery({
+    enabled: !!vendor?.id,
+    queryKey: ["vendor-stats", vendor?.id],
+    queryFn: async () => {
+      const head = { count: "exact" as const, head: true };
+      const [svc, port, bookings, pending] = await Promise.all([
+        supabase.from("vendor_services").select("*", head).eq("vendor_id", vendor!.id),
+        supabase.from("vendor_portfolio").select("*", head).eq("vendor_id", vendor!.id),
+        supabase.from("bookings").select("*", head).eq("vendor_id", vendor!.id),
+        supabase
+          .from("bookings")
+          .select("*", head)
+          .eq("vendor_id", vendor!.id)
+          .eq("status", "requested"),
+      ]);
+      return {
+        services: svc.count ?? 0,
+        portfolio: port.count ?? 0,
+        bookings: bookings.count ?? 0,
+        pending: pending.count ?? 0,
+      };
+    },
+  });
+
+  if (vendorQ.isLoading) {
+    return (
+      <AppShell withSidebar>
+        <div className="flex h-64 items-center justify-center">
+          <LoadingSpinner />
+        </div>
+      </AppShell>
+    );
+  }
+
+  if (!vendor) {
+    return (
+      <AppShell withSidebar>
+        <Card className="space-y-4 text-center">
+          <Store className="mx-auto h-10 w-10 text-primary" />
+          <h2 className="text-xl font-semibold">Set up your vendor profile</h2>
+          <p className="text-sm text-muted-foreground">
+            You haven't created a vendor listing yet. Add your business to start
+            receiving bookings.
+          </p>
+          <Button asChild>
+            <Link to="/vendor/register">Create vendor profile</Link>
+          </Button>
+        </Card>
+      </AppShell>
+    );
+  }
+
+  return (
+    <AppShell withSidebar>
+      <div className="space-y-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="text-sm text-muted-foreground">Vendor dashboard</p>
+            <h1 className="text-3xl font-bold">{vendor.business_name}</h1>
+            <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+              Status: {vendor.verification_status}
+            </p>
+          </div>
+          <Button asChild>
+            <Link to="/vendor/manage">Manage listing</Link>
+          </Button>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard label="Services" value={stats.data?.services ?? 0} />
+          <StatCard label="Portfolio items" value={stats.data?.portfolio ?? 0} />
+          <StatCard label="Total bookings" value={stats.data?.bookings ?? 0} />
+          <StatCard label="Pending requests" value={stats.data?.pending ?? 0} />
+        </div>
+
+        <Card>
+          <h2 className="mb-3 text-lg font-semibold">Shortcuts</h2>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" asChild>
+              <Link to="/vendor/manage">Edit profile & services</Link>
+            </Button>
+            <Button variant="outline" asChild>
+              <Link to="/bookings">Booking requests</Link>
+            </Button>
+            <Button variant="outline" asChild>
+              <Link to="/messages">Messages</Link>
+            </Button>
+            <Button
+              variant="ghost"
+              asChild
+            >
+              <Link to="/vendors/$vendorId" params={{ vendorId: vendor.id }}>
+                View public page
+              </Link>
+            </Button>
+          </div>
+        </Card>
+      </div>
+    </AppShell>
+  );
+}
+
+/* ------------------------------- StatCard -------------------------------- */
+
+function StatCard({
+  label,
+  value,
+  icon,
+  to,
+}: {
+  label: string;
+  value: number | string;
+  icon?: React.ReactNode;
+  to?: string;
+}) {
+  const content = (
+    <Card className="h-full transition hover:border-primary/40 hover:shadow-md">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-sm text-muted-foreground">{label}</p>
+        {icon}
+      </div>
+      <p className="mt-2 text-3xl font-bold">{value}</p>
+    </Card>
+  );
+  if (to) {
+    return (
+      <Link to={to} className="block">
+        {content}
+      </Link>
+    );
+  }
+  return content;
 }
