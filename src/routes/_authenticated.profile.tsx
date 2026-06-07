@@ -439,6 +439,9 @@ function VendorTabs({ userId }: { userId: string }) {
     queryFn: () => vendorsApi.services(vendor!.id),
   });
 
+  const unreadMsgs = useUnreadMessagesCount();
+  const unread = unreadMsgs.data ?? 0;
+
   if (!vendor) {
     return (
       <Card className="text-center">
@@ -462,11 +465,19 @@ function VendorTabs({ userId }: { userId: string }) {
 
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-4">
+      <TabsList className="grid w-full grid-cols-5">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="manage">Manage</TabsTrigger>
         <TabsTrigger value="work">Photos</TabsTrigger>
         <TabsTrigger value="services">Services</TabsTrigger>
+        <TabsTrigger value="messages" className="relative">
+          Messages
+          {unread > 0 && (
+            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
+              {unread > 9 ? "9+" : unread}
+            </span>
+          )}
+        </TabsTrigger>
       </TabsList>
 
       <TabsContent value="manage" className="mt-4 space-y-3">
@@ -595,6 +606,21 @@ function VendorTabs({ userId }: { userId: string }) {
           ))
         )}
       </TabsContent>
+
+      <TabsContent value="messages" className="mt-4">
+        <Card className="text-center">
+          <MessageCircle className="mx-auto h-8 w-8 text-primary" />
+          <p className="mt-2 text-sm font-medium">
+            {unread > 0 ? `${unread} new message${unread === 1 ? "" : "s"}` : "No new messages"}
+          </p>
+          <Link
+            to="/messages"
+            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
+          >
+            Open inbox
+          </Link>
+        </Card>
+      </TabsContent>
     </Tabs>
   );
 }
@@ -620,6 +646,9 @@ function AdminTabs() {
     },
   });
 
+  const unreadMsgs = useUnreadMessagesCount();
+  const unread = unreadMsgs.data ?? 0;
+
   return (
     <>
       <Link
@@ -633,9 +662,17 @@ function AdminTabs() {
       </Link>
 
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-2">
+      <TabsList className="grid w-full grid-cols-3">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="manage">Manage</TabsTrigger>
+        <TabsTrigger value="messages" className="relative">
+          Messages
+          {unread > 0 && (
+            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
+              {unread > 9 ? "9+" : unread}
+            </span>
+          )}
+        </TabsTrigger>
       </TabsList>
 
       <TabsContent value="overview" className="mt-4 space-y-3">
@@ -667,6 +704,21 @@ function AdminTabs() {
         <QuickRow to="/admin/content" icon={<FileText className="h-4 w-4" />} label="Content" />
         <QuickRow to="/admin/verification" icon={<BadgeCheck className="h-4 w-4" />} label="Verification" />
         <QuickRow to="/admin/settings" icon={<ShieldCheck className="h-4 w-4" />} label="Settings" />
+      </TabsContent>
+
+      <TabsContent value="messages" className="mt-4">
+        <Card className="text-center">
+          <MessageCircle className="mx-auto h-8 w-8 text-primary" />
+          <p className="mt-2 text-sm font-medium">
+            {unread > 0 ? `${unread} new message${unread === 1 ? "" : "s"}` : "No new messages"}
+          </p>
+          <Link
+            to="/messages"
+            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
+          >
+            Open inbox
+          </Link>
+        </Card>
       </TabsContent>
     </Tabs>
     </>
