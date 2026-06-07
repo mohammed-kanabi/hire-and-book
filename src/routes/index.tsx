@@ -391,22 +391,23 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
   const STEP_DEG = 360 / STEP_COUNT;
 
   const [activeStep, setActiveStep] = useState(0);
+  const activeStepRef = useRef(0);
   const lastStepUpdateRef = useRef(0);
 
   const goToStep = (i: number) => {
     const step = ((i % STEP_COUNT) + STEP_COUNT) % STEP_COUNT;
-    // Map step 0 → 0°, step 1 → 45°, ... (signed wrap inside rotateTo)
     const targetY = step * STEP_DEG > 180 ? step * STEP_DEG - 360 : step * STEP_DEG;
     galleryRef.current?.rotateTo(targetY, { animate: true, durationMs: 600 });
     setActiveStep(step);
+    activeStepRef.current = step;
   };
 
   useGesture(
     {
       onDrag: ({ swipe: [sx], tap }) => {
         if (tap) return;
-        if (sx === -1) goToStep(activeStep + 1);
-        else if (sx === 1) goToStep(activeStep - 1);
+        if (sx === -1) goToStep(activeStepRef.current + 1);
+        else if (sx === 1) goToStep(activeStepRef.current - 1);
       },
     },
     {
@@ -436,17 +437,21 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
     (async () => {
       const { data } = await supabase
         .from("gallery_preferences")
-        .select("autoplay, rotation_x, rotation_y")
+        .select("autoplay, rotation_x, rotation_y, active_step")
         .eq("user_id", userId)
         .maybeSingle();
       if (cancelled) return;
+      const savedStep = Math.max(0, Math.min(STEP_COUNT - 1, data?.active_step ?? 0));
+      const savedRotationY = savedStep * STEP_DEG > 180 ? savedStep * STEP_DEG - 360 : savedStep * STEP_DEG;
       const next = data
         ? {
             autoplay: data.autoplay,
-            rotation: { x: data.rotation_x, y: data.rotation_y },
+            rotation: { x: data.rotation_x, y: savedRotationY },
           }
-        : { autoplay: true, rotation: { x: 0, y: 0 } };
+        : { autoplay: true, rotation: { x: 0, y: savedRotationY } };
       liveRotationRef.current = next.rotation;
+      setActiveStep(savedStep);
+      activeStepRef.current = savedStep;
       setPrefs(next);
     })();
     return () => {
@@ -454,7 +459,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
     };
   }, [userId]);
 
-  // Periodic save of rotation while user is signed in
+  // Periodic save of rotation + active step while user is signed in
   useEffect(() => {
     if (!userId || !prefs) return;
     const interval = setInterval(() => {
@@ -469,6 +474,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
             autoplay: prefs.autoplay,
             rotation_x: x,
             rotation_y: y,
+            active_step: activeStepRef.current,
           },
           { onConflict: "user_id" },
         );
@@ -482,6 +488,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
         autoplay: prefs.autoplay,
         rotation_x: x,
         rotation_y: y,
+        active_step: activeStepRef.current,
       });
       const url = `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/gallery_preferences?on_conflict=user_id`;
       navigator.sendBeacon?.(url, new Blob([payload], { type: "application/json" }));
@@ -507,6 +514,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
               autoplay: next.autoplay,
               rotation_x: x,
               rotation_y: y,
+              active_step: activeStepRef.current,
             },
             { onConflict: "user_id" },
           );
@@ -545,7 +553,11 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
             lastStepUpdateRef.current = now;
             const normalized = ((r.y % 360) + 360) % 360;
             const step = Math.round(normalized / STEP_DEG) % STEP_COUNT;
-            setActiveStep((prev) => (prev === step ? prev : step));
+            setActiveStep((prev) => {
+              if (prev === step) return prev;
+              activeStepRef.current = step;
+              return step;
+            });
           }
         }}
       />
