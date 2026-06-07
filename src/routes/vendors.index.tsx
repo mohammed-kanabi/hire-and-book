@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/common/EmptyState";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { Pagination } from "@/components/common/Pagination";
 import { VendorBentoCard, type BentoSize } from "@/components/vendors/VendorBentoCard";
+import { VendorFiltersSheet } from "@/components/vendors/VendorFiltersSheet";
 import { useVendorList } from "@/services/queries/useVendors";
 import { useCategories } from "@/services/queries/useCategories";
 import type { VendorFilters, VendorSort, BusinessType } from "@/@types/vendor.types";
