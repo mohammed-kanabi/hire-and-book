@@ -6,8 +6,11 @@ import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { NotificationBell } from "@/components/common/NotificationBell";
 import silavLockup from "@/assets/silav-lockup.png";
 
-// Back button shown on every page (including home).
-const NO_BACK_PATHS = new Set<string>([]);
+// Home is the only page that hides the back button.
+const NO_BACK_PATHS = new Set<string>(["/"]);
+
+// Pages that hide the full AppBar and show only a floating back button.
+const MINIMAL_BAR_PREFIXES = ["/vendors/", "/bookings/", "/reviews/"];
 
 function useTheme() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
