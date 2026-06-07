@@ -106,7 +106,6 @@ function AdminVendorsPage() {
         description: form.description.trim() || null,
         city: form.city.trim() || null,
         country: form.country.trim() || null,
-        website: form.website.trim() || null,
         cover_image_url: form.cover_image_url.trim() || null,
         is_featured: form.is_featured,
         verification_status: form.verification_status,
