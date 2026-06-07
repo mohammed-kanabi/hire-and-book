@@ -235,26 +235,43 @@ function ProfileHero({
 
 function Stat({
   icon,
+  iconTone = "primary",
   label,
   value,
   to,
 }: {
   icon: React.ReactNode;
+  iconTone?: "primary" | "rose" | "amber";
   label: string;
   value: number | string;
   to?: string;
 }) {
+  const tone =
+    iconTone === "rose"
+      ? "bg-rose-50 text-rose-600"
+      : iconTone === "amber"
+        ? "bg-amber-50 text-amber-600"
+        : "bg-primary/10 text-primary";
   const body = (
-    <Card className="h-full transition hover:border-primary/40 hover:shadow-md">
+    <div className="h-full rounded-2xl border border-border/60 bg-card p-4 shadow-sm transition hover:border-primary/40 hover:shadow-md">
       <div className="flex items-center justify-between">
-        <span className="text-xs text-muted-foreground">{label}</span>
-        {icon}
+        <span className="text-xs font-medium text-muted-foreground">{label}</span>
+        <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${tone}`}>
+          {icon}
+        </span>
       </div>
-      <p className="mt-2 text-2xl font-bold">{value}</p>
-    </Card>
+      <p className="mt-2 text-2xl font-bold text-foreground">{value}</p>
+    </div>
   );
-  return to ? <Link to={to}>{body}</Link> : body;
+  return to ? (
+    <Link to={to} className="block">
+      {body}
+    </Link>
+  ) : (
+    body
+  );
 }
+
 
 /* ------------------------------ Helpers --------------------------------- */
 
