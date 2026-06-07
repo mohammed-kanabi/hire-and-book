@@ -177,9 +177,9 @@ function VendorDashboard({ userId }: { userId: string }) {
             You haven't created a vendor listing yet. Add your business to start
             receiving bookings.
           </p>
-          <Button asChild>
-            <Link to="/vendor/register">Create vendor profile</Link>
-          </Button>
+          <Link to="/vendor/register" className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground shadow-sm hover:shadow-md">
+            Create vendor profile
+          </Link>
         </Card>
       </AppShell>
     );
