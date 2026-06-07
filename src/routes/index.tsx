@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(heroImagesQuery),
   errorComponent: ({ error }) => (
-    <div role="alert" className="p-8 text-center text-sm text-slate-600">
+    <div role="alert" className="p-8 text-center text-sm text-muted-foreground">
       Failed to load homepage: {error.message}
     </div>
   ),
@@ -72,7 +72,7 @@ function HomePage() {
       </section>
 
       {/* ===== CATEGORIES — bento with imagery ===== */}
-      <section className="pt-24 selection:bg-indigo-100">
+      <section className="pt-24 selection:bg-primary/15">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -80,10 +80,10 @@ function HomePage() {
           transition={{ duration: 0.5 }}
           className="mb-16 flex flex-col items-center text-center"
         >
-          <h2 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
             Find your perfect team
           </h2>
-          <p className="mt-4 max-w-2xl text-lg text-slate-600">
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
             Explore our curated collection of verified industry professionals ready to make your vision a reality.
           </p>
         </motion.div>
@@ -148,7 +148,7 @@ function HomePage() {
                 >
                   <Link
                     to="/vendors"
-                    className="group relative block h-full w-full overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
+                    className="group relative block h-full w-full overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
                   >
                     <div
                       className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
@@ -156,16 +156,16 @@ function HomePage() {
                     />
                     {c.variant === "wide" ? (
                       <>
-                        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-slate-900/40" />
-                        <div className="absolute inset-0 flex flex-col justify-between gap-4 p-5 text-white sm:gap-6 sm:p-10 sm:flex-row sm:items-end">
+                        <div className="absolute inset-0 bg-gradient-to-r from-hero/90 via-hero/70 to-hero/40" />
+                        <div className="absolute inset-0 flex flex-col justify-between gap-4 p-5 text-primary-foreground sm:gap-6 sm:p-10 sm:flex-row sm:items-end">
                           <div className="max-w-xl">
-                            <span className="mb-2 inline-block rounded-full bg-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur sm:mb-3 sm:text-xs">
+                            <span className="mb-2 inline-block rounded-full bg-background/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur sm:mb-3 sm:text-xs">
                               Featured
                             </span>
                             <p className="text-xl font-bold sm:text-3xl md:text-4xl">{c.label}</p>
-                            <p className="mt-1 text-sm text-white/80 sm:mt-2 sm:text-base">{c.sub}</p>
+                            <p className="mt-1 text-sm text-primary-foreground/80 sm:mt-2 sm:text-base">{c.sub}</p>
                           </div>
-                          <div className="inline-flex items-center gap-2 self-start rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-900 shadow-lg transition-transform group-hover:translate-x-1 sm:px-5 sm:py-3 sm:text-sm sm:self-auto">
+                          <div className="inline-flex items-center gap-2 self-start rounded-full bg-card px-4 py-2 text-xs font-semibold text-foreground shadow-lg transition-transform group-hover:translate-x-1 sm:px-5 sm:py-3 sm:text-sm sm:self-auto">
                             <span>View all planners</span>
                             <ArrowRight className="h-4 w-4" />
                           </div>
@@ -173,10 +173,10 @@ function HomePage() {
                       </>
                     ) : (
                       <>
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent mx-0" />
-                        <div className="absolute bottom-3 left-3 right-3 text-white sm:bottom-6 sm:left-6 sm:right-auto">
+                        <div className="absolute inset-0 bg-gradient-to-t from-hero/60 to-transparent mx-0" />
+                        <div className="absolute bottom-3 left-3 right-3 text-primary-foreground sm:bottom-6 sm:left-6 sm:right-auto">
                           {c.variant === "featured" && (
-                            <span className="mb-1.5 inline-block rounded-full bg-indigo-600 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white sm:mb-3 sm:px-3 sm:py-1 sm:text-xs">
+                            <span className="mb-1.5 inline-block rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary-foreground sm:mb-3 sm:px-3 sm:py-1 sm:text-xs">
                               Most Popular
                             </span>
                           )}
@@ -188,7 +188,7 @@ function HomePage() {
                             {c.label}
                           </p>
                           <p
-                            className={`text-white/80 ${
+                            className={`text-primary-foreground/80 ${
                               c.variant === "featured"
                                 ? "line-clamp-2 text-[11px] leading-snug sm:line-clamp-none sm:text-lg"
                                 : "line-clamp-2 text-[11px] leading-snug sm:line-clamp-none sm:text-sm"
