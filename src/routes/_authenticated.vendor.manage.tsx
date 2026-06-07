@@ -8,6 +8,8 @@ import {
   Layers,
   Star,
   PlusCircle,
+  Clock,
+  XCircle,
 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
