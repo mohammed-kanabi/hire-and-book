@@ -14,6 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
+      gallery_preferences: {
+        Row: {
+          autoplay: boolean
+          created_at: string
+          rotation_x: number
+          rotation_y: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          autoplay?: boolean
+          created_at?: string
+          rotation_x?: number
+          rotation_y?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          autoplay?: boolean
+          created_at?: string
+          rotation_x?: number
+          rotation_y?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       hero_gallery_images: {
         Row: {
           alt: string
