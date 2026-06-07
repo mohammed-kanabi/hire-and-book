@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/common/EmptyState";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { Pagination } from "@/components/common/Pagination";
 import { VendorBentoCard, type BentoSize } from "@/components/vendors/VendorBentoCard";
+import { VendorFiltersSheet } from "@/components/vendors/VendorFiltersSheet";
 import { useVendorList } from "@/services/queries/useVendors";
 import { useCategories } from "@/services/queries/useCategories";
 import type { VendorFilters, VendorSort, BusinessType } from "@/@types/vendor.types";
@@ -205,7 +206,7 @@ function VendorsPage() {
           })}
         </div>
 
-        {/* Toolbar — count + pill dropdowns */}
+        {/* Toolbar — count + advanced filters */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-baseline gap-2">
             <span
@@ -229,15 +230,8 @@ function VendorsPage() {
             )}
           </div>
           <div className="flex items-center gap-2">
-            {/* Sort pill — active style */}
-            <div
-              className={cn(
-                "group relative inline-flex items-center rounded-full border bg-card pe-3 ps-4 transition",
-                (filters.sort ?? "rating") !== "rating"
-                  ? "border-primary/60 ring-2 ring-primary/20"
-                  : "border-primary/40 ring-2 ring-primary/15",
-              )}
-            >
+            {/* Quick sort pill */}
+            <div className="relative inline-flex items-center rounded-full border border-primary/40 bg-card pe-3 ps-4 ring-2 ring-primary/15">
               <select
                 value={filters.sort ?? "rating"}
                 onChange={(e) =>
@@ -252,29 +246,34 @@ function VendorsPage() {
               <ChevronDown className="pointer-events-none absolute end-3 h-4 w-4 text-foreground/70" />
             </div>
 
-            {/* Rating pill */}
-            <div
-              className={cn(
-                "group relative inline-flex items-center rounded-full border bg-card pe-3 ps-4 transition",
-                (filters.minRating ?? 0) > 0
-                  ? "border-primary/60 ring-2 ring-primary/20"
-                  : "border-border",
-              )}
-            >
-              <select
-                value={String(filters.minRating ?? 0)}
-                onChange={(e) =>
-                  update({ rating: Number(e.target.value) || undefined, page: 1 })
-                }
-                className="h-11 cursor-pointer appearance-none bg-transparent pe-6 text-sm font-medium text-foreground focus:outline-none"
-              >
-                <option value="0">{t("filters.any_rating")}</option>
-                <option value="3">3+ ★</option>
-                <option value="4">4+ ★</option>
-                <option value="4.5">4.5+ ★</option>
-              </select>
-              <ChevronDown className="pointer-events-none absolute end-3 h-4 w-4 text-muted-foreground" />
-            </div>
+            {/* Detailed filters sheet */}
+            <VendorFiltersSheet
+              value={{
+                q: filters.query,
+                cat: activeCategory === "all" ? undefined : activeCategory,
+                city: filters.city,
+                rating: filters.minRating,
+                sort: filters.sort,
+              }}
+              categories={categoryChips}
+              activeCount={
+                (filters.query ? 1 : 0) +
+                (filters.city ? 1 : 0) +
+                ((filters.minRating ?? 0) > 0 ? 1 : 0) +
+                (activeCategory !== "all" ? 1 : 0)
+              }
+              onApply={(next) =>
+                update({
+                  q: next.q || undefined,
+                  cat: next.cat || undefined,
+                  city: next.city || undefined,
+                  rating: next.rating || undefined,
+                  sort: next.sort,
+                  page: 1,
+                })
+              }
+              onReset={reset}
+            />
           </div>
         </div>
 
