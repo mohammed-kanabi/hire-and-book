@@ -15,6 +15,8 @@ export interface ImageUploaderProps {
   /** Optional preview aspect ratio. Defaults to square. */
   aspect?: "square" | "wide" | "auto";
   className?: string;
+  /** Hide the Replace/Upload button row and make preview itself clickable. */
+  compact?: boolean;
 }
 
 /**
