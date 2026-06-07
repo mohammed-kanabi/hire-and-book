@@ -243,6 +243,9 @@
 @utility shadow-auth-panel {
   box-shadow: var(--shadow-auth-panel);
 }
+@utility shadow-gallery {
+  box-shadow: var(--shadow-gallery);
+}
 @utility bg-hero-ambient {
   background: var(--hero-ambient);
 }
