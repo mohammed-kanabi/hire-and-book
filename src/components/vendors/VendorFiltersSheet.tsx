@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { SlidersHorizontal, Star, X } from "lucide-react";
+import { SlidersHorizontal, Star, X, Sparkles, MessageSquare } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -13,14 +13,28 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 import type { VendorSort, BusinessType } from "@/@types/vendor.types";
+
+const POPULAR_CITIES = ["Erbil", "Sulaymaniyah", "Duhok", "Baghdad", "Kirkuk"];
+const BUDGET_PRESETS: { label: string; min?: number; max?: number }[] = [
+  { label: "Any" },
+  { label: "< $500", max: 500 },
+  { label: "$500 – $1.5k", min: 500, max: 1500 },
+  { label: "$1.5k – $5k", min: 1500, max: 5000 },
+  { label: "$5k+", min: 5000 },
+];
 
 export type VendorFilterValues = {
   q?: string;
   cat?: string;
   city?: string;
   rating?: number;
+  minPrice?: number;
+  maxPrice?: number;
+  featuredOnly?: boolean;
+  hasReviews?: boolean;
   sort?: VendorSort;
 };
 
