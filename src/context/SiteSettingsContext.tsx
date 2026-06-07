@@ -151,7 +151,7 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
   const updateTheme = async (next: Partial<ThemeSettings>) => {
     const merged = { ...theme, ...next };
     setTheme(merged);
-    await supabase
+    await (supabase as any)
       .from("site_settings")
       .upsert({ key: "theme", value: merged }, { onConflict: "key" });
   };
