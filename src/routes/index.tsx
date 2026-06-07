@@ -289,30 +289,31 @@ function HomePage() {
             className="flex justify-center"
           >
             <div className="w-[300px] h-[380px] sm:w-[380px] sm:h-[460px] md:w-[420px] md:h-[520px]">
-              <Stack
-                randomRotation
-                sensitivity={140}
-                sendToBackOnClick
-                autoplay
-                autoplayDelay={3200}
-                pauseOnHover
-                cards={[
-                  "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=700",
-                  "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=700",
-                  "https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&q=80&w=700",
-                  "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=700",
-                  "https://images.unsplash.com/photo-1525772764200-be829a350797?auto=format&fit=crop&q=80&w=700",
-                ].map((src, i) => (
-                  <img
-                    key={i}
-                    src={src}
-                    alt=""
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  />
-                ))}
-              />
+              {realMoments.length > 0 ? (
+                <Stack
+                  randomRotation
+                  sensitivity={140}
+                  sendToBackOnClick
+                  autoplay
+                  autoplayDelay={3200}
+                  pauseOnHover
+                  cards={realMoments.map((m) => (
+                    <img
+                      key={m.id}
+                      src={m.image_url}
+                      alt={m.caption}
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    />
+                  ))}
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center rounded-2xl border border-dashed text-sm text-muted-foreground">
+                  No moments yet.
+                </div>
+              )}
             </div>
           </motion.div>
+
         </div>
       </section>
 
