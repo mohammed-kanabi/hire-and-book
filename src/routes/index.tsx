@@ -341,23 +341,23 @@ function HomePage() {
 
       {/* ===== CTA — simple ===== */}
       <section className="pb-24">
-        <div className="rounded-3xl bg-hero px-8 py-16 text-center md:px-12 md:py-20">
-          <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-primary-foreground sm:text-4xl md:text-5xl">
+        <div className="rounded-3xl bg-foreground px-8 py-16 text-center md:px-12 md:py-20">
+          <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-background sm:text-4xl md:text-5xl">
             Ready to plan your event?
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-base text-primary-foreground/70">
+          <p className="mx-auto mt-4 max-w-lg text-base text-background/70">
             Browse trusted vendors and book in minutes.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               to="/vendors"
-              className="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full bg-background px-6 text-sm font-semibold text-foreground transition-all hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-hero"
+              className="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full bg-background px-6 text-sm font-semibold text-foreground transition-all hover:bg-background/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
             >
               Get started <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/register"
-              className="inline-flex h-12 min-w-[180px] items-center justify-center rounded-full border border-primary-foreground/20 px-6 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-hero"
+              className="inline-flex h-12 min-w-[180px] items-center justify-center rounded-full border border-background/20 px-6 text-sm font-semibold text-background transition-all hover:bg-background/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
             >
               Become a vendor
             </Link>
