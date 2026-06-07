@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Pencil, Plus, Sparkles, Trash2 } from "lucide-react";
+import { Pencil, Plus, Award, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/layout/AppShell";
@@ -341,7 +341,7 @@ function AdminVendorsPage() {
                   <div className="flex items-center gap-1.5">
                     <p className="truncate text-sm font-semibold">{v.business_name}</p>
                     {v.is_featured && (
-                      <Sparkles className="h-3 w-3 shrink-0 text-primary" />
+                      <Award className="h-3 w-3 shrink-0 text-primary" />
                     )}
                   </div>
                   <p className="truncate text-xs text-muted-foreground">
@@ -370,7 +370,7 @@ function AdminVendorsPage() {
                     aria-label="Toggle featured"
                     className="h-7 w-7"
                   >
-                    <Sparkles
+                    <Award
                       className={`h-3.5 w-3.5 ${v.is_featured ? "fill-primary text-primary" : ""}`}
                     />
                   </Button>

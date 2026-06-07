@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { MapPin, ShieldCheck, Sparkles, Star, ArrowUpRight } from "lucide-react";
+import { MapPin, ShieldCheck, Award, Star, ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import type { Vendor } from "@/@types/vendor.types";
@@ -35,7 +35,7 @@ export function VendorCard({ vendor }: { vendor: Vendor }) {
           <div className="flex flex-wrap gap-1.5">
             {vendor.is_featured && (
               <span className="inline-flex items-center gap-1 rounded-full bg-primary/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground shadow-md backdrop-blur">
-                <Sparkles className="h-3 w-3" />
+                <Award className="h-3 w-3" />
                 {t("card.featured")}
               </span>
             )}
