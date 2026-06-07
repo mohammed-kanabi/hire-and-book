@@ -9,6 +9,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
 import { cn } from "@/lib/utils";
 import silavLogo from "@/assets/silav-logo.png";
+import silavName from "@/assets/silav-name.png";
 
 interface NavLink {
   to: string;
@@ -87,9 +88,11 @@ export function Navbar() {
               height={36}
               className="h-9 w-9 object-contain"
             />
-            <span className="text-lg font-bold tracking-tight text-foreground">
-              Silav Weddings
-            </span>
+            <img
+              src={silavName}
+              alt="Silav Weddings"
+              className="h-7 w-auto object-contain"
+            />
           </Link>
           <nav className="hidden items-center gap-1 md:flex">
             {visible.map((l) => {
