@@ -74,18 +74,18 @@ export function Navbar() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4">
         <div className="flex items-center gap-6">
-          <Link
-            to="/"
-            className="flex items-center gap-2"
-            onClick={scrollTopIfSame("/")}
-            aria-label="Silav Weddings — home"
-          >
-            <img
-              src={silavLockup}
-              alt="Silav Weddings"
-              className="h-10 w-auto object-contain"
-            />
-          </Link>
+        <Link
+          to="/"
+          className="flex min-w-0 items-center gap-2"
+          onClick={scrollTopIfSame("/")}
+          aria-label="Silav Weddings — home"
+        >
+          <img
+            src={silavLockup}
+            alt="Silav Weddings"
+            className="h-9 max-w-[140px] object-contain sm:h-10 sm:max-w-[180px] md:max-w-[220px]"
+          />
+        </Link>
           <nav className="hidden items-center gap-1 md:flex">
             {visible.map((l) => {
               const active = pathname === l.to || (l.to !== "/" && pathname.startsWith(l.to));

@@ -36,9 +36,9 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           <Heart className="h-3.5 w-3.5 fill-current" /> 10k+ happy events
         </div>
 
-        <Link to="/" className="relative z-10 inline-flex items-center text-lg font-semibold">
+        <Link to="/" className="relative z-10 inline-flex min-w-0 items-center text-lg font-semibold">
           <span className="inline-flex items-center rounded-xl bg-white/95 px-3 py-2 ring-1 ring-white/25 backdrop-blur-md">
-            <img src={silavLockup} alt="Silav Weddings" className="h-9 w-auto object-contain" />
+            <img src={silavLockup} alt="Silav Weddings" className="h-9 max-w-[160px] object-contain lg:h-10 lg:max-w-[200px]" />
           </span>
         </Link>
 
@@ -68,9 +68,9 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           <div className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]" />
 
           <div className="relative z-10 flex items-center justify-between px-6 pt-6">
-            <Link to="/" className="inline-flex items-center text-base font-semibold">
+            <Link to="/" className="inline-flex min-w-0 items-center text-base font-semibold">
               <span className="inline-flex items-center rounded-xl bg-white/95 px-2.5 py-1.5 ring-1 ring-white/25 backdrop-blur-md">
-                <img src={silavLockup} alt="Silav Weddings" className="h-8 w-auto object-contain" />
+                <img src={silavLockup} alt="Silav Weddings" className="h-8 max-w-[140px] object-contain sm:h-9 sm:max-w-[160px]" />
               </span>
             </Link>
             <div className="[&_*]:!text-primary-foreground">

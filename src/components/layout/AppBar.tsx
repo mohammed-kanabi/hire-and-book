@@ -37,13 +37,13 @@ export function AppBar() {
     <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-border bg-background/80 px-4 py-3 backdrop-blur-md">
       <Link
         to="/"
-        className="inline-flex items-center gap-2 rounded-md font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="inline-flex min-w-0 items-center gap-2 rounded-md font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         aria-label="Silav Weddings — home"
       >
         <img
           src={silavLockup}
           alt="Silav Weddings"
-          className="h-9 w-auto object-contain"
+          className="h-8 max-w-[120px] object-contain sm:h-9 sm:max-w-[160px] md:h-10 md:max-w-[200px]"
         />
       </Link>
 
