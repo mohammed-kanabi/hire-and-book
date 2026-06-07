@@ -60,23 +60,47 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
 
       {/* Form panel */}
       <main className="relative flex min-h-screen flex-col">
-        {/* subtle decorative blobs for the form side */}
-        <div className="pointer-events-none absolute -top-24 end-0 h-72 w-72 rounded-full bg-primary/10 blur-3xl lg:hidden" />
-        <div className="pointer-events-none absolute -bottom-24 start-0 h-72 w-72 rounded-full bg-accent/15 blur-3xl lg:hidden" />
+        {/* Mobile branded hero — mirrors the desktop branding panel */}
+        <div className="relative overflow-hidden text-primary-foreground lg:hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-accent" />
+          <div className="pointer-events-none absolute -end-24 -top-24 h-64 w-64 rounded-full bg-white/20 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-20 -start-20 h-56 w-56 rounded-full bg-accent/40 blur-3xl" />
+          <div className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]" />
 
-        <header className="relative z-10 flex items-center justify-between px-6 py-5 lg:px-10">
-          <Link to="/" className="inline-flex items-center gap-2 text-base font-semibold lg:hidden">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-brand text-white shadow-sm">
-              <Sparkles className="h-4 w-4" />
-            </span>
-            Evently
-          </Link>
-          <div className="ms-auto">
+          <div className="relative z-10 flex items-center justify-between px-6 pt-6">
+            <Link to="/" className="inline-flex items-center gap-2 text-base font-semibold">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15 ring-1 ring-white/25 backdrop-blur-md">
+                <Sparkles className="h-5 w-5" />
+              </span>
+              Evently
+            </Link>
+            <div className="[&_*]:!text-primary-foreground">
+              <LanguageSwitcher />
+            </div>
+          </div>
+
+          <div className="relative z-10 px-6 pb-10 pt-8 space-y-3">
+            <h2 className="text-3xl font-bold leading-tight tracking-tight">
+              {t("auth:branding.tagline")}
+            </h2>
+            <p className="max-w-sm text-sm/relaxed opacity-90">
+              {t("auth:branding.subtitle")}
+            </p>
+            <div className="flex items-center gap-2 pt-1 text-xs opacity-80">
+              <ShieldCheck className="h-4 w-4" />
+              Secure sign-in · End-to-end encrypted
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop header (language switcher only) */}
+        <header className="relative z-10 hidden items-center justify-end px-6 py-5 lg:flex lg:px-10">
+          <div>
             <LanguageSwitcher />
           </div>
         </header>
 
-        <div className="relative z-10 flex flex-1 items-center justify-center px-6 pb-10 lg:px-10">
+        <div className="relative z-10 -mt-8 flex flex-1 items-start justify-center px-4 pb-10 sm:px-6 lg:mt-0 lg:items-center lg:px-10">
           <div className="w-full max-w-md">
             <div className="rounded-3xl border border-border/60 bg-card/80 p-8 shadow-[0_24px_60px_-24px_rgba(80,20,80,0.25)] backdrop-blur-xl sm:p-10">
               <div className="mb-7 space-y-2 text-center lg:text-start">
