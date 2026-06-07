@@ -318,39 +318,43 @@ function CustomerTabs({ userId }: { userId: string }) {
         <TabsTrigger value="saved">Saved</TabsTrigger>
       </TabsList>
 
-      <TabsContent value="overview" className="mt-4 space-y-3">
+      <TabsContent value="overview" className="mt-4 space-y-5">
         <div className="grid grid-cols-2 gap-3">
           <Stat
-            icon={<CalendarCheck className="h-4 w-4 text-primary" />}
+            icon={<CalendarCheck className="h-4 w-4" />}
             label="My bookings"
             value={counts.data?.bookings ?? 0}
             to="/bookings"
           />
           <Stat
-            icon={<Heart className="h-4 w-4 text-rose-500" />}
+            icon={<Heart className="h-4 w-4" />}
+            iconTone="rose"
             label="Saved vendors"
             value={counts.data?.saved ?? 0}
             to="/saved"
           />
         </div>
-        <Card>
-          <h3 className="mb-2 text-sm font-semibold">Quick actions</h3>
-          <div className="flex flex-wrap gap-2">
-            <QuickLink to="/vendors" icon={<Store className="h-4 w-4" />}>
+        <div className="space-y-3">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
+            Quick actions
+          </h3>
+          <div className="grid grid-cols-2 gap-3">
+            <QuickLink to="/vendors" variant="primary" icon={<Store />}>
               Browse vendors
             </QuickLink>
-            <QuickLink to="/bookings/new" icon={<CalendarCheck className="h-4 w-4" />}>
+            <QuickLink to="/bookings/new" icon={<CalendarCheck />}>
               New booking
             </QuickLink>
-            <QuickLink to="/messages" icon={<MessageCircle className="h-4 w-4" />}>
+            <QuickLink to="/messages" icon={<MessageCircle />}>
               Messages
             </QuickLink>
-            <QuickLink to="/vendor/register" icon={<Briefcase className="h-4 w-4" />}>
+            <QuickLink to="/vendor/register" icon={<Briefcase />}>
               Become a vendor
             </QuickLink>
           </div>
-        </Card>
+        </div>
       </TabsContent>
+
 
       <TabsContent value="bookings" className="mt-4">
         <Card className="text-center">
