@@ -1,149 +1,90 @@
 import { Link } from "@tanstack/react-router";
-import { Heart, MapPin, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { MapPin, ShieldCheck, Sparkles, Star, ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import type { Vendor } from "@/@types/vendor.types";
 
-export function VendorCard({
-  vendor,
-  featured = false,
-}: {
-  vendor: Vendor;
-  featured?: boolean;
-}) {
+export function VendorCard({ vendor }: { vendor: Vendor }) {
   const { t } = useTranslation("vendors");
   const rating = Number(vendor.rating) || 0;
-  const isFeatured = featured || vendor.is_featured;
-  const isVerified = vendor.verification_status === "approved";
 
   return (
     <Link
       to="/vendors/$vendorId"
       params={{ vendorId: vendor.id }}
-      className="group block animate-fade-in focus:outline-none"
+      className="group relative block overflow-hidden rounded-2xl border border-border/60 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
-      <article
-        className={
-          "overflow-hidden rounded-[40px] border border-slate-100 bg-white transition-shadow duration-300 " +
-          (isFeatured
-            ? "shadow-xl shadow-slate-200/60 hover:shadow-2xl"
-            : "shadow-sm hover:shadow-lg")
-        }
-      >
-        {/* Cover */}
-        <div
-          className={
-            "relative overflow-hidden " + (isFeatured ? "h-72" : "h-60")
-          }
-        >
-          {vendor.cover_image_url ? (
-            <img
-              src={vendor.cover_image_url}
-              alt={vendor.business_name}
-              loading="lazy"
-              className="h-full w-full scale-105 object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-100"
-            />
-          ) : (
-            <div
-              className="flex h-full w-full items-center justify-center bg-gradient-to-br from-amber-50 via-stone-100 to-slate-100"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-            >
-              <span className="text-6xl font-bold italic text-amber-700/40">
-                {vendor.business_name.charAt(0)}
-              </span>
-            </div>
-          )}
+      {/* Cover */}
+      <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-muted to-muted/40">
+        {vendor.cover_image_url ? (
+          <img
+            src={vendor.cover_image_url}
+            alt={vendor.business_name}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-4xl font-bold text-muted-foreground/40">
+            {vendor.business_name.charAt(0)}
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
-          {/* Top-left badge */}
-          {isFeatured && (
-            <div className="absolute left-6 top-6 flex flex-col gap-2">
-              <span className="w-fit rounded-lg bg-amber-600 px-3 py-1.5 text-[10px] font-black uppercase tracking-tighter text-white shadow-lg">
-                <Sparkles className="mr-1 inline h-3 w-3" />
+        {/* Top badges */}
+        <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            {vendor.is_featured && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-primary/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground shadow-md backdrop-blur">
+                <Sparkles className="h-3 w-3" />
                 {t("card.featured")}
               </span>
-            </div>
-          )}
-
-          {/* Heart */}
-          <button
-            type="button"
-            aria-label="Save"
-            onClick={(e) => {
-              e.preventDefault();
-            }}
-            className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-white/20 text-white backdrop-blur-lg transition-all hover:bg-white hover:text-rose-500"
-          >
-            <Heart className="h-5 w-5" />
-          </button>
-
-          {/* Bottom overlay: verified + rating */}
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6">
-            <div className="flex items-center gap-2">
-              {isVerified && (
-                <span className="inline-flex items-center gap-1 rounded bg-amber-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-                  <ShieldCheck className="h-3 w-3" />
-                  {t("card.verified")}
-                </span>
-              )}
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-white">
-                <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                {rating.toFixed(1)}
-                <span className="font-medium text-white/70">
-                  ({vendor.total_reviews ?? 0})
-                </span>
+            )}
+            {vendor.verification_status === "approved" && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-foreground shadow-md backdrop-blur">
+                <ShieldCheck className="h-3 w-3 text-emerald-600" />
+                {t("card.verified")}
               </span>
-            </div>
+            )}
           </div>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-foreground opacity-0 shadow-md transition-all duration-300 group-hover:opacity-100 group-hover:rotate-45">
+            <ArrowUpRight className="h-4 w-4" />
+          </span>
         </div>
 
-        {/* Body */}
-        <div className={isFeatured ? "p-7" : "p-6"}>
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h3
-                style={{ fontFamily: "'Playfair Display', serif" }}
-                className={
-                  "line-clamp-1 font-bold leading-tight text-slate-900 " +
-                  (isFeatured ? "text-2xl" : "text-xl")
-                }
-              >
-                {vendor.business_name}
-              </h3>
-              <div className="mt-1 flex items-center gap-2">
-                <span className="text-xs font-bold text-amber-700">
-                  {t(`business_types.${vendor.business_type}`)}
-                </span>
-                {vendor.city && (
-                  <span className="text-xs text-slate-400">
-                    • {vendor.city}
-                  </span>
-                )}
-              </div>
-              {!isFeatured && vendor.description && (
-                <p className="mt-3 line-clamp-2 text-xs font-medium italic text-slate-500">
-                  "{vendor.description}"
-                </p>
-              )}
-            </div>
-          </div>
+        {/* Bottom overlay info */}
+        <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-white/80">
+            {t(`business_types.${vendor.business_type}`)}
+          </p>
+          <h3 className="mt-0.5 line-clamp-1 text-lg font-semibold drop-shadow">
+            {vendor.business_name}
+          </h3>
+        </div>
+      </div>
 
-          {isFeatured && vendor.description && (
-            <p className="mt-4 line-clamp-2 text-sm text-slate-500">
-              {vendor.description}
-            </p>
+      {/* Body */}
+      <div className="space-y-3 p-4">
+        {vendor.description && (
+          <p className="line-clamp-2 text-sm text-muted-foreground">
+            {vendor.description}
+          </p>
+        )}
+        <div className="flex items-center justify-between border-t border-border/60 pt-3 text-sm">
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+            <span>{rating.toFixed(1)}</span>
+            <span className="text-xs font-normal text-muted-foreground">
+              ({vendor.total_reviews ?? 0})
+            </span>
+          </span>
+          {vendor.city && (
+            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+              <MapPin className="h-3.5 w-3.5" />
+              {vendor.city}
+            </span>
           )}
-
-          <div className="mt-6 flex items-center justify-between border-t border-slate-50 pt-5">
-            <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
-              <MapPin className="h-3.5 w-3.5 text-amber-600" />
-              {vendor.city || "Kurdistan"}
-            </span>
-            <span className="rounded-xl bg-slate-900 px-4 py-2 text-[11px] font-bold uppercase tracking-wide text-white transition-transform group-hover:scale-105">
-              View profile
-            </span>
-          </div>
         </div>
-      </article>
+      </div>
     </Link>
   );
 }
