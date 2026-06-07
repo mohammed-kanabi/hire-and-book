@@ -243,9 +243,6 @@
 @utility bg-hero-ambient {
   background: var(--hero-ambient);
 }
-@utility bg-hero {
-  background-color: var(--hero-bg);
-}
 
 /* Hover variants for brand buttons — read from theme tokens */
 @utility hover-bg-primary-hover {
