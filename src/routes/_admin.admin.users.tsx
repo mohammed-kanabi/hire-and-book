@@ -26,18 +26,24 @@ function AdminUsersPage() {
   const q = useQuery({
     queryKey: ["admin", "profiles"],
     queryFn: async () => {
-      const { data, error } = await supabase
+      const { data, error } = await (supabase as unknown as {
+        from: (t: string) => {
+          select: (s: string) => { order: (c: string, o: { ascending: boolean }) => Promise<{ data: ProfileRow[] | null; error: unknown }> };
+        };
+      })
         .from("profiles")
         .select("id, display_name, role, avatar_url, created_at")
         .order("created_at", { ascending: false });
       if (error) throw error;
-      return data as ProfileRow[];
+      return (data ?? []) as ProfileRow[];
     },
   });
 
   const setRole = useMutation({
     mutationFn: async ({ id, role }: { id: string; role: string }) => {
-      const { error } = await supabase.from("profiles").update({ role }).eq("id", id);
+      const { error } = await (supabase as unknown as {
+        from: (t: string) => { update: (v: Record<string, unknown>) => { eq: (c: string, v: string) => Promise<{ error: unknown }> } };
+      }).from("profiles").update({ role }).eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
