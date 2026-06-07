@@ -26,6 +26,9 @@ export function MobileTabBar() {
       label: t("nav.my_bookings"),
       icon: CalendarHeart,
     },
+    ...(isAdmin
+      ? [{ to: "/admin", label: t("nav.admin", { defaultValue: "Admin" }), icon: ShieldCheck }]
+      : []),
     {
       to: isAuthenticated ? "/profile" : "/login",
       label: isAuthenticated ? t("nav.profile") : t("nav.sign_in"),
