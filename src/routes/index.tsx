@@ -130,38 +130,42 @@ function HomePage() {
           }> = [
             {
               label: "Photographers",
-              sub: "124 Verified Pros",
+              sub: countLabel("photography"),
               img: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&q=80&w=800",
               span: "h-56 sm:h-72",
             },
             {
               label: "Stunning Venues",
-              sub: "From historic estates to modern lofts.",
+              sub: vendorStats?.venue
+                ? `${vendorStats.venue} verified venue${vendorStats.venue === 1 ? "" : "s"}`
+                : "From historic estates to modern lofts.",
               img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1200",
               span: "col-span-2 h-56 sm:h-72 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[576px]",
               variant: "featured",
             },
             {
-              label: "DJs & Music",
-              sub: "89 Verified Pros",
+              label: "Entertainment",
+              sub: countLabel("entertainment"),
               img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=800",
               span: "h-56 sm:h-72",
             },
             {
               label: "Caterers",
-              sub: "56 Verified Pros",
+              sub: countLabel("catering"),
               img: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=800",
               span: "col-span-2 h-56 sm:h-80 lg:col-span-2",
             },
             {
-              label: "Florists",
-              sub: "42 Verified Pros",
+              label: "Decoration",
+              sub: countLabel("decoration"),
               img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=800",
               span: "col-span-2 h-56 sm:h-80 md:col-span-1 lg:col-span-2",
             },
             {
-              label: "Wedding Planners",
-              sub: "The masterminds behind every seamless celebration.",
+              label: "All other vendors",
+              sub: vendorStats?.other
+                ? `${vendorStats.other} more professional${vendorStats.other === 1 ? "" : "s"}`
+                : "The masterminds behind every seamless celebration.",
               img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1200",
               span: "col-span-4 h-72 sm:h-80 md:col-span-3 lg:col-span-4",
               variant: "wide",
