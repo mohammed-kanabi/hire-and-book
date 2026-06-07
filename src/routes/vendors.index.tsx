@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useMemo } from "react";
-import { Search, Sparkles, X } from "lucide-react";
+import { Search, X, MapPin } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -125,54 +125,55 @@ function VendorsPage() {
   return (
     <AppShell>
       <div className="space-y-8 sm:space-y-10">
-        {/* Editorial Hero */}
-        <section className="relative overflow-hidden rounded-[2rem] border border-border/50 bg-gradient-brand-soft px-6 py-12 sm:px-12 sm:py-16">
-          {/* Aurora blobs */}
+        {/* Editorial hero — underline search */}
+        <section className="relative overflow-hidden rounded-[40px] border border-border/40 bg-card p-8 shadow-[0_32px_64px_-16px_rgba(17,24,39,0.10)] sm:p-10">
+          {/* Aurora corner blooms */}
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-primary/25 blur-[100px]"
+            className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-secondary/25 blur-[60px]"
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-secondary/25 blur-[100px]"
+            className="pointer-events-none absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-primary/20 blur-[60px]"
           />
 
-          <div className="relative max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-white/70 px-3 py-1 text-xs font-medium text-primary backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5" />
-              {t("card.verified")}
+          {/* Identity */}
+          <div className="relative space-y-4">
+            <span className="inline-block rounded-full bg-muted px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground">
+              {t("card.verified")} · Collective
             </span>
             <h1
-              className="mt-5 text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl"
+              className="text-[64px] italic leading-[0.85] tracking-tight text-foreground sm:text-7xl"
               style={{ fontFamily: "var(--font-editorial)" }}
             >
               {t("page_title")}
             </h1>
-            <p className="mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
+            <p className="max-w-[260px] text-base leading-snug text-muted-foreground sm:text-lg">
               {t("page_subtitle")}
             </p>
+          </div>
 
-            {/* Search */}
-            <div className="mt-7 flex flex-col gap-2 sm:flex-row">
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <input
-                  type="search"
-                  value={filters.query ?? ""}
-                  onChange={(e) => update({ q: e.target.value, page: 1 })}
-                  placeholder={t("filters.search_placeholder")}
-                  className="h-13 sm:h-14 w-full rounded-full border border-border bg-white/85 pl-12 pr-4 text-sm shadow-card backdrop-blur transition focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15"
-                />
-              </div>
-              <div className="relative sm:w-60">
-                <input
-                  type="text"
-                  value={filters.city ?? ""}
-                  onChange={(e) => update({ city: e.target.value, page: 1 })}
-                  placeholder={t("filters.city_placeholder")}
-                  className="h-13 sm:h-14 w-full rounded-full border border-border bg-white/85 px-5 text-sm shadow-card backdrop-blur transition focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15"
-                />
-              </div>
+          {/* Search — underline style */}
+          <div className="relative mt-10 space-y-3">
+            <div className="group relative">
+              <input
+                type="search"
+                value={filters.query ?? ""}
+                onChange={(e) => update({ q: e.target.value, page: 1 })}
+                placeholder={t("filters.search_placeholder")}
+                className="h-14 w-full border-b-2 border-border bg-transparent pe-10 ps-0 text-lg text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-foreground focus:outline-none"
+              />
+              <Search className="pointer-events-none absolute bottom-4 end-0 h-5 w-5 text-muted-foreground" />
+            </div>
+            <div className="group relative">
+              <input
+                type="text"
+                value={filters.city ?? ""}
+                onChange={(e) => update({ city: e.target.value, page: 1 })}
+                placeholder={t("filters.city_placeholder")}
+                className="h-14 w-full border-b-2 border-border bg-transparent pe-10 ps-0 text-lg text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-foreground focus:outline-none"
+              />
+              <MapPin className="pointer-events-none absolute bottom-4 end-0 h-5 w-5 text-muted-foreground" />
             </div>
           </div>
         </section>
