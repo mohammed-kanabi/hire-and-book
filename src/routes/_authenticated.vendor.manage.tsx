@@ -188,9 +188,11 @@ function VendorManagePage() {
 
 function CoverEditor({
   vendor,
+  userId,
   onSaved,
 }: {
   vendor: { id: string; cover_image_url?: string | null };
+  userId: string;
   onSaved: () => void;
 }) {
   const [url, setUrl] = useState(vendor.cover_image_url ?? "");
@@ -216,7 +218,7 @@ function CoverEditor({
         value={url}
         onChange={(next) => void save(next)}
         bucket="covers"
-        folder={vendor.id}
+        folder={`${userId}/${vendor.id}`}
         aspect="wide"
         className="m-0"
       />
