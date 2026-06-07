@@ -6,7 +6,6 @@ import {
   Briefcase,
   CalendarCheck,
   CheckCircle2,
-  ExternalLink,
   Heart,
   MapPin,
   MessageCircle,
