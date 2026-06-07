@@ -24,6 +24,7 @@ import {
 import { AppShell } from "@/components/layout/AppShell";
 import { Card } from "@/components/common/Card";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
+import { ImageUploader } from "@/components/common/ImageUploader";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/lib/supabase";
@@ -203,17 +204,15 @@ function EditProfileCard({
             className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-primary"
           />
         </div>
-        <div>
-          <label className="mb-1 flex items-center gap-1 text-xs font-medium text-muted-foreground">
-            <Camera className="h-3 w-3" /> Avatar URL
-          </label>
-          <input
-            value={avatar}
-            onChange={(e) => setAvatar(e.target.value)}
-            placeholder="https://…"
-            className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-primary"
-          />
-        </div>
+        <ImageUploader
+          label="Profile photo"
+          value={avatar}
+          onChange={setAvatar}
+          bucket="avatars"
+          folder={userId}
+          aspect="square"
+          className="max-w-[180px]"
+        />
         <button
           type="button"
           onClick={handleSave}
@@ -544,6 +543,17 @@ function AdminTabs() {
   });
 
   return (
+    <>
+      <Link
+        to="/admin"
+        className="flex items-center justify-between rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/15 via-primary/10 to-accent/30 px-4 py-3 shadow-sm transition hover:shadow-md"
+      >
+        <span className="flex items-center gap-2 text-sm font-semibold">
+          <ShieldCheck className="h-4 w-4 text-primary" /> Open admin panel
+        </span>
+        <span className="text-xs text-muted-foreground">Go →</span>
+      </Link>
+
     <Tabs defaultValue="overview" className="w-full">
       <TabsList className="grid w-full grid-cols-2">
         <TabsTrigger value="overview">Overview</TabsTrigger>
@@ -595,6 +605,7 @@ function AdminTabs() {
         <QuickRow to="/admin/settings" icon={<ShieldCheck className="h-4 w-4" />} label="Settings" />
       </TabsContent>
     </Tabs>
+    </>
   );
 }
 
