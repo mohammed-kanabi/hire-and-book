@@ -212,23 +212,22 @@ function VendorDashboard({ userId }: { userId: string }) {
         <Card>
           <h2 className="mb-3 text-lg font-semibold">Shortcuts</h2>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" asChild>
-              <Link to="/vendor/manage">Edit profile & services</Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link to="/bookings">Booking requests</Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link to="/messages">Messages</Link>
-            </Button>
-            <Button
-              variant="ghost"
-              asChild
+            <Link to="/vendor/manage" className="inline-flex h-10 items-center gap-2 rounded-lg border border-primary px-4 text-sm font-medium text-primary hover:bg-primary/10">
+              Edit profile & services
+            </Link>
+            <Link to="/bookings" className="inline-flex h-10 items-center gap-2 rounded-lg border border-primary px-4 text-sm font-medium text-primary hover:bg-primary/10">
+              Booking requests
+            </Link>
+            <Link to="/messages" className="inline-flex h-10 items-center gap-2 rounded-lg border border-primary px-4 text-sm font-medium text-primary hover:bg-primary/10">
+              Messages
+            </Link>
+            <Link
+              to="/vendors/$vendorId"
+              params={{ vendorId: vendor.id }}
+              className="inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium text-foreground hover:bg-accent"
             >
-              <Link to="/vendors/$vendorId" params={{ vendorId: vendor.id }}>
-                View public page
-              </Link>
-            </Button>
+              View public page
+            </Link>
           </div>
         </Card>
       </div>
