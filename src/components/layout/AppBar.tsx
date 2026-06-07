@@ -1,10 +1,19 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { Moon, Sun } from "lucide-react";
+import { Link, useRouter, useRouterState } from "@tanstack/react-router";
+import { Moon, Sun, ArrowLeft } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { NotificationBell } from "@/components/common/NotificationBell";
 import silavLockup from "@/assets/silav-lockup.png";
+
+const ROOT_PATHS = new Set([
+  "/",
+  "/vendors",
+  "/search",
+  "/bookings",
+  "/profile",
+  "/dashboard",
+]);
 
 function useTheme() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
