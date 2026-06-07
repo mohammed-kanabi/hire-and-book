@@ -1,16 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
+  Pause,
+  Play,
   Star,
 } from "lucide-react";
 import { motion } from "motion/react";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { useEffect, useRef, useState } from "react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { useTranslate } from "@/hooks/useTranslate";
 import Stack from "@/components/home/Stack";
 import DomeGallery from "@/components/home/DomeGallery";
 import { listActiveHeroImages } from "@/lib/api/hero-gallery.functions";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 
 const heroImagesQuery = queryOptions({
   queryKey: ["hero-gallery", "active"],
@@ -65,22 +70,7 @@ function HomePage() {
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 h-[78vh] min-h-[520px] w-full"
         >
-          <DomeGallery
-            images={galleryImages.length > 0 ? galleryImages : undefined}
-            grayscale={false}
-            fit={0.62}
-            minRadius={420}
-            padFactor={0.16}
-            overlayBlurColor="#020617"
-            imageBorderRadius="18px"
-            openedImageBorderRadius="24px"
-            openedImageWidth="340px"
-            openedImageHeight="400px"
-            autoplay
-            autoplaySpeed={2.5}
-            pauseOnHover
-            pauseOnTouch
-          />
+          <PersistedDomeGallery galleryImages={galleryImages} />
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -398,5 +388,149 @@ function HomePage() {
         </div>
       </section>
     </AppShell>
+  );
+}
+
+type GalleryImage = { src: string; alt: string };
+
+function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[] }) {
+  const { user } = useAuth();
+  const userId = user?.id ?? null;
+
+  // null = still loading prefs (for signed-in users). Defaults used otherwise.
+  const [prefs, setPrefs] = useState<{
+    autoplay: boolean;
+    rotation: { x: number; y: number };
+  } | null>(userId ? null : { autoplay: true, rotation: { x: 0, y: 0 } });
+
+  // Live rotation tracked in a ref (updated per-frame, not state) to avoid re-renders.
+  const liveRotationRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const dirtyRef = useRef(false);
+
+  // Load saved prefs once per signed-in user
+  useEffect(() => {
+    if (!userId) {
+      setPrefs({ autoplay: true, rotation: { x: 0, y: 0 } });
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      const { data } = await supabase
+        .from("gallery_preferences")
+        .select("autoplay, rotation_x, rotation_y")
+        .eq("user_id", userId)
+        .maybeSingle();
+      if (cancelled) return;
+      const next = data
+        ? {
+            autoplay: data.autoplay,
+            rotation: { x: data.rotation_x, y: data.rotation_y },
+          }
+        : { autoplay: true, rotation: { x: 0, y: 0 } };
+      liveRotationRef.current = next.rotation;
+      setPrefs(next);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
+  // Periodic save of rotation while user is signed in
+  useEffect(() => {
+    if (!userId || !prefs) return;
+    const interval = setInterval(() => {
+      if (!dirtyRef.current) return;
+      dirtyRef.current = false;
+      const { x, y } = liveRotationRef.current;
+      void supabase
+        .from("gallery_preferences")
+        .upsert(
+          {
+            user_id: userId,
+            autoplay: prefs.autoplay,
+            rotation_x: x,
+            rotation_y: y,
+          },
+          { onConflict: "user_id" },
+        );
+    }, 2500);
+
+    const flush = () => {
+      if (!dirtyRef.current) return;
+      const { x, y } = liveRotationRef.current;
+      const payload = JSON.stringify({
+        user_id: userId,
+        autoplay: prefs.autoplay,
+        rotation_x: x,
+        rotation_y: y,
+      });
+      const url = `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/gallery_preferences?on_conflict=user_id`;
+      navigator.sendBeacon?.(url, new Blob([payload], { type: "application/json" }));
+    };
+    window.addEventListener("pagehide", flush);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("pagehide", flush);
+    };
+  }, [userId, prefs]);
+
+  const toggleAutoplay = () => {
+    setPrefs((p) => {
+      if (!p) return p;
+      const next = { ...p, autoplay: !p.autoplay };
+      if (userId) {
+        const { x, y } = liveRotationRef.current;
+        void supabase
+          .from("gallery_preferences")
+          .upsert(
+            {
+              user_id: userId,
+              autoplay: next.autoplay,
+              rotation_x: x,
+              rotation_y: y,
+            },
+            { onConflict: "user_id" },
+          );
+      }
+      return next;
+    });
+  };
+
+  // Wait for prefs before mounting so initialRotation is correct
+  if (!prefs) return <div className="h-full w-full" />;
+
+  return (
+    <>
+      <DomeGallery
+        images={galleryImages.length > 0 ? galleryImages : undefined}
+        grayscale={false}
+        fit={0.62}
+        minRadius={420}
+        padFactor={0.16}
+        overlayBlurColor="#020617"
+        imageBorderRadius="18px"
+        openedImageBorderRadius="24px"
+        openedImageWidth="340px"
+        openedImageHeight="400px"
+        autoplay={prefs.autoplay}
+        autoplaySpeed={2.5}
+        pauseOnHover
+        pauseOnTouch
+        initialRotation={prefs.rotation}
+        onRotationChange={(r) => {
+          liveRotationRef.current = r;
+          dirtyRef.current = true;
+        }}
+      />
+      <button
+        type="button"
+        onClick={toggleAutoplay}
+        aria-label={prefs.autoplay ? "Pause gallery" : "Play gallery"}
+        className="absolute right-5 top-5 z-20 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-white backdrop-blur-md transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+      >
+        {prefs.autoplay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+        {prefs.autoplay ? "Pause" : "Play"}
+      </button>
+    </>
   );
 }

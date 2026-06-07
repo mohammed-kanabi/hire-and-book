@@ -26,6 +26,8 @@ interface DomeGalleryProps {
   autoplaySpeed?: number; // degrees per second
   pauseOnHover?: boolean;
   pauseOnTouch?: boolean;
+  initialRotation?: { x: number; y: number };
+  onRotationChange?: (rotation: { x: number; y: number }) => void;
 }
 
 const DEFAULT_IMAGES: ImageItem[] = [
@@ -116,6 +118,8 @@ export default function DomeGallery({
   autoplaySpeed = 3,
   pauseOnHover = true,
   pauseOnTouch = true,
+  initialRotation,
+  onRotationChange,
 }: DomeGalleryProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const mainRef = useRef<HTMLElement | null>(null);
@@ -126,7 +130,9 @@ export default function DomeGallery({
   const focusedElRef = useRef<HTMLElement | null>(null);
   const originalTilePositionRef = useRef<{ left: number; top: number; width: number; height: number } | null>(null);
 
-  const rotationRef = useRef({ x: 0, y: 0 });
+  const rotationRef = useRef({ x: initialRotation?.x ?? 0, y: initialRotation?.y ?? 0 });
+  const onRotationChangeRef = useRef(onRotationChange);
+  useEffect(() => { onRotationChangeRef.current = onRotationChange; }, [onRotationChange]);
   const startRotRef = useRef({ x: 0, y: 0 });
   const startPosRef = useRef<{ x: number; y: number } | null>(null);
   const draggingRef = useRef(false);
@@ -160,6 +166,7 @@ export default function DomeGallery({
   const applyTransform = (xDeg: number, yDeg: number) => {
     const el = sphereRef.current;
     if (el) el.style.transform = `translateZ(calc(var(--radius) * -1)) rotateX(${xDeg}deg) rotateY(${yDeg}deg)`;
+    onRotationChangeRef.current?.({ x: xDeg, y: yDeg });
   };
 
   const lockedRadiusRef = useRef<number | null>(null);
