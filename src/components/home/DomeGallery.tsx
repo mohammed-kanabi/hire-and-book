@@ -221,6 +221,41 @@ export default function DomeGallery({
     applyTransform(rotationRef.current.x, rotationRef.current.y);
   }, []);
 
+  // Autoplay loop
+  useEffect(() => {
+    if (!autoplay) {
+      if (autoplayRAF.current) {
+        cancelAnimationFrame(autoplayRAF.current);
+        autoplayRAF.current = null;
+      }
+      return;
+    }
+
+    lastAutoplayTimeRef.current = performance.now();
+    const step = (now: number) => {
+      const dt = (now - lastAutoplayTimeRef.current) / 1000;
+      lastAutoplayTimeRef.current = now;
+
+      const paused = (pauseOnHover && isHoveredRef.current) || (pauseOnTouch && isTouchedRef.current) || focusedElRef.current !== null;
+
+      if (!paused) {
+        const nextY = wrapAngleSigned(rotationRef.current.y + autoplaySpeed * dt);
+        rotationRef.current = { x: rotationRef.current.x, y: nextY };
+        applyTransform(rotationRef.current.x, nextY);
+      }
+
+      autoplayRAF.current = requestAnimationFrame(step);
+    };
+    autoplayRAF.current = requestAnimationFrame(step);
+
+    return () => {
+      if (autoplayRAF.current) {
+        cancelAnimationFrame(autoplayRAF.current);
+        autoplayRAF.current = null;
+      }
+    };
+  }, [autoplay, autoplaySpeed, pauseOnHover, pauseOnTouch]);
+
   const stopInertia = useCallback(() => {
     if (inertiaRAF.current) {
       cancelAnimationFrame(inertiaRAF.current);
