@@ -4,7 +4,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Pencil, Plus, Award, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
-import { AppShell } from "@/components/layout/AppShell";
 import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -188,7 +187,7 @@ function AdminVendorsPage() {
   );
 
   return (
-    <AppShell>
+    <>
       <div className="space-y-5">
         <header className="space-y-1">
           <h1 className="text-2xl font-bold tracking-tight">Vendors</h1>
@@ -401,7 +400,7 @@ function AdminVendorsPage() {
           </ul>
         )}
       </div>
-    </AppShell>
+    </>
   );
 }
 
