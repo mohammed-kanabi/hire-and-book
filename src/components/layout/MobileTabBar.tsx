@@ -14,7 +14,7 @@ interface Tab {
 /** Native-app-style fixed bottom navigation. Always visible. */
 export function MobileTabBar() {
   const { t } = useTranslate("common");
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isAdmin } = useAuth();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   const tabs: Tab[] = [
