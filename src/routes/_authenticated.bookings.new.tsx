@@ -110,7 +110,11 @@ function BookingsNewPage() {
       .single();
     setSubmitting(false);
     if (error) {
-      toast.error(error.message);
+      if (error.code === "23505") {
+        toast.error("You already have a booking with this vendor at that time.");
+      } else {
+        toast.error(error.message);
+      }
       return;
     }
     toast.success("Booking request sent");
