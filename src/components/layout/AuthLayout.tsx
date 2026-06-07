@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
-import { ShieldCheck, Heart, Star } from "lucide-react";
+import { Link, useRouter } from "@tanstack/react-router";
+import { ShieldCheck, Heart, Star, ArrowLeft } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { useTranslate } from "@/hooks/useTranslate";
