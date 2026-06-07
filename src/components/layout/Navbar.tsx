@@ -141,6 +141,16 @@ export function Navbar() {
                   >
                     {t("nav.dashboard")}
                   </Link>
+                  {isAdmin && (
+                    <Link
+                      to="/admin"
+                      role="menuitem"
+                      className="flex items-center gap-2 px-4 py-2 text-sm text-primary hover:bg-accent"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <ShieldCheck className="h-4 w-4" /> Admin Dashboard
+                    </Link>
+                  )}
                   <Link
                     to="/profile"
                     role="menuitem"
