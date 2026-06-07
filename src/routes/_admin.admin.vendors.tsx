@@ -55,7 +55,6 @@ type VendorFormState = {
   description: string;
   city: string;
   country: string;
-  website: string;
   cover_image_url: string;
   is_featured: boolean;
   verification_status: VerificationStatus;
@@ -67,7 +66,6 @@ const emptyForm = (): VendorFormState => ({
   description: "",
   city: "",
   country: "",
-  website: "",
   cover_image_url: "",
   is_featured: false,
   verification_status: "approved",
