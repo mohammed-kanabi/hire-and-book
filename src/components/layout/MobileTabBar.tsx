@@ -51,7 +51,7 @@ export function MobileTabBar() {
               <Link
                 to={tab.to}
                 className={cn(
-                  "group relative flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1.5 text-[10px] font-medium transition-all duration-300 ease-out",
+                  "group relative flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1.5 text-[10px] font-medium transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   active
                     ? "text-primary"
                     : "text-muted-foreground hover:text-foreground active:scale-95",
