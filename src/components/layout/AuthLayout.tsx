@@ -15,6 +15,14 @@ export interface AuthLayoutProps {
 
 export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProps) {
   const { t } = useTranslate(["auth", "common"]);
+  const router = useRouter();
+  const goBack = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      router.history.back();
+    } else {
+      router.navigate({ to: "/" });
+    }
+  };
 
   return (
     <div className="relative grid min-h-dvh overflow-hidden bg-background text-foreground lg:grid-cols-[1.05fr_1fr]">
