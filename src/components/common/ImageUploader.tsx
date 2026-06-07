@@ -15,6 +15,8 @@ export interface ImageUploaderProps {
   /** Optional preview aspect ratio. Defaults to square. */
   aspect?: "square" | "wide" | "auto";
   className?: string;
+  /** Hide the Replace/Upload button row and make preview itself clickable. */
+  compact?: boolean;
 }
 
 /**
@@ -30,6 +32,7 @@ export function ImageUploader({
   label,
   aspect = "square",
   className,
+  compact = false,
 }: ImageUploaderProps) {
   const { upload, uploading } = useUpload();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -76,7 +79,7 @@ export function ImageUploader({
       )}
 
       <div
-        className={`relative ${aspectClass} w-full overflow-hidden rounded-xl border border-dashed border-input bg-muted/30`}
+        className={`relative ${aspectClass} w-full overflow-hidden rounded-xl ${compact ? "" : "border border-dashed border-input bg-muted/30"}`}
       >
         {value ? (
           <>
@@ -85,48 +88,62 @@ export function ImageUploader({
               alt={label ?? "Uploaded"}
               className="h-full w-full object-cover"
             />
-            <button
-              type="button"
-              onClick={() => onChange("")}
-              disabled={busy}
-              className="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-background/90 text-foreground shadow hover:bg-background"
-              aria-label="Remove image"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
+            {compact ? (
+              <button
+                type="button"
+                onClick={handlePick}
+                disabled={busy}
+                className="absolute inset-0 flex items-center justify-center bg-black/0 text-transparent hover:bg-black/40 hover:text-white transition"
+                aria-label="Replace image"
+              >
+                {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Camera className="h-5 w-5" />}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onChange("")}
+                disabled={busy}
+                className="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-background/90 text-foreground shadow hover:bg-background"
+                aria-label="Remove image"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </>
         ) : (
           <button
             type="button"
             onClick={handlePick}
             disabled={busy}
-            className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+            className={`absolute inset-0 flex flex-col items-center justify-center gap-1 text-xs ${compact ? "bg-muted/40 text-muted-foreground hover:text-foreground" : "text-muted-foreground hover:text-foreground"}`}
           >
             {busy ? (
               <Loader2 className="h-5 w-5 animate-spin" />
             ) : (
               <Upload className="h-5 w-5" />
             )}
-            <span>{busy ? "Uploading…" : "Tap to upload image"}</span>
+            {!compact && <span>{busy ? "Uploading…" : "Tap to upload image"}</span>}
           </button>
         )}
       </div>
 
-      <div className="mt-2 flex gap-2">
-        <button
-          type="button"
-          onClick={handlePick}
-          disabled={busy}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs font-medium hover:bg-accent disabled:opacity-50"
-        >
-          {busy ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-          ) : (
-            <Upload className="h-3.5 w-3.5" />
-          )}
-          {value ? "Replace" : "Upload"}
-        </button>
-      </div>
+      {!compact && (
+        <div className="mt-2 flex gap-2">
+          <button
+            type="button"
+            onClick={handlePick}
+            disabled={busy}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs font-medium hover:bg-accent disabled:opacity-50"
+          >
+            {busy ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <Upload className="h-3.5 w-3.5" />
+            )}
+            {value ? "Replace" : "Upload"}
+          </button>
+        </div>
+      )}
 
       <input
         ref={inputRef}
