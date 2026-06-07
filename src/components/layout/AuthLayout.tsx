@@ -4,8 +4,7 @@ import { ShieldCheck, Heart, Star } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { useTranslate } from "@/hooks/useTranslate";
-import silavLogo from "@/assets/silav-logo.png";
-import silavName from "@/assets/silav-name.png";
+import silavLockup from "@/assets/silav-lockup.png";
 
 export interface AuthLayoutProps {
   title: string;
@@ -37,11 +36,10 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           <Heart className="h-3.5 w-3.5 fill-current" /> 10k+ happy events
         </div>
 
-        <Link to="/" className="relative z-10 inline-flex items-center gap-2 text-lg font-semibold">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/95 ring-1 ring-white/25 backdrop-blur-md">
-            <img src={silavLogo} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+        <Link to="/" className="relative z-10 inline-flex items-center text-lg font-semibold">
+          <span className="inline-flex items-center rounded-xl bg-white/95 px-3 py-2 ring-1 ring-white/25 backdrop-blur-md">
+            <img src={silavLockup} alt="Silav Weddings" className="h-9 w-auto object-contain" />
           </span>
-          <img src={silavName} alt="Silav Weddings" className="h-7 w-auto object-contain" />
         </Link>
 
         <div className="relative z-10 space-y-6">
@@ -70,11 +68,10 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           <div className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]" />
 
           <div className="relative z-10 flex items-center justify-between px-6 pt-6">
-            <Link to="/" className="inline-flex items-center gap-2 text-base font-semibold">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/95 ring-1 ring-white/25 backdrop-blur-md">
-                <img src={silavLogo} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+            <Link to="/" className="inline-flex items-center text-base font-semibold">
+              <span className="inline-flex items-center rounded-xl bg-white/95 px-2.5 py-1.5 ring-1 ring-white/25 backdrop-blur-md">
+                <img src={silavLockup} alt="Silav Weddings" className="h-8 w-auto object-contain" />
               </span>
-              <img src={silavName} alt="Silav Weddings" className="h-6 w-auto object-contain" />
             </Link>
             <div className="[&_*]:!text-primary-foreground">
               <LanguageSwitcher />
