@@ -18,11 +18,37 @@ import DomeGallery, { type DomeGalleryHandle } from "@/components/home/DomeGalle
 import { listActiveHeroImages } from "@/lib/api/hero-gallery.functions";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
+import { vendorsApi } from "@/services/api/vendors.api";
+import type { BusinessType, Vendor } from "@/@types/database.types";
 
 const heroImagesQuery = queryOptions({
   queryKey: ["hero-gallery", "active"],
   queryFn: () => listActiveHeroImages(),
   staleTime: 5 * 60_000,
+});
+
+const featuredVendorsQuery = queryOptions({
+  queryKey: ["vendors", "featured", 3],
+  queryFn: () => vendorsApi.featured(3),
+  staleTime: 60_000,
+});
+
+const vendorStatsQuery = queryOptions({
+  queryKey: ["vendor-stats"],
+  queryFn: async (): Promise<Record<BusinessType, number>> => {
+    const { data, error } = await supabase
+      .from("vendors")
+      .select("business_type")
+      .eq("verification_status", "approved");
+    if (error) throw error;
+    const counts: Record<BusinessType, number> = {
+      catering: 0, photography: 0, decoration: 0,
+      venue: 0, entertainment: 0, other: 0,
+    };
+    (data ?? []).forEach((v) => { counts[v.business_type as BusinessType]++; });
+    return counts;
+  },
+  staleTime: 60_000,
 });
 
 export const Route = createFileRoute("/")({
