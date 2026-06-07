@@ -58,6 +58,8 @@
   --color-warning: var(--warning);
   --color-info: var(--info);
   --color-rose: var(--rose);
+  --color-hero: var(--hero-bg);
+  --color-hero-foreground: var(--primary-foreground);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
