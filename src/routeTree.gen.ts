@@ -33,9 +33,9 @@ import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedSavedRouteImport } from './routes/_authenticated.saved'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated.profile'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated.dashboard'
-import { Route as AdminAdminRouteImport } from './routes/_admin.admin'
 import { Route as AuthenticatedMessagesIndexRouteImport } from './routes/_authenticated.messages.index'
 import { Route as AuthenticatedBookingsIndexRouteImport } from './routes/_authenticated.bookings.index'
+import { Route as AdminAdminIndexRouteImport } from './routes/_admin.admin.index'
 import { Route as AuthenticatedVendorRegisterRouteImport } from './routes/_authenticated.vendor.register'
 import { Route as AuthenticatedVendorManageRouteImport } from './routes/_authenticated.vendor.manage'
 import { Route as AuthenticatedMessagesConversationIdRouteImport } from './routes/_authenticated.messages.$conversationId'
@@ -167,11 +167,6 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AdminAdminRoute = AdminAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => AdminRoute,
-} as any)
 const AuthenticatedMessagesIndexRoute =
   AuthenticatedMessagesIndexRouteImport.update({
     id: '/messages/',
@@ -184,6 +179,11 @@ const AuthenticatedBookingsIndexRoute =
     path: '/bookings/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AdminAdminIndexRoute = AdminAdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AuthenticatedVendorRegisterRoute =
   AuthenticatedVendorRegisterRouteImport.update({
     id: '/vendor/register',
@@ -215,39 +215,39 @@ const AuthenticatedBookingsBookingIdRoute =
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 const AdminAdminVerificationRoute = AdminAdminVerificationRouteImport.update({
-  id: '/verification',
-  path: '/verification',
-  getParentRoute: () => AdminAdminRoute,
+  id: '/admin/verification',
+  path: '/admin/verification',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AdminAdminVendorsRoute = AdminAdminVendorsRouteImport.update({
-  id: '/vendors',
-  path: '/vendors',
-  getParentRoute: () => AdminAdminRoute,
+  id: '/admin/vendors',
+  path: '/admin/vendors',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AdminAdminUsersRoute = AdminAdminUsersRouteImport.update({
-  id: '/users',
-  path: '/users',
-  getParentRoute: () => AdminAdminRoute,
+  id: '/admin/users',
+  path: '/admin/users',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AdminAdminSettingsRoute = AdminAdminSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AdminAdminRoute,
+  id: '/admin/settings',
+  path: '/admin/settings',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AdminAdminPaymentsRoute = AdminAdminPaymentsRouteImport.update({
-  id: '/payments',
-  path: '/payments',
-  getParentRoute: () => AdminAdminRoute,
+  id: '/admin/payments',
+  path: '/admin/payments',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AdminAdminContentRoute = AdminAdminContentRouteImport.update({
-  id: '/content',
-  path: '/content',
-  getParentRoute: () => AdminAdminRoute,
+  id: '/admin/content',
+  path: '/admin/content',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AdminAdminBookingsRoute = AdminAdminBookingsRouteImport.update({
-  id: '/bookings',
-  path: '/bookings',
-  getParentRoute: () => AdminAdminRoute,
+  id: '/admin/bookings',
+  path: '/admin/bookings',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AuthenticatedReviewsWriteVendorIdRoute =
   AuthenticatedReviewsWriteVendorIdRouteImport.update({
@@ -265,7 +265,6 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
   '/unauthorized': typeof UnauthorizedRoute
-  '/admin': typeof AdminAdminRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/saved': typeof AuthenticatedSavedRoute
@@ -291,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/messages/$conversationId': typeof AuthenticatedMessagesConversationIdRoute
   '/vendor/manage': typeof AuthenticatedVendorManageRoute
   '/vendor/register': typeof AuthenticatedVendorRegisterRoute
+  '/admin/': typeof AdminAdminIndexRoute
   '/bookings/': typeof AuthenticatedBookingsIndexRoute
   '/messages/': typeof AuthenticatedMessagesIndexRoute
   '/reviews/write/$vendorId': typeof AuthenticatedReviewsWriteVendorIdRoute
@@ -304,7 +304,6 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
   '/unauthorized': typeof UnauthorizedRoute
-  '/admin': typeof AdminAdminRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/saved': typeof AuthenticatedSavedRoute
@@ -330,6 +329,7 @@ export interface FileRoutesByTo {
   '/messages/$conversationId': typeof AuthenticatedMessagesConversationIdRoute
   '/vendor/manage': typeof AuthenticatedVendorManageRoute
   '/vendor/register': typeof AuthenticatedVendorRegisterRoute
+  '/admin': typeof AdminAdminIndexRoute
   '/bookings': typeof AuthenticatedBookingsIndexRoute
   '/messages': typeof AuthenticatedMessagesIndexRoute
   '/reviews/write/$vendorId': typeof AuthenticatedReviewsWriteVendorIdRoute
@@ -347,7 +347,6 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
   '/unauthorized': typeof UnauthorizedRoute
-  '/_admin/admin': typeof AdminAdminRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/saved': typeof AuthenticatedSavedRoute
@@ -373,6 +372,7 @@ export interface FileRoutesById {
   '/_authenticated/messages/$conversationId': typeof AuthenticatedMessagesConversationIdRoute
   '/_authenticated/vendor/manage': typeof AuthenticatedVendorManageRoute
   '/_authenticated/vendor/register': typeof AuthenticatedVendorRegisterRoute
+  '/_admin/admin/': typeof AdminAdminIndexRoute
   '/_authenticated/bookings/': typeof AuthenticatedBookingsIndexRoute
   '/_authenticated/messages/': typeof AuthenticatedMessagesIndexRoute
   '/_authenticated/reviews/write/$vendorId': typeof AuthenticatedReviewsWriteVendorIdRoute
@@ -388,7 +388,6 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/terms'
     | '/unauthorized'
-    | '/admin'
     | '/dashboard'
     | '/profile'
     | '/saved'
@@ -414,6 +413,7 @@ export interface FileRouteTypes {
     | '/messages/$conversationId'
     | '/vendor/manage'
     | '/vendor/register'
+    | '/admin/'
     | '/bookings/'
     | '/messages/'
     | '/reviews/write/$vendorId'
@@ -427,7 +427,6 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/terms'
     | '/unauthorized'
-    | '/admin'
     | '/dashboard'
     | '/profile'
     | '/saved'
@@ -453,6 +452,7 @@ export interface FileRouteTypes {
     | '/messages/$conversationId'
     | '/vendor/manage'
     | '/vendor/register'
+    | '/admin'
     | '/bookings'
     | '/messages'
     | '/reviews/write/$vendorId'
@@ -469,7 +469,6 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/terms'
     | '/unauthorized'
-    | '/_admin/admin'
     | '/_authenticated/dashboard'
     | '/_authenticated/profile'
     | '/_authenticated/saved'
@@ -495,6 +494,7 @@ export interface FileRouteTypes {
     | '/_authenticated/messages/$conversationId'
     | '/_authenticated/vendor/manage'
     | '/_authenticated/vendor/register'
+    | '/_admin/admin/'
     | '/_authenticated/bookings/'
     | '/_authenticated/messages/'
     | '/_authenticated/reviews/write/$vendorId'
@@ -689,13 +689,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_admin/admin': {
-      id: '/_admin/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminAdminRouteImport
-      parentRoute: typeof AdminRoute
-    }
     '/_authenticated/messages/': {
       id: '/_authenticated/messages/'
       path: '/messages'
@@ -709,6 +702,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/bookings/'
       preLoaderRoute: typeof AuthenticatedBookingsIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
+    }
+    '/_admin/admin/': {
+      id: '/_admin/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminAdminIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/_authenticated/vendor/register': {
       id: '/_authenticated/vendor/register'
@@ -747,52 +747,52 @@ declare module '@tanstack/react-router' {
     }
     '/_admin/admin/verification': {
       id: '/_admin/admin/verification'
-      path: '/verification'
+      path: '/admin/verification'
       fullPath: '/admin/verification'
       preLoaderRoute: typeof AdminAdminVerificationRouteImport
-      parentRoute: typeof AdminAdminRoute
+      parentRoute: typeof AdminRoute
     }
     '/_admin/admin/vendors': {
       id: '/_admin/admin/vendors'
-      path: '/vendors'
+      path: '/admin/vendors'
       fullPath: '/admin/vendors'
       preLoaderRoute: typeof AdminAdminVendorsRouteImport
-      parentRoute: typeof AdminAdminRoute
+      parentRoute: typeof AdminRoute
     }
     '/_admin/admin/users': {
       id: '/_admin/admin/users'
-      path: '/users'
+      path: '/admin/users'
       fullPath: '/admin/users'
       preLoaderRoute: typeof AdminAdminUsersRouteImport
-      parentRoute: typeof AdminAdminRoute
+      parentRoute: typeof AdminRoute
     }
     '/_admin/admin/settings': {
       id: '/_admin/admin/settings'
-      path: '/settings'
+      path: '/admin/settings'
       fullPath: '/admin/settings'
       preLoaderRoute: typeof AdminAdminSettingsRouteImport
-      parentRoute: typeof AdminAdminRoute
+      parentRoute: typeof AdminRoute
     }
     '/_admin/admin/payments': {
       id: '/_admin/admin/payments'
-      path: '/payments'
+      path: '/admin/payments'
       fullPath: '/admin/payments'
       preLoaderRoute: typeof AdminAdminPaymentsRouteImport
-      parentRoute: typeof AdminAdminRoute
+      parentRoute: typeof AdminRoute
     }
     '/_admin/admin/content': {
       id: '/_admin/admin/content'
-      path: '/content'
+      path: '/admin/content'
       fullPath: '/admin/content'
       preLoaderRoute: typeof AdminAdminContentRouteImport
-      parentRoute: typeof AdminAdminRoute
+      parentRoute: typeof AdminRoute
     }
     '/_admin/admin/bookings': {
       id: '/_admin/admin/bookings'
-      path: '/bookings'
+      path: '/admin/bookings'
       fullPath: '/admin/bookings'
       preLoaderRoute: typeof AdminAdminBookingsRouteImport
-      parentRoute: typeof AdminAdminRoute
+      parentRoute: typeof AdminRoute
     }
     '/_authenticated/reviews/write/$vendorId': {
       id: '/_authenticated/reviews/write/$vendorId'
@@ -804,7 +804,7 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AdminAdminRouteChildren {
+interface AdminRouteChildren {
   AdminAdminBookingsRoute: typeof AdminAdminBookingsRoute
   AdminAdminContentRoute: typeof AdminAdminContentRoute
   AdminAdminPaymentsRoute: typeof AdminAdminPaymentsRoute
@@ -812,9 +812,10 @@ interface AdminAdminRouteChildren {
   AdminAdminUsersRoute: typeof AdminAdminUsersRoute
   AdminAdminVendorsRoute: typeof AdminAdminVendorsRoute
   AdminAdminVerificationRoute: typeof AdminAdminVerificationRoute
+  AdminAdminIndexRoute: typeof AdminAdminIndexRoute
 }
 
-const AdminAdminRouteChildren: AdminAdminRouteChildren = {
+const AdminRouteChildren: AdminRouteChildren = {
   AdminAdminBookingsRoute: AdminAdminBookingsRoute,
   AdminAdminContentRoute: AdminAdminContentRoute,
   AdminAdminPaymentsRoute: AdminAdminPaymentsRoute,
@@ -822,18 +823,7 @@ const AdminAdminRouteChildren: AdminAdminRouteChildren = {
   AdminAdminUsersRoute: AdminAdminUsersRoute,
   AdminAdminVendorsRoute: AdminAdminVendorsRoute,
   AdminAdminVerificationRoute: AdminAdminVerificationRoute,
-}
-
-const AdminAdminRouteWithChildren = AdminAdminRoute._addFileChildren(
-  AdminAdminRouteChildren,
-)
-
-interface AdminRouteChildren {
-  AdminAdminRoute: typeof AdminAdminRouteWithChildren
-}
-
-const AdminRouteChildren: AdminRouteChildren = {
-  AdminAdminRoute: AdminAdminRouteWithChildren,
+  AdminAdminIndexRoute: AdminAdminIndexRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
@@ -912,3 +902,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
