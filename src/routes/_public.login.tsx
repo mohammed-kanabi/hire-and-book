@@ -48,6 +48,16 @@ function LoginPage() {
     }
   });
 
+  const demoLogin = async (email: string, password: string) => {
+    try {
+      await signIn(email, password);
+      toast.success(t("auth:welcome_back"));
+      navigate({ to: "/dashboard" });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : t("common:errors.generic"));
+    }
+  };
+
   const onGoogle = async () => {
     try {
       await signInWithGoogle();
