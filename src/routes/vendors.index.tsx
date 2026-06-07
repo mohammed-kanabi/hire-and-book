@@ -141,7 +141,7 @@ function VendorsPage() {
                 <input
                   type="search"
                   value={filters.query ?? ""}
-                  onChange={(e) => update({ query: e.target.value, page: 1 })}
+                  onChange={(e) => update({ q: e.target.value, page: 1 })}
                   placeholder={t("filters.search_placeholder")}
                   className="h-12 w-full rounded-full border border-border bg-background/80 pl-11 pr-4 text-sm shadow-sm backdrop-blur transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                 />
@@ -169,7 +169,7 @@ function VendorsPage() {
                 type="button"
                 onClick={() =>
                   update({
-                    category: chip.value as VendorFilters["category"],
+                    cat: chip.value === "all" ? undefined : (chip.value as string),
                     page: 1,
                   })
                 }
@@ -222,7 +222,7 @@ function VendorsPage() {
             <select
               value={String(filters.minRating ?? 0)}
               onChange={(e) =>
-                update({ minRating: Number(e.target.value) || 0, page: 1 })
+                update({ rating: Number(e.target.value) || undefined, page: 1 })
               }
               className="h-9 rounded-full border border-border bg-background px-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             >
