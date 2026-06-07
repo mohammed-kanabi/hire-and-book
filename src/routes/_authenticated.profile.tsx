@@ -3,7 +3,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
-  User as UserIcon,
   Mail,
   ShieldCheck,
   Store,
@@ -18,7 +17,6 @@ import {
   CreditCard,
   FileText,
   BadgeCheck,
-  
 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
@@ -53,23 +51,17 @@ function ProfilePage() {
   return (
     <AppShell>
       <div className="space-y-5">
-        <ProfileHeader
+        <ProfileHero
           user={user}
           profile={profile}
           role={role}
           onSignOut={async () => {
             try {
               await signOut();
-            } catch (e) {
+            } catch {
               toast.error("Failed to sign out");
             }
           }}
-        />
-
-        <EditProfileCard
-          userId={user.id}
-          displayName={(profile as any)?.display_name ?? ""}
-          avatarUrl={(profile as any)?.avatar_url ?? ""}
           onSaved={refreshProfile}
         />
 
@@ -81,25 +73,35 @@ function ProfilePage() {
   );
 }
 
-/* ---------------------------- Profile header ---------------------------- */
+/* ---------------------- Unified hero + edit card ----------------------- */
 
-function ProfileHeader({
+function ProfileHero({
   user,
   profile,
   role,
   onSignOut,
+  onSaved,
 }: {
-  user: { email?: string | null };
+  user: { id: string; email?: string | null };
   profile: any;
   role: "customer" | "vendor" | "admin";
   onSignOut: () => void;
+  onSaved: () => Promise<void> | void;
 }) {
-  const name =
+  const initialName =
     profile?.display_name ||
     [profile?.first_name, profile?.last_name].filter(Boolean).join(" ") ||
-    user.email ||
-    "Member";
-  const initials = name
+    "";
+  const [name, setName] = useState(initialName);
+  const [avatar, setAvatar] = useState<string>(profile?.avatar_url ?? "");
+  const [saving, setSaving] = useState(false);
+  const [editing, setEditing] = useState(false);
+
+  useEffect(() => setName(initialName), [initialName]);
+  useEffect(() => setAvatar(profile?.avatar_url ?? ""), [profile?.avatar_url]);
+
+  const displayName = name || user.email || "Member";
+  const initials = displayName
     .split(" ")
     .map((s: string) => s[0])
     .join("")
@@ -108,123 +110,118 @@ function ProfileHeader({
   const roleLabel =
     role === "admin" ? "Administrator" : role === "vendor" ? "Vendor" : "Customer";
 
+  const save = async (patch: { display_name?: string | null; avatar_url?: string | null }) => {
+    setSaving(true);
+    const { error } = await supabase
+      .from("profiles")
+      .update(patch as any)
+      .eq("id", user.id);
+    setSaving(false);
+    if (error) {
+      toast.error(error.message);
+      return false;
+    }
+    await onSaved();
+    return true;
+  };
+
+  const handleAvatarChange = async (url: string) => {
+    setAvatar(url);
+    const ok = await save({ avatar_url: url || null });
+    if (ok) toast.success(url ? "Photo updated" : "Photo removed");
+  };
+
+  const handleNameSave = async () => {
+    const ok = await save({ display_name: name.trim() || null });
+    if (ok) {
+      toast.success("Name updated");
+      setEditing(false);
+    }
+  };
+
   return (
     <Card padded={false} className="overflow-hidden">
-      <div className="h-24 bg-gradient-to-br from-primary/30 via-primary/15 to-accent" />
-      <div className="px-4 pb-4 -mt-10">
-        <div className="flex items-end gap-3">
-          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-4 border-card bg-muted">
-            {profile?.avatar_url ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={profile.avatar_url}
-                alt={name}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center bg-primary/10 text-xl font-bold text-primary">
-                {initials || <UserIcon className="h-6 w-6" />}
+      <div className="relative h-28 bg-gradient-to-br from-primary/40 via-primary/20 to-accent">
+        <button
+          type="button"
+          onClick={onSignOut}
+          className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-lg bg-background/85 px-2.5 py-1 text-xs font-medium text-foreground shadow-sm backdrop-blur hover:bg-background"
+        >
+          <LogOut className="h-3.5 w-3.5" /> Sign out
+        </button>
+      </div>
+
+      <div className="px-4 pb-5 -mt-12">
+        <div className="flex items-end gap-4">
+          {/* Avatar with inline upload */}
+          <div className="shrink-0">
+            <div className="rounded-2xl border-4 border-card bg-card shadow-md">
+              <div className="w-24">
+                <ImageUploader
+                  value={avatar}
+                  onChange={handleAvatarChange}
+                  bucket="avatars"
+                  folder={user.id}
+                  aspect="square"
+                />
               </div>
-            )}
+            </div>
           </div>
-          <div className="flex-1 min-w-0 pb-1">
-            <h1 className="truncate text-xl font-bold">{name}</h1>
-            <p className="flex items-center gap-1 text-xs text-muted-foreground">
-              <Mail className="h-3 w-3" /> {user.email}
+
+          <div className="min-w-0 flex-1 pb-1">
+            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
+              <ShieldCheck className="h-3 w-3" /> {roleLabel}
+            </span>
+            {editing ? (
+              <div className="mt-1 flex items-center gap-2">
+                <input
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  autoFocus
+                  className="h-9 min-w-0 flex-1 rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus:border-primary"
+                />
+                <button
+                  type="button"
+                  onClick={handleNameSave}
+                  disabled={saving}
+                  className="inline-flex h-9 items-center gap-1 rounded-lg bg-primary px-2.5 text-xs font-medium text-primary-foreground disabled:opacity-50"
+                >
+                  <Save className="h-3.5 w-3.5" />
+                  {saving ? "…" : "Save"}
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setEditing(true)}
+                className="mt-1 flex w-full items-center gap-1 text-left"
+              >
+                <h1 className="truncate text-xl font-bold">
+                  {displayName}
+                </h1>
+                <span className="text-[10px] text-muted-foreground">edit</span>
+              </button>
+            )}
+            <p className="mt-1 flex items-center gap-1 truncate text-xs text-muted-foreground">
+              <Mail className="h-3 w-3 shrink-0" /> {user.email}
             </p>
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
-            <ShieldCheck className="h-3 w-3" /> {roleLabel}
-          </span>
-          <button
-            type="button"
-            onClick={onSignOut}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent"
-          >
-            <LogOut className="h-3.5 w-3.5" /> Sign out
-          </button>
-        </div>
+        {!avatar && (
+          <p className="mt-3 text-[11px] text-muted-foreground">
+            Tip: tap the photo box above to upload your profile picture.
+          </p>
+        )}
+
+        {/* Hidden initials fallback shown only when no avatar — already covered by uploader empty state */}
+        <span className="sr-only">{initials}</span>
       </div>
     </Card>
   );
 }
 
-/* --------------------------- Edit profile form -------------------------- */
-
-function EditProfileCard({
-  userId,
-  displayName,
-  avatarUrl,
-  onSaved,
-}: {
-  userId: string;
-  displayName: string;
-  avatarUrl: string;
-  onSaved: () => Promise<void> | void;
-}) {
-  const [name, setName] = useState(displayName);
-  const [avatar, setAvatar] = useState(avatarUrl);
-  const [saving, setSaving] = useState(false);
-
-  useEffect(() => setName(displayName), [displayName]);
-  useEffect(() => setAvatar(avatarUrl), [avatarUrl]);
-
-  const handleSave = async () => {
-    setSaving(true);
-    const { error } = await supabase
-      .from("profiles")
-      .update({ display_name: name || null, avatar_url: avatar || null } as any)
-      .eq("id", userId);
-    setSaving(false);
-    if (error) {
-      toast.error(error.message);
-      return;
-    }
-    toast.success("Profile updated");
-    await onSaved();
-  };
-
-  return (
-    <Card>
-      <h2 className="mb-3 flex items-center gap-2 text-base font-semibold">
-        <UserIcon className="h-4 w-4 text-primary" /> Account details
-      </h2>
-      <div className="space-y-3">
-        <div>
-          <label className="mb-1 block text-xs font-medium text-muted-foreground">
-            Display name
-          </label>
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Your name"
-            className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-primary"
-          />
-        </div>
-        <ImageUploader
-          label="Profile photo"
-          value={avatar}
-          onChange={setAvatar}
-          bucket="avatars"
-          folder={userId}
-          aspect="square"
-          className="max-w-[180px]"
-        />
-        <button
-          type="button"
-          onClick={handleSave}
-          disabled={saving}
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground shadow-sm hover:shadow-md disabled:opacity-50"
-        >
-          <Save className="h-4 w-4" /> {saving ? "Saving…" : "Save changes"}
-        </button>
-      </div>
-    </Card>
-  );
-}
 
 /* ----------------------------- Stat tile -------------------------------- */
 
