@@ -39,15 +39,15 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[460px] safe-bottom px-3 pb-3 pt-1"
+      className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[400px] safe-bottom px-4 pb-4 pt-1"
     >
       <ul
-        className="relative flex items-stretch justify-around overflow-hidden rounded-[28px] border border-background/40 bg-background/70 px-2 py-2 shadow-[var(--shadow-tabbar)] backdrop-blur-2xl supports-[backdrop-filter]:bg-background/55"
+        className="relative flex items-stretch justify-between rounded-[32px] border border-white/40 bg-background/70 p-2 shadow-[var(--shadow-tabbar)] backdrop-blur-2xl supports-[backdrop-filter]:bg-background/60"
       >
         {/* Subtle gradient sheen */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-[28px] bg-gradient-to-b from-background/40 via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 rounded-[32px] bg-gradient-to-b from-white/40 via-transparent to-transparent"
         />
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -57,10 +57,10 @@ export function MobileTabBar() {
               <Link
                 to={tab.to}
                 className={cn(
-                  "group relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1 text-[10px] font-medium transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+                  "group relative flex flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1 text-[10px] font-medium transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                   active
                     ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground active:scale-95",
+                    : "text-foreground/70 opacity-60 hover:opacity-100 active:scale-95",
                 )}
                 aria-current={active ? "page" : undefined}
               >
@@ -68,28 +68,28 @@ export function MobileTabBar() {
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute -top-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-secondary transition-all duration-300",
+                    "absolute -top-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-amber-500 transition-all duration-300",
                     active ? "scale-100 opacity-100" : "scale-0 opacity-0",
                   )}
                 />
                 <span
                   aria-hidden
                   className={cn(
-                    "relative flex h-10 w-10 items-center justify-center rounded-2xl transition-all duration-300",
+                    "relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300",
                     active
-                      ? "bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-[var(--shadow-tabbar-active)] -translate-y-0.5"
+                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30"
                       : "bg-transparent group-hover:bg-accent/70 group-active:scale-90",
                   )}
                 >
                   <Icon
-                    className="h-[1.2rem] w-[1.2rem] transition-all duration-300"
-                    strokeWidth={active ? 2.5 : 2}
+                    className="h-5 w-5 transition-all duration-300"
+                    strokeWidth={1.5}
                   />
                 </span>
                 <span
                   className={cn(
-                    "truncate text-[10.5px] tracking-tight transition-all duration-300",
-                    active ? "font-semibold text-primary opacity-100" : "opacity-75",
+                    "truncate text-[10px] tracking-tight transition-all duration-300",
+                    active ? "font-semibold text-primary" : "font-medium",
                   )}
                 >
                   {tab.label}
