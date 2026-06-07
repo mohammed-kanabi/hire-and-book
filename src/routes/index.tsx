@@ -558,6 +558,38 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
         {prefs.autoplay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
         {prefs.autoplay ? "Pause" : "Play"}
       </button>
+
+      {/* Swipeable pagination dots */}
+      <div
+        ref={dotsAreaRef}
+        className="absolute inset-x-0 bottom-5 z-20 flex touch-pan-y justify-center"
+        style={{ touchAction: "pan-y" }}
+      >
+        <div
+          role="tablist"
+          aria-label="Gallery rotation"
+          className="flex select-none items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 backdrop-blur-md"
+        >
+          {Array.from({ length: STEP_COUNT }).map((_, i) => {
+            const isActive = i === activeStep;
+            return (
+              <button
+                key={i}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`Go to step ${i + 1} of ${STEP_COUNT}`}
+                onClick={() => goToStep(i)}
+                className={`rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+                  isActive
+                    ? "h-2 w-6 bg-purple-400"
+                    : "h-2 w-2 bg-white/30 hover:bg-white/60"
+                }`}
+              />
+            );
+          })}
+        </div>
+      </div>
     </>
   );
 }
