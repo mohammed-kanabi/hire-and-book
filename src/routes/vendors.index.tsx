@@ -20,6 +20,10 @@ type Search = {
   cat?: string;
   city?: string;
   rating?: number;
+  minPrice?: number;
+  maxPrice?: number;
+  featured?: 1;
+  reviewed?: 1;
   sort?: VendorSort;
   page?: number;
 };
@@ -40,6 +44,10 @@ export const Route = createFileRoute("/vendors/")({
     cat: typeof s.cat === "string" ? s.cat : undefined,
     city: typeof s.city === "string" ? s.city : undefined,
     rating: s.rating != null ? Number(s.rating) || 0 : undefined,
+    minPrice: s.minPrice != null ? Number(s.minPrice) || undefined : undefined,
+    maxPrice: s.maxPrice != null ? Number(s.maxPrice) || undefined : undefined,
+    featured: s.featured ? 1 : undefined,
+    reviewed: s.reviewed ? 1 : undefined,
     sort:
       s.sort === "rating" || s.sort === "newest" || s.sort === "name"
         ? s.sort
@@ -77,6 +85,10 @@ function VendorsPage() {
           : "all",
       city: search.city,
       minRating: search.rating,
+      minPrice: search.minPrice,
+      maxPrice: search.maxPrice,
+      featuredOnly: search.featured === 1,
+      hasReviews: search.reviewed === 1,
       sort: search.sort ?? "rating",
       page: search.page ?? 1,
       pageSize: 12,
@@ -95,6 +107,10 @@ function VendorsPage() {
         if (!next.cat || next.cat === "all") delete next.cat;
         if (!next.city) delete next.city;
         if (!next.rating) delete next.rating;
+        if (!next.minPrice) delete next.minPrice;
+        if (!next.maxPrice) delete next.maxPrice;
+        if (!next.featured) delete next.featured;
+        if (!next.reviewed) delete next.reviewed;
         if (!next.sort || next.sort === "rating") delete next.sort;
         if (!next.page || next.page === 1) delete next.page;
         return next;
@@ -121,6 +137,10 @@ function VendorsPage() {
     !!filters.query ||
     !!filters.city ||
     (filters.minRating ?? 0) > 0 ||
+    !!filters.minPrice ||
+    !!filters.maxPrice ||
+    !!filters.featuredOnly ||
+    !!filters.hasReviews ||
     activeCategory !== "all";
 
   return (
@@ -253,6 +273,10 @@ function VendorsPage() {
                 cat: activeCategory === "all" ? undefined : activeCategory,
                 city: filters.city,
                 rating: filters.minRating,
+                minPrice: filters.minPrice,
+                maxPrice: filters.maxPrice,
+                featuredOnly: filters.featuredOnly,
+                hasReviews: filters.hasReviews,
                 sort: filters.sort,
               }}
               categories={categoryChips}
@@ -260,6 +284,9 @@ function VendorsPage() {
                 (filters.query ? 1 : 0) +
                 (filters.city ? 1 : 0) +
                 ((filters.minRating ?? 0) > 0 ? 1 : 0) +
+                (filters.minPrice || filters.maxPrice ? 1 : 0) +
+                (filters.featuredOnly ? 1 : 0) +
+                (filters.hasReviews ? 1 : 0) +
                 (activeCategory !== "all" ? 1 : 0)
               }
               onApply={(next) =>
@@ -268,6 +295,10 @@ function VendorsPage() {
                   cat: next.cat || undefined,
                   city: next.city || undefined,
                   rating: next.rating || undefined,
+                  minPrice: next.minPrice || undefined,
+                  maxPrice: next.maxPrice || undefined,
+                  featured: next.featuredOnly ? 1 : undefined,
+                  reviewed: next.hasReviews ? 1 : undefined,
                   sort: next.sort,
                   page: 1,
                 })

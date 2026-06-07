@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { SlidersHorizontal, Star, X } from "lucide-react";
+import { SlidersHorizontal, Star, X, Sparkles, MessageSquare } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -13,14 +13,28 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 import type { VendorSort, BusinessType } from "@/@types/vendor.types";
+
+const POPULAR_CITIES = ["Erbil", "Sulaymaniyah", "Duhok", "Baghdad", "Kirkuk"];
+const BUDGET_PRESETS: { label: string; min?: number; max?: number }[] = [
+  { label: "Any" },
+  { label: "< $500", max: 500 },
+  { label: "$500 – $1.5k", min: 500, max: 1500 },
+  { label: "$1.5k – $5k", min: 1500, max: 5000 },
+  { label: "$5k+", min: 5000 },
+];
 
 export type VendorFilterValues = {
   q?: string;
   cat?: string;
   city?: string;
   rating?: number;
+  minPrice?: number;
+  maxPrice?: number;
+  featuredOnly?: boolean;
+  hasReviews?: boolean;
   sort?: VendorSort;
 };
 
@@ -120,6 +134,28 @@ export function VendorFiltersSheet({
               placeholder={t("filters.city_placeholder")}
               className="h-12 rounded-2xl"
             />
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {POPULAR_CITIES.map((c) => {
+                const active = (draft.city ?? "").toLowerCase() === c.toLowerCase();
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() =>
+                      setDraft({ ...draft, city: active ? undefined : c })
+                    }
+                    className={cn(
+                      "rounded-full border px-3 py-1 text-xs font-medium transition",
+                      active
+                        ? "border-transparent bg-foreground text-background"
+                        : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground",
+                    )}
+                  >
+                    {c}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Category chips */}
@@ -220,6 +256,127 @@ export function VendorFiltersSheet({
               <span>4+</span>
               <span>4.5+</span>
               <span>5</span>
+            </div>
+          </div>
+
+          {/* Budget */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <Label className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+                Budget (per service)
+              </Label>
+              {(draft.minPrice || draft.maxPrice) && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDraft({ ...draft, minPrice: undefined, maxPrice: undefined })
+                  }
+                  className="text-[11px] text-muted-foreground underline-offset-2 hover:underline"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {BUDGET_PRESETS.map((p) => {
+                const active =
+                  (draft.minPrice ?? undefined) === p.min &&
+                  (draft.maxPrice ?? undefined) === p.max;
+                return (
+                  <button
+                    key={p.label}
+                    type="button"
+                    onClick={() =>
+                      setDraft({ ...draft, minPrice: p.min, maxPrice: p.max })
+                    }
+                    className={cn(
+                      "rounded-full border px-3.5 py-2 text-sm font-medium transition",
+                      active
+                        ? "border-primary bg-primary/10 text-foreground ring-2 ring-primary/20"
+                        : "border-border bg-card text-foreground hover:border-primary/40",
+                    )}
+                  >
+                    {p.label}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <div className="relative">
+                <span className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                  $
+                </span>
+                <Input
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  value={draft.minPrice ?? ""}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      minPrice: e.target.value ? Number(e.target.value) : undefined,
+                    })
+                  }
+                  placeholder="Min"
+                  className="h-11 rounded-2xl ps-6"
+                />
+              </div>
+              <div className="relative">
+                <span className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+                  $
+                </span>
+                <Input
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  value={draft.maxPrice ?? ""}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      maxPrice: e.target.value ? Number(e.target.value) : undefined,
+                    })
+                  }
+                  placeholder="Max"
+                  className="h-11 rounded-2xl ps-6"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Quality toggles */}
+          <div className="space-y-3">
+            <Label className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+              Quality
+            </Label>
+            <div className="space-y-2">
+              <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-border bg-card px-4 py-3">
+                <span className="flex items-center gap-3">
+                  <Sparkles className="h-4 w-4 text-primary" />
+                  <span className="text-sm font-medium text-foreground">
+                    Featured vendors only
+                  </span>
+                </span>
+                <Switch
+                  checked={!!draft.featuredOnly}
+                  onCheckedChange={(v) =>
+                    setDraft({ ...draft, featuredOnly: v || undefined })
+                  }
+                />
+              </label>
+              <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-border bg-card px-4 py-3">
+                <span className="flex items-center gap-3">
+                  <MessageSquare className="h-4 w-4 text-primary" />
+                  <span className="text-sm font-medium text-foreground">
+                    Has customer reviews
+                  </span>
+                </span>
+                <Switch
+                  checked={!!draft.hasReviews}
+                  onCheckedChange={(v) =>
+                    setDraft({ ...draft, hasReviews: v || undefined })
+                  }
+                />
+              </label>
             </div>
           </div>
         </div>
