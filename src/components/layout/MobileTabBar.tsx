@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { House, Store, Search, CalendarHeart, CircleUserRound, ShieldCheck, type LucideIcon } from "lucide-react";
+import { House, Store, Search, CalendarHeart, CircleUserRound, type LucideIcon } from "lucide-react";
 
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
