@@ -49,21 +49,17 @@ function UserDashboard({ userId }: { userId: string }) {
     queryKey: ["user-dashboard", userId],
     queryFn: async () => {
       const head = { count: "exact" as const, head: true };
-      const [bookings, saved, convos] = await Promise.all([
-        supabase.from("bookings").select("*", head).eq("user_id", userId),
-        supabase.from("saved_vendors").select("*", head).eq("user_id", userId),
-        supabase
-          .from("conversations")
-          .select("*", head)
-          .or(`user_id.eq.${userId},vendor_user_id.eq.${userId}`),
-      ]);
-      return {
-        bookings: bookings.count ?? 0,
-        saved: saved.count ?? 0,
-        unread: convos.count ?? 0,
+      const safe = async (p: PromiseLike<{ count: number | null }>) => {
+        try { return (await p).count ?? 0; } catch { return 0; }
       };
+      const [bookings, saved] = await Promise.all([
+        safe(supabase.from("bookings" as never).select("*", head).eq("user_id", userId)),
+        safe(supabase.from("saved_vendors" as never).select("*", head).eq("user_id", userId)),
+      ]);
+      return { bookings, saved, unread: 0 };
     },
   });
+
 
 
   const name =
