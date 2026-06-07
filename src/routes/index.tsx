@@ -59,7 +59,7 @@ function HomePage() {
           initial={{ opacity: 0, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 h-[78vh] min-h-[520px] w-full overflow-hidden rounded-[2rem] border-2 border-border bg-background shadow-[0_20px_60px_-20px_hsl(var(--foreground)/0.25)] ring-1 ring-border/40"
+          className="relative z-10 h-[78vh] min-h-[520px] w-full overflow-hidden rounded-[2.5rem] border-[3px] border-border bg-background shadow-gallery ring-1 ring-border/50"
         >
           <PersistedDomeGallery galleryImages={galleryImages} />
         </motion.div>
