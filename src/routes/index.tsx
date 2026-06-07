@@ -8,11 +8,12 @@ import {
 import { motion } from "motion/react";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
+import { useGesture } from "@use-gesture/react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { useTranslate } from "@/hooks/useTranslate";
 import Stack from "@/components/home/Stack";
-import DomeGallery from "@/components/home/DomeGallery";
+import DomeGallery, { type DomeGalleryHandle } from "@/components/home/DomeGallery";
 import { listActiveHeroImages } from "@/lib/api/hero-gallery.functions";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
@@ -71,20 +72,6 @@ function HomePage() {
           className="relative z-10 h-[78vh] min-h-[520px] w-full"
         >
           <PersistedDomeGallery galleryImages={galleryImages} />
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.9, ease: "easeOut" }}
-            className="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex justify-center"
-          >
-            <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-purple-400" />
-              <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-300">
-                Drag to explore
-              </span>
-            </div>
-          </motion.div>
         </motion.div>
       </section>
 
@@ -397,6 +384,38 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
   const { user } = useAuth();
   const userId = user?.id ?? null;
 
+  const galleryRef = useRef<DomeGalleryHandle | null>(null);
+  const dotsAreaRef = useRef<HTMLDivElement | null>(null);
+
+  const STEP_COUNT = 8;
+  const STEP_DEG = 360 / STEP_COUNT;
+
+  const [activeStep, setActiveStep] = useState(0);
+  const lastStepUpdateRef = useRef(0);
+
+  const goToStep = (i: number) => {
+    const step = ((i % STEP_COUNT) + STEP_COUNT) % STEP_COUNT;
+    // Map step 0 → 0°, step 1 → 45°, ... (signed wrap inside rotateTo)
+    const targetY = step * STEP_DEG > 180 ? step * STEP_DEG - 360 : step * STEP_DEG;
+    galleryRef.current?.rotateTo(targetY, { animate: true, durationMs: 600 });
+    setActiveStep(step);
+  };
+
+  useGesture(
+    {
+      onDrag: ({ swipe: [sx], tap }) => {
+        if (tap) return;
+        if (sx === -1) goToStep(activeStep + 1);
+        else if (sx === 1) goToStep(activeStep - 1);
+      },
+    },
+    {
+      target: dotsAreaRef as React.RefObject<HTMLElement>,
+      eventOptions: { passive: true },
+      drag: { filterTaps: true, swipe: { distance: 30, duration: 400 } },
+    },
+  );
+
   // null = still loading prefs (for signed-in users). Defaults used otherwise.
   const [prefs, setPrefs] = useState<{
     autoplay: boolean;
@@ -502,6 +521,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
   return (
     <>
       <DomeGallery
+        ref={galleryRef}
         images={galleryImages.length > 0 ? galleryImages : undefined}
         grayscale={false}
         fit={0.62}
@@ -520,6 +540,13 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
         onRotationChange={(r) => {
           liveRotationRef.current = r;
           dirtyRef.current = true;
+          const now = performance.now();
+          if (now - lastStepUpdateRef.current > 120) {
+            lastStepUpdateRef.current = now;
+            const normalized = ((r.y % 360) + 360) % 360;
+            const step = Math.round(normalized / STEP_DEG) % STEP_COUNT;
+            setActiveStep((prev) => (prev === step ? prev : step));
+          }
         }}
       />
       <button
@@ -531,6 +558,38 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
         {prefs.autoplay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
         {prefs.autoplay ? "Pause" : "Play"}
       </button>
+
+      {/* Swipeable pagination dots */}
+      <div
+        ref={dotsAreaRef}
+        className="absolute inset-x-0 bottom-5 z-20 flex touch-pan-y justify-center"
+        style={{ touchAction: "pan-y" }}
+      >
+        <div
+          role="tablist"
+          aria-label="Gallery rotation"
+          className="flex select-none items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 backdrop-blur-md"
+        >
+          {Array.from({ length: STEP_COUNT }).map((_, i) => {
+            const isActive = i === activeStep;
+            return (
+              <button
+                key={i}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`Go to step ${i + 1} of ${STEP_COUNT}`}
+                onClick={() => goToStep(i)}
+                className={`rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+                  isActive
+                    ? "h-2 w-6 bg-purple-400"
+                    : "h-2 w-2 bg-white/30 hover:bg-white/60"
+                }`}
+              />
+            );
+          })}
+        </div>
+      </div>
     </>
   );
 }

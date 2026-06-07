@@ -1,4 +1,13 @@
-import { useEffect, useMemo, useRef, useCallback, useState, type CSSProperties } from "react";
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { useGesture } from "@use-gesture/react";
 import "./DomeGallery.css";
 
@@ -28,6 +37,11 @@ interface DomeGalleryProps {
   pauseOnTouch?: boolean;
   initialRotation?: { x: number; y: number };
   onRotationChange?: (rotation: { x: number; y: number }) => void;
+}
+
+export interface DomeGalleryHandle {
+  rotateTo: (y: number, opts?: { animate?: boolean; durationMs?: number }) => void;
+  getRotation: () => { x: number; y: number };
 }
 
 const DEFAULT_IMAGES: ImageItem[] = [
@@ -96,7 +110,7 @@ function computeItemBaseRotation(offsetX: number, offsetY: number, sizeX: number
   return { rotateX, rotateY };
 }
 
-export default function DomeGallery({
+const DomeGallery = forwardRef<DomeGalleryHandle, DomeGalleryProps>(function DomeGallery({
   images = DEFAULT_IMAGES,
   fit = 0.5,
   fitBasis = "auto",
@@ -120,7 +134,7 @@ export default function DomeGallery({
   pauseOnTouch = true,
   initialRotation,
   onRotationChange,
-}: DomeGalleryProps) {
+}, ref) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const mainRef = useRef<HTMLElement | null>(null);
   const sphereRef = useRef<HTMLDivElement | null>(null);
@@ -168,6 +182,56 @@ export default function DomeGallery({
     if (el) el.style.transform = `translateZ(calc(var(--radius) * -1)) rotateX(${xDeg}deg) rotateY(${yDeg}deg)`;
     onRotationChangeRef.current?.({ x: xDeg, y: yDeg });
   };
+
+  const tweenRAF = useRef<number | null>(null);
+  const stopTween = useCallback(() => {
+    if (tweenRAF.current) {
+      cancelAnimationFrame(tweenRAF.current);
+      tweenRAF.current = null;
+    }
+  }, []);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      getRotation: () => ({ ...rotationRef.current }),
+      rotateTo: (targetY, opts) => {
+        const animate = opts?.animate !== false;
+        const duration = opts?.durationMs ?? 600;
+        stopTween();
+        if (inertiaRAF.current) {
+          cancelAnimationFrame(inertiaRAF.current);
+          inertiaRAF.current = null;
+        }
+        const startY = rotationRef.current.y;
+        // Pick shortest signed delta
+        const delta = wrapAngleSigned(targetY - startY);
+        if (!animate || duration <= 0) {
+          const nextY = wrapAngleSigned(startY + delta);
+          rotationRef.current = { x: rotationRef.current.x, y: nextY };
+          applyTransform(rotationRef.current.x, nextY);
+          return;
+        }
+        const t0 = performance.now();
+        const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+        const step = (now: number) => {
+          const t = clamp((now - t0) / duration, 0, 1);
+          const nextY = wrapAngleSigned(startY + delta * ease(t));
+          rotationRef.current = { x: rotationRef.current.x, y: nextY };
+          applyTransform(rotationRef.current.x, nextY);
+          if (t < 1) {
+            tweenRAF.current = requestAnimationFrame(step);
+          } else {
+            tweenRAF.current = null;
+          }
+        };
+        tweenRAF.current = requestAnimationFrame(step);
+      },
+    }),
+    [stopTween],
+  );
+
+  useEffect(() => () => stopTween(), [stopTween]);
 
   const lockedRadiusRef = useRef<number | null>(null);
 
@@ -308,6 +372,7 @@ export default function DomeGallery({
       onDragStart: ({ event }) => {
         if (focusedElRef.current) return;
         stopInertia();
+        stopTween();
         if (pauseOnTouch) isTouchedRef.current = true;
         const evt = event as PointerEvent;
         draggingRef.current = true;
@@ -660,4 +725,6 @@ export default function DomeGallery({
       </main>
     </div>
   );
-}
+});
+
+export default DomeGallery;
