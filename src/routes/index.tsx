@@ -52,14 +52,14 @@ function HomePage() {
     <AppShell>
       {/* ===== HERO ===== */}
       <section
-        className="relative bg-background text-foreground font-['Outfit',sans-serif]"
+        className="relative bg-background text-foreground font-['Outfit',sans-serif] px-3 sm:px-6 pt-3 sm:pt-6"
       >
         {/* Full-bleed DomeGallery — fills the entire hero */}
         <motion.div
           initial={{ opacity: 0, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 h-screen min-h-[520px] w-full overflow-hidden bg-background"
+          className="relative z-10 h-[78vh] min-h-[520px] w-full overflow-hidden rounded-[2.5rem] bg-background shadow-gallery"
         >
           <PersistedDomeGallery galleryImages={galleryImages} />
         </motion.div>
