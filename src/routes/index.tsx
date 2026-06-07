@@ -15,7 +15,7 @@ import Stack from "@/components/home/Stack";
 import DomeGallery from "@/components/home/DomeGallery";
 import { listActiveHeroImages } from "@/lib/api/hero-gallery.functions";
 import { useAuth } from "@/hooks/useAuth";
-import { supabase } from "@/lib/supabase";
+import { supabase } from "@/integrations/supabase/client";
 
 const heroImagesQuery = queryOptions({
   queryKey: ["hero-gallery", "active"],
