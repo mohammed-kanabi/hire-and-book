@@ -35,6 +35,57 @@ export const Route = createFileRoute("/_authenticated/profile")({
   component: ProfilePage,
 });
 
+type TabItem = { value: string; label: string; badge?: number };
+
+function TabsMenu({ value, items }: { value: string; items: TabItem[] }) {
+  const [open, setOpen] = useState(false);
+  const current = items.find((i) => i.value === value) ?? items[0];
+  return (
+    <div className="relative w-full select-none">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="flex w-full items-center justify-between rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground shadow-sm"
+      >
+        <span className="inline-flex items-center gap-2">
+          {current.label}
+          {current.badge ? (
+            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
+              {current.badge > 9 ? "9+" : current.badge}
+            </span>
+          ) : null}
+        </span>
+        <ChevronDown
+          className={`h-4 w-4 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      {open && (
+        <div
+          className="absolute z-20 mt-2 w-full rounded-xl border border-border bg-card p-1 shadow-lg"
+          onClick={() => setOpen(false)}
+        >
+          <TabsList className="flex w-full flex-col h-auto gap-1 bg-transparent p-0">
+            {items.map((i) => (
+              <TabsTrigger
+                key={i.value}
+                value={i.value}
+                className="relative w-full justify-start"
+              >
+                {i.label}
+                {i.badge ? (
+                  <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
+                    {i.badge > 9 ? "9+" : i.badge}
+                  </span>
+                ) : null}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function ProfilePage() {
   const { user, profile, loading, signOut, refreshProfile } = useAuth();
 
