@@ -183,6 +183,56 @@ const DomeGallery = forwardRef<DomeGalleryHandle, DomeGalleryProps>(function Dom
     onRotationChangeRef.current?.({ x: xDeg, y: yDeg });
   };
 
+  const tweenRAF = useRef<number | null>(null);
+  const stopTween = useCallback(() => {
+    if (tweenRAF.current) {
+      cancelAnimationFrame(tweenRAF.current);
+      tweenRAF.current = null;
+    }
+  }, []);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      getRotation: () => ({ ...rotationRef.current }),
+      rotateTo: (targetY, opts) => {
+        const animate = opts?.animate !== false;
+        const duration = opts?.durationMs ?? 600;
+        stopTween();
+        if (inertiaRAF.current) {
+          cancelAnimationFrame(inertiaRAF.current);
+          inertiaRAF.current = null;
+        }
+        const startY = rotationRef.current.y;
+        // Pick shortest signed delta
+        const delta = wrapAngleSigned(targetY - startY);
+        if (!animate || duration <= 0) {
+          const nextY = wrapAngleSigned(startY + delta);
+          rotationRef.current = { x: rotationRef.current.x, y: nextY };
+          applyTransform(rotationRef.current.x, nextY);
+          return;
+        }
+        const t0 = performance.now();
+        const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+        const step = (now: number) => {
+          const t = clamp((now - t0) / duration, 0, 1);
+          const nextY = wrapAngleSigned(startY + delta * ease(t));
+          rotationRef.current = { x: rotationRef.current.x, y: nextY };
+          applyTransform(rotationRef.current.x, nextY);
+          if (t < 1) {
+            tweenRAF.current = requestAnimationFrame(step);
+          } else {
+            tweenRAF.current = null;
+          }
+        };
+        tweenRAF.current = requestAnimationFrame(step);
+      },
+    }),
+    [stopTween],
+  );
+
+  useEffect(() => () => stopTween(), [stopTween]);
+
   const lockedRadiusRef = useRef<number | null>(null);
 
   useEffect(() => {
