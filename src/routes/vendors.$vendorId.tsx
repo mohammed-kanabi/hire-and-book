@@ -18,7 +18,7 @@ import {
 } from "@/services/queries/useVendors";
 
 export const Route = createFileRoute("/vendors/$vendorId")({
-  head: () => ({ meta: [{ title: "Vendor — Silav" }] }),
+  head: () => ({ meta: [{ title: "Vendor — Silav Weddings" }] }),
   component: VendorProfilePage,
 });
 

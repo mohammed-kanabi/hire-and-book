@@ -5,7 +5,7 @@ import { Card } from "@/components/common/Card";
 import { useTranslate } from "@/hooks/useTranslate";
 
 export const Route = createFileRoute("/_admin/admin")({
-  head: () => ({ meta: [{ title: "Admin — Silav" }] }),
+  head: () => ({ meta: [{ title: "Admin — Silav Weddings" }] }),
   component: AdminDashboardPage,
 });
 

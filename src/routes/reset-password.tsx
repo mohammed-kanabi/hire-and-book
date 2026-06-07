@@ -13,7 +13,7 @@ import { useTranslate } from "@/hooks/useTranslate";
 
 export const Route = createFileRoute("/reset-password")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Reset password — Silav" }] }),
+  head: () => ({ meta: [{ title: "Reset password — Silav Weddings" }] }),
   component: ResetPasswordPage,
 });
 
