@@ -8,6 +8,7 @@ import {
 import { motion } from "motion/react";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
+import { useGesture } from "@use-gesture/react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { useTranslate } from "@/hooks/useTranslate";
@@ -396,6 +397,38 @@ type GalleryImage = { src: string; alt: string };
 function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[] }) {
   const { user } = useAuth();
   const userId = user?.id ?? null;
+
+  const galleryRef = useRef<DomeGalleryHandle | null>(null);
+  const dotsAreaRef = useRef<HTMLDivElement | null>(null);
+
+  const STEP_COUNT = 8;
+  const STEP_DEG = 360 / STEP_COUNT;
+
+  const [activeStep, setActiveStep] = useState(0);
+  const lastStepUpdateRef = useRef(0);
+
+  const goToStep = (i: number) => {
+    const step = ((i % STEP_COUNT) + STEP_COUNT) % STEP_COUNT;
+    // Map step 0 → 0°, step 1 → 45°, ... (signed wrap inside rotateTo)
+    const targetY = step * STEP_DEG > 180 ? step * STEP_DEG - 360 : step * STEP_DEG;
+    galleryRef.current?.rotateTo(targetY, { animate: true, durationMs: 600 });
+    setActiveStep(step);
+  };
+
+  useGesture(
+    {
+      onDrag: ({ swipe: [sx], tap }) => {
+        if (tap) return;
+        if (sx === -1) goToStep(activeStep + 1);
+        else if (sx === 1) goToStep(activeStep - 1);
+      },
+    },
+    {
+      target: dotsAreaRef as React.RefObject<HTMLElement>,
+      eventOptions: { passive: true },
+      drag: { filterTaps: true, swipe: { distance: 30, duration: 400 } },
+    },
+  );
 
   // null = still loading prefs (for signed-in users). Defaults used otherwise.
   const [prefs, setPrefs] = useState<{
