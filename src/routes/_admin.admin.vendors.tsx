@@ -256,15 +256,6 @@ function AdminVendorsPage() {
                     />
                   </Field>
                 </div>
-                <Field label="Website">
-                  <Input
-                    type="url"
-                    placeholder="https://..."
-                    value={form.website}
-                    onChange={(e) => setForm({ ...form, website: e.target.value })}
-                    maxLength={300}
-                  />
-                </Field>
                 <Field label="Cover image">
                   <ImageUploader
                     value={form.cover_image_url}
