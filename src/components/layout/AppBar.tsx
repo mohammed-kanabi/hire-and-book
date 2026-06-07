@@ -37,6 +37,20 @@ function useTheme() {
   return { theme, toggle };
 }
 
+function AdminLink() {
+  const { isAdmin } = useAuth();
+  if (!isAdmin) return null;
+  return (
+    <Link
+      to="/admin"
+      aria-label="Admin dashboard"
+      className="inline-flex h-10 w-10 items-center justify-center rounded-full text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <ShieldCheck className="h-5 w-5" />
+    </Link>
+  );
+}
+
 export function AppBar() {
   const { theme, toggle } = useTheme();
   const router = useRouter();
