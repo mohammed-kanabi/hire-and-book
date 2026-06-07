@@ -5,6 +5,7 @@ import { Moon, Sun } from "lucide-react";
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { NotificationBell } from "@/components/common/NotificationBell";
 import silavLogo from "@/assets/silav-logo.png";
+import silavName from "@/assets/silav-name.png";
 
 function useTheme() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -47,7 +48,11 @@ export function AppBar() {
           height={32}
           className="h-8 w-8 object-contain"
         />
-        <span className="text-base tracking-tight">Silav Weddings</span>
+        <img
+          src={silavName}
+          alt="Silav Weddings"
+          className="h-6 w-auto object-contain"
+        />
       </Link>
 
       <div className="flex items-center gap-2 sm:gap-3">

@@ -5,6 +5,7 @@ import { ShieldCheck, Heart, Star } from "lucide-react";
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { useTranslate } from "@/hooks/useTranslate";
 import silavLogo from "@/assets/silav-logo.png";
+import silavName from "@/assets/silav-name.png";
 
 export interface AuthLayoutProps {
   title: string;
@@ -40,7 +41,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/95 ring-1 ring-white/25 backdrop-blur-md">
             <img src={silavLogo} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
           </span>
-          Silav Weddings
+          <img src={silavName} alt="Silav Weddings" className="h-7 w-auto object-contain" />
         </Link>
 
         <div className="relative z-10 space-y-6">
@@ -73,7 +74,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/95 ring-1 ring-white/25 backdrop-blur-md">
                 <img src={silavLogo} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
               </span>
-              Silav Weddings
+              <img src={silavName} alt="Silav Weddings" className="h-6 w-auto object-contain" />
             </Link>
             <div className="[&_*]:!text-primary-foreground">
               <LanguageSwitcher />
