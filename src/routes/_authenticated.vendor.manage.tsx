@@ -379,7 +379,7 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
           toast.error(`${file.name} is larger than 8 MB`);
           continue;
         }
-        const res = await upload("portfolios", file, { folder: vendorId });
+        const res = await upload("portfolios", file, { folder: `${userId}/${vendorId}` });
         await vendorsApi.addPortfolioItem({
           vendor_id: vendorId,
           image_url: res.publicUrl,
