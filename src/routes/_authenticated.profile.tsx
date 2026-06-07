@@ -773,7 +773,6 @@ function AdminTabsInner({ unread, stats }: { unread: number; stats: ReturnType<t
         </Card>
       </TabsContent>
     </Tabs>
-    </>
   );
 }
 
