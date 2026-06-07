@@ -714,7 +714,7 @@ function AdminTabs() {
   );
 }
 
-function AdminTabsInner({ unread, stats }: { unread: number; stats: ReturnType<typeof useQuery> }) {
+function AdminTabsInner({ unread, stats }: { unread: number; stats: { data?: { users: number; vendors: number; pending: number } } }) {
   const [tab, setTab] = useState("overview");
   return (
     <Tabs value={tab} onValueChange={setTab} className="w-full">
