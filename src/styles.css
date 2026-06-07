@@ -172,6 +172,15 @@
     overscroll-behavior-y: none;
   }
 
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--gradient-aurora);
+    pointer-events: none;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
@@ -202,6 +211,28 @@
 }
 @utility shadow-card-hover {
   box-shadow: var(--shadow-card-hover);
+}
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+/* ===== Glassmorphism utilities ===== */
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1px solid var(--glass-border);
+}
+@utility glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(180%);
+  border: 1px solid var(--glass-border);
+}
+@utility glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-2xl);
 }
 
 /* ===== Mobile / safe-area utilities ===== */
