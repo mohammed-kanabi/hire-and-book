@@ -76,11 +76,21 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           <div className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]" />
 
           <div className="relative z-10 flex items-center justify-between px-6 pt-6">
-            <Link to="/" className="inline-flex min-w-0 items-center text-base font-semibold">
-              <span className="inline-flex items-center rounded-xl bg-white/95 px-2.5 py-1.5 ring-1 ring-white/25 backdrop-blur-md">
-                <img src={silavLockup} alt="Silav Weddings" dir="ltr" className="h-8 max-w-[140px] object-contain sm:h-9 sm:max-w-[160px]" />
-              </span>
-            </Link>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={goBack}
+                aria-label="Go back"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-primary-foreground ring-1 ring-white/25 backdrop-blur-md transition hover:bg-white/25"
+              >
+                <ArrowLeft className="h-5 w-5 rtl:rotate-180" />
+              </button>
+              <Link to="/" className="inline-flex min-w-0 items-center text-base font-semibold">
+                <span className="inline-flex items-center rounded-xl bg-white/95 px-2.5 py-1.5 ring-1 ring-white/25 backdrop-blur-md">
+                  <img src={silavLockup} alt="Silav Weddings" dir="ltr" className="h-8 max-w-[140px] object-contain sm:h-9 sm:max-w-[160px]" />
+                </span>
+              </Link>
+            </div>
             <div className="[&_*]:!text-primary-foreground">
               <LanguageSwitcher />
             </div>
