@@ -48,6 +48,16 @@ function LoginPage() {
     }
   });
 
+  const demoLogin = async (email: string, password: string) => {
+    try {
+      await signIn(email, password);
+      toast.success(t("auth:welcome_back"));
+      navigate({ to: "/dashboard" });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : t("common:errors.generic"));
+    }
+  };
+
   const onGoogle = async () => {
     try {
       await signInWithGoogle();
@@ -109,6 +119,37 @@ function LoginPage() {
           {t("auth:sign_in")}
         </Button>
       </form>
+      <div className="mt-6 rounded-xl border border-dashed border-border bg-muted/30 p-4">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          Demo accounts
+        </p>
+        <div className="grid grid-cols-1 gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            type="button"
+            onClick={() => demoLogin("admin@demo.silav.app", "DemoAdmin123!")}
+          >
+            Sign in as Admin
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            type="button"
+            onClick={() => demoLogin("vendor@demo.silav.app", "DemoVendor123!")}
+          >
+            Sign in as Vendor
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            type="button"
+            onClick={() => demoLogin("user@demo.silav.app", "DemoUser123!")}
+          >
+            Sign in as User
+          </Button>
+        </div>
+      </div>
     </AuthLayout>
   );
 }

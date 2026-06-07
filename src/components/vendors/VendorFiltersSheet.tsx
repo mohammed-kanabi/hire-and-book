@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { SlidersHorizontal, Star, X, Sparkles, MessageSquare } from "lucide-react";
+import { SlidersHorizontal, Star, X, Award, MessageSquare } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -351,7 +351,7 @@ export function VendorFiltersSheet({
             <div className="space-y-2">
               <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-border bg-card px-4 py-3">
                 <span className="flex items-center gap-3">
-                  <Sparkles className="h-4 w-4 text-primary" />
+                  <Award className="h-4 w-4 text-primary" />
                   <span className="text-sm font-medium text-foreground">
                     Featured vendors only
                   </span>

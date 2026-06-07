@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import {
   ArrowLeft,
+  Award,
+  Briefcase,
   CalendarCheck,
   CheckCircle2,
   ExternalLink,
@@ -10,7 +12,6 @@ import {
   MessageCircle,
   Share2,
   ShieldCheck,
-  Sparkles,
   Star,
 } from "lucide-react";
 
@@ -99,7 +100,7 @@ function VendorProfilePage() {
             <div className="absolute right-4 top-4 flex flex-wrap items-center gap-2">
               {vendor.is_featured && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-primary/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary-foreground shadow-md backdrop-blur">
-                  <Sparkles className="h-3 w-3" />
+                  <Award className="h-3 w-3" />
                   {t("card.featured")}
                 </span>
               )}
@@ -204,7 +205,7 @@ function VendorProfilePage() {
             label="Portfolio"
             value={String(portfolio?.length ?? 0)}
             sub="photos"
-            icon={<Sparkles className="h-4 w-4 text-primary" />}
+            icon={<Briefcase className="h-4 w-4 text-primary" />}
           />
           <StatTile
             label="Availability"

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { MapPin, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { MapPin, ShieldCheck, Award, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import type { Vendor } from "@/@types/vendor.types";
@@ -55,7 +55,7 @@ export function VendorBentoCard({ vendor, size = "regular" }: Props) {
       <div className="absolute inset-x-3 top-3 flex flex-wrap items-start gap-1.5">
         {vendor.is_featured && (
           <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-secondary-foreground shadow-sm">
-            <Sparkles className="h-2.5 w-2.5" />
+            <Award className="h-2.5 w-2.5" />
             {t("card.featured")}
           </span>
         )}
