@@ -246,8 +246,12 @@ function VendorsPage() {
           />
         ) : !data || data.data.length === 0 ? (
           <EmptyState
-            title={t("list.empty_title")}
-            description={t("list.empty_description")}
+            title={hasActiveFilters ? t("list.empty_title") : "No vendors yet"}
+            description={
+              hasActiveFilters
+                ? t("list.empty_description")
+                : "No approved vendors have been added yet. Add some from the admin panel to populate this page."
+            }
           />
         ) : (
           <>
