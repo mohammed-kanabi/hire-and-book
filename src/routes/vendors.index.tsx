@@ -205,53 +205,76 @@ function VendorsPage() {
           })}
         </div>
 
-        {/* Toolbar */}
+        {/* Toolbar — count + pill dropdowns */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 text-sm">
+          <div className="flex items-baseline gap-2">
             <span
-              className="text-2xl font-semibold tracking-tight"
+              className="text-4xl leading-none tracking-tight text-foreground sm:text-5xl"
               style={{ fontFamily: "var(--font-editorial)" }}
             >
               {data ? data.total : "—"}
             </span>
-            <span className="text-muted-foreground">
+            <span className="text-sm text-muted-foreground">
               {data ? t("list.results", { count: data.total }) : "—"}
             </span>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground transition hover:border-destructive/40 hover:text-destructive"
+                className="ms-2 inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground transition hover:border-destructive/40 hover:text-destructive"
               >
                 <X className="h-3 w-3" />
                 {t("filters.reset")}
               </button>
             )}
           </div>
-          <div className="flex items-center gap-2 text-sm">
-            <select
-              value={filters.sort ?? "rating"}
-              onChange={(e) =>
-                update({ sort: e.target.value as VendorSort, page: 1 })
-              }
-              className="h-10 rounded-full border border-border bg-card/70 px-4 text-sm backdrop-blur focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          <div className="flex items-center gap-2">
+            {/* Sort pill — active style */}
+            <div
+              className={cn(
+                "group relative inline-flex items-center rounded-full border bg-card pe-3 ps-4 transition",
+                (filters.sort ?? "rating") !== "rating"
+                  ? "border-primary/60 ring-2 ring-primary/20"
+                  : "border-primary/40 ring-2 ring-primary/15",
+              )}
             >
-              <option value="rating">{t("filters.sort_rating")}</option>
-              <option value="newest">{t("filters.sort_newest")}</option>
-              <option value="name">{t("filters.sort_name")}</option>
-            </select>
-            <select
-              value={String(filters.minRating ?? 0)}
-              onChange={(e) =>
-                update({ rating: Number(e.target.value) || undefined, page: 1 })
-              }
-              className="h-10 rounded-full border border-border bg-card/70 px-4 text-sm backdrop-blur focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              <select
+                value={filters.sort ?? "rating"}
+                onChange={(e) =>
+                  update({ sort: e.target.value as VendorSort, page: 1 })
+                }
+                className="h-11 cursor-pointer appearance-none bg-transparent pe-6 text-sm font-medium text-foreground focus:outline-none"
+              >
+                <option value="rating">{t("filters.sort_rating")}</option>
+                <option value="newest">{t("filters.sort_newest")}</option>
+                <option value="name">{t("filters.sort_name")}</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute end-3 h-4 w-4 text-foreground/70" />
+            </div>
+
+            {/* Rating pill */}
+            <div
+              className={cn(
+                "group relative inline-flex items-center rounded-full border bg-card pe-3 ps-4 transition",
+                (filters.minRating ?? 0) > 0
+                  ? "border-primary/60 ring-2 ring-primary/20"
+                  : "border-border",
+              )}
             >
-              <option value="0">{t("filters.any_rating")}</option>
-              <option value="3">3+ ★</option>
-              <option value="4">4+ ★</option>
-              <option value="4.5">4.5+ ★</option>
-            </select>
+              <select
+                value={String(filters.minRating ?? 0)}
+                onChange={(e) =>
+                  update({ rating: Number(e.target.value) || undefined, page: 1 })
+                }
+                className="h-11 cursor-pointer appearance-none bg-transparent pe-6 text-sm font-medium text-foreground focus:outline-none"
+              >
+                <option value="0">{t("filters.any_rating")}</option>
+                <option value="3">3+ ★</option>
+                <option value="4">4+ ★</option>
+                <option value="4.5">4.5+ ★</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute end-3 h-4 w-4 text-muted-foreground" />
+            </div>
           </div>
         </div>
 
