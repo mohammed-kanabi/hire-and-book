@@ -427,9 +427,9 @@ function VendorTabs({ userId }: { userId: string }) {
         <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
           Menu
         </h3>
-        <QuickRow to="/vendor/manage" icon={<Briefcase className="h-4 w-4" />} label="Manage listing" />
-        <QuickRow to="/vendor/manage" icon={<Award className="h-4 w-4" />} label="Photos & portfolio" />
-        <QuickRow to="/vendor/manage" icon={<FileText className="h-4 w-4" />} label="Services & pricing" />
+        <QuickRow to="/vendor/manage" search={{ tab: "details" }} icon={<Briefcase className="h-4 w-4" />} label="Manage listing" />
+        <QuickRow to="/vendor/manage" search={{ tab: "portfolio" }} icon={<Award className="h-4 w-4" />} label="Photos & portfolio" />
+        <QuickRow to="/vendor/manage" search={{ tab: "services" }} icon={<FileText className="h-4 w-4" />} label="Services & pricing" />
         <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
       </div>
     </div>
