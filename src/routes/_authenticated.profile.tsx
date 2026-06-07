@@ -549,15 +549,18 @@ function QuickRow({
   icon,
   label,
   badge,
+  search,
 }: {
   to: string;
   icon: React.ReactNode;
   label: string;
   badge?: number;
+  search?: Record<string, string>;
 }) {
   return (
     <Link
       to={to}
+      search={search}
       className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium shadow-sm transition hover:bg-accent hover:shadow-md"
     >
       <span className="flex items-center gap-2.5">
