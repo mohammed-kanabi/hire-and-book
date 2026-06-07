@@ -373,24 +373,36 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
 
   const onPick = async (files: FileList | null) => {
     if (!files?.length) return;
-    try {
-      for (const file of Array.from(files)) {
-        if (!file.type.startsWith("image/")) continue;
-        if (file.size > 8 * 1024 * 1024) {
-          toast.error(`${file.name} is larger than 8 MB`);
-          continue;
-        }
+    let added = 0;
+    let skipped = 0;
+    for (const file of Array.from(files)) {
+      const check = validateImage(file);
+      if (!check.valid) {
+        toast.error(check.error!);
+        skipped++;
+        continue;
+      }
+      try {
         const res = await upload("portfolios", file, { folder: `${userId}/${vendorId}` });
         await vendorsApi.addPortfolioItem({
           vendor_id: vendorId,
           image_url: res.publicUrl,
           caption: null,
         });
+        added++;
+      } catch (e) {
+        toast.error(
+          e instanceof Error ? e.message : `Upload failed for "${file.name}"`,
+        );
+        skipped++;
       }
-      qc.invalidateQueries({ queryKey: ["vendor", vendorId, "portfolio"] });
-      toast.success("Photos added");
-    } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Upload failed");
+    }
+    qc.invalidateQueries({ queryKey: ["vendor", vendorId, "portfolio"] });
+    if (added > 0) {
+      toast.success(`${added} photo${added === 1 ? "" : "s"} added`);
+    }
+    if (skipped > 0 && added === 0) {
+      toast.error("No photos were uploaded. Please fix the errors above and try again.");
     }
   };
 
