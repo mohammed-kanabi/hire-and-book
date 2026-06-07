@@ -368,103 +368,34 @@ function CustomerTabs({ userId }: { userId: string }) {
   const unreadMsgs = useUnreadMessagesCount();
   const unread = unreadMsgs.data ?? 0;
 
-  const [tab, setTab] = useState("overview");
-
   return (
-    <Tabs value={tab} onValueChange={setTab} className="w-full">
-      <TabsMenu
-        value={tab}
-        items={[
-          { value: "overview", label: "Overview" },
-          { value: "bookings", label: "Bookings" },
-          { value: "saved", label: "Saved" },
-          { value: "messages", label: "Messages", badge: unread },
-        ]}
-      />
+    <div className="space-y-5">
+      <div className="grid grid-cols-2 gap-3">
+        <Stat
+          icon={<CalendarCheck className="h-4 w-4" />}
+          label="My bookings"
+          value={counts.data?.bookings ?? 0}
+          to="/bookings"
+        />
+        <Stat
+          icon={<Heart className="h-4 w-4" />}
+          iconTone="rose"
+          label="Saved vendors"
+          value={counts.data?.saved ?? 0}
+          to="/saved"
+        />
+      </div>
 
-      <TabsContent value="overview" className="mt-4 space-y-5">
-        <div className="grid grid-cols-2 gap-3">
-          <Stat
-            icon={<CalendarCheck className="h-4 w-4" />}
-            label="My bookings"
-            value={counts.data?.bookings ?? 0}
-            to="/bookings"
-          />
-          <Stat
-            icon={<Heart className="h-4 w-4" />}
-            iconTone="rose"
-            label="Saved vendors"
-            value={counts.data?.saved ?? 0}
-            to="/saved"
-          />
-        </div>
-        <div className="space-y-3">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
-            Quick actions
-          </h3>
-          <div className="grid grid-cols-2 gap-3">
-            <QuickLink to="/vendors" variant="primary" icon={<Store />}>
-              Browse vendors
-            </QuickLink>
-            <QuickLink to="/bookings/new" icon={<CalendarCheck />}>
-              New booking
-            </QuickLink>
-            <QuickLink to="/messages" icon={<MessageCircle />}>
-              Messages
-            </QuickLink>
-            <QuickLink to="/vendor/register" icon={<Briefcase />}>
-              Become a vendor
-            </QuickLink>
-          </div>
-        </div>
-      </TabsContent>
-
-
-      <TabsContent value="bookings" className="mt-4">
-        <Card className="text-center">
-          <CalendarCheck className="mx-auto h-8 w-8 text-primary" />
-          <p className="mt-2 text-sm font-medium">
-            {counts.data?.bookings ?? 0} bookings
-          </p>
-          <Link
-            to="/bookings"
-            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
-          >
-            Open bookings
-          </Link>
-        </Card>
-      </TabsContent>
-
-      <TabsContent value="saved" className="mt-4">
-        <Card className="text-center">
-          <Heart className="mx-auto h-8 w-8 text-rose-500" />
-          <p className="mt-2 text-sm font-medium">
-            {counts.data?.saved ?? 0} saved vendors
-          </p>
-          <Link
-            to="/saved"
-            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
-          >
-            Open favorites
-          </Link>
-        </Card>
-      </TabsContent>
-
-      <TabsContent value="messages" className="mt-4">
-        <Card className="text-center">
-          <MessageCircle className="mx-auto h-8 w-8 text-primary" />
-          <p className="mt-2 text-sm font-medium">
-            {unread > 0 ? `${unread} new message${unread === 1 ? "" : "s"}` : "No new messages"}
-          </p>
-          <Link
-            to="/messages"
-            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
-          >
-            Open inbox
-          </Link>
-        </Card>
-      </TabsContent>
-    </Tabs>
+      <div className="space-y-2">
+        <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          Menu
+        </h3>
+        <QuickRow to="/bookings" icon={<CalendarCheck className="h-4 w-4" />} label="Bookings" />
+        <QuickRow to="/saved" icon={<Heart className="h-4 w-4" />} label="Saved vendors" />
+        <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
+        <QuickRow to="/vendor/register" icon={<Briefcase className="h-4 w-4" />} label="Become a vendor" />
+      </div>
+    </div>
   );
 }
 
