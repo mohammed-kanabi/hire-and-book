@@ -294,14 +294,14 @@ function HomePage() {
             >
               <Link
                 to="/vendors"
-                className="group inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-xl bg-gradient-brand px-6 text-sm font-semibold text-white shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover"
+                className="group inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-xl bg-gradient-brand px-6 text-sm font-semibold text-white shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
               >
                 Explore vendors
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <Link
                 to="/register"
-                className="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 text-sm font-semibold text-slate-900 transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-card"
+                className="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 text-sm font-semibold text-slate-900 transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
               >
                 Become a vendor
               </Link>
@@ -403,7 +403,7 @@ function HomePage() {
                 >
                   <Link
                     to="/vendors"
-                    className="group relative block h-full w-full overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                    className="group relative block h-full w-full overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
                   >
                     <div
                       className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
@@ -481,7 +481,7 @@ function HomePage() {
             </p>
             <Link
               to="/vendors"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-indigo-600"
+              className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
             >
               Start your own <ArrowRight className="h-4 w-4" />
             </Link>
@@ -511,7 +511,7 @@ function HomePage() {
                   <img
                     key={i}
                     src={src}
-                    alt={`moment-${i + 1}`}
+                    alt=""
                     style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   />
                 ))}
@@ -534,7 +534,7 @@ function HomePage() {
           </div>
           <Link
             to="/vendors"
-            className="group hidden items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-indigo-600 sm:inline-flex"
+            className="group hidden items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium text-slate-700 hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 sm:inline-flex"
           >
             View all
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -565,7 +565,7 @@ function HomePage() {
             <Link
               key={v.name}
               to="/vendors"
-              className="group block"
+              className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100">
                 <img
@@ -591,7 +591,7 @@ function HomePage() {
         <div className="mt-10 text-center sm:hidden">
           <Link
             to="/vendors"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
           >
             View all vendors <ArrowRight className="h-4 w-4" />
           </Link>
@@ -610,13 +610,13 @@ function HomePage() {
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               to="/vendors"
-              className="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-slate-900 transition-all hover:bg-indigo-50"
+              className="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-slate-900 transition-all hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
             >
               Get started <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/register"
-              className="inline-flex h-12 min-w-[180px] items-center justify-center rounded-full border border-white/20 px-6 text-sm font-semibold text-white transition-all hover:bg-white/10"
+              className="inline-flex h-12 min-w-[180px] items-center justify-center rounded-full border border-white/20 px-6 text-sm font-semibold text-white transition-all hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
             >
               Become a vendor
             </Link>
