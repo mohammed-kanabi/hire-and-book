@@ -7,6 +7,7 @@ import {
   CalendarCheck,
   CreditCard,
   FileText,
+  Palette,
   Settings as SettingsIcon,
   type LucideIcon,
 } from "lucide-react";
