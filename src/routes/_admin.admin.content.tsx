@@ -4,7 +4,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Plus, Save, Trash2 } from "lucide-react";
 
-import { AppShell } from "@/components/layout/AppShell";
 import { ImageUploader } from "@/components/common/ImageUploader";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -53,7 +52,7 @@ function AdminContentPage() {
   });
 
   return (
-    <AppShell withSidebar>
+    <>
       <div className="space-y-8">
         <header>
           <h1 className="text-2xl font-bold tracking-tight">Hero gallery</h1>
@@ -100,7 +99,7 @@ function AdminContentPage() {
           </ul>
         </section>
       </div>
-    </AppShell>
+    </>
   );
 }
 

@@ -9,7 +9,6 @@ import {
   Layers,
 } from "lucide-react";
 
-import { AppShell } from "@/components/layout/AppShell";
 import { Card } from "@/components/common/Card";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { supabase } from "@/lib/supabase";
@@ -63,7 +62,7 @@ function AdminDashboardPage() {
   ];
 
   return (
-    <AppShell withSidebar>
+    <>
       <div className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
@@ -120,6 +119,6 @@ function AdminDashboardPage() {
           </div>
         </Card>
       </div>
-    </AppShell>
+    </>
   );
 }

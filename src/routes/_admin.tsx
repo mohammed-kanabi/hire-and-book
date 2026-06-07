@@ -1,9 +1,22 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, redirect, useRouterState } from "@tanstack/react-router";
+import {
+  LayoutDashboard,
+  Users,
+  Store,
+  BadgeCheck,
+  CalendarCheck,
+  CreditCard,
+  FileText,
+  Settings as SettingsIcon,
+  type LucideIcon,
+} from "lucide-react";
 
+import { AppShell } from "@/components/layout/AppShell";
 import { supabase } from "@/lib/supabase";
+import { cn } from "@/lib/utils";
 
 /**
- * Admin gate. Requires an authenticated user whose profiles.role = 'admin'.
+ * Admin gate + admin panel shell with vertical tab rail.
  * Client-only (ssr: false) — depends on Supabase localStorage session.
  */
 export const Route = createFileRoute("/_admin")({
@@ -22,5 +35,75 @@ export const Route = createFileRoute("/_admin")({
       throw redirect({ to: "/" });
     }
   },
-  component: () => <Outlet />,
+  component: AdminLayout,
 });
+
+interface AdminTab {
+  to: string;
+  label: string;
+  icon: LucideIcon;
+  exact?: boolean;
+}
+
+const ADMIN_TABS: AdminTab[] = [
+  { to: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
+  { to: "/admin/users", label: "Users", icon: Users },
+  { to: "/admin/vendors", label: "Vendors", icon: Store },
+  { to: "/admin/verification", label: "Verify", icon: BadgeCheck },
+  { to: "/admin/bookings", label: "Bookings", icon: CalendarCheck },
+  { to: "/admin/payments", label: "Payments", icon: CreditCard },
+  { to: "/admin/content", label: "Content", icon: FileText },
+  { to: "/admin/settings", label: "Settings", icon: SettingsIcon },
+];
+
+function AdminLayout() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  const isActive = (tab: AdminTab) =>
+    tab.exact ? pathname === tab.to : pathname === tab.to || pathname.startsWith(tab.to + "/");
+
+  return (
+    <AppShell fullBleed>
+      <div className="flex min-h-[calc(100vh-8rem)]">
+        {/* Vertical tab rail */}
+        <nav
+          aria-label="Admin sections"
+          className="sticky top-0 z-10 flex w-[68px] shrink-0 flex-col gap-1 border-r border-border bg-card/60 px-1.5 py-3 backdrop-blur"
+        >
+          {ADMIN_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const active = isActive(tab);
+            return (
+              <Link
+                key={tab.to}
+                to={tab.to}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "group relative flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium transition",
+                  active
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                )}
+              >
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute left-0 top-1/2 h-6 w-0.5 -translate-y-1/2 rounded-r-full transition-all",
+                    active ? "bg-primary opacity-100" : "opacity-0",
+                  )}
+                />
+                <Icon className="h-5 w-5" strokeWidth={1.75} />
+                <span className="truncate leading-tight">{tab.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Content */}
+        <div className="min-w-0 flex-1 px-3 py-4">
+          <Outlet />
+        </div>
+      </div>
+    </AppShell>
+  );
+}
