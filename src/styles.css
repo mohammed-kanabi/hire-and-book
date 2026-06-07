@@ -65,62 +65,62 @@
 }
 
 :root {
-  /* "Sunrise Glass" — light, friendly glassmorphism palette.
-   * Soft pastel sky background with coral → peach → sky primary,
-   * frosted white surfaces, airy glow shadows.
+  /* "Emerald & Gold" — elegant nature-inspired palette.
+   * Deep emerald primary, rich gold secondary, warm cream surfaces.
+   * Clean white background with sophisticated dark text.
    */
   --radius: 1rem;
-  --background: oklch(0.985 0.015 80);            /* warm ivory */
-  --foreground: oklch(0.22 0.04 290);             /* deep plum ink */
-  --card: oklch(1 0 0 / 0.65);                    /* frosted white */
-  --card-foreground: oklch(0.22 0.04 290);
+  --background: oklch(1 0 0);                     /* pure white */
+  --foreground: oklch(0.21 0.02 260);             /* ink charcoal */
+  --card: oklch(0.98 0.01 80 / 0.70);             /* warm cream frost */
+  --card-foreground: oklch(0.21 0.02 260);
   --popover: oklch(1 0 0 / 0.92);
-  --popover-foreground: oklch(0.22 0.04 290);
-  --primary: oklch(0.70 0.19 25);                 /* coral */
-  --primary-foreground: oklch(0.99 0.005 80);
-  --primary-hover: oklch(0.64 0.20 25);
-  --secondary: oklch(0.82 0.14 200);              /* sky cyan */
-  --secondary-foreground: oklch(0.22 0.04 290);
-  --secondary-hover: oklch(0.76 0.15 200);
-  --muted: oklch(0.96 0.02 80 / 0.7);
-  --muted-foreground: oklch(0.48 0.04 290);
-  --accent: oklch(0.84 0.16 90);                  /* sunny peach */
-  --accent-foreground: oklch(0.22 0.04 290);
+  --popover-foreground: oklch(0.21 0.02 260);
+  --primary: oklch(0.42 0.11 150);                /* deep emerald */
+  --primary-foreground: oklch(0.98 0.01 80);
+  --primary-hover: oklch(0.36 0.12 150);
+  --secondary: oklch(0.75 0.16 85);               /* rich gold */
+  --secondary-foreground: oklch(0.21 0.02 260);
+  --secondary-hover: oklch(0.68 0.17 85);
+  --muted: oklch(0.96 0.02 80 / 0.6);
+  --muted-foreground: oklch(0.50 0.03 260);
+  --accent: oklch(0.90 0.04 80);                  /* soft cream */
+  --accent-foreground: oklch(0.21 0.02 260);
   --destructive: oklch(0.65 0.24 25);
   --destructive-foreground: oklch(0.99 0.005 80);
-  --success: oklch(0.74 0.18 155);
-  --warning: oklch(0.82 0.17 80);
-  --info: oklch(0.72 0.16 230);
-  --border: oklch(0.22 0.04 290 / 0.10);          /* soft ink hairline */
-  --input: oklch(0.22 0.04 290 / 0.08);
-  --ring: oklch(0.70 0.19 25 / 0.55);
-  /* Brand gradient + elevation tokens — coral → peach → sky */
-  --gradient-brand: linear-gradient(135deg, #ff7a59 0%, #ffb86b 45%, #6ec5ff 100%);
-  --gradient-brand-soft: linear-gradient(135deg, rgba(255,122,89,0.18) 0%, rgba(255,184,107,0.16) 50%, rgba(110,197,255,0.18) 100%);
-  --gradient-aurora: radial-gradient(60% 80% at 15% 10%, rgba(255,122,89,0.28), transparent 60%),
-                     radial-gradient(55% 70% at 85% 5%, rgba(255,184,107,0.28), transparent 60%),
-                     radial-gradient(70% 80% at 50% 100%, rgba(110,197,255,0.30), transparent 60%);
-  --shadow-card: 0 1px 0 rgba(255,255,255,0.6) inset, 0 10px 30px rgba(31,26,36,0.08);
-  --shadow-card-hover: 0 1px 0 rgba(255,255,255,0.8) inset, 0 18px 48px rgba(255,122,89,0.22);
-  --shadow-ring-primary: 0 8px 32px -8px rgba(255,122,89,0.45);
-  --shadow-glow: 0 0 40px rgba(255,184,107,0.45);
+  --success: oklch(0.55 0.14 150);
+  --warning: oklch(0.75 0.16 85);
+  --info: oklch(0.65 0.10 230);
+  --border: oklch(0.21 0.02 260 / 0.12);          /* soft charcoal hairline */
+  --input: oklch(0.21 0.02 260 / 0.10);
+  --ring: oklch(0.42 0.11 150 / 0.50);
+  /* Brand gradient + elevation tokens — emerald → cream → gold */
+  --gradient-brand: linear-gradient(135deg, #14532d 0%, #2d6a4f 35%, #d4af37 100%);
+  --gradient-brand-soft: linear-gradient(135deg, rgba(20,83,45,0.12) 0%, rgba(45,106,79,0.10) 50%, rgba(212,175,55,0.12) 100%);
+  --gradient-aurora: radial-gradient(60% 80% at 15% 10%, rgba(20,83,45,0.18), transparent 60%),
+                     radial-gradient(55% 70% at 85% 5%, rgba(212,175,55,0.20), transparent 60%),
+                     radial-gradient(70% 80% at 50% 100%, rgba(45,106,79,0.15), transparent 60%);
+  --shadow-card: 0 1px 0 rgba(255,255,255,0.7) inset, 0 10px 30px rgba(17,24,39,0.06);
+  --shadow-card-hover: 0 1px 0 rgba(255,255,255,0.9) inset, 0 18px 48px rgba(20,83,45,0.18);
+  --shadow-ring-primary: 0 8px 32px -8px rgba(20,83,45,0.40);
+  --shadow-glow: 0 0 40px rgba(212,175,55,0.35);
   --glass-blur: 18px;
-  --glass-bg: rgba(255,255,255,0.55);
-  --glass-bg-strong: rgba(255,255,255,0.72);
-  --glass-border: rgba(255,255,255,0.65);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --glass-bg: rgba(255,255,255,0.60);
+  --glass-bg-strong: rgba(255,255,255,0.80);
+  --glass-border: rgba(248,245,240,0.70);
+  --chart-1: oklch(0.42 0.11 150);
+  --chart-2: oklch(0.75 0.16 85);
+  --chart-3: oklch(0.55 0.14 150);
+  --chart-4: oklch(0.90 0.04 80);
+  --chart-5: oklch(0.21 0.02 260);
+  --sidebar: oklch(0.98 0.01 80);
+  --sidebar-foreground: oklch(0.21 0.02 260);
+  --sidebar-primary: oklch(0.42 0.11 150);
+  --sidebar-primary-foreground: oklch(0.98 0.01 80);
+  --sidebar-accent: oklch(0.96 0.02 80);
+  --sidebar-accent-foreground: oklch(0.42 0.11 150);
+  --sidebar-border: oklch(0.21 0.02 260 / 0.10);
+  --sidebar-ring: oklch(0.42 0.11 150 / 0.50);
 }
 
 .dark {
