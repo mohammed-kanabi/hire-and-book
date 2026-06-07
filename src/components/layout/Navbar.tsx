@@ -78,17 +78,17 @@ export function Navbar() {
             to="/"
             className="flex items-center gap-2"
             onClick={scrollTopIfSame("/")}
-            aria-label="Silav — home"
+            aria-label="Silav Weddings — home"
           >
             <img
               src={silavLogo}
-              alt="Silav"
+              alt="Silav Weddings"
               width={36}
               height={36}
               className="h-9 w-9 object-contain"
             />
             <span className="text-lg font-bold tracking-tight text-foreground">
-              Silav
+              Silav Weddings
             </span>
           </Link>
           <nav className="hidden items-center gap-1 md:flex">

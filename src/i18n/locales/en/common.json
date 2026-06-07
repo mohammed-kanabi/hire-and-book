@@ -1,5 +1,5 @@
 {
-  "app_name": "Silav",
+  "app_name": "Silav Weddings",
   "tagline": "Plan unforgettable moments with trusted vendors",
   "save": "Save",
   "cancel": "Cancel",
@@ -81,7 +81,7 @@
     "company": "Company",
     "legal": "Legal",
     "follow_us": "Follow us",
-    "rights": "© {{year}} Silav. All rights reserved."
+    "rights": "© {{year}} Silav Weddings. All rights reserved."
   },
   "links": {
     "home": "Home",

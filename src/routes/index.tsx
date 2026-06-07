@@ -28,9 +28,9 @@ const heroImagesQuery = queryOptions({
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Silav — Vendor marketplace & bookings" },
-      { name: "description", content: "Browse trusted vendors and book in minutes." },
-      { property: "og:title", content: "Silav — Vendor marketplace & bookings" },
+      { title: "Silav Weddings — Vendor marketplace & bookings" },
+      { name: "description", content: "Browse trusted wedding vendors and book in minutes." },
+      { property: "og:title", content: "Silav Weddings — Vendor marketplace & bookings" },
       { property: "og:description", content: "Browse trusted vendors and book in minutes." },
     ],
   }),
@@ -216,7 +216,7 @@ function HomePage() {
               Real moments
             </span>
             <h3 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Swipe through celebrations made on Silav.
+              Swipe through celebrations made on Silav Weddings.
             </h3>
             <p className="mt-4 max-w-md text-muted-foreground">
               Drag or tap the top card to flip through real weddings, dinners and parties — each one planned with vendors from our marketplace.

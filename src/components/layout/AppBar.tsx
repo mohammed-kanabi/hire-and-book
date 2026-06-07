@@ -38,16 +38,16 @@ export function AppBar() {
       <Link
         to="/"
         className="inline-flex items-center gap-2 rounded-md font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        aria-label="Silav — home"
+        aria-label="Silav Weddings — home"
       >
         <img
           src={silavLogo}
-          alt="Silav"
+          alt="Silav Weddings"
           width={32}
           height={32}
           className="h-8 w-8 object-contain"
         />
-        <span className="text-base tracking-tight">Silav</span>
+        <span className="text-base tracking-tight">Silav Weddings</span>
       </Link>
 
       <div className="flex items-center gap-2 sm:gap-3">
