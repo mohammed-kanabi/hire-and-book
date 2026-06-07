@@ -38,7 +38,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
 
         <Link to="/" className="relative z-10 inline-flex min-w-0 items-center text-lg font-semibold">
           <span className="inline-flex items-center rounded-xl bg-white/95 px-3 py-2 ring-1 ring-white/25 backdrop-blur-md">
-            <img src={silavLockup} alt="Silav Weddings" className="h-9 max-w-[160px] object-contain lg:h-10 lg:max-w-[200px]" />
+            <img src={silavLockup} alt="Silav Weddings" dir="ltr" className="h-9 max-w-[160px] object-contain lg:h-10 lg:max-w-[200px]" />
           </span>
         </Link>
 
@@ -70,7 +70,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           <div className="relative z-10 flex items-center justify-between px-6 pt-6">
             <Link to="/" className="inline-flex min-w-0 items-center text-base font-semibold">
               <span className="inline-flex items-center rounded-xl bg-white/95 px-2.5 py-1.5 ring-1 ring-white/25 backdrop-blur-md">
-                <img src={silavLockup} alt="Silav Weddings" className="h-8 max-w-[140px] object-contain sm:h-9 sm:max-w-[160px]" />
+                <img src={silavLockup} alt="Silav Weddings" dir="ltr" className="h-8 max-w-[140px] object-contain sm:h-9 sm:max-w-[160px]" />
               </span>
             </Link>
             <div className="[&_*]:!text-primary-foreground">
