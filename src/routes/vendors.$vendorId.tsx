@@ -6,7 +6,6 @@ import {
   Briefcase,
   CalendarCheck,
   CheckCircle2,
-  ExternalLink,
   Heart,
   MapPin,
   MessageCircle,
@@ -154,17 +153,6 @@ function VendorProfilePage() {
                 <Share2 className="h-4 w-4" />
                 {t("profile.share")}
               </button>
-              {vendor.website && (
-                <a
-                  href={vendor.website}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
-                >
-                  <ExternalLink className="h-4 w-4" />
-                  {t("profile.website")}
-                </a>
-              )}
             </div>
             <div className="flex flex-wrap gap-2">
               <Link

@@ -1,8 +1,10 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import {
   MapPin,
-  Globe,
   ShieldCheck,
   Image as ImageIcon,
   Layers,
@@ -10,14 +12,24 @@ import {
   PlusCircle,
   Clock,
   XCircle,
+  Save,
+  Trash2,
+  Plus,
 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { Card } from "@/components/common/Card";
+import { Button } from "@/components/common/Button";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { EmptyState } from "@/components/common/EmptyState";
+import { ImageUploader } from "@/components/common/ImageUploader";
+import { Input, Select, TextArea } from "@/components/forms";
+import { useUpload } from "@/hooks/useUpload";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/useAuth";
 import { vendorsApi } from "@/services/api/vendors.api";
+import { BUSINESS_TYPES } from "@/utils/validators";
+import type { BusinessType } from "@/@types/vendor.types";
 
 export const Route = createFileRoute("/_authenticated/vendor/manage")({
   head: () => ({ meta: [{ title: "Manage vendor — Silav Weddings" }] }),
@@ -25,7 +37,9 @@ export const Route = createFileRoute("/_authenticated/vendor/manage")({
 });
 
 function VendorManagePage() {
+  const { t } = useTranslation("vendors");
   const { user } = useAuth();
+  const qc = useQueryClient();
   const userId = user?.id;
 
   const vendorQ = useQuery({
@@ -35,20 +49,9 @@ function VendorManagePage() {
   });
   const vendor = vendorQ.data;
 
-  const servicesQ = useQuery({
-    enabled: !!vendor?.id,
-    queryKey: ["vendor", vendor?.id, "services"],
-    queryFn: () => vendorsApi.services(vendor!.id),
-  });
-  const portfolioQ = useQuery({
-    enabled: !!vendor?.id,
-    queryKey: ["vendor", vendor?.id, "portfolio"],
-    queryFn: () => vendorsApi.portfolio(vendor!.id),
-  });
-
   if (vendorQ.isLoading) {
     return (
-      <AppShell withSidebar>
+      <AppShell>
         <div className="flex h-64 items-center justify-center">
           <LoadingSpinner />
         </div>
@@ -58,7 +61,7 @@ function VendorManagePage() {
 
   if (!vendor) {
     return (
-      <AppShell withSidebar>
+      <AppShell>
         <EmptyState
           title="Become a vendor"
           description="Submit a verification request to start listing your business. An admin will review and approve your application."
@@ -75,11 +78,10 @@ function VendorManagePage() {
     );
   }
 
-  // Gate management behind admin approval
   if (vendor.verification_status !== "approved") {
     const isRejected = vendor.verification_status === "rejected";
     return (
-      <AppShell withSidebar>
+      <AppShell>
         <Card className="mx-auto max-w-xl p-8 text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-secondary">
             {isRejected ? (
@@ -89,209 +91,500 @@ function VendorManagePage() {
             )}
           </div>
           <h1 className="text-xl font-bold">
-            {isRejected
-              ? "Verification rejected"
-              : "Verification in progress"}
+            {isRejected ? "Verification rejected" : "Verification in progress"}
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
             {isRejected
-              ? "Your vendor application was not approved. Please contact support for more information."
-              : "Your vendor application has been submitted and is awaiting admin approval. You'll be able to manage your listing, services and portfolio as soon as it's approved."}
+              ? "Your vendor application was not approved. Please contact support."
+              : "Your application is awaiting admin approval. You'll be able to manage your listing as soon as it's approved."}
           </p>
           <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-xs font-medium">
             <ShieldCheck className="h-3.5 w-3.5" />
             Status: {vendor.verification_status}
-          </div>
-          <div className="mt-6">
-            <Link
-              to="/"
-              className="inline-flex h-10 items-center rounded-md border border-border px-4 text-sm font-medium hover:bg-secondary"
-            >
-              Back to home
-            </Link>
           </div>
         </Card>
       </AppShell>
     );
   }
 
-
-  const services = servicesQ.data ?? [];
-  const portfolio = portfolioQ.data ?? [];
+  const refresh = () => {
+    qc.invalidateQueries({ queryKey: ["vendor", "byUser", userId] });
+    qc.invalidateQueries({ queryKey: ["vendor", vendor.id] });
+  };
 
   return (
-    <AppShell withSidebar>
-      <div className="space-y-6">
-        {/* Header */}
-        <Card>
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="space-y-1">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                Your vendor profile
-              </p>
-              <h1 className="text-2xl font-bold">{vendor.business_name}</h1>
-              <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                {vendor.business_type && (
-                  <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">
+    <AppShell>
+      <div className="space-y-4">
+        {/* Cover + header */}
+        <Card className="overflow-hidden p-0">
+          <CoverEditor vendor={vendor} onSaved={refresh} />
+          <div className="space-y-2 p-4">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                  Your vendor profile
+                </p>
+                <h1 className="truncate text-xl font-bold">{vendor.business_name}</h1>
+                <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                  <span className="rounded-full bg-secondary px-2 py-0.5 font-medium capitalize text-secondary-foreground">
                     {vendor.business_type}
                   </span>
-                )}
-                {vendor.city && (
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5" /> {vendor.city}
-                  </span>
-                )}
-                <span className="inline-flex items-center gap-1">
-                  <ShieldCheck
-                    className={`h-3.5 w-3.5 ${
-                      vendor.verification_status === "approved"
-                        ? "text-emerald-600"
-                        : "text-amber-600"
-                    }`}
-                  />
-                  {vendor.verification_status}
-                </span>
-                {vendor.rating != null && (
-                  <span className="inline-flex items-center gap-1">
-                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                    {Number(vendor.rating).toFixed(1)}
-                  </span>
-                )}
-              </div>
-            </div>
-            <Link
-              to="/vendors/$vendorId"
-              params={{ vendorId: vendor.id }}
-              className="inline-flex h-10 items-center gap-2 rounded-lg border border-primary px-4 text-sm font-medium text-primary hover:bg-primary/10"
-            >
-              View public page
-            </Link>
-          </div>
-        </Card>
-
-        {/* Stats */}
-        <div className="grid gap-4 sm:grid-cols-3">
-          <Stat label="Services" value={services.length} icon={<Layers className="h-5 w-5 text-primary" />} />
-          <Stat label="Portfolio photos" value={portfolio.length} icon={<ImageIcon className="h-5 w-5 text-primary" />} />
-          <Stat label="Total reviews" value={vendor.total_reviews ?? 0} icon={<Star className="h-5 w-5 text-amber-500" />} />
-        </div>
-
-        {/* Contact */}
-        <Card>
-          <h2 className="mb-3 text-lg font-semibold">Contact details</h2>
-          <div className="grid gap-3 text-sm sm:grid-cols-2">
-            <Detail icon={<Globe className="h-4 w-4" />} label="Website" value={vendor.website} />
-            <Detail icon={<MapPin className="h-4 w-4" />} label="Address" value={vendor.address} />
-            <Detail icon={<MapPin className="h-4 w-4" />} label="City" value={vendor.city} />
-            <Detail icon={<MapPin className="h-4 w-4" />} label="Country" value={vendor.country} />
-          </div>
-        </Card>
-
-        {/* Services */}
-        <Card>
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Services</h2>
-            <span className="text-xs text-muted-foreground">{services.length} total</span>
-          </div>
-          {services.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              No services yet. Add packages so clients know what you offer.
-            </p>
-          ) : (
-            <ul className="divide-y divide-border">
-              {services.map((s) => (
-                <li key={s.id} className="flex items-center justify-between gap-4 py-3">
-                  <div>
-                    <p className="font-medium">{s.name}</p>
-                    {s.description && (
-                      <p className="text-xs text-muted-foreground line-clamp-1">
-                        {s.description}
-                      </p>
-                    )}
-                  </div>
-                  {s.price != null && (
-                    <span className="text-sm font-semibold">
-                      {Number(s.price).toLocaleString()}
+                  {vendor.city && (
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="h-3 w-3" /> {vendor.city}
                     </span>
                   )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
-
-        {/* Portfolio */}
-        <Card>
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Portfolio</h2>
-            <span className="text-xs text-muted-foreground">{portfolio.length} photos</span>
-          </div>
-          {portfolio.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              Add photos of your past work to attract more clients.
-            </p>
-          ) : (
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
-              {portfolio.slice(0, 12).map((p) => (
-                <div
-                  key={p.id}
-                  className="aspect-square overflow-hidden rounded-lg bg-muted"
-                >
-                  {p.image_url && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={p.image_url}
-                      alt={p.caption ?? ""}
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                    />
+                  <span className="inline-flex items-center gap-1 text-emerald-600">
+                    <ShieldCheck className="h-3 w-3" /> approved
+                  </span>
+                  {vendor.rating != null && (
+                    <span className="inline-flex items-center gap-1">
+                      <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                      {Number(vendor.rating).toFixed(1)}
+                    </span>
                   )}
                 </div>
-              ))}
+              </div>
+              <Link
+                to="/vendors/$vendorId"
+                params={{ vendorId: vendor.id }}
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-primary px-3 text-xs font-medium text-primary hover:bg-primary/10"
+              >
+                View public
+              </Link>
             </div>
-          )}
+          </div>
         </Card>
+
+        <Tabs defaultValue="details" className="w-full">
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="details">Details</TabsTrigger>
+            <TabsTrigger value="portfolio">Photos</TabsTrigger>
+            <TabsTrigger value="services">Services</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="details" className="mt-4">
+            <DetailsForm vendor={vendor} onSaved={refresh} />
+          </TabsContent>
+
+          <TabsContent value="portfolio" className="mt-4">
+            <PortfolioManager vendorId={vendor.id} />
+          </TabsContent>
+
+          <TabsContent value="services" className="mt-4">
+            <ServicesManager vendorId={vendor.id} />
+          </TabsContent>
+        </Tabs>
       </div>
     </AppShell>
   );
+
+  // keep t lint happy
+  void t;
 }
 
-function Stat({
-  label,
-  value,
-  icon,
+/* ------------------------------ Cover ------------------------------ */
+
+function CoverEditor({
+  vendor,
+  onSaved,
 }: {
-  label: string;
-  value: number | string;
-  icon: React.ReactNode;
+  vendor: { id: string; cover_image_url?: string | null };
+  onSaved: () => void;
 }) {
+  const [url, setUrl] = useState(vendor.cover_image_url ?? "");
+  const [saving, setSaving] = useState(false);
+
+  const save = async (next: string) => {
+    setSaving(true);
+    try {
+      await vendorsApi.update(vendor.id, { cover_image_url: next || null });
+      setUrl(next);
+      onSaved();
+      toast.success("Cover updated");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Update failed");
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
-    <Card>
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-sm text-muted-foreground">{label}</p>
-        {icon}
+    <div className="relative">
+      <ImageUploader
+        value={url}
+        onChange={(next) => void save(next)}
+        bucket="covers"
+        folder={vendor.id}
+        aspect="wide"
+        className="m-0"
+      />
+      {saving && (
+        <div className="pointer-events-none absolute right-3 top-3 rounded-full bg-background/90 px-2 py-0.5 text-[10px] font-medium shadow">
+          Saving…
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------ Details ------------------------------ */
+
+interface DetailsState {
+  business_name: string;
+  business_type: BusinessType;
+  description: string;
+  address: string;
+  city: string;
+  state: string;
+  country: string;
+  postal_code: string;
+}
+
+function DetailsForm({
+  vendor,
+  onSaved,
+}: {
+  vendor: NonNullable<Awaited<ReturnType<typeof vendorsApi.getByUser>>>;
+  onSaved: () => void;
+}) {
+  const [form, setForm] = useState<DetailsState>({
+    business_name: vendor.business_name,
+    business_type: vendor.business_type as BusinessType,
+    description: vendor.description ?? "",
+    address: vendor.address ?? "",
+    city: vendor.city ?? "",
+    state: vendor.state ?? "",
+    country: vendor.country ?? "",
+    postal_code: vendor.postal_code ?? "",
+  });
+
+  useEffect(() => {
+    setForm({
+      business_name: vendor.business_name,
+      business_type: vendor.business_type as BusinessType,
+      description: vendor.description ?? "",
+      address: vendor.address ?? "",
+      city: vendor.city ?? "",
+      state: vendor.state ?? "",
+      country: vendor.country ?? "",
+      postal_code: vendor.postal_code ?? "",
+    });
+  }, [vendor]);
+
+  const save = useMutation({
+    mutationFn: async () => {
+      if (form.business_name.trim().length < 2) {
+        throw new Error("Business name is required");
+      }
+      return vendorsApi.update(vendor.id, {
+        business_name: form.business_name.trim(),
+        business_type: form.business_type,
+        description: form.description.trim() || null,
+        address: form.address.trim() || null,
+        city: form.city.trim() || null,
+        state: form.state.trim() || null,
+        country: form.country.trim() || null,
+        postal_code: form.postal_code.trim() || null,
+      });
+    },
+    onSuccess: () => {
+      onSaved();
+      toast.success("Details saved");
+    },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Save failed"),
+  });
+
+  const typeOptions = BUSINESS_TYPES.map((b) => ({ value: b, label: b }));
+
+  return (
+    <Card className="space-y-3">
+      <Input
+        label="Business name"
+        value={form.business_name}
+        onChange={(e) => setForm({ ...form, business_name: e.target.value })}
+        maxLength={120}
+      />
+      <Select
+        label="Category"
+        options={typeOptions}
+        value={form.business_type}
+        onChange={(e) =>
+          setForm({ ...form, business_type: e.target.value as BusinessType })
+        }
+      />
+      <TextArea
+        label="Description"
+        rows={4}
+        value={form.description}
+        onChange={(e) => setForm({ ...form, description: e.target.value })}
+        maxLength={2000}
+      />
+      <Input
+        label="Address"
+        value={form.address}
+        onChange={(e) => setForm({ ...form, address: e.target.value })}
+      />
+      <div className="grid grid-cols-2 gap-2">
+        <Input
+          label="City"
+          value={form.city}
+          onChange={(e) => setForm({ ...form, city: e.target.value })}
+        />
+        <Input
+          label="State / Region"
+          value={form.state}
+          onChange={(e) => setForm({ ...form, state: e.target.value })}
+        />
       </div>
-      <p className="mt-2 text-3xl font-bold">{value}</p>
+      <div className="grid grid-cols-2 gap-2">
+        <Input
+          label="Country"
+          value={form.country}
+          onChange={(e) => setForm({ ...form, country: e.target.value })}
+        />
+        <Input
+          label="Postal code"
+          value={form.postal_code}
+          onChange={(e) => setForm({ ...form, postal_code: e.target.value })}
+        />
+      </div>
+      <div className="flex justify-end">
+        <Button onClick={() => save.mutate()} isLoading={save.isPending}>
+          <Save className="me-1.5 h-4 w-4" /> Save changes
+        </Button>
+      </div>
     </Card>
   );
 }
 
-function Detail({
-  icon,
-  label,
-  value,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value?: string | null;
-}) {
+/* ------------------------------ Portfolio ------------------------------ */
+
+function PortfolioManager({ vendorId }: { vendorId: string }) {
+  const qc = useQueryClient();
+  const { upload, uploading } = useUpload();
+  const portfolioQ = useQuery({
+    queryKey: ["vendor", vendorId, "portfolio"],
+    queryFn: () => vendorsApi.portfolio(vendorId),
+  });
+
+  const items = portfolioQ.data ?? [];
+
+  const onPick = async (files: FileList | null) => {
+    if (!files?.length) return;
+    try {
+      for (const file of Array.from(files)) {
+        if (!file.type.startsWith("image/")) continue;
+        if (file.size > 8 * 1024 * 1024) {
+          toast.error(`${file.name} is larger than 8 MB`);
+          continue;
+        }
+        const res = await upload("portfolios", file, { folder: vendorId });
+        await vendorsApi.addPortfolioItem({
+          vendor_id: vendorId,
+          image_url: res.publicUrl,
+          caption: null,
+        });
+      }
+      qc.invalidateQueries({ queryKey: ["vendor", vendorId, "portfolio"] });
+      toast.success("Photos added");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Upload failed");
+    }
+  };
+
+  const remove = async (id: string) => {
+    try {
+      await vendorsApi.deletePortfolioItem(id);
+      qc.invalidateQueries({ queryKey: ["vendor", vendorId, "portfolio"] });
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Delete failed");
+    }
+  };
+
   return (
-    <div className="flex items-start gap-2">
-      <span className="mt-0.5 text-muted-foreground">{icon}</span>
-      <div>
-        <p className="text-xs uppercase tracking-wider text-muted-foreground">{label}</p>
-        <p className="text-sm">{value || "—"}</p>
+    <Card className="space-y-3">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-sm font-semibold">Portfolio photos</h2>
+          <p className="text-xs text-muted-foreground">{items.length} photos</p>
+        </div>
+        <label
+          className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90 ${
+            uploading ? "pointer-events-none opacity-60" : ""
+          }`}
+        >
+          <Plus className="h-4 w-4" />
+          {uploading ? "Uploading…" : "Add photos"}
+          <input
+            type="file"
+            multiple
+            accept="image/*"
+            className="hidden"
+            onChange={(e) => void onPick(e.target.files)}
+          />
+        </label>
       </div>
+
+      {portfolioQ.isLoading ? (
+        <div className="flex h-32 items-center justify-center">
+          <LoadingSpinner />
+        </div>
+      ) : items.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
+          <ImageIcon className="mx-auto mb-2 h-6 w-6 opacity-60" />
+          No photos yet. Add some to showcase your work.
+        </div>
+      ) : (
+        <div className="grid grid-cols-3 gap-2">
+          {items.map((p) => (
+            <div
+              key={p.id}
+              className="group relative aspect-square overflow-hidden rounded-lg bg-muted"
+            >
+              {p.image_url && (
+                <img
+                  src={p.image_url}
+                  alt={p.caption ?? ""}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              )}
+              <button
+                type="button"
+                onClick={() => void remove(p.id)}
+                className="absolute right-1 top-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-background/90 text-destructive opacity-0 shadow transition group-hover:opacity-100"
+                aria-label="Delete photo"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+    </Card>
+  );
+}
+
+/* ------------------------------ Services ------------------------------ */
+
+function ServicesManager({ vendorId }: { vendorId: string }) {
+  const qc = useQueryClient();
+  const servicesQ = useQuery({
+    queryKey: ["vendor", vendorId, "services"],
+    queryFn: () => vendorsApi.services(vendorId),
+  });
+
+  const [name, setName] = useState("");
+  const [price, setPrice] = useState("");
+  const [description, setDescription] = useState("");
+
+  const add = useMutation({
+    mutationFn: async () => {
+      if (name.trim().length < 2) throw new Error("Name is required");
+      const p = Number(price);
+      if (!Number.isFinite(p) || p < 0) throw new Error("Enter a valid price");
+      return vendorsApi.addService({
+        vendor_id: vendorId,
+        name: name.trim(),
+        description: description.trim() || null,
+        price: p,
+        duration: null,
+      });
+    },
+    onSuccess: () => {
+      setName("");
+      setPrice("");
+      setDescription("");
+      qc.invalidateQueries({ queryKey: ["vendor", vendorId, "services"] });
+      toast.success("Service added");
+    },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Add failed"),
+  });
+
+  const remove = async (id: string) => {
+    try {
+      await vendorsApi.deleteService(id);
+      qc.invalidateQueries({ queryKey: ["vendor", vendorId, "services"] });
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Delete failed");
+    }
+  };
+
+  const services = servicesQ.data ?? [];
+
+  return (
+    <div className="space-y-3">
+      <Card className="space-y-3">
+        <h2 className="text-sm font-semibold">Add a service</h2>
+        <Input
+          label="Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <div className="grid grid-cols-2 gap-2">
+          <Input
+            label="Price"
+            type="number"
+            value={price}
+            onChange={(e) => setPrice(e.target.value)}
+          />
+        </div>
+        <TextArea
+          label="Description"
+          rows={2}
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+        />
+        <div className="flex justify-end">
+          <Button onClick={() => add.mutate()} isLoading={add.isPending} size="sm">
+            <Plus className="me-1 h-4 w-4" /> Add service
+          </Button>
+        </div>
+      </Card>
+
+      <Card>
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="text-sm font-semibold">Services</h2>
+          <span className="text-xs text-muted-foreground">{services.length}</span>
+        </div>
+        {services.length === 0 ? (
+          <p className="py-4 text-center text-xs text-muted-foreground">
+            <Layers className="mx-auto mb-1 h-5 w-5 opacity-60" />
+            No services yet.
+          </p>
+        ) : (
+          <ul className="divide-y divide-border">
+            {services.map((s) => (
+              <li key={s.id} className="flex items-center justify-between gap-2 py-3">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium">{s.name}</p>
+                  {s.description && (
+                    <p className="truncate text-xs text-muted-foreground">
+                      {s.description}
+                    </p>
+                  )}
+                </div>
+                <div className="flex items-center gap-2">
+                  {s.price != null && (
+                    <span className="text-sm font-semibold text-primary">
+                      {Number(s.price).toLocaleString()}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => void remove(s.id)}
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-full text-destructive hover:bg-destructive/10"
+                    aria-label="Delete service"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
     </div>
   );
 }

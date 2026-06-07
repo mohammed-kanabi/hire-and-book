@@ -55,7 +55,6 @@ type VendorFormState = {
   description: string;
   city: string;
   country: string;
-  website: string;
   cover_image_url: string;
   is_featured: boolean;
   verification_status: VerificationStatus;
@@ -67,7 +66,6 @@ const emptyForm = (): VendorFormState => ({
   description: "",
   city: "",
   country: "",
-  website: "",
   cover_image_url: "",
   is_featured: false,
   verification_status: "approved",
@@ -108,7 +106,6 @@ function AdminVendorsPage() {
         description: form.description.trim() || null,
         city: form.city.trim() || null,
         country: form.country.trim() || null,
-        website: form.website.trim() || null,
         cover_image_url: form.cover_image_url.trim() || null,
         is_featured: form.is_featured,
         verification_status: form.verification_status,
@@ -172,7 +169,6 @@ function AdminVendorsPage() {
       description: v.description ?? "",
       city: v.city ?? "",
       country: v.country ?? "",
-      website: v.website ?? "",
       cover_image_url: v.cover_image_url ?? "",
       is_featured: v.is_featured,
       verification_status: v.verification_status,
@@ -260,15 +256,6 @@ function AdminVendorsPage() {
                     />
                   </Field>
                 </div>
-                <Field label="Website">
-                  <Input
-                    type="url"
-                    placeholder="https://..."
-                    value={form.website}
-                    onChange={(e) => setForm({ ...form, website: e.target.value })}
-                    maxLength={300}
-                  />
-                </Field>
                 <Field label="Cover image">
                   <ImageUploader
                     value={form.cover_image_url}

@@ -48,7 +48,6 @@ function VendorRegisterPage() {
       description: "",
       city: "",
       country: "",
-      website: "",
     },
   });
 
@@ -102,7 +101,6 @@ function VendorRegisterPage() {
         state: bv.state || null,
         country: bv.country || null,
         postal_code: bv.postal_code || null,
-        website: bv.website || null,
       });
       // Insert collected services sequentially.
       for (const s of services) {
@@ -162,7 +160,7 @@ function VendorRegisterPage() {
                 <Input label={t("filters.city")} {...businessForm.register("city")} />
                 <Input label="Country" {...businessForm.register("country")} />
               </div>
-              <Input label={t("profile.website")} type="url" {...businessForm.register("website")} />
+              
               <div className="flex justify-end">
                 <Button type="submit">{t("registration.next")}</Button>
               </div>
