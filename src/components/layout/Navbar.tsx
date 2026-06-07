@@ -18,7 +18,7 @@ interface NavLink {
 
 export function Navbar() {
   const { t } = useTranslate("common");
-  const { isAuthenticated, signOut, profile, user } = useAuth();
+  const { isAuthenticated, isAdmin, signOut, profile, user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
