@@ -535,6 +535,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
   return (
     <>
       <DomeGallery
+        ref={galleryRef}
         images={galleryImages.length > 0 ? galleryImages : undefined}
         grayscale={false}
         fit={0.62}
@@ -553,6 +554,13 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
         onRotationChange={(r) => {
           liveRotationRef.current = r;
           dirtyRef.current = true;
+          const now = performance.now();
+          if (now - lastStepUpdateRef.current > 120) {
+            lastStepUpdateRef.current = now;
+            const normalized = ((r.y % 360) + 360) % 360;
+            const step = Math.round(normalized / STEP_DEG) % STEP_COUNT;
+            setActiveStep((prev) => (prev === step ? prev : step));
+          }
         }}
       />
       <button
