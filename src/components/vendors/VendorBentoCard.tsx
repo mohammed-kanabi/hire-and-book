@@ -60,7 +60,7 @@ export function VendorBentoCard({ vendor, size = "regular" }: Props) {
           </span>
         )}
         {vendor.verification_status === "approved" && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-foreground shadow-sm backdrop-blur">
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-neutral-900 shadow-sm backdrop-blur">
             <ShieldCheck className="h-2.5 w-2.5 text-emerald-600" />
             {t("card.verified")}
           </span>
