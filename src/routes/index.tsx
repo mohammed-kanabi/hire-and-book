@@ -531,7 +531,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
         fit={0.62}
         minRadius={420}
         padFactor={0.16}
-        overlayBlurColor="#020617"
+        overlayBlurColor="var(--hero-overlay)"
         imageBorderRadius="18px"
         openedImageBorderRadius="24px"
         openedImageWidth="340px"
