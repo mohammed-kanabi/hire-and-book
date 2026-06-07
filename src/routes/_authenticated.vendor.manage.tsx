@@ -118,7 +118,7 @@ function VendorManagePage() {
       <div className="space-y-4">
         {/* Cover + header */}
         <Card className="overflow-hidden p-0">
-          <CoverEditor vendor={vendor} onSaved={refresh} />
+          <CoverEditor vendor={vendor} userId={userId!} onSaved={refresh} />
           <div className="space-y-2 p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
