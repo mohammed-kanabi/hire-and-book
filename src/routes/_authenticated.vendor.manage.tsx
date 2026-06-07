@@ -360,7 +360,7 @@ function DetailsForm({
 
 /* ------------------------------ Portfolio ------------------------------ */
 
-function PortfolioManager({ vendorId }: { vendorId: string }) {
+function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: string }) {
   const qc = useQueryClient();
   const { upload, uploading } = useUpload();
   const portfolioQ = useQuery({
