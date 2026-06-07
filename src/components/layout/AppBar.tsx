@@ -6,14 +6,8 @@ import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { NotificationBell } from "@/components/common/NotificationBell";
 import silavLockup from "@/assets/silav-lockup.png";
 
-const ROOT_PATHS = new Set([
-  "/",
-  "/vendors",
-  "/search",
-  "/bookings",
-  "/profile",
-  "/dashboard",
-]);
+// Only the home route hides the back button — every other page shows it.
+const NO_BACK_PATHS = new Set(["/"]);
 
 function useTheme() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
