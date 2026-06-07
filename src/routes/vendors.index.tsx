@@ -124,7 +124,7 @@ function VendorsPage() {
 
   return (
     <AppShell>
-      <div className="space-y-10">
+      <div className="space-y-8 sm:space-y-10">
         {/* Editorial Hero */}
         <section className="relative overflow-hidden rounded-[2rem] border border-border/50 bg-gradient-brand-soft px-6 py-12 sm:px-12 sm:py-16">
           {/* Aurora blobs */}
@@ -275,7 +275,7 @@ function VendorsPage() {
           />
         ) : (
           <>
-            <div className="grid grid-cols-2 auto-rows-[180px] gap-3">
+            <div className="grid grid-cols-2 auto-rows-[200px] gap-4 sm:auto-rows-[220px] sm:gap-5 lg:auto-rows-[240px]">
               {data.data.map((v, i) => (
                 <VendorBentoCard
                   key={v.id}
