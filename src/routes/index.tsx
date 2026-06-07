@@ -361,7 +361,7 @@ function HomePage() {
               label: "Stunning Venues",
               sub: "From historic estates to modern lofts.",
               img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1200",
-              span: "h-56 sm:h-72 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[576px]",
+              span: "col-span-2 h-56 sm:h-72 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[576px]",
               variant: "featured",
             },
             {
@@ -380,18 +380,18 @@ function HomePage() {
               label: "Florists",
               sub: "42 Verified Pros",
               img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=800",
-              span: "h-56 sm:h-80 lg:col-span-2",
+              span: "col-span-2 h-56 sm:h-80 lg:col-span-2",
             },
             {
               label: "Wedding Planners",
               sub: "The masterminds behind every seamless celebration.",
               img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1200",
-              span: "col-span-3 h-72 sm:h-80 md:col-span-3 lg:col-span-4",
+              span: "col-span-4 h-72 sm:h-80 md:col-span-3 lg:col-span-4",
               variant: "wide",
             },
           ];
           return (
-            <div className="grid grid-cols-3 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-4 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
               {tiles.map((c, i) => (
                 <motion.div
                   key={c.label}
