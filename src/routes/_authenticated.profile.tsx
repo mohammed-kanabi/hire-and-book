@@ -318,7 +318,7 @@ function CustomerTabs({ userId }: { userId: string }) {
 
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-4 select-none">
+      <TabsList className="flex w-full flex-col h-auto gap-1 select-none">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="bookings">Bookings</TabsTrigger>
         <TabsTrigger value="saved">Saved</TabsTrigger>
@@ -465,7 +465,7 @@ function VendorTabs({ userId }: { userId: string }) {
 
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-5 select-none">
+      <TabsList className="flex w-full flex-col h-auto gap-1 select-none">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="manage">Manage</TabsTrigger>
         <TabsTrigger value="work">Photos</TabsTrigger>
@@ -662,7 +662,7 @@ function AdminTabs() {
       </Link>
 
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-3 select-none">
+      <TabsList className="flex w-full flex-col h-auto gap-1 select-none">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="manage">Manage</TabsTrigger>
         <TabsTrigger value="messages" className="relative">
