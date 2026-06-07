@@ -29,6 +29,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/useAuth";
 import { vendorsApi } from "@/services/api/vendors.api";
 import { BUSINESS_TYPES } from "@/utils/validators";
+import { validateImage } from "@/utils/imageValidation";
 import type { BusinessType } from "@/@types/vendor.types";
 
 export const Route = createFileRoute("/_authenticated/vendor/manage")({

@@ -3,6 +3,7 @@ import { Camera, Loader2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { useUpload, type UploadBucket } from "@/hooks/useUpload";
+import { validateImage } from "@/utils/imageValidation";
 
 export interface ImageUploaderProps {
   value: string;
@@ -47,12 +48,10 @@ export function ImageUploader({
 
   const handleFile = async (file: File | undefined) => {
     if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      toast.error("Please choose an image file");
-      return;
-    }
-    if (file.size > 8 * 1024 * 1024) {
-      toast.error("Image must be smaller than 8 MB");
+    const check = validateImage(file);
+    if (!check.valid) {
+      toast.error(check.error!);
+      if (inputRef.current) inputRef.current.value = "";
       return;
     }
     try {
