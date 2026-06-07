@@ -534,7 +534,7 @@ function HomePage() {
           </div>
           <Link
             to="/vendors"
-            className="group hidden items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-indigo-600 sm:inline-flex"
+            className="group hidden items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium text-slate-700 hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 sm:inline-flex"
           >
             View all
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
