@@ -816,21 +816,28 @@ function QuickRow({
   to,
   icon,
   label,
+  badge,
 }: {
   to: string;
   icon: React.ReactNode;
   label: string;
+  badge?: number;
 }) {
   return (
     <Link
       to={to}
-      className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-3 text-sm font-medium hover:bg-accent"
+      className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium shadow-sm transition hover:bg-accent hover:shadow-md"
     >
-      <span className="flex items-center gap-2">
-        {icon}
+      <span className="flex items-center gap-2.5">
+        <span className="text-primary">{icon}</span>
         {label}
+        {badge && badge > 0 ? (
+          <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
+            {badge > 9 ? "9+" : badge}
+          </span>
+        ) : null}
       </span>
-      <span className="text-xs text-muted-foreground">Open</span>
+      <span className="text-xs text-muted-foreground">Open →</span>
     </Link>
   );
 }
