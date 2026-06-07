@@ -355,20 +355,20 @@ function HomePage() {
               label: "Photographers",
               sub: "124 Verified Pros",
               img: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&q=80&w=800",
-              span: "h-64 sm:h-72",
+              span: "h-56 sm:h-72",
             },
             {
               label: "Stunning Venues",
               sub: "From historic estates to modern lofts.",
               img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1200",
-              span: "row-span-2 min-h-[440px] md:col-span-2 md:row-span-2 md:min-h-[576px]",
+              span: "h-56 sm:h-72 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[576px]",
               variant: "featured",
             },
             {
               label: "DJs & Music",
               sub: "89 Verified Pros",
               img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=800",
-              span: "h-64 sm:h-72",
+              span: "h-56 sm:h-72",
             },
             {
               label: "Caterers",
@@ -429,22 +429,22 @@ function HomePage() {
                     ) : (
                       <>
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent mx-0" />
-                        <div className="absolute bottom-4 left-4 right-4 text-white sm:bottom-6 sm:left-6 sm:right-auto">
+                        <div className="absolute bottom-3 left-3 right-3 text-white sm:bottom-6 sm:left-6 sm:right-auto">
                           {c.variant === "featured" && (
-                            <span className="mb-2 inline-block rounded-full bg-indigo-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white sm:mb-3 sm:px-3 sm:text-xs">
+                            <span className="mb-1.5 inline-block rounded-full bg-indigo-600 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white sm:mb-3 sm:px-3 sm:py-1 sm:text-xs">
                               Most Popular
                             </span>
                           )}
                           <p
                             className={`font-semibold ${
-                              c.variant === "featured" ? "text-xl font-bold sm:text-3xl" : "text-base sm:text-xl"
+                              c.variant === "featured" ? "text-sm font-bold leading-tight sm:text-3xl" : "text-sm leading-tight sm:text-xl"
                             }`}
                           >
                             {c.label}
                           </p>
                           <p
                             className={`text-white/80 ${
-                              c.variant === "featured" ? "text-xs sm:text-lg" : "text-xs sm:text-sm"
+                              c.variant === "featured" ? "text-[11px] leading-snug sm:text-lg" : "text-[11px] leading-snug sm:text-sm"
                             }`}
                           >
                             {c.sub}
