@@ -103,28 +103,21 @@ function UserDashboard({ userId }: { userId: string }) {
         <Card>
           <h2 className="mb-3 text-lg font-semibold">Quick actions</h2>
           <div className="flex flex-wrap gap-2">
-            <Button asChild>
-              <Link to="/vendors">
-                <Search className="mr-2 h-4 w-4" /> Browse vendors
-              </Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link to="/bookings/new">
-                <CalendarCheck className="mr-2 h-4 w-4" /> New booking
-              </Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link to="/vendor/register">
-                <Store className="mr-2 h-4 w-4" /> Become a vendor
-              </Link>
-            </Button>
-            <Button variant="ghost" asChild>
-              <Link to="/settings">
-                <SettingsIcon className="mr-2 h-4 w-4" /> Settings
-              </Link>
-            </Button>
+            <Link to="/vendors" className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground shadow-sm hover:shadow-md">
+              <Search className="h-4 w-4" /> Browse vendors
+            </Link>
+            <Link to="/bookings/new" className="inline-flex h-10 items-center gap-2 rounded-lg border border-primary px-4 text-sm font-medium text-primary hover:bg-primary/10">
+              <CalendarCheck className="h-4 w-4" /> New booking
+            </Link>
+            <Link to="/vendor/register" className="inline-flex h-10 items-center gap-2 rounded-lg border border-primary px-4 text-sm font-medium text-primary hover:bg-primary/10">
+              <Store className="h-4 w-4" /> Become a vendor
+            </Link>
+            <Link to="/settings" className="inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium text-foreground hover:bg-accent">
+              <SettingsIcon className="h-4 w-4" /> Settings
+            </Link>
           </div>
         </Card>
+
       </div>
     </AppShell>
   );
