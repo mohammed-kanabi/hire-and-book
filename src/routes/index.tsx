@@ -60,7 +60,11 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Browse trusted vendors and book in minutes." },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(heroImagesQuery),
+  loader: ({ context }) => {
+    context.queryClient.ensureQueryData(heroImagesQuery);
+    context.queryClient.prefetchQuery(featuredVendorsQuery);
+    context.queryClient.prefetchQuery(vendorStatsQuery);
+  },
   errorComponent: ({ error }) => (
     <div role="alert" className="p-8 text-center text-sm text-muted-foreground">
       Failed to load homepage: {error.message}
@@ -73,7 +77,14 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   const { t } = useTranslate("common");
   const { data: heroImages } = useSuspenseQuery(heroImagesQuery);
+  const { data: featuredVendors = [] } = useQuery(featuredVendorsQuery);
+  const { data: vendorStats } = useQuery(vendorStatsQuery);
   const galleryImages = heroImages.map((img) => ({ src: img.image_url, alt: img.alt }));
+
+  const countLabel = (type: BusinessType) => {
+    const n = vendorStats?.[type] ?? 0;
+    return n > 0 ? `${n} Verified Pro${n === 1 ? "" : "s"}` : "Coming soon";
+  };
 
   return (
     <AppShell>
