@@ -140,87 +140,95 @@ function ProfileHero({
   };
 
   return (
-    <Card padded={false} className="overflow-hidden">
-      <div className="relative h-28 bg-gradient-to-br from-primary/40 via-primary/20 to-accent">
+    <Card padded={false} className="overflow-hidden border-border/60">
+      {/* Gradient banner */}
+      <div className="relative h-32 bg-gradient-to-br from-primary/80 via-primary to-primary/60">
         <button
           type="button"
           onClick={onSignOut}
-          className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-lg bg-background/85 px-2.5 py-1 text-xs font-medium text-foreground shadow-sm backdrop-blur hover:bg-background"
+          className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md hover:bg-white/25"
         >
           <LogOut className="h-3.5 w-3.5" /> Sign out
         </button>
       </div>
 
-      <div className="px-4 pb-5 -mt-12">
-        <div className="flex items-end gap-4">
-          {/* Avatar with inline upload */}
-          <div className="shrink-0">
-            <div className="rounded-2xl border-4 border-card bg-card shadow-md">
-              <div className="w-24">
-                <ImageUploader
-                  value={avatar}
-                  onChange={handleAvatarChange}
-                  bucket="avatars"
-                  folder={user.id}
-                  aspect="square"
-                />
-              </div>
+      <div className="px-5 pb-5 -mt-12">
+        {/* Avatar with floating edit chip */}
+        <div className="relative inline-block">
+          <div className="rounded-2xl bg-card p-1 shadow-lg">
+            <div className="w-24 overflow-hidden rounded-xl">
+              <ImageUploader
+                value={avatar}
+                onChange={handleAvatarChange}
+                bucket="avatars"
+                folder={user.id}
+                aspect="square"
+              />
             </div>
-          </div>
-
-          <div className="min-w-0 flex-1 pb-1">
-            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
-              <ShieldCheck className="h-3 w-3" /> {roleLabel}
-            </span>
-            {editing ? (
-              <div className="mt-1 flex items-center gap-2">
-                <input
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
-                  autoFocus
-                  className="h-9 min-w-0 flex-1 rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus:border-primary"
-                />
-                <button
-                  type="button"
-                  onClick={handleNameSave}
-                  disabled={saving}
-                  className="inline-flex h-9 items-center gap-1 rounded-lg bg-primary px-2.5 text-xs font-medium text-primary-foreground disabled:opacity-50"
-                >
-                  <Save className="h-3.5 w-3.5" />
-                  {saving ? "…" : "Save"}
-                </button>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setEditing(true)}
-                className="mt-1 flex w-full items-center gap-1 text-left"
-              >
-                <h1 className="truncate text-xl font-bold">
-                  {displayName}
-                </h1>
-                <span className="text-[10px] text-muted-foreground">edit</span>
-              </button>
-            )}
-            <p className="mt-1 flex items-center gap-1 truncate text-xs text-muted-foreground">
-              <Mail className="h-3 w-3 shrink-0" /> {user.email}
-            </p>
           </div>
         </div>
 
-        {!avatar && (
-          <p className="mt-3 text-[11px] text-muted-foreground">
-            Tip: tap the photo box above to upload your profile picture.
-          </p>
-        )}
+        {/* Identity block */}
+        <div className="mt-4 flex flex-col gap-1">
+          <span className="inline-flex w-fit items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+            <ShieldCheck className="h-3 w-3" /> {roleLabel}
+          </span>
 
-        {/* Hidden initials fallback shown only when no avatar — already covered by uploader empty state */}
+          {editing ? (
+            <div className="mt-1 flex items-center gap-2">
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your name"
+                autoFocus
+                className="h-10 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-primary"
+              />
+              <button
+                type="button"
+                onClick={handleNameSave}
+                disabled={saving}
+                className="inline-flex h-10 items-center gap-1 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground disabled:opacity-50"
+              >
+                <Save className="h-3.5 w-3.5" />
+                {saving ? "…" : "Save"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setEditing(false);
+                  setName(initialName);
+                }}
+                className="text-xs font-medium text-muted-foreground hover:text-foreground"
+              >
+                Cancel
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center justify-between gap-2">
+              <h1 className="truncate text-xl font-bold text-foreground">
+                {displayName}
+              </h1>
+              <button
+                type="button"
+                onClick={() => setEditing(true)}
+                className="shrink-0 text-sm font-medium text-primary hover:underline"
+              >
+                Edit
+              </button>
+            </div>
+          )}
+
+          <p className="flex items-center gap-1.5 truncate text-sm text-muted-foreground">
+            <Mail className="h-4 w-4 shrink-0" /> {user.email}
+          </p>
+        </div>
+
         <span className="sr-only">{initials}</span>
       </div>
     </Card>
   );
 }
+
 
 
 /* ----------------------------- Stat tile -------------------------------- */
