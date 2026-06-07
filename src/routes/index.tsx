@@ -8,7 +8,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { AppShell } from "@/components/layout/AppShell";
 import { useTranslate } from "@/hooks/useTranslate";
 import Stack from "@/components/home/Stack";
-import { Newlyweds } from "@/components/home/Newlyweds";
 import DomeGallery from "@/components/home/DomeGallery";
 
 export const Route = createFileRoute("/")({
