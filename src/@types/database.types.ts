@@ -119,6 +119,7 @@ export interface Database {
           country?: string | null;
           postal_code?: string | null;
           website?: string | null;
+          cover_image_url?: string | null;
           verification_status?: VerificationStatus;
           rating?: number;
           total_reviews?: number;
