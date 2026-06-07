@@ -369,20 +369,23 @@ function CustomerTabs({ userId }: { userId: string }) {
   const unread = unreadMsgs.data ?? 0;
 
   return (
-    <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="flex w-full flex-col h-auto gap-1 select-none">
-        <TabsTrigger value="overview" className="w-full justify-start">Overview</TabsTrigger>
-        <TabsTrigger value="bookings" className="w-full justify-start">Bookings</TabsTrigger>
-        <TabsTrigger value="saved" className="w-full justify-start">Saved</TabsTrigger>
-        <TabsTrigger value="messages" className="relative w-full justify-start">
-          Messages
-          {unread > 0 && (
-            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
-              {unread > 9 ? "9+" : unread}
-            </span>
-          )}
-        </TabsTrigger>
-      </TabsList>
+    <CustomerTabsInner unread={unread} counts={counts} userId={userId} />
+  );
+}
+
+function CustomerTabsInner({ unread, counts, userId }: { unread: number; counts: any; userId: string }) {
+  const [tab, setTab] = useState("overview");
+  return (
+    <Tabs value={tab} onValueChange={setTab} className="w-full">
+      <TabsMenu
+        value={tab}
+        items={[
+          { value: "overview", label: "Overview" },
+          { value: "bookings", label: "Bookings" },
+          { value: "saved", label: "Saved" },
+          { value: "messages", label: "Messages", badge: unread },
+        ]}
+      />
 
       <TabsContent value="overview" className="mt-4 space-y-5">
         <div className="grid grid-cols-2 gap-3">
