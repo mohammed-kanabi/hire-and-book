@@ -646,6 +646,9 @@ function AdminTabs() {
     },
   });
 
+  const unreadMsgs = useUnreadMessagesCount();
+  const unread = unreadMsgs.data ?? 0;
+
   return (
     <>
       <Link
@@ -659,9 +662,17 @@ function AdminTabs() {
       </Link>
 
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-2">
+      <TabsList className="grid w-full grid-cols-3">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="manage">Manage</TabsTrigger>
+        <TabsTrigger value="messages" className="relative">
+          Messages
+          {unread > 0 && (
+            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
+              {unread > 9 ? "9+" : unread}
+            </span>
+          )}
+        </TabsTrigger>
       </TabsList>
 
       <TabsContent value="overview" className="mt-4 space-y-3">
