@@ -143,7 +143,7 @@ function ProfileHero({
   };
 
   return (
-    <Card padded={false} className="overflow-hidden border-border/60">
+    <Card padded={false} className="overflow-hidden border-border/60 select-none">
       {/* Gradient banner */}
       <div className="relative h-32 bg-gradient-to-br from-primary/80 via-primary to-primary/60">
         <button
