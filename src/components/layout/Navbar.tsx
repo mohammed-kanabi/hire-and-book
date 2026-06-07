@@ -8,8 +8,7 @@ import { NotificationBell } from "@/components/common/NotificationBell";
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
 import { cn } from "@/lib/utils";
-import silavLogoAsset from "@/assets/silav-logo.png.asset.json";
-const silavLogo = silavLogoAsset.url;
+import silavLogo from "@/assets/silav-logo.png";
 
 interface NavLink {
   to: string;
