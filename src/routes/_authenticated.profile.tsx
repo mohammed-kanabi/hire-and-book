@@ -368,13 +368,8 @@ function CustomerTabs({ userId }: { userId: string }) {
   const unreadMsgs = useUnreadMessagesCount();
   const unread = unreadMsgs.data ?? 0;
 
-  return (
-    <CustomerTabsInner unread={unread} counts={counts} userId={userId} />
-  );
-}
-
-function CustomerTabsInner({ unread, counts, userId }: { unread: number; counts: any; userId: string }) {
   const [tab, setTab] = useState("overview");
+
   return (
     <Tabs value={tab} onValueChange={setTab} className="w-full">
       <TabsMenu
