@@ -433,11 +433,34 @@ function VendorTabs({ userId }: { userId: string }) {
 
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-3">
+      <TabsList className="grid w-full grid-cols-4">
         <TabsTrigger value="overview">Overview</TabsTrigger>
-        <TabsTrigger value="work">My work</TabsTrigger>
+        <TabsTrigger value="manage">Manage</TabsTrigger>
+        <TabsTrigger value="work">Photos</TabsTrigger>
         <TabsTrigger value="services">Services</TabsTrigger>
       </TabsList>
+
+      <TabsContent value="manage" className="mt-4 space-y-3">
+        <Link
+          to="/vendor/manage"
+          className="flex items-center justify-between rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/15 via-primary/10 to-accent/30 px-4 py-3 shadow-sm transition hover:shadow-md"
+        >
+          <span className="flex items-center gap-2 text-sm font-semibold">
+            <Briefcase className="h-4 w-4 text-primary" /> Open vendor management
+          </span>
+          <span className="text-xs text-muted-foreground">Go →</span>
+        </Link>
+        <Card>
+          <h3 className="mb-2 text-sm font-semibold">What you can manage</h3>
+          <ul className="space-y-2 text-xs text-muted-foreground">
+            <li>• Upload cover image and portfolio photos</li>
+            <li>• Edit business details and contact info</li>
+            <li>• Add or remove services and pricing</li>
+            <li>• View your public vendor page</li>
+          </ul>
+        </Card>
+      </TabsContent>
+
 
       <TabsContent value="overview" className="mt-4 space-y-3">
         <div className="grid grid-cols-2 gap-3">
