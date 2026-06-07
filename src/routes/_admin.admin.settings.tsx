@@ -1,169 +1,94 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import {
-  Settings as SettingsIcon,
-  FileText,
-  Image as ImageIcon,
-  Users,
-  ShieldCheck,
-  ExternalLink,
-  Store,
-  CalendarCheck,
-  Mail,
-} from "lucide-react";
+import { Settings as SettingsIcon, Save } from "lucide-react";
+import { toast } from "sonner";
 
 import { Card } from "@/components/common/Card";
-import { supabase } from "@/lib/supabase";
+import { useSiteSettings, type WebsiteSettings } from "@/context/SiteSettingsContext";
 
 export const Route = createFileRoute("/_admin/admin/settings")({
   component: AdminSettingsPage,
 });
 
-interface Stats {
-  users: number;
-  vendors: number;
-  bookings: number;
-  pendingVendors: number;
-}
+const FIELDS: Array<{
+  key: keyof WebsiteSettings;
+  label: string;
+  placeholder: string;
+  type?: "text" | "email" | "url" | "textarea";
+}> = [
+  { key: "site_name", label: "Site name", placeholder: "Your brand" },
+  { key: "tagline", label: "Tagline", placeholder: "Short description" },
+  { key: "contact_email", label: "Contact email", placeholder: "hello@example.com", type: "email" },
+  { key: "support_phone", label: "Support phone", placeholder: "+1 555 0100" },
+  { key: "logo_url", label: "Logo URL", placeholder: "https://...", type: "url" },
+  { key: "footer_text", label: "Footer text", placeholder: "© Your brand", type: "textarea" },
+];
 
 function AdminSettingsPage() {
-  const [stats, setStats] = useState<Stats | null>(null);
-  const [adminEmail, setAdminEmail] = useState<string>("");
+  const { website, updateWebsite, loading } = useSiteSettings();
+  const [form, setForm] = useState<WebsiteSettings>(website);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    let active = true;
-    (async () => {
-      const [
-        { count: users },
-        { count: vendors },
-        { count: bookings },
-        { count: pendingVendors },
-        { data: userRes },
-      ] = await Promise.all([
-        supabase.from("profiles").select("*", { count: "exact", head: true }),
-        supabase.from("vendors").select("*", { count: "exact", head: true }),
-        supabase.from("bookings").select("*", { count: "exact", head: true }),
-        supabase
-          .from("vendors")
-          .select("*", { count: "exact", head: true })
-          .eq("verification_status", "pending"),
-        supabase.auth.getUser(),
-      ]);
-      if (!active) return;
-      setStats({
-        users: users ?? 0,
-        vendors: vendors ?? 0,
-        bookings: bookings ?? 0,
-        pendingVendors: pendingVendors ?? 0,
-      });
-      setAdminEmail(userRes.user?.email ?? "");
-    })();
-    return () => {
-      active = false;
-    };
-  }, []);
+    setForm(website);
+  }, [website]);
 
-  const statCards = [
-    { label: "Users", value: stats?.users, icon: Users },
-    { label: "Vendors", value: stats?.vendors, icon: Store },
-    { label: "Bookings", value: stats?.bookings, icon: CalendarCheck },
-    { label: "Pending verify", value: stats?.pendingVendors, icon: ShieldCheck },
-  ];
-
-  const shortcuts = [
-    {
-      title: "Homepage content",
-      description: "Manage hero gallery and featured images.",
-      icon: <ImageIcon className="h-5 w-5 text-primary" />,
-      to: "/admin/content",
-    },
-    {
-      title: "Vendor verification",
-      description: "Review pending vendor applications.",
-      icon: <ShieldCheck className="h-5 w-5 text-primary" />,
-      to: "/admin/verification",
-    },
-    {
-      title: "User roles",
-      description: "Promote users to vendor or admin.",
-      icon: <Users className="h-5 w-5 text-primary" />,
-      to: "/admin/users",
-    },
-    {
-      title: "Vendor catalog",
-      description: "Edit vendor profiles, services and photos.",
-      icon: <FileText className="h-5 w-5 text-primary" />,
-      to: "/admin/vendors",
-    },
-  ];
+  const handleSave = async () => {
+    setSaving(true);
+    try {
+      await updateWebsite(form);
+      toast.success("Website settings saved");
+    } catch {
+      toast.error("Couldn't save settings");
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <header className="flex items-center gap-2">
         <SettingsIcon className="h-5 w-5 text-primary" />
-        <h1 className="text-xl font-bold">Platform settings</h1>
+        <h1 className="text-xl font-bold">Website settings</h1>
       </header>
+      <p className="text-xs text-muted-foreground">
+        These values apply across the whole website instantly.
+      </p>
 
-      {/* Admin account */}
-      <Card className="p-4">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Signed in admin
-        </p>
-        <div className="mt-2 flex items-center gap-2">
-          <Mail className="h-4 w-4 text-primary" />
-          <span className="truncate text-sm font-medium">
-            {adminEmail || "—"}
-          </span>
-        </div>
+      <Card className="space-y-3 p-4">
+        {FIELDS.map((f) => (
+          <div key={f.key} className="space-y-1">
+            <label className="text-xs font-medium text-foreground">{f.label}</label>
+            {f.type === "textarea" ? (
+              <textarea
+                value={form[f.key]}
+                onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
+                placeholder={f.placeholder}
+                rows={2}
+                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary"
+              />
+            ) : (
+              <input
+                type={f.type ?? "text"}
+                value={form[f.key]}
+                onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
+                placeholder={f.placeholder}
+                className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus:border-primary"
+              />
+            )}
+          </div>
+        ))}
+
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={saving || loading}
+          className="mt-2 inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:opacity-90 disabled:opacity-50"
+        >
+          <Save className="h-4 w-4" />
+          {saving ? "Saving..." : "Save changes"}
+        </button>
       </Card>
-
-      {/* Stats */}
-      <div>
-        <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Platform overview
-        </p>
-        <div className="grid grid-cols-2 gap-2">
-          {statCards.map((s) => {
-            const Icon = s.icon;
-            return (
-              <Card key={s.label} className="p-3">
-                <div className="flex items-center gap-2">
-                  <Icon className="h-4 w-4 text-primary" />
-                  <p className="text-[11px] text-muted-foreground">{s.label}</p>
-                </div>
-                <p className="mt-1 text-xl font-bold">
-                  {s.value ?? "—"}
-                </p>
-              </Card>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Shortcuts */}
-      <div>
-        <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Manage
-        </p>
-        <div className="grid gap-2">
-          {shortcuts.map((s) => (
-            <Link key={s.to} to={s.to as string} className="block">
-              <Card className="p-3 transition hover:border-primary/40 hover:shadow-md">
-                <div className="flex items-start gap-3">
-                  <div className="mt-0.5">{s.icon}</div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold">{s.title}</p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
-                      {s.description}
-                    </p>
-                  </div>
-                  <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground" />
-                </div>
-              </Card>
-            </Link>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }
