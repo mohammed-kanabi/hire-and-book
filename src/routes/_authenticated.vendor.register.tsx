@@ -48,7 +48,6 @@ function VendorRegisterPage() {
       description: "",
       city: "",
       country: "",
-      website: "",
     },
   });
 
