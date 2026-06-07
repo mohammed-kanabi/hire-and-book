@@ -1,16 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
+  Pause,
+  Play,
   Star,
 } from "lucide-react";
 import { motion } from "motion/react";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { useEffect, useRef, useState } from "react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { useTranslate } from "@/hooks/useTranslate";
 import Stack from "@/components/home/Stack";
 import DomeGallery from "@/components/home/DomeGallery";
 import { listActiveHeroImages } from "@/lib/api/hero-gallery.functions";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/lib/supabase";
 
 const heroImagesQuery = queryOptions({
   queryKey: ["hero-gallery", "active"],
