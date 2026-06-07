@@ -14,7 +14,7 @@ interface Tab {
 /** Native-app-style fixed bottom navigation. Always visible. */
 export function MobileTabBar() {
   const { t } = useTranslate("common");
-  const { isAuthenticated, isAdmin } = useAuth();
+  const { isAuthenticated } = useAuth();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   const tabs: Tab[] = [
@@ -26,9 +26,6 @@ export function MobileTabBar() {
       label: t("nav.my_bookings"),
       icon: CalendarHeart,
     },
-    ...(isAdmin
-      ? [{ to: "/admin", label: t("nav.admin", { defaultValue: "Admin" }), icon: ShieldCheck }]
-      : []),
     {
       to: isAuthenticated ? "/profile" : "/login",
       label: isAuthenticated ? t("nav.profile") : t("nav.sign_in"),
