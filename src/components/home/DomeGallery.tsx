@@ -674,4 +674,6 @@ const DomeGallery = forwardRef<DomeGalleryHandle, DomeGalleryProps>(function Dom
       </main>
     </div>
   );
-}
+});
+
+export default DomeGallery;
