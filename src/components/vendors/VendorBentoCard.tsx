@@ -14,10 +14,10 @@ interface Props {
 
 // Mobile-first bento sizing — built for a ~398px container width.
 const sizeClasses: Record<BentoSize, string> = {
-  hero: "col-span-2 row-span-2 min-h-[360px]",
-  wide: "col-span-2 min-h-[180px]",
-  tall: "row-span-2 min-h-[360px]",
-  regular: "min-h-[220px]",
+  hero: "col-span-2 row-span-2",
+  wide: "col-span-2",
+  tall: "row-span-2",
+  regular: "",
 };
 
 export function VendorBentoCard({ vendor, size = "regular" }: Props) {
