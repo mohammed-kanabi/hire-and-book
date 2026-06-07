@@ -73,17 +73,18 @@ function VendorsPage() {
   const { data, isLoading, isError, error } = useVendorList(filters);
   const totalPages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
 
-  const update = (patch: Partial<VendorFilters>) =>
+  const update = (patch: Partial<Search>) =>
     navigate({
-      search: (prev: Search) => ({
-        ...prev,
-        q: patch.query ?? prev.q,
-        cat: (patch.category as string | undefined) ?? prev.cat,
-        city: patch.city ?? prev.city,
-        rating: patch.minRating ?? prev.rating,
-        sort: patch.sort ?? prev.sort,
-        page: patch.page ?? prev.page,
-      }),
+      search: (prev: Search) => {
+        const next: Search = { ...prev, ...patch };
+        if (!next.q) delete next.q;
+        if (!next.cat || next.cat === "all") delete next.cat;
+        if (!next.city) delete next.city;
+        if (!next.rating) delete next.rating;
+        if (!next.sort || next.sort === "rating") delete next.sort;
+        if (!next.page || next.page === 1) delete next.page;
+        return next;
+      },
       replace: true,
     });
 
