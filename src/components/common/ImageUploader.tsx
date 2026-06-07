@@ -115,14 +115,14 @@ export function ImageUploader({
             type="button"
             onClick={handlePick}
             disabled={busy}
-            className={`absolute inset-0 flex flex-col items-center justify-center gap-1 text-xs ${compact ? "bg-muted/40 text-muted-foreground hover:text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+            className={`absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-xs ${compact ? "bg-muted/40 text-muted-foreground hover:text-foreground" : "text-muted-foreground hover:text-foreground"}`}
           >
             {busy ? (
               <Loader2 className="h-5 w-5 animate-spin" />
             ) : (
               <Upload className="h-5 w-5" />
             )}
-            {!compact && <span>{busy ? "Uploading…" : "Tap to upload image"}</span>}
+            <span>{busy ? "Uploading…" : "Upload photo"}</span>
           </button>
         )}
       </div>

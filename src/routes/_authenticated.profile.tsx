@@ -150,7 +150,7 @@ function ProfileHero({
         <div className="flex items-start gap-4">
           {/* Avatar */}
           <div className="shrink-0">
-            <div className="w-16 overflow-hidden rounded-2xl ring-1 ring-border">
+            <div className="w-24 overflow-hidden rounded-2xl ring-1 ring-border">
               <ImageUploader
                 value={avatar}
                 onChange={handleAvatarChange}
