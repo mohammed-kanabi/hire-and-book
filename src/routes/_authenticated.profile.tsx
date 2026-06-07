@@ -140,82 +140,89 @@ function ProfileHero({
   };
 
   return (
-    <Card padded={false} className="overflow-hidden">
-      <div className="relative h-28 bg-gradient-to-br from-primary/40 via-primary/20 to-accent">
+    <Card padded={false} className="overflow-hidden border-border/60">
+      {/* Gradient banner */}
+      <div className="relative h-32 bg-gradient-to-br from-primary/80 via-primary to-primary/60">
         <button
           type="button"
           onClick={onSignOut}
-          className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-lg bg-background/85 px-2.5 py-1 text-xs font-medium text-foreground shadow-sm backdrop-blur hover:bg-background"
+          className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md hover:bg-white/25"
         >
           <LogOut className="h-3.5 w-3.5" /> Sign out
         </button>
       </div>
 
-      <div className="px-4 pb-5 -mt-12">
-        <div className="flex items-end gap-4">
-          {/* Avatar with inline upload */}
-          <div className="shrink-0">
-            <div className="rounded-2xl border-4 border-card bg-card shadow-md">
-              <div className="w-24">
-                <ImageUploader
-                  value={avatar}
-                  onChange={handleAvatarChange}
-                  bucket="avatars"
-                  folder={user.id}
-                  aspect="square"
-                />
-              </div>
+      <div className="px-5 pb-5 -mt-12">
+        {/* Avatar with floating edit chip */}
+        <div className="relative inline-block">
+          <div className="rounded-2xl bg-card p-1 shadow-lg">
+            <div className="w-24 overflow-hidden rounded-xl">
+              <ImageUploader
+                value={avatar}
+                onChange={handleAvatarChange}
+                bucket="avatars"
+                folder={user.id}
+                aspect="square"
+              />
             </div>
-          </div>
-
-          <div className="min-w-0 flex-1 pb-1">
-            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
-              <ShieldCheck className="h-3 w-3" /> {roleLabel}
-            </span>
-            {editing ? (
-              <div className="mt-1 flex items-center gap-2">
-                <input
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
-                  autoFocus
-                  className="h-9 min-w-0 flex-1 rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus:border-primary"
-                />
-                <button
-                  type="button"
-                  onClick={handleNameSave}
-                  disabled={saving}
-                  className="inline-flex h-9 items-center gap-1 rounded-lg bg-primary px-2.5 text-xs font-medium text-primary-foreground disabled:opacity-50"
-                >
-                  <Save className="h-3.5 w-3.5" />
-                  {saving ? "…" : "Save"}
-                </button>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setEditing(true)}
-                className="mt-1 flex w-full items-center gap-1 text-left"
-              >
-                <h1 className="truncate text-xl font-bold">
-                  {displayName}
-                </h1>
-                <span className="text-[10px] text-muted-foreground">edit</span>
-              </button>
-            )}
-            <p className="mt-1 flex items-center gap-1 truncate text-xs text-muted-foreground">
-              <Mail className="h-3 w-3 shrink-0" /> {user.email}
-            </p>
           </div>
         </div>
 
-        {!avatar && (
-          <p className="mt-3 text-[11px] text-muted-foreground">
-            Tip: tap the photo box above to upload your profile picture.
-          </p>
-        )}
+        {/* Identity block */}
+        <div className="mt-4 flex flex-col gap-1">
+          <span className="inline-flex w-fit items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+            <ShieldCheck className="h-3 w-3" /> {roleLabel}
+          </span>
 
-        {/* Hidden initials fallback shown only when no avatar — already covered by uploader empty state */}
+          {editing ? (
+            <div className="mt-1 flex items-center gap-2">
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your name"
+                autoFocus
+                className="h-10 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-primary"
+              />
+              <button
+                type="button"
+                onClick={handleNameSave}
+                disabled={saving}
+                className="inline-flex h-10 items-center gap-1 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground disabled:opacity-50"
+              >
+                <Save className="h-3.5 w-3.5" />
+                {saving ? "…" : "Save"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setEditing(false);
+                  setName(initialName);
+                }}
+                className="text-xs font-medium text-muted-foreground hover:text-foreground"
+              >
+                Cancel
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center justify-between gap-2">
+              <h1 className="truncate text-xl font-bold text-foreground">
+                {displayName}
+              </h1>
+              <button
+                type="button"
+                onClick={() => setEditing(true)}
+                className="shrink-0 text-sm font-medium text-primary hover:underline"
+              >
+                Edit
+              </button>
+            </div>
+          )}
+
+          <p className="flex items-center gap-1.5 truncate text-sm text-muted-foreground">
+            <Mail className="h-4 w-4 shrink-0" /> {user.email}
+          </p>
+        </div>
+
         <span className="sr-only">{initials}</span>
       </div>
     </Card>
@@ -223,30 +230,48 @@ function ProfileHero({
 }
 
 
+
 /* ----------------------------- Stat tile -------------------------------- */
 
 function Stat({
   icon,
+  iconTone = "primary",
   label,
   value,
   to,
 }: {
   icon: React.ReactNode;
+  iconTone?: "primary" | "rose" | "amber";
   label: string;
   value: number | string;
   to?: string;
 }) {
+  const tone =
+    iconTone === "rose"
+      ? "bg-rose-50 text-rose-600"
+      : iconTone === "amber"
+        ? "bg-amber-50 text-amber-600"
+        : "bg-primary/10 text-primary";
   const body = (
-    <Card className="h-full transition hover:border-primary/40 hover:shadow-md">
+    <div className="h-full rounded-2xl border border-border/60 bg-card p-4 shadow-sm transition hover:border-primary/40 hover:shadow-md">
       <div className="flex items-center justify-between">
-        <span className="text-xs text-muted-foreground">{label}</span>
-        {icon}
+        <span className="text-xs font-medium text-muted-foreground">{label}</span>
+        <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${tone}`}>
+          {icon}
+        </span>
       </div>
-      <p className="mt-2 text-2xl font-bold">{value}</p>
-    </Card>
+      <p className="mt-2 text-2xl font-bold text-foreground">{value}</p>
+    </div>
   );
-  return to ? <Link to={to}>{body}</Link> : body;
+  return to ? (
+    <Link to={to} className="block">
+      {body}
+    </Link>
+  ) : (
+    body
+  );
 }
+
 
 /* ------------------------------ Helpers --------------------------------- */
 
@@ -293,39 +318,43 @@ function CustomerTabs({ userId }: { userId: string }) {
         <TabsTrigger value="saved">Saved</TabsTrigger>
       </TabsList>
 
-      <TabsContent value="overview" className="mt-4 space-y-3">
+      <TabsContent value="overview" className="mt-4 space-y-5">
         <div className="grid grid-cols-2 gap-3">
           <Stat
-            icon={<CalendarCheck className="h-4 w-4 text-primary" />}
+            icon={<CalendarCheck className="h-4 w-4" />}
             label="My bookings"
             value={counts.data?.bookings ?? 0}
             to="/bookings"
           />
           <Stat
-            icon={<Heart className="h-4 w-4 text-rose-500" />}
+            icon={<Heart className="h-4 w-4" />}
+            iconTone="rose"
             label="Saved vendors"
             value={counts.data?.saved ?? 0}
             to="/saved"
           />
         </div>
-        <Card>
-          <h3 className="mb-2 text-sm font-semibold">Quick actions</h3>
-          <div className="flex flex-wrap gap-2">
-            <QuickLink to="/vendors" icon={<Store className="h-4 w-4" />}>
+        <div className="space-y-3">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
+            Quick actions
+          </h3>
+          <div className="grid grid-cols-2 gap-3">
+            <QuickLink to="/vendors" variant="primary" icon={<Store />}>
               Browse vendors
             </QuickLink>
-            <QuickLink to="/bookings/new" icon={<CalendarCheck className="h-4 w-4" />}>
+            <QuickLink to="/bookings/new" icon={<CalendarCheck />}>
               New booking
             </QuickLink>
-            <QuickLink to="/messages" icon={<MessageCircle className="h-4 w-4" />}>
+            <QuickLink to="/messages" icon={<MessageCircle />}>
               Messages
             </QuickLink>
-            <QuickLink to="/vendor/register" icon={<Briefcase className="h-4 w-4" />}>
+            <QuickLink to="/vendor/register" icon={<Briefcase />}>
               Become a vendor
             </QuickLink>
           </div>
-        </Card>
+        </div>
       </TabsContent>
+
 
       <TabsContent value="bookings" className="mt-4">
         <Card className="text-center">
@@ -611,22 +640,36 @@ function AdminTabs() {
 function QuickLink({
   to,
   icon,
+  variant = "default",
   children,
 }: {
   to: string;
   icon: React.ReactNode;
+  variant?: "default" | "primary";
   children: React.ReactNode;
 }) {
+  if (variant === "primary") {
+    return (
+      <Link
+        to={to}
+        className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-primary p-4 text-primary-foreground shadow-lg shadow-primary/20 transition active:scale-95"
+      >
+        <span className="[&_svg]:h-6 [&_svg]:w-6">{icon}</span>
+        <span className="text-xs font-semibold">{children}</span>
+      </Link>
+    );
+  }
   return (
     <Link
       to={to}
-      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-medium text-primary-foreground shadow-sm hover:shadow-md"
+      className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-border/60 bg-card p-4 text-foreground shadow-sm transition hover:border-primary/40 hover:shadow-md active:scale-95"
     >
-      {icon}
-      {children}
+      <span className="text-primary [&_svg]:h-6 [&_svg]:w-6">{icon}</span>
+      <span className="text-xs font-semibold">{children}</span>
     </Link>
   );
 }
+
 
 function QuickRow({
   to,
