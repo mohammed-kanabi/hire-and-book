@@ -372,6 +372,7 @@ const DomeGallery = forwardRef<DomeGalleryHandle, DomeGalleryProps>(function Dom
       onDragStart: ({ event }) => {
         if (focusedElRef.current) return;
         stopInertia();
+        stopTween();
         if (pauseOnTouch) isTouchedRef.current = true;
         const evt = event as PointerEvent;
         draggingRef.current = true;
