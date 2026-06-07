@@ -33,6 +33,7 @@ import type {
   VerificationStatus,
 } from "@/@types/database.types";
 import { useAuth } from "@/hooks/useAuth";
+import { ImageUploader } from "@/components/common/ImageUploader";
 
 export const Route = createFileRoute("/_admin/admin/vendors")({
   component: AdminVendorsPage,
@@ -269,13 +270,13 @@ function AdminVendorsPage() {
                     maxLength={300}
                   />
                 </Field>
-                <Field label="Cover image URL">
-                  <Input
-                    type="url"
-                    placeholder="https://..."
+                <Field label="Cover image">
+                  <ImageUploader
                     value={form.cover_image_url}
-                    onChange={(e) => setForm({ ...form, cover_image_url: e.target.value })}
-                    maxLength={500}
+                    onChange={(url) => setForm({ ...form, cover_image_url: url })}
+                    bucket="covers"
+                    folder={user?.id ?? "shared"}
+                    aspect="wide"
                   />
                 </Field>
                 <Field label="Status">

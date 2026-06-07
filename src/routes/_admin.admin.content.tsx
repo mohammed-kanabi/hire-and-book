@@ -5,6 +5,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { Plus, Save, Trash2 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
+import { ImageUploader } from "@/components/common/ImageUploader";
+import { useAuth } from "@/hooks/useAuth";
 import {
   listAllHeroImages,
   upsertHeroImage,
@@ -115,53 +117,57 @@ function ImageForm({
   saving: boolean;
   submitLabel: string;
 }) {
+  const { user } = useAuth();
+  const folder = user?.id ?? "shared";
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
         onSubmit();
       }}
-      className="grid gap-3 sm:grid-cols-[1fr_180px_100px_auto]"
+      className="space-y-3"
     >
-      <input
-        type="url"
-        required
-        placeholder="https://…/image.jpg"
+      <ImageUploader
+        label="Hero image"
         value={value.image_url}
-        onChange={(e) => onChange({ ...value, image_url: e.target.value })}
-        className="rounded-md border px-3 py-2 text-sm"
+        onChange={(url) => onChange({ ...value, image_url: url })}
+        bucket="covers"
+        folder={folder}
+        aspect="wide"
       />
-      <input
-        type="text"
-        placeholder="Alt text"
-        value={value.alt}
-        onChange={(e) => onChange({ ...value, alt: e.target.value })}
-        className="rounded-md border px-3 py-2 text-sm"
-      />
-      <input
-        type="number"
-        min={0}
-        placeholder="Position"
-        value={value.position}
-        onChange={(e) => onChange({ ...value, position: Number(e.target.value) || 0 })}
-        className="rounded-md border px-3 py-2 text-sm"
-      />
-      <div className="flex items-center gap-3">
-        <label className="flex items-center gap-1.5 text-xs">
-          <input
-            type="checkbox"
-            checked={value.is_active}
-            onChange={(e) => onChange({ ...value, is_active: e.target.checked })}
-          />
-          Active
-        </label>
-        <button
-          type="submit"
-          disabled={saving}
-          className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-50"
-        >
-          <Save className="h-3.5 w-3.5" /> {saving ? "Saving…" : submitLabel}
-        </button>
+      <div className="grid gap-3 sm:grid-cols-[1fr_120px_auto]">
+        <input
+          type="text"
+          placeholder="Alt text"
+          value={value.alt}
+          onChange={(e) => onChange({ ...value, alt: e.target.value })}
+          className="rounded-md border px-3 py-2 text-sm"
+        />
+        <input
+          type="number"
+          min={0}
+          placeholder="Position"
+          value={value.position}
+          onChange={(e) => onChange({ ...value, position: Number(e.target.value) || 0 })}
+          className="rounded-md border px-3 py-2 text-sm"
+        />
+        <div className="flex items-center gap-3">
+          <label className="flex items-center gap-1.5 text-xs">
+            <input
+              type="checkbox"
+              checked={value.is_active}
+              onChange={(e) => onChange({ ...value, is_active: e.target.checked })}
+            />
+            Active
+          </label>
+          <button
+            type="submit"
+            disabled={saving || !value.image_url}
+            className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-50"
+          >
+            <Save className="h-3.5 w-3.5" /> {saving ? "Saving…" : submitLabel}
+          </button>
+        </div>
       </div>
     </form>
   );
