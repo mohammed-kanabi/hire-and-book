@@ -273,6 +273,10 @@ function VendorsPage() {
                 cat: activeCategory === "all" ? undefined : activeCategory,
                 city: filters.city,
                 rating: filters.minRating,
+                minPrice: filters.minPrice,
+                maxPrice: filters.maxPrice,
+                featuredOnly: filters.featuredOnly,
+                hasReviews: filters.hasReviews,
                 sort: filters.sort,
               }}
               categories={categoryChips}
@@ -280,6 +284,9 @@ function VendorsPage() {
                 (filters.query ? 1 : 0) +
                 (filters.city ? 1 : 0) +
                 ((filters.minRating ?? 0) > 0 ? 1 : 0) +
+                (filters.minPrice || filters.maxPrice ? 1 : 0) +
+                (filters.featuredOnly ? 1 : 0) +
+                (filters.hasReviews ? 1 : 0) +
                 (activeCategory !== "all" ? 1 : 0)
               }
               onApply={(next) =>
@@ -288,6 +295,10 @@ function VendorsPage() {
                   cat: next.cat || undefined,
                   city: next.city || undefined,
                   rating: next.rating || undefined,
+                  minPrice: next.minPrice || undefined,
+                  maxPrice: next.maxPrice || undefined,
+                  featured: next.featuredOnly ? 1 : undefined,
+                  reviewed: next.hasReviews ? 1 : undefined,
                   sort: next.sort,
                   page: 1,
                 })
