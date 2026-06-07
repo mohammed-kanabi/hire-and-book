@@ -111,6 +111,9 @@
   --shadow-ring-primary: 0 8px 32px -8px rgba(139,92,246,0.40);
   --shadow-glow: 0 0 40px rgba(245,158,11,0.35);
   --shadow-auth-panel: 0 24px 60px -24px color-mix(in oklch, var(--primary) 25%, transparent);
+  --shadow-gallery: 0 28px 80px -28px color-mix(in oklch, var(--foreground) 22%, transparent),
+                    0 12px 32px -12px color-mix(in oklch, var(--primary) 18%, transparent),
+                    inset 0 1px 0 color-mix(in oklch, var(--background) 50%, transparent);
   /* Hero ambient + overlay tokens (used by index hero + DomeGallery) */
   --hero-bg: oklch(0.9851 0.0000 0);                  /* off-white, matches --background */
   --hero-overlay: oklch(0.9851 0.0000 0);             /* matches off-white for JS props */
