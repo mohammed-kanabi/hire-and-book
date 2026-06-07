@@ -134,6 +134,28 @@ export function VendorFiltersSheet({
               placeholder={t("filters.city_placeholder")}
               className="h-12 rounded-2xl"
             />
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {POPULAR_CITIES.map((c) => {
+                const active = (draft.city ?? "").toLowerCase() === c.toLowerCase();
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() =>
+                      setDraft({ ...draft, city: active ? undefined : c })
+                    }
+                    className={cn(
+                      "rounded-full border px-3 py-1 text-xs font-medium transition",
+                      active
+                        ? "border-transparent bg-foreground text-background"
+                        : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground",
+                    )}
+                  >
+                    {c}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Category chips */}
