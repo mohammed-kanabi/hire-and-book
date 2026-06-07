@@ -380,7 +380,7 @@ function HomePage() {
               label: "Florists",
               sub: "42 Verified Pros",
               img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=800",
-              span: "col-span-2 h-56 sm:h-80 lg:col-span-2",
+              span: "col-span-2 h-56 sm:h-80 md:col-span-1 lg:col-span-2",
             },
             {
               label: "Wedding Planners",
