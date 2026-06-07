@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useCallback, useState, type CSSProperties } from "react";
 import { useGesture } from "@use-gesture/react";
 import "./DomeGallery.css";
 
@@ -22,6 +22,10 @@ interface DomeGalleryProps {
   imageBorderRadius?: string;
   openedImageBorderRadius?: string;
   grayscale?: boolean;
+  autoplay?: boolean;
+  autoplaySpeed?: number; // degrees per second
+  pauseOnHover?: boolean;
+  pauseOnTouch?: boolean;
 }
 
 const DEFAULT_IMAGES: ImageItem[] = [
@@ -108,6 +112,10 @@ export default function DomeGallery({
   imageBorderRadius = "30px",
   openedImageBorderRadius = "30px",
   grayscale = true,
+  autoplay = false,
+  autoplaySpeed = 3,
+  pauseOnHover = true,
+  pauseOnTouch = true,
 }: DomeGalleryProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const mainRef = useRef<HTMLElement | null>(null);
@@ -127,6 +135,12 @@ export default function DomeGallery({
   const openingRef = useRef(false);
   const openStartedAtRef = useRef(0);
   const lastDragEndAt = useRef(0);
+
+  // Autoplay + pause state
+  const autoplayRAF = useRef<number | null>(null);
+  const isHoveredRef = useRef(false);
+  const isTouchedRef = useRef(false);
+  const lastAutoplayTimeRef = useRef(0);
 
   const scrollLockedRef = useRef(false);
   const lockScroll = useCallback(() => {
@@ -207,6 +221,41 @@ export default function DomeGallery({
     applyTransform(rotationRef.current.x, rotationRef.current.y);
   }, []);
 
+  // Autoplay loop
+  useEffect(() => {
+    if (!autoplay) {
+      if (autoplayRAF.current) {
+        cancelAnimationFrame(autoplayRAF.current);
+        autoplayRAF.current = null;
+      }
+      return;
+    }
+
+    lastAutoplayTimeRef.current = performance.now();
+    const step = (now: number) => {
+      const dt = (now - lastAutoplayTimeRef.current) / 1000;
+      lastAutoplayTimeRef.current = now;
+
+      const paused = (pauseOnHover && isHoveredRef.current) || (pauseOnTouch && isTouchedRef.current) || focusedElRef.current !== null;
+
+      if (!paused) {
+        const nextY = wrapAngleSigned(rotationRef.current.y + autoplaySpeed * dt);
+        rotationRef.current = { x: rotationRef.current.x, y: nextY };
+        applyTransform(rotationRef.current.x, nextY);
+      }
+
+      autoplayRAF.current = requestAnimationFrame(step);
+    };
+    autoplayRAF.current = requestAnimationFrame(step);
+
+    return () => {
+      if (autoplayRAF.current) {
+        cancelAnimationFrame(autoplayRAF.current);
+        autoplayRAF.current = null;
+      }
+    };
+  }, [autoplay, autoplaySpeed, pauseOnHover, pauseOnTouch]);
+
   const stopInertia = useCallback(() => {
     if (inertiaRAF.current) {
       cancelAnimationFrame(inertiaRAF.current);
@@ -252,6 +301,7 @@ export default function DomeGallery({
       onDragStart: ({ event }) => {
         if (focusedElRef.current) return;
         stopInertia();
+        if (pauseOnTouch) isTouchedRef.current = true;
         const evt = event as PointerEvent;
         draggingRef.current = true;
         movedRef.current = false;
@@ -286,11 +336,34 @@ export default function DomeGallery({
           if (Math.abs(vx) > 0.005 || Math.abs(vy) > 0.005) startInertia(vx, vy);
           if (movedRef.current) lastDragEndAt.current = performance.now();
           movedRef.current = false;
+          if (pauseOnTouch) {
+            setTimeout(() => {
+              isTouchedRef.current = false;
+            }, 600);
+          }
         }
       },
     },
-    { target: mainRef as React.RefObject<HTMLElement>, eventOptions: { passive: true } },
+    {
+      target: mainRef as React.RefObject<HTMLElement>,
+      eventOptions: { passive: true },
+      drag: { filterTaps: true, swipe: { distance: 30, duration: 400 } },
+    },
   );
+
+  useEffect(() => {
+    if (!pauseOnHover) return;
+    const root = rootRef.current;
+    if (!root) return;
+    const onEnter = () => { isHoveredRef.current = true; };
+    const onLeave = () => { isHoveredRef.current = false; };
+    root.addEventListener("mouseenter", onEnter);
+    root.addEventListener("mouseleave", onLeave);
+    return () => {
+      root.removeEventListener("mouseenter", onEnter);
+      root.removeEventListener("mouseleave", onLeave);
+    };
+  }, [pauseOnHover]);
 
   useEffect(() => {
     const scrim = scrimRef.current;

@@ -76,6 +76,10 @@ function HomePage() {
             openedImageBorderRadius="24px"
             openedImageWidth="340px"
             openedImageHeight="400px"
+            autoplay
+            autoplaySpeed={2.5}
+            pauseOnHover
+            pauseOnTouch
           />
 
           <motion.div
