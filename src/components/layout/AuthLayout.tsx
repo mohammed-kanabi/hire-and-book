@@ -16,7 +16,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
   const { t } = useTranslate(["auth", "common"]);
 
   return (
-    <div className="relative grid min-h-screen overflow-hidden bg-background text-foreground lg:grid-cols-[1.05fr_1fr]">
+    <div className="relative grid min-h-dvh overflow-hidden bg-background text-foreground lg:grid-cols-[1.05fr_1fr]">
       {/* Branding panel */}
       <aside
         className="relative hidden overflow-hidden text-primary-foreground lg:flex lg:flex-col lg:justify-between lg:p-12"
@@ -59,7 +59,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
       </aside>
 
       {/* Form panel */}
-      <main className="relative flex min-h-screen flex-col">
+      <main className="relative flex min-h-dvh flex-col">
         {/* Mobile branded hero — mirrors the desktop branding panel */}
         <div className="relative overflow-hidden text-primary-foreground lg:hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-accent" />
