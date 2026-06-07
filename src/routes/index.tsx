@@ -511,7 +511,7 @@ function HomePage() {
                   <img
                     key={i}
                     src={src}
-                    alt={`moment-${i + 1}`}
+                    alt=""
                     style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   />
                 ))}
