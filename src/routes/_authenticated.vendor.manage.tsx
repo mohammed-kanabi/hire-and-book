@@ -8,6 +8,8 @@ import {
   Layers,
   Star,
   PlusCircle,
+  Clock,
+  XCircle,
 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
@@ -58,20 +60,61 @@ function VendorManagePage() {
     return (
       <AppShell withSidebar>
         <EmptyState
-          title="No vendor profile yet"
-          description="Create your business listing to start receiving inquiries."
+          title="Become a vendor"
+          description="Submit a verification request to start listing your business. An admin will review and approve your application."
           action={
             <Link
               to="/vendor/register"
               className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground"
             >
-              <PlusCircle className="h-4 w-4" /> Create vendor profile
+              <PlusCircle className="h-4 w-4" /> Request verification
             </Link>
           }
         />
       </AppShell>
     );
   }
+
+  // Gate management behind admin approval
+  if (vendor.verification_status !== "approved") {
+    const isRejected = vendor.verification_status === "rejected";
+    return (
+      <AppShell withSidebar>
+        <Card className="mx-auto max-w-xl p-8 text-center">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-secondary">
+            {isRejected ? (
+              <XCircle className="h-7 w-7 text-destructive" />
+            ) : (
+              <Clock className="h-7 w-7 text-amber-600" />
+            )}
+          </div>
+          <h1 className="text-xl font-bold">
+            {isRejected
+              ? "Verification rejected"
+              : "Verification in progress"}
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {isRejected
+              ? "Your vendor application was not approved. Please contact support for more information."
+              : "Your vendor application has been submitted and is awaiting admin approval. You'll be able to manage your listing, services and portfolio as soon as it's approved."}
+          </p>
+          <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-xs font-medium">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Status: {vendor.verification_status}
+          </div>
+          <div className="mt-6">
+            <Link
+              to="/"
+              className="inline-flex h-10 items-center rounded-md border border-border px-4 text-sm font-medium hover:bg-secondary"
+            >
+              Back to home
+            </Link>
+          </div>
+        </Card>
+      </AppShell>
+    );
+  }
+
 
   const services = servicesQ.data ?? [];
   const portfolio = portfolioQ.data ?? [];
