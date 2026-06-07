@@ -4,8 +4,7 @@ import { Moon, Sun } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { NotificationBell } from "@/components/common/NotificationBell";
-import silavLogoAsset from "@/assets/silav-logo.png.asset.json";
-const silavLogo = silavLogoAsset.url;
+import silavLogo from "@/assets/silav-logo.png";
 
 function useTheme() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
