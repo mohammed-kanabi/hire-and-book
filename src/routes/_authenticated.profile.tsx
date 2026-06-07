@@ -18,7 +18,7 @@ import {
   CreditCard,
   FileText,
   BadgeCheck,
-  Camera,
+  
 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
