@@ -137,6 +137,10 @@ function VendorsPage() {
     !!filters.query ||
     !!filters.city ||
     (filters.minRating ?? 0) > 0 ||
+    !!filters.minPrice ||
+    !!filters.maxPrice ||
+    !!filters.featuredOnly ||
+    !!filters.hasReviews ||
     activeCategory !== "all";
 
   return (
