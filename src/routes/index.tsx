@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import { useTranslate } from "@/hooks/useTranslate";
 import Stack from "@/components/home/Stack";
-import DomeGallery from "@/components/home/DomeGallery";
+import DomeGallery, { type DomeGalleryHandle } from "@/components/home/DomeGallery";
 import { listActiveHeroImages } from "@/lib/api/hero-gallery.functions";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
