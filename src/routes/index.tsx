@@ -244,7 +244,7 @@ function HomePage() {
             transition={{ duration: 0.55 }}
             className="flex justify-center"
           >
-            <div className="w-[260px] h-[320px] sm:w-[320px] sm:h-[380px]">
+            <div className="w-[300px] h-[380px] sm:w-[380px] sm:h-[460px] md:w-[420px] md:h-[520px]">
               <Stack
                 randomRotation
                 sensitivity={140}
