@@ -169,7 +169,6 @@ function AdminVendorsPage() {
       description: v.description ?? "",
       city: v.city ?? "",
       country: v.country ?? "",
-      website: v.website ?? "",
       cover_image_url: v.cover_image_url ?? "",
       is_featured: v.is_featured,
       verification_status: v.verification_status,
