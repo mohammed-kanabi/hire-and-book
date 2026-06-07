@@ -168,7 +168,7 @@ function VendorManagePage() {
           </TabsContent>
 
           <TabsContent value="portfolio" className="mt-4">
-            <PortfolioManager vendorId={vendor.id} />
+            <PortfolioManager vendorId={vendor.id} userId={userId!} />
           </TabsContent>
 
           <TabsContent value="services" className="mt-4">
@@ -360,7 +360,7 @@ function DetailsForm({
 
 /* ------------------------------ Portfolio ------------------------------ */
 
-function PortfolioManager({ vendorId }: { vendorId: string }) {
+function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: string }) {
   const qc = useQueryClient();
   const { upload, uploading } = useUpload();
   const portfolioQ = useQuery({
@@ -379,7 +379,7 @@ function PortfolioManager({ vendorId }: { vendorId: string }) {
           toast.error(`${file.name} is larger than 8 MB`);
           continue;
         }
-        const res = await upload("portfolios", file, { folder: vendorId });
+        const res = await upload("portfolios", file, { folder: `${userId}/${vendorId}` });
         await vendorsApi.addPortfolioItem({
           vendor_id: vendorId,
           image_url: res.publicUrl,
