@@ -143,7 +143,7 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
   const updateWebsite = async (next: Partial<WebsiteSettings>) => {
     const merged = { ...website, ...next };
     setWebsite(merged);
-    await supabase
+    await (supabase as any)
       .from("site_settings")
       .upsert({ key: "website", value: merged }, { onConflict: "key" });
   };
