@@ -109,7 +109,7 @@ function HomePage() {
             <motion.div
               variants={fadeUp}
               transition={{ duration: 0.55 }}
-              className="mt-14 flex flex-wrap justify-center gap-4"
+              className="mt-10 flex flex-wrap justify-center gap-4"
             >
               <Link
                 to="/vendors"
@@ -120,7 +120,7 @@ function HomePage() {
               </Link>
               <Link
                 to="/register"
-                className="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 text-sm font-semibold text-slate-900 transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
+                className="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur transition-all hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
               >
                 Become a vendor
               </Link>
@@ -129,20 +129,6 @@ function HomePage() {
           </motion.div>
         </div>
 
-        {/* Newlyweds animation — centered on the bottom aisle band */}
-        {!reduce && (
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center translate-x-12"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.6 }}
-          >
-            <div style={{ transform: "scale(0.5)", transformOrigin: "bottom center" }}>
-              <Newlyweds reduce={!!reduce} />
-            </div>
-          </motion.div>
-        )}
       </section>
 
       {/* ===== CATEGORIES — bento with imagery ===== */}
