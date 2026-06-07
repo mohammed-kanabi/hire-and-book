@@ -168,19 +168,19 @@ function ProfileHero({
             </span>
 
             {editing ? (
-              <div className="mt-1 flex items-center gap-2">
+              <div className="mt-1 flex flex-wrap items-center gap-2">
                 <input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
                   autoFocus
-                  className="h-10 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-primary"
+                  className="h-9 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-primary"
                 />
                 <button
                   type="button"
                   onClick={handleNameSave}
                   disabled={saving}
-                  className="inline-flex h-10 items-center gap-1 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground disabled:opacity-50"
+                  className="inline-flex h-9 items-center gap-1 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground disabled:opacity-50"
                 >
                   <Save className="h-3.5 w-3.5" />
                   {saving ? "…" : "Save"}
