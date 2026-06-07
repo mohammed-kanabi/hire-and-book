@@ -88,9 +88,11 @@ function ProfileHero({
   onSignOut: () => void;
   onSaved: () => Promise<void> | void;
 }) {
+  const emailName = user.email?.split("@")[0] ?? "";
   const initialName =
     profile?.display_name ||
     [profile?.first_name, profile?.last_name].filter(Boolean).join(" ") ||
+    emailName ||
     "";
   const [name, setName] = useState(initialName);
   const [avatar, setAvatar] = useState<string>(profile?.avatar_url ?? "");
@@ -100,7 +102,7 @@ function ProfileHero({
   useEffect(() => setName(initialName), [initialName]);
   useEffect(() => setAvatar(profile?.avatar_url ?? ""), [profile?.avatar_url]);
 
-  const displayName = name || user.email || "Member";
+  const displayName = name || emailName || "Member";
   const initials = displayName
     .split(" ")
     .map((s: string) => s[0])
@@ -148,7 +150,7 @@ function ProfileHero({
           onClick={onSignOut}
           className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md hover:bg-white/25"
         >
-          <LogOut className="h-3.5 w-3.5" /> Sign out
+          <LogOut className="h-3.5 w-3.5" /> Log out
         </button>
       </div>
 
