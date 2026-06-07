@@ -444,163 +444,45 @@ function VendorTabs({ userId }: { userId: string }) {
   const portfolio = portfolioQ.data ?? [];
   const services = servicesQ.data ?? [];
 
-  const [tab, setTab] = useState("overview");
-
   return (
-    <Tabs value={tab} onValueChange={setTab} className="w-full">
-      <TabsMenu
-        value={tab}
-        items={[
-          { value: "overview", label: "Overview" },
-          { value: "manage", label: "Manage" },
-          { value: "work", label: "Photos" },
-          { value: "services", label: "Services" },
-          { value: "messages", label: "Messages", badge: unread },
-        ]}
-      />
+    <div className="space-y-5">
+      <div className="grid grid-cols-2 gap-3">
+        <Stat
+          icon={<Briefcase className="h-4 w-4 text-primary" />}
+          label="Portfolio items"
+          value={portfolio.length}
+        />
+        <Stat
+          icon={<Award className="h-4 w-4 text-amber-500" />}
+          label="Services"
+          value={services.length}
+        />
+      </div>
 
-      <TabsContent value="manage" className="mt-4 space-y-3">
+      <Card>
+        <h3 className="mb-1 text-sm font-semibold">{vendor.business_name}</h3>
+        <p className="text-xs text-muted-foreground capitalize">
+          {vendor.business_type} · Status: {vendor.verification_status}
+        </p>
         <Link
-          to="/vendor/manage"
-          className="flex items-center justify-between rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/15 via-primary/10 to-accent/30 px-4 py-3 shadow-sm transition hover:shadow-md"
+          to="/vendors/$vendorId"
+          params={{ vendorId: vendor.id }}
+          className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium hover:bg-accent"
         >
-          <span className="flex items-center gap-2 text-sm font-semibold">
-            <Briefcase className="h-4 w-4 text-primary" /> Open vendor management
-          </span>
-          <span className="text-xs text-muted-foreground">Go →</span>
+          View public page
         </Link>
-        <Card>
-          <h3 className="mb-2 text-sm font-semibold">What you can manage</h3>
-          <ul className="space-y-2 text-xs text-muted-foreground">
-            <li>• Upload cover image and portfolio photos</li>
-            <li>• Edit business details and contact info</li>
-            <li>• Add or remove services and pricing</li>
-            <li>• View your public vendor page</li>
-          </ul>
-        </Card>
-      </TabsContent>
+      </Card>
 
-
-      <TabsContent value="overview" className="mt-4 space-y-3">
-        <div className="grid grid-cols-2 gap-3">
-          <Stat
-            icon={<Briefcase className="h-4 w-4 text-primary" />}
-            label="Portfolio items"
-            value={portfolio.length}
-          />
-          <Stat
-            icon={<Award className="h-4 w-4 text-amber-500" />}
-            label="Services"
-            value={services.length}
-          />
-        </div>
-        <Card>
-          <h3 className="mb-2 text-sm font-semibold">{vendor.business_name}</h3>
-          <p className="text-xs text-muted-foreground capitalize">
-            {vendor.business_type} · Status: {vendor.verification_status}
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <QuickLink to="/vendor/manage" icon={<Briefcase className="h-4 w-4" />}>
-              Manage listing
-            </QuickLink>
-            <Link
-              to="/vendors/$vendorId"
-              params={{ vendorId: vendor.id }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium hover:bg-accent"
-            >
-              View public page
-            </Link>
-          </div>
-        </Card>
-      </TabsContent>
-
-      <TabsContent value="work" className="mt-4">
-        {portfolio.length === 0 ? (
-          <Card className="text-center">
-            <Briefcase className="mx-auto h-8 w-8 text-primary" />
-            <p className="mt-2 text-sm font-medium">No work uploaded yet</p>
-            <p className="text-xs text-muted-foreground">
-              Showcase past events to attract more clients.
-            </p>
-            <Link
-              to="/vendor/manage"
-              className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
-            >
-              Add portfolio item
-            </Link>
-          </Card>
-        ) : (
-          <div className="grid grid-cols-2 gap-2">
-            {portfolio.map((p: any) => (
-              <div
-                key={p.id}
-                className="aspect-square overflow-hidden rounded-xl bg-muted"
-              >
-                {p.image_url ? (
-                  <img
-                    src={p.image_url}
-                    alt={p.title ?? "work"}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center text-xs text-muted-foreground">
-                    {p.title ?? "Untitled"}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
-      </TabsContent>
-
-      <TabsContent value="services" className="mt-4 space-y-2">
-        {services.length === 0 ? (
-          <Card className="text-center">
-            <Award className="mx-auto h-8 w-8 text-amber-500" />
-            <p className="mt-2 text-sm font-medium">No services listed</p>
-            <Link
-              to="/vendor/manage"
-              className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
-            >
-              Add a service
-            </Link>
-          </Card>
-        ) : (
-          services.map((s: any) => (
-            <Card key={s.id} className="flex items-center justify-between">
-              <div className="min-w-0">
-                <p className="truncate text-sm font-medium">{s.name}</p>
-                {s.description && (
-                  <p className="truncate text-xs text-muted-foreground">
-                    {s.description}
-                  </p>
-                )}
-              </div>
-              {s.price != null && (
-                <span className="ml-2 shrink-0 text-sm font-semibold text-primary">
-                  ${s.price}
-                </span>
-              )}
-            </Card>
-          ))
-        )}
-      </TabsContent>
-
-      <TabsContent value="messages" className="mt-4">
-        <Card className="text-center">
-          <MessageCircle className="mx-auto h-8 w-8 text-primary" />
-          <p className="mt-2 text-sm font-medium">
-            {unread > 0 ? `${unread} new message${unread === 1 ? "" : "s"}` : "No new messages"}
-          </p>
-          <Link
-            to="/messages"
-            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
-          >
-            Open inbox
-          </Link>
-        </Card>
-      </TabsContent>
-    </Tabs>
+      <div className="space-y-2">
+        <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          Menu
+        </h3>
+        <QuickRow to="/vendor/manage" icon={<Briefcase className="h-4 w-4" />} label="Manage listing" />
+        <QuickRow to="/vendor/manage" icon={<Award className="h-4 w-4" />} label="Photos & portfolio" />
+        <QuickRow to="/vendor/manage" icon={<FileText className="h-4 w-4" />} label="Services & pricing" />
+        <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
+      </div>
+    </div>
   );
 }
 
