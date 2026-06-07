@@ -2,15 +2,18 @@ import { createClient } from "@supabase/supabase-js";
 
 import type { Database } from "@/@types/database.types";
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const supabaseUrl =
+  import.meta.env.VITE_SUPABASE_URL ?? import.meta.env.SUPABASE_URL;
+const supabaseAnonKey =
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ??
+  import.meta.env.VITE_SUPABASE_ANON_KEY ??
+  import.meta.env.SUPABASE_PUBLISHABLE_KEY;
 
 if (!supabaseUrl || !supabaseAnonKey) {
-  // Don't crash SSR — warn loudly so the missing env is obvious.
   // eslint-disable-next-line no-console
   console.warn(
-    "[evently] VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY are not set. " +
-      "Add them to .env.local and restart the dev server.",
+    "[evently] Supabase URL / publishable key are not set. " +
+      "Check VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.",
   );
 }
 
