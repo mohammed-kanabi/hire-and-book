@@ -139,10 +139,10 @@ function VendorManagePage() {
         <Card>
           <h2 className="mb-3 text-lg font-semibold">Contact details</h2>
           <div className="grid gap-3 text-sm sm:grid-cols-2">
-            <Detail icon={<Mail className="h-4 w-4" />} label="Email" value={vendor.email} />
-            <Detail icon={<Phone className="h-4 w-4" />} label="Phone" value={vendor.phone} />
             <Detail icon={<Globe className="h-4 w-4" />} label="Website" value={vendor.website} />
             <Detail icon={<MapPin className="h-4 w-4" />} label="Address" value={vendor.address} />
+            <Detail icon={<MapPin className="h-4 w-4" />} label="City" value={vendor.city} />
+            <Detail icon={<MapPin className="h-4 w-4" />} label="Country" value={vendor.country} />
           </div>
         </Card>
 
