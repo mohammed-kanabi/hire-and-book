@@ -52,7 +52,7 @@ function HomePage() {
     <AppShell>
       {/* ===== HERO ===== */}
       <section
-        className="relative overflow-hidden border-b border-border bg-background text-foreground font-['Outfit',sans-serif]"
+        className="relative overflow-hidden border-2 border-border rounded-2xl bg-background text-foreground font-['Outfit',sans-serif]"
       >
         {/* Full-bleed DomeGallery — fills the entire hero */}
         <motion.div
