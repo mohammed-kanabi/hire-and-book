@@ -716,8 +716,6 @@ const DomeGallery = forwardRef<DomeGalleryHandle, DomeGalleryProps>(function Dom
         </div>
         <div className="overlay" />
         <div className="overlay overlay--blur" />
-        <div className="edge-fade edge-fade--top" />
-        <div className="edge-fade edge-fade--bottom" />
         <div ref={viewerRef} className="viewer">
           <div ref={scrimRef} className="scrim" />
           <div ref={frameRef} className="frame" />
