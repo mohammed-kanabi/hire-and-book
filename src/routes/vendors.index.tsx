@@ -48,14 +48,16 @@ export const Route = createFileRoute("/vendors/")({
   component: VendorsPage,
 });
 
-// Bento pattern repeats every 7 items: hero, regular, regular, wide, regular, tall, regular
+// Mobile-first bento pattern, 2-col grid.
+// Pattern repeats every 8 items: hero(2x2), regular, regular, wide(2x1), tall(1x2), regular, regular, regular
 const BENTO_PATTERN: BentoSize[] = [
   "hero",
   "regular",
   "regular",
   "wide",
-  "regular",
   "tall",
+  "regular",
+  "regular",
   "regular",
 ];
 
