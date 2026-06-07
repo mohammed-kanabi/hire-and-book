@@ -275,7 +275,7 @@ function VendorsPage() {
           />
         ) : (
           <>
-            <div className="grid grid-cols-2 auto-rows-[180px] gap-3">
+            <div className="grid grid-cols-2 auto-rows-[180px] gap-4 sm:auto-rows-[210px] sm:gap-5 lg:auto-rows-[230px]">
               {data.data.map((v, i) => (
                 <VendorBentoCard
                   key={v.id}
