@@ -16,6 +16,7 @@ import { useTranslate } from "@/hooks/useTranslate";
 import Stack from "@/components/home/Stack";
 import DomeGallery, { type DomeGalleryHandle } from "@/components/home/DomeGallery";
 import { listActiveHeroImages } from "@/lib/api/hero-gallery.functions";
+import { listActiveRealMoments } from "@/lib/api/real-moments.functions";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { vendorsApi } from "@/services/api/vendors.api";
@@ -26,6 +27,13 @@ const heroImagesQuery = queryOptions({
   queryFn: () => listActiveHeroImages(),
   staleTime: 5 * 60_000,
 });
+
+const realMomentsQuery = queryOptions({
+  queryKey: ["real-moments", "active"],
+  queryFn: () => listActiveRealMoments(),
+  staleTime: 5 * 60_000,
+});
+
 
 const featuredVendorsQuery = queryOptions({
   queryKey: ["vendors", "featured", 3],
@@ -62,9 +70,11 @@ export const Route = createFileRoute("/")({
   }),
   loader: ({ context }) => {
     context.queryClient.ensureQueryData(heroImagesQuery);
+    context.queryClient.prefetchQuery(realMomentsQuery);
     context.queryClient.prefetchQuery(featuredVendorsQuery);
     context.queryClient.prefetchQuery(vendorStatsQuery);
   },
+
   errorComponent: ({ error }) => (
     <div role="alert" className="p-8 text-center text-sm text-muted-foreground">
       Failed to load homepage: {error.message}
