@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -32,13 +32,22 @@ import { BUSINESS_TYPES } from "@/utils/validators";
 import { validateImage } from "@/utils/imageValidation";
 import type { BusinessType } from "@/@types/vendor.types";
 
+type VendorManageTab = "details" | "portfolio" | "services";
+
 export const Route = createFileRoute("/_authenticated/vendor/manage")({
   head: () => ({ meta: [{ title: "Manage vendor — Silav Weddings" }] }),
+  validateSearch: (search): { tab: VendorManageTab } => {
+    const tab = search.tab;
+    if (tab === "portfolio" || tab === "services") return { tab };
+    return { tab: "details" };
+  },
   component: VendorManagePage,
 });
 
 function VendorManagePage() {
   const { t } = useTranslation("vendors");
+  const { tab } = Route.useSearch();
+  const navigate = useNavigate();
   const { user } = useAuth();
   const qc = useQueryClient();
   const userId = user?.id;
@@ -157,7 +166,17 @@ function VendorManagePage() {
           </div>
         </Card>
 
-        <Tabs defaultValue="details" className="w-full">
+        <Tabs
+          value={tab}
+          onValueChange={(next) =>
+            navigate({
+              to: "/vendor/manage",
+              search: { tab: next as VendorManageTab },
+              replace: true,
+            })
+          }
+          className="w-full"
+        >
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="details">Details</TabsTrigger>
             <TabsTrigger value="portfolio">Photos</TabsTrigger>
