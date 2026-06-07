@@ -630,20 +630,6 @@ function AdminTabs() {
             to="/admin/verification"
           />
         </div>
-        <Card>
-          <h3 className="mb-2 text-sm font-semibold">Admin shortcuts</h3>
-          <div className="flex flex-wrap gap-2">
-            <QuickLink to="/admin" icon={<ShieldCheck className="h-4 w-4" />}>
-              Dashboard
-            </QuickLink>
-            <QuickLink to="/admin/users" icon={<Users className="h-4 w-4" />}>
-              Users
-            </QuickLink>
-            <QuickLink to="/admin/vendors" icon={<Store className="h-4 w-4" />}>
-              Vendors
-            </QuickLink>
-          </div>
-        </Card>
       </TabsContent>
 
       <TabsContent value="manage" className="mt-4 space-y-2">
