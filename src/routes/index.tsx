@@ -444,7 +444,9 @@ function HomePage() {
                           </p>
                           <p
                             className={`text-white/80 ${
-                              c.variant === "featured" ? "text-[11px] leading-snug sm:text-lg" : "text-[11px] leading-snug sm:text-sm"
+                              c.variant === "featured"
+                                ? "line-clamp-2 text-[11px] leading-snug sm:line-clamp-none sm:text-lg"
+                                : "line-clamp-2 text-[11px] leading-snug sm:line-clamp-none sm:text-sm"
                             }`}
                           >
                             {c.sub}
