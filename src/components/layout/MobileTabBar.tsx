@@ -42,12 +42,12 @@ export function MobileTabBar() {
       className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[460px] safe-bottom px-3 pb-3 pt-1"
     >
       <ul
-        className="relative flex items-stretch justify-around overflow-hidden rounded-[28px] border border-white/40 bg-white/70 px-2 py-2 shadow-[0_20px_50px_-20px_rgba(139,92,246,0.35),0_4px_12px_-4px_rgba(139,92,246,0.15),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-2xl supports-[backdrop-filter]:bg-white/55"
+        className="relative flex items-stretch justify-around overflow-hidden rounded-[28px] border border-background/40 bg-background/70 px-2 py-2 shadow-[var(--shadow-tabbar)] backdrop-blur-2xl supports-[backdrop-filter]:bg-background/55"
       >
         {/* Subtle gradient sheen */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-[28px] bg-gradient-to-b from-white/40 via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 rounded-[28px] bg-gradient-to-b from-background/40 via-transparent to-transparent"
         />
         {tabs.map((tab) => {
           const Icon = tab.icon;
