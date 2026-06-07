@@ -427,9 +427,9 @@ function VendorTabs({ userId }: { userId: string }) {
         <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
           Menu
         </h3>
-        <QuickRow to="/vendor/manage" icon={<Briefcase className="h-4 w-4" />} label="Manage listing" />
-        <QuickRow to="/vendor/manage" icon={<Award className="h-4 w-4" />} label="Photos & portfolio" />
-        <QuickRow to="/vendor/manage" icon={<FileText className="h-4 w-4" />} label="Services & pricing" />
+        <QuickRow to="/vendor/manage" search={{ tab: "details" }} icon={<Briefcase className="h-4 w-4" />} label="Manage listing" />
+        <QuickRow to="/vendor/manage" search={{ tab: "portfolio" }} icon={<Award className="h-4 w-4" />} label="Photos & portfolio" />
+        <QuickRow to="/vendor/manage" search={{ tab: "services" }} icon={<FileText className="h-4 w-4" />} label="Services & pricing" />
         <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
       </div>
     </div>
@@ -549,15 +549,18 @@ function QuickRow({
   icon,
   label,
   badge,
+  search,
 }: {
   to: string;
   icon: React.ReactNode;
   label: string;
   badge?: number;
+  search?: Record<string, string>;
 }) {
   return (
     <Link
       to={to}
+      search={search}
       className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium shadow-sm transition hover:bg-accent hover:shadow-md"
     >
       <span className="flex items-center gap-2.5">
