@@ -118,7 +118,7 @@ function VendorManagePage() {
       <div className="space-y-4">
         {/* Cover + header */}
         <Card className="overflow-hidden p-0">
-          <CoverEditor vendor={vendor} onSaved={refresh} />
+          <CoverEditor vendor={vendor} userId={userId!} onSaved={refresh} />
           <div className="space-y-2 p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
@@ -188,9 +188,11 @@ function VendorManagePage() {
 
 function CoverEditor({
   vendor,
+  userId,
   onSaved,
 }: {
   vendor: { id: string; cover_image_url?: string | null };
+  userId: string;
   onSaved: () => void;
 }) {
   const [url, setUrl] = useState(vendor.cover_image_url ?? "");
@@ -216,7 +218,7 @@ function CoverEditor({
         value={url}
         onChange={(next) => void save(next)}
         bucket="covers"
-        folder={vendor.id}
+        folder={`${userId}/${vendor.id}`}
         aspect="wide"
         className="m-0"
       />
