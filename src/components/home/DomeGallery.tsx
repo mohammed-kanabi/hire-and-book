@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useCallback, useState, type CSSProperties } from "react";
 import { useGesture } from "@use-gesture/react";
 import "./DomeGallery.css";
 
@@ -22,6 +22,10 @@ interface DomeGalleryProps {
   imageBorderRadius?: string;
   openedImageBorderRadius?: string;
   grayscale?: boolean;
+  autoplay?: boolean;
+  autoplaySpeed?: number; // degrees per second
+  pauseOnHover?: boolean;
+  pauseOnTouch?: boolean;
 }
 
 const DEFAULT_IMAGES: ImageItem[] = [
