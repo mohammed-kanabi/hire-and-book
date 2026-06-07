@@ -143,7 +143,7 @@ function ProfileHero({
   };
 
   return (
-    <Card padded={false} className="overflow-hidden border-border/60">
+    <Card padded={false} className="overflow-hidden border-border/60 select-none">
       {/* Gradient banner */}
       <div className="relative h-32 bg-gradient-to-br from-primary/80 via-primary to-primary/60">
         <button
@@ -318,7 +318,7 @@ function CustomerTabs({ userId }: { userId: string }) {
 
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-4">
+      <TabsList className="grid w-full grid-cols-4 select-none">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="bookings">Bookings</TabsTrigger>
         <TabsTrigger value="saved">Saved</TabsTrigger>
@@ -465,7 +465,7 @@ function VendorTabs({ userId }: { userId: string }) {
 
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-5">
+      <TabsList className="grid w-full grid-cols-5 select-none">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="manage">Manage</TabsTrigger>
         <TabsTrigger value="work">Photos</TabsTrigger>
@@ -662,7 +662,7 @@ function AdminTabs() {
       </Link>
 
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-3">
+      <TabsList className="grid w-full grid-cols-3 select-none">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="manage">Manage</TabsTrigger>
         <TabsTrigger value="messages" className="relative">
