@@ -46,7 +46,7 @@ function AdminSettingsPage() {
         supabase
           .from("vendors")
           .select("*", { count: "exact", head: true })
-          .eq("verified", false),
+          .eq("verification_status", "pending"),
         supabase.auth.getUser(),
       ]);
       if (!active) return;
