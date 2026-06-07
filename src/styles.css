@@ -20,8 +20,8 @@
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
-  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-editorial: "Instrument Serif", ui-serif, Georgia, serif;
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -81,9 +81,9 @@
   --card-foreground: oklch(0.2101 0.0318 264.66);
   --popover: oklch(1.0000 0.0000 0 / 0.96);
   --popover-foreground: oklch(0.2101 0.0318 264.66);
-  --primary: oklch(0.6056 0.2189 292.72);         /* #8B5CF6 violet */
+  --primary: oklch(0.2101 0.0318 264.66);         /* slate-900 ink primary */
   --primary-foreground: oklch(1.0000 0.0000 0);
-  --primary-hover: oklch(0.55 0.24 292.72);
+  --primary-hover: oklch(0.28 0.03 264.66);
   --secondary: oklch(0.7686 0.1647 70.08);         /* #F59E0B amber */
   --secondary-foreground: oklch(0.2101 0.0318 264.66);
   --secondary-hover: oklch(0.70 0.18 70.08);
@@ -99,10 +99,10 @@
   --rose: oklch(0.68 0.20 12);
   --border: oklch(0.9276 0.0058 264.53 / 0.80);    /* #E5E7EB */
   --input: oklch(0.9276 0.0058 264.53 / 0.60);
-  --ring: oklch(0.6056 0.2189 292.72 / 0.50);
-  /* Brand gradient + elevation tokens — purple → lavender → amber */
-  --gradient-brand: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 35%, #F59E0B 100%);
-  --gradient-brand-soft: linear-gradient(135deg, rgba(139,92,246,0.12) 0%, rgba(167,139,250,0.10) 50%, rgba(245,158,11,0.12) 100%);
+  --ring: oklch(0.2101 0.0318 264.66 / 0.40);
+  /* Brand gradient + elevation tokens — amber → rose */
+  --gradient-brand: linear-gradient(135deg, #F59E0B 0%, #FB7185 60%, #E11D48 100%);
+  --gradient-brand-soft: linear-gradient(135deg, rgba(245,158,11,0.14) 0%, rgba(251,113,133,0.12) 60%, rgba(225,29,72,0.12) 100%);
   --gradient-aurora: radial-gradient(60% 80% at 15% 10%, rgba(139,92,246,0.18), transparent 60%),
                      radial-gradient(55% 70% at 85% 5%, rgba(245,158,11,0.20), transparent 60%),
                      radial-gradient(70% 80% at 50% 100%, rgba(139,92,246,0.15), transparent 60%);
