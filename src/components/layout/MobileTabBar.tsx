@@ -77,7 +77,7 @@ export function MobileTabBar() {
                   className={cn(
                     "relative flex h-10 w-10 items-center justify-center rounded-2xl transition-all duration-300",
                     active
-                      ? "bg-gradient-to-br from-primary to-primary/80 text-white shadow-[0_8px_20px_-6px_oklch(var(--primary)/0.55),inset_0_1px_0_rgba(255,255,255,0.25)] -translate-y-0.5"
+                      ? "bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-[var(--shadow-tabbar-active)] -translate-y-0.5"
                       : "bg-transparent group-hover:bg-accent/70 group-active:scale-90",
                   )}
                 >
