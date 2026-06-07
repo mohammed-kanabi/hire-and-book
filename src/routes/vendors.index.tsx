@@ -20,6 +20,10 @@ type Search = {
   cat?: string;
   city?: string;
   rating?: number;
+  minPrice?: number;
+  maxPrice?: number;
+  featured?: 1;
+  reviewed?: 1;
   sort?: VendorSort;
   page?: number;
 };
@@ -40,6 +44,10 @@ export const Route = createFileRoute("/vendors/")({
     cat: typeof s.cat === "string" ? s.cat : undefined,
     city: typeof s.city === "string" ? s.city : undefined,
     rating: s.rating != null ? Number(s.rating) || 0 : undefined,
+    minPrice: s.minPrice != null ? Number(s.minPrice) || undefined : undefined,
+    maxPrice: s.maxPrice != null ? Number(s.maxPrice) || undefined : undefined,
+    featured: s.featured ? 1 : undefined,
+    reviewed: s.reviewed ? 1 : undefined,
     sort:
       s.sort === "rating" || s.sort === "newest" || s.sort === "name"
         ? s.sort
