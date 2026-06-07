@@ -68,40 +68,17 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
 
       {/* Form panel */}
       <main className="relative flex min-h-dvh flex-col">
-        {/* Mobile branded hero — mirrors the desktop branding panel */}
+        {/* Standard AppBar — consistent across all pages */}
+        <div className="lg:hidden">
+          <AppBar />
+        </div>
+
+        {/* Mobile branded hero — tagline section */}
         <div className="relative overflow-hidden text-primary-foreground lg:hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-accent" />
           <div className="pointer-events-none absolute -end-24 -top-24 h-64 w-64 rounded-full bg-white/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-20 -start-20 h-56 w-56 rounded-full bg-accent/40 blur-3xl" />
           <div className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]" />
-
-          <div className="relative z-10 flex items-center justify-between gap-3 px-5 pt-5">
-            <button
-              type="button"
-              onClick={goBack}
-              aria-label="Go back"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 text-primary-foreground ring-1 ring-white/30 backdrop-blur-md transition hover:bg-white/25 active:scale-95"
-            >
-              <ArrowLeft className="h-5 w-5 rtl:rotate-180" />
-            </button>
-            <Link
-              to="/"
-              aria-label="Silav Weddings — Home"
-              className="inline-flex min-w-0 flex-1 items-center justify-center"
-            >
-              <span className="inline-flex items-center rounded-2xl bg-white px-4 py-2 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.35)] ring-1 ring-white/60">
-                <img
-                  src={silavLockup}
-                  alt="Silav Weddings"
-                  dir="ltr"
-                  className="h-9 max-w-[160px] object-contain"
-                />
-              </span>
-            </Link>
-            <div className="shrink-0 [&_*]:!text-primary-foreground">
-              <LanguageSwitcher />
-            </div>
-          </div>
 
           <div className="relative z-10 px-6 pb-10 pt-8 space-y-3">
             <h2 className="text-3xl font-bold leading-tight tracking-tight">
