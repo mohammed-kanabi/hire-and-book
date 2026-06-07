@@ -3,7 +3,7 @@ import {
   ArrowRight,
   Star,
 } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 
 import { AppShell } from "@/components/layout/AppShell";
@@ -39,14 +39,8 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const { t } = useTranslate("common");
-  const reduce = useReducedMotion();
   const { data: heroImages } = useSuspenseQuery(heroImagesQuery);
   const galleryImages = heroImages.map((img) => ({ src: img.image_url, alt: img.alt }));
-
-  const fadeUp = {
-    hidden: { opacity: 0, y: reduce ? 0 : 24 },
-    show: { opacity: 1, y: 0 },
-  };
 
   return (
     <AppShell>
