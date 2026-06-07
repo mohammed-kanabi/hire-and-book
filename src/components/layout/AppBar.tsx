@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
-import { Moon, Sun, ArrowLeft } from "lucide-react";
+import { Moon, Sun, ArrowLeft, ShieldCheck } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { NotificationBell } from "@/components/common/NotificationBell";
@@ -34,6 +35,20 @@ function useTheme() {
   };
 
   return { theme, toggle };
+}
+
+function AdminLink() {
+  const { isAdmin } = useAuth();
+  if (!isAdmin) return null;
+  return (
+    <Link
+      to="/admin"
+      aria-label="Admin dashboard"
+      className="inline-flex h-10 w-10 items-center justify-center rounded-full text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <ShieldCheck className="h-5 w-5" />
+    </Link>
+  );
 }
 
 export function AppBar() {
@@ -96,6 +111,7 @@ export function AppBar() {
 
       <div className="flex items-center gap-2 sm:gap-3">
         <LanguageSwitcher />
+        <AdminLink />
         <button
           type="button"
           onClick={toggle}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, X, User, LogOut, ChevronDown } from "lucide-react";
+import { Menu, X, User, LogOut, ChevronDown, ShieldCheck } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { Avatar } from "@/components/common/Avatar";
@@ -18,7 +18,7 @@ interface NavLink {
 
 export function Navbar() {
   const { t } = useTranslate("common");
-  const { isAuthenticated, signOut, profile, user } = useAuth();
+  const { isAuthenticated, isAdmin, signOut, profile, user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -141,6 +141,16 @@ export function Navbar() {
                   >
                     {t("nav.dashboard")}
                   </Link>
+                  {isAdmin && (
+                    <Link
+                      to="/admin"
+                      role="menuitem"
+                      className="flex items-center gap-2 px-4 py-2 text-sm text-primary hover:bg-accent"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <ShieldCheck className="h-4 w-4" /> Admin Dashboard
+                    </Link>
+                  )}
                   <Link
                     to="/profile"
                     role="menuitem"
@@ -224,6 +234,15 @@ export function Navbar() {
                 >
                   {t("nav.dashboard")}
                 </Link>
+                {isAdmin && (
+                  <Link
+                    to="/admin"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-primary hover:bg-accent"
+                  >
+                    <ShieldCheck className="h-4 w-4" /> Admin Dashboard
+                  </Link>
+                )}
                 <Link
                   to="/profile"
                   onClick={() => setMobileOpen(false)}
