@@ -26,6 +26,27 @@ export const vendorsApi = {
     const from = (page - 1) * pageSize;
     const to = from + pageSize - 1;
 
+    // Budget filter: resolve vendor IDs that have at least one service in range
+    let budgetVendorIds: string[] | null = null;
+    if (
+      (filters.minPrice && filters.minPrice > 0) ||
+      (filters.maxPrice && filters.maxPrice > 0)
+    ) {
+      let sq = supabase.from("vendor_services").select("vendor_id");
+      if (filters.minPrice && filters.minPrice > 0)
+        sq = sq.gte("price", filters.minPrice);
+      if (filters.maxPrice && filters.maxPrice > 0)
+        sq = sq.lte("price", filters.maxPrice);
+      const { data: svc, error: svcErr } = await sq;
+      if (svcErr) throw svcErr;
+      budgetVendorIds = Array.from(
+        new Set((svc ?? []).map((s) => s.vendor_id).filter(Boolean) as string[]),
+      );
+      if (budgetVendorIds.length === 0) {
+        return { data: [], total: 0, page, pageSize };
+      }
+    }
+
     let q = supabase
       .from("vendors")
       .select("*", { count: "exact" })
@@ -39,6 +60,9 @@ export const vendorsApi = {
     if (filters.minRating && filters.minRating > 0) {
       q = q.gte("rating", filters.minRating);
     }
+    if (filters.featuredOnly) q = q.eq("is_featured", true);
+    if (filters.hasReviews) q = q.gt("total_reviews", 0);
+    if (budgetVendorIds) q = q.in("id", budgetVendorIds);
 
     const sort = filters.sort ?? "rating";
     if (sort === "newest") q = q.order("created_at", { ascending: false });
