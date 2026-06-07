@@ -29,6 +29,42 @@ type ConvRow = {
 
 function MessagesPage() {
   const { user } = useAuth();
+  const { vendorId: openVendorId } = Route.useSearch();
+  const navigate = useNavigate();
+
+  // If arriving with ?vendorId=..., find or create a conversation, then go to it
+  useEffect(() => {
+    if (!user || !openVendorId) return;
+    (async () => {
+      try {
+        const { data: existing } = await supabase
+          .from("conversations" as never)
+          .select("id")
+          .eq("customer_id", user.id)
+          .eq("vendor_id", openVendorId)
+          .maybeSingle();
+        let convId = (existing as any)?.id as string | undefined;
+        if (!convId) {
+          const { data: created, error } = await (
+            supabase.from("conversations" as never) as any
+          )
+            .insert({ customer_id: user.id, vendor_id: openVendorId })
+            .select("id")
+            .single();
+          if (error) throw error;
+          convId = created.id as string;
+        }
+        navigate({
+          to: "/messages/$conversationId",
+          params: { conversationId: convId! },
+          replace: true,
+        });
+      } catch (e: any) {
+        toast.error(e.message ?? "Could not open conversation");
+        navigate({ to: "/messages", search: {}, replace: true });
+      }
+    })();
+  }, [user, openVendorId, navigate]);
 
   const { data, isLoading } = useQuery({
     enabled: !!user,
