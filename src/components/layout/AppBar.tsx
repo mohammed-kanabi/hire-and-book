@@ -44,7 +44,7 @@ export function AppBar() {
           src={silavLockup}
           alt="Silav Weddings"
           dir="ltr"
-          className="h-8 max-w-[120px] object-contain sm:h-9 sm:max-w-[160px] md:h-10 md:max-w-[200px]"
+          className="h-12 max-w-[180px] object-contain sm:h-14 sm:max-w-[240px] md:h-16 md:max-w-[280px]"
         />
       </Link>
 
