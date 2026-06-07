@@ -12,7 +12,6 @@ import {
 
 import { AppShell } from "@/components/layout/AppShell";
 import { Card } from "@/components/common/Card";
-import { Button } from "@/components/common/Button";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/lib/supabase";
