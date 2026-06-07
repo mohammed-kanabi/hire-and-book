@@ -3,7 +3,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
-  User as UserIcon,
   Mail,
   ShieldCheck,
   Store,
@@ -18,7 +17,6 @@ import {
   CreditCard,
   FileText,
   BadgeCheck,
-  
 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
