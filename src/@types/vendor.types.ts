@@ -26,6 +26,10 @@ export interface VendorFilters {
   category?: BusinessType | "all";
   city?: string;
   minRating?: number;
+  minPrice?: number;
+  maxPrice?: number;
+  featuredOnly?: boolean;
+  hasReviews?: boolean;
   sort?: VendorSort;
   page?: number;
   pageSize?: number;
