@@ -301,6 +301,7 @@ export default function DomeGallery({
       onDragStart: ({ event }) => {
         if (focusedElRef.current) return;
         stopInertia();
+        if (pauseOnTouch) isTouchedRef.current = true;
         const evt = event as PointerEvent;
         draggingRef.current = true;
         movedRef.current = false;
@@ -335,11 +336,34 @@ export default function DomeGallery({
           if (Math.abs(vx) > 0.005 || Math.abs(vy) > 0.005) startInertia(vx, vy);
           if (movedRef.current) lastDragEndAt.current = performance.now();
           movedRef.current = false;
+          if (pauseOnTouch) {
+            setTimeout(() => {
+              isTouchedRef.current = false;
+            }, 600);
+          }
         }
       },
     },
-    { target: mainRef as React.RefObject<HTMLElement>, eventOptions: { passive: true } },
+    {
+      target: mainRef as React.RefObject<HTMLElement>,
+      eventOptions: { passive: true },
+      drag: { filterTaps: true, swipe: { distance: 30, duration: 400 } },
+    },
   );
+
+  useEffect(() => {
+    if (!pauseOnHover) return;
+    const root = rootRef.current;
+    if (!root) return;
+    const onEnter = () => { isHoveredRef.current = true; };
+    const onLeave = () => { isHoveredRef.current = false; };
+    root.addEventListener("mouseenter", onEnter);
+    root.addEventListener("mouseleave", onLeave);
+    return () => {
+      root.removeEventListener("mouseenter", onEnter);
+      root.removeEventListener("mouseleave", onLeave);
+    };
+  }, [pauseOnHover]);
 
   useEffect(() => {
     const scrim = scrimRef.current;
