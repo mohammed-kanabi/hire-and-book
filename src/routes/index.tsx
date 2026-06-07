@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(heroImagesQuery),
   errorComponent: ({ error }) => (
-    <div role="alert" className="p-8 text-center text-sm text-slate-600">
+    <div role="alert" className="p-8 text-center text-sm text-muted-foreground">
       Failed to load homepage: {error.message}
     </div>
   ),
@@ -72,7 +72,7 @@ function HomePage() {
       </section>
 
       {/* ===== CATEGORIES — bento with imagery ===== */}
-      <section className="pt-24 selection:bg-indigo-100">
+      <section className="pt-24 selection:bg-primary/15">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -80,10 +80,10 @@ function HomePage() {
           transition={{ duration: 0.5 }}
           className="mb-16 flex flex-col items-center text-center"
         >
-          <h2 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
             Find your perfect team
           </h2>
-          <p className="mt-4 max-w-2xl text-lg text-slate-600">
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
             Explore our curated collection of verified industry professionals ready to make your vision a reality.
           </p>
         </motion.div>
@@ -148,7 +148,7 @@ function HomePage() {
                 >
                   <Link
                     to="/vendors"
-                    className="group relative block h-full w-full overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
+                    className="group relative block h-full w-full overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
                   >
                     <div
                       className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
@@ -156,16 +156,16 @@ function HomePage() {
                     />
                     {c.variant === "wide" ? (
                       <>
-                        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-slate-900/40" />
-                        <div className="absolute inset-0 flex flex-col justify-between gap-4 p-5 text-white sm:gap-6 sm:p-10 sm:flex-row sm:items-end">
+                        <div className="absolute inset-0 bg-gradient-to-r from-hero/90 via-hero/70 to-hero/40" />
+                        <div className="absolute inset-0 flex flex-col justify-between gap-4 p-5 text-primary-foreground sm:gap-6 sm:p-10 sm:flex-row sm:items-end">
                           <div className="max-w-xl">
-                            <span className="mb-2 inline-block rounded-full bg-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur sm:mb-3 sm:text-xs">
+                            <span className="mb-2 inline-block rounded-full bg-background/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur sm:mb-3 sm:text-xs">
                               Featured
                             </span>
                             <p className="text-xl font-bold sm:text-3xl md:text-4xl">{c.label}</p>
-                            <p className="mt-1 text-sm text-white/80 sm:mt-2 sm:text-base">{c.sub}</p>
+                            <p className="mt-1 text-sm text-primary-foreground/80 sm:mt-2 sm:text-base">{c.sub}</p>
                           </div>
-                          <div className="inline-flex items-center gap-2 self-start rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-900 shadow-lg transition-transform group-hover:translate-x-1 sm:px-5 sm:py-3 sm:text-sm sm:self-auto">
+                          <div className="inline-flex items-center gap-2 self-start rounded-full bg-card px-4 py-2 text-xs font-semibold text-foreground shadow-lg transition-transform group-hover:translate-x-1 sm:px-5 sm:py-3 sm:text-sm sm:self-auto">
                             <span>View all planners</span>
                             <ArrowRight className="h-4 w-4" />
                           </div>
@@ -173,10 +173,10 @@ function HomePage() {
                       </>
                     ) : (
                       <>
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent mx-0" />
-                        <div className="absolute bottom-3 left-3 right-3 text-white sm:bottom-6 sm:left-6 sm:right-auto">
+                        <div className="absolute inset-0 bg-gradient-to-t from-hero/60 to-transparent mx-0" />
+                        <div className="absolute bottom-3 left-3 right-3 text-primary-foreground sm:bottom-6 sm:left-6 sm:right-auto">
                           {c.variant === "featured" && (
-                            <span className="mb-1.5 inline-block rounded-full bg-indigo-600 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white sm:mb-3 sm:px-3 sm:py-1 sm:text-xs">
+                            <span className="mb-1.5 inline-block rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary-foreground sm:mb-3 sm:px-3 sm:py-1 sm:text-xs">
                               Most Popular
                             </span>
                           )}
@@ -188,7 +188,7 @@ function HomePage() {
                             {c.label}
                           </p>
                           <p
-                            className={`text-white/80 ${
+                            className={`text-primary-foreground/80 ${
                               c.variant === "featured"
                                 ? "line-clamp-2 text-[11px] leading-snug sm:line-clamp-none sm:text-lg"
                                 : "line-clamp-2 text-[11px] leading-snug sm:line-clamp-none sm:text-sm"
@@ -217,18 +217,18 @@ function HomePage() {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.55 }}
           >
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
               Real moments
             </span>
-            <h3 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            <h3 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Swipe through celebrations made on Evently.
             </h3>
-            <p className="mt-4 max-w-md text-slate-600">
+            <p className="mt-4 max-w-md text-muted-foreground">
               Drag or tap the top card to flip through real weddings, dinners and parties — each one planned with vendors from our marketplace.
             </p>
             <Link
               to="/vendors"
-              className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
+              className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-all hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
             >
               Start your own <ArrowRight className="h-4 w-4" />
             </Link>
@@ -274,14 +274,14 @@ function HomePage() {
       <section className="py-24">
         <div className="mb-12 flex items-end justify-between gap-6">
           <div>
-            <p className="text-sm font-medium text-indigo-600">Editor's Picks</p>
-            <h3 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+            <p className="text-sm font-medium text-primary">Editor's Picks</p>
+            <h3 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               Top vendors this week
             </h3>
           </div>
           <Link
             to="/vendors"
-            className="group hidden items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium text-slate-700 hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 sm:inline-flex"
+            className="group hidden items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium text-foreground/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 sm:inline-flex"
           >
             View all
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -314,22 +314,22 @@ function HomePage() {
               to="/vendors"
               className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
                 <img
                   src={v.img}
                   alt={v.name}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-slate-900 shadow-sm backdrop-blur">
-                  <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                <div className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-card/95 px-2.5 py-1 text-xs font-semibold text-foreground shadow-sm backdrop-blur">
+                  <Star className="h-3 w-3 fill-secondary text-secondary" />
                   {v.rating}
                 </div>
               </div>
               <div className="pt-4">
-                <h4 className="text-base font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                <h4 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">
                   {v.name}
                 </h4>
-                <p className="mt-1 text-sm text-slate-500">{v.category}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{v.category}</p>
               </div>
             </Link>
           ))}
@@ -338,7 +338,7 @@ function HomePage() {
         <div className="mt-10 text-center sm:hidden">
           <Link
             to="/vendors"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
           >
             View all vendors <ArrowRight className="h-4 w-4" />
           </Link>
@@ -347,23 +347,23 @@ function HomePage() {
 
       {/* ===== CTA — simple ===== */}
       <section className="pb-24">
-        <div className="rounded-3xl bg-slate-900 px-8 py-16 text-center md:px-12 md:py-20">
-          <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl">
+        <div className="rounded-3xl bg-hero px-8 py-16 text-center md:px-12 md:py-20">
+          <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-primary-foreground sm:text-4xl md:text-5xl">
             Ready to plan your event?
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-base text-slate-300">
+          <p className="mx-auto mt-4 max-w-lg text-base text-primary-foreground/70">
             Browse trusted vendors and book in minutes.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               to="/vendors"
-              className="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-slate-900 transition-all hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+              className="inline-flex h-12 min-w-[180px] items-center justify-center gap-2 rounded-full bg-background px-6 text-sm font-semibold text-foreground transition-all hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-hero"
             >
               Get started <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/register"
-              className="inline-flex h-12 min-w-[180px] items-center justify-center rounded-full border border-white/20 px-6 text-sm font-semibold text-white transition-all hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+              className="inline-flex h-12 min-w-[180px] items-center justify-center rounded-full border border-primary-foreground/20 px-6 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-hero"
             >
               Become a vendor
             </Link>
@@ -561,7 +561,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
         type="button"
         onClick={toggleAutoplay}
         aria-label={prefs.autoplay ? "Pause gallery" : "Play gallery"}
-        className="absolute right-5 top-5 z-20 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-white backdrop-blur-md transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+        className="absolute right-5 top-5 z-20 inline-flex items-center gap-2 rounded-full border border-primary-foreground/15 bg-primary-foreground/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-primary-foreground backdrop-blur-md transition hover:bg-primary-foreground/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground/60"
       >
         {prefs.autoplay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
         {prefs.autoplay ? "Pause" : "Play"}
@@ -576,7 +576,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
         <div
           role="tablist"
           aria-label="Gallery rotation"
-          className="flex select-none items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 backdrop-blur-md"
+          className="flex select-none items-center gap-2 rounded-full border border-primary-foreground/10 bg-primary-foreground/5 px-3 py-2 backdrop-blur-md"
         >
           {Array.from({ length: STEP_COUNT }).map((_, i) => {
             const isActive = i === activeStep;
@@ -588,10 +588,10 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
                 aria-selected={isActive}
                 aria-label={`Go to step ${i + 1} of ${STEP_COUNT}`}
                 onClick={() => goToStep(i)}
-                className={`rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+                className={`rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground/70 ${
                   isActive
-                    ? "h-2 w-6 bg-purple-400"
-                    : "h-2 w-2 bg-white/30 hover:bg-white/60"
+                    ? "h-2 w-6 bg-primary"
+                    : "h-2 w-2 bg-primary-foreground/30 hover:bg-primary-foreground/60"
                 }`}
               />
             );

@@ -82,7 +82,7 @@ export function Navbar() {
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-brand text-base shadow-card">
               <span aria-hidden>🎉</span>
             </span>
-            <span className="text-lg font-bold tracking-tight text-slate-900">
+            <span className="text-lg font-bold tracking-tight text-foreground">
               Evently
             </span>
           </Link>

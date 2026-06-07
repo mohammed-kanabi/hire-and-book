@@ -33,8 +33,8 @@ export function Rating({
             <Star
               className={cn(
                 STAR_SIZE[size],
-                filled || half ? "text-amber-400" : "text-muted-foreground/40",
-                filled && "fill-amber-400",
+                filled || half ? "text-secondary" : "text-muted-foreground/40",
+                filled && "fill-secondary",
               )}
               aria-hidden
             />
