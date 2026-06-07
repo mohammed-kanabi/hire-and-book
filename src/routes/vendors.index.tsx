@@ -73,17 +73,18 @@ function VendorsPage() {
   const { data, isLoading, isError, error } = useVendorList(filters);
   const totalPages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
 
-  const update = (patch: Partial<VendorFilters>) =>
+  const update = (patch: Partial<Search>) =>
     navigate({
-      search: (prev: Search) => ({
-        ...prev,
-        q: patch.query ?? prev.q,
-        cat: (patch.category as string | undefined) ?? prev.cat,
-        city: patch.city ?? prev.city,
-        rating: patch.minRating ?? prev.rating,
-        sort: patch.sort ?? prev.sort,
-        page: patch.page ?? prev.page,
-      }),
+      search: (prev: Search) => {
+        const next: Search = { ...prev, ...patch };
+        if (!next.q) delete next.q;
+        if (!next.cat || next.cat === "all") delete next.cat;
+        if (!next.city) delete next.city;
+        if (!next.rating) delete next.rating;
+        if (!next.sort || next.sort === "rating") delete next.sort;
+        if (!next.page || next.page === 1) delete next.page;
+        return next;
+      },
       replace: true,
     });
 
@@ -140,7 +141,7 @@ function VendorsPage() {
                 <input
                   type="search"
                   value={filters.query ?? ""}
-                  onChange={(e) => update({ query: e.target.value, page: 1 })}
+                  onChange={(e) => update({ q: e.target.value, page: 1 })}
                   placeholder={t("filters.search_placeholder")}
                   className="h-12 w-full rounded-full border border-border bg-background/80 pl-11 pr-4 text-sm shadow-sm backdrop-blur transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                 />
@@ -168,7 +169,7 @@ function VendorsPage() {
                 type="button"
                 onClick={() =>
                   update({
-                    category: chip.value as VendorFilters["category"],
+                    cat: chip.value === "all" ? undefined : (chip.value as string),
                     page: 1,
                   })
                 }
@@ -221,7 +222,7 @@ function VendorsPage() {
             <select
               value={String(filters.minRating ?? 0)}
               onChange={(e) =>
-                update({ minRating: Number(e.target.value) || 0, page: 1 })
+                update({ rating: Number(e.target.value) || undefined, page: 1 })
               }
               className="h-9 rounded-full border border-border bg-background px-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             >
@@ -245,8 +246,12 @@ function VendorsPage() {
           />
         ) : !data || data.data.length === 0 ? (
           <EmptyState
-            title={t("list.empty_title")}
-            description={t("list.empty_description")}
+            title={hasActiveFilters ? t("list.empty_title") : "No vendors yet"}
+            description={
+              hasActiveFilters
+                ? t("list.empty_description")
+                : "No approved vendors have been added yet. Add some from the admin panel to populate this page."
+            }
           />
         ) : (
           <>
