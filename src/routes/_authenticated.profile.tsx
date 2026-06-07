@@ -606,6 +606,21 @@ function VendorTabs({ userId }: { userId: string }) {
           ))
         )}
       </TabsContent>
+
+      <TabsContent value="messages" className="mt-4">
+        <Card className="text-center">
+          <MessageCircle className="mx-auto h-8 w-8 text-primary" />
+          <p className="mt-2 text-sm font-medium">
+            {unread > 0 ? `${unread} new message${unread === 1 ? "" : "s"}` : "No new messages"}
+          </p>
+          <Link
+            to="/messages"
+            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
+          >
+            Open inbox
+          </Link>
+        </Card>
+      </TabsContent>
     </Tabs>
   );
 }
