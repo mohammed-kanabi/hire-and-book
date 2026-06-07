@@ -73,7 +73,7 @@ function AdminContentPage() {
             submitLabel="Add"
           />
           {saveMutation.error && (
-            <p className="mt-2 text-xs text-red-600">{(saveMutation.error as Error).message}</p>
+            <p className="mt-2 text-xs text-destructive">{(saveMutation.error as Error).message}</p>
           )}
         </section>
 
@@ -81,7 +81,7 @@ function AdminContentPage() {
         <section className="space-y-3">
           <h2 className="text-sm font-semibold">All images</h2>
           {isLoading && <p className="text-sm text-muted-foreground">Loading…</p>}
-          {error && <p className="text-sm text-red-600">{(error as Error).message}</p>}
+          {error && <p className="text-sm text-destructive">{(error as Error).message}</p>}
           <ul className="space-y-3">
             {(data ?? []).map((row) => (
               <li key={row.id} className="rounded-2xl border bg-card p-3">
@@ -209,7 +209,7 @@ function EditableRow({
       <button
         type="button"
         onClick={onDelete}
-        className="inline-flex items-center gap-1.5 rounded-md border border-red-200 px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"
+        className="inline-flex items-center gap-1.5 rounded-md border border-destructive/30 px-3 py-2 text-xs font-semibold text-destructive hover:bg-destructive/10"
       >
         <Trash2 className="h-3.5 w-3.5" /> Delete
       </button>
