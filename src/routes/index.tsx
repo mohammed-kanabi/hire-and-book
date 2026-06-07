@@ -57,110 +57,47 @@ function HomePage() {
         {/* Ambient purple wash */}
         <div
           aria-hidden
-          className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[140%] w-[140%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[140%] w-[140%] -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{
             background:
-              "radial-gradient(circle, rgba(168,85,247,0.18) 0%, rgba(236,72,153,0.08) 35%, transparent 65%)",
+              "radial-gradient(circle, rgba(168,85,247,0.28) 0%, rgba(236,72,153,0.12) 40%, transparent 70%)",
           }}
         />
 
-        <div className="relative z-10 mx-auto flex max-w-[480px] flex-col gap-8 px-6 pt-12 pb-14 sm:max-w-2xl sm:gap-10 sm:pt-20 sm:pb-20 lg:max-w-3xl">
-          {/* Headline block */}
+        {/* Full-bleed DomeGallery — fills the entire hero */}
+        <motion.div
+          initial={{ opacity: 0, scale: 1.05 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 h-[78vh] min-h-[520px] w-full"
+        >
+          <DomeGallery
+            images={galleryImages.length > 0 ? galleryImages : undefined}
+            grayscale={false}
+            fit={0.62}
+            minRadius={420}
+            padFactor={0.16}
+            overlayBlurColor="#020617"
+            imageBorderRadius="18px"
+            openedImageBorderRadius="24px"
+            openedImageWidth="340px"
+            openedImageHeight="400px"
+          />
+
           <motion.div
-            className="text-center"
-            initial="hidden"
-            animate="show"
-            variants={{ show: { transition: { staggerChildren: 0.1 } } }}
-          >
-            <motion.div
-              variants={fadeUp}
-              transition={{ duration: 0.5 }}
-              className="mb-5 flex items-center justify-center gap-2"
-            >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-purple-600 to-pink-500 shadow-lg shadow-purple-500/30">
-                <Sparkles className="h-4 w-4 text-white" strokeWidth={2.2} />
-              </span>
-              <span className="text-xl font-bold tracking-tight">Evently</span>
-            </motion.div>
-
-            <motion.h1
-              variants={fadeUp}
-              transition={{ duration: 0.55 }}
-              className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
-            >
-              Events,
-              <br />
-              <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-                Reimagined.
-              </span>
-            </motion.h1>
-
-            <motion.p
-              variants={fadeUp}
-              transition={{ duration: 0.55 }}
-              className="mx-auto mt-4 max-w-[280px] text-sm leading-relaxed text-slate-400 sm:max-w-md sm:text-base"
-            >
-              The next-generation marketplace to discover and book world-class event vendors.
-            </motion.p>
-          </motion.div>
-
-          {/* Interactive DomeGallery — visual centerpiece */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative mx-auto w-full"
-          >
-            <div
-              aria-hidden
-              className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/25 blur-[60px]"
-            />
-            <div className="relative mx-auto aspect-square w-full max-w-[360px] sm:max-w-[460px]">
-              <DomeGallery
-                images={galleryImages.length > 0 ? galleryImages : undefined}
-                grayscale={false}
-                fit={0.55}
-                minRadius={360}
-                padFactor={0.18}
-                overlayBlurColor="#020617"
-                imageBorderRadius="16px"
-                openedImageBorderRadius="24px"
-                openedImageWidth="320px"
-                openedImageHeight="380px"
-              />
-            </div>
-            <div className="pointer-events-none absolute inset-x-0 bottom-2 z-20 flex justify-center">
-              <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-purple-500" />
-                <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-                  Drag to rotate gallery
-                </span>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="flex flex-col gap-3 sm:mx-auto sm:w-full sm:max-w-md"
+            transition={{ duration: 0.7, delay: 0.9, ease: "easeOut" }}
+            className="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex justify-center"
           >
-            <Link
-              to="/vendors"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-purple-600 px-6 py-4 text-sm font-semibold text-white shadow-[0_12px_24px_-8px_rgba(147,51,234,0.5)] transition-all duration-300 hover:bg-purple-500 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
-            >
-              Explore vendors
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-            <Link
-              to="/register"
-              className="inline-flex w-full items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-white/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
-            >
-              Become a vendor
-            </Link>
+            <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-purple-400" />
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-300">
+                Drag to explore
+              </span>
+            </div>
           </motion.div>
-        </div>
+        </motion.div>
       </section>
 
       {/* ===== CATEGORIES — bento with imagery ===== */}
