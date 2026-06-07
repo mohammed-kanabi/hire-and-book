@@ -511,7 +511,7 @@ function AdminTabs() {
   const unread = unreadMsgs.data ?? 0;
 
   return (
-    <>
+    <div className="space-y-5">
       <Link
         to="/admin"
         className="flex items-center justify-between rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/15 via-primary/10 to-accent/30 px-4 py-3 shadow-sm transition hover:shadow-md"
@@ -522,70 +522,39 @@ function AdminTabs() {
         <span className="text-xs text-muted-foreground">Go →</span>
       </Link>
 
-    <AdminTabsInner unread={unread} stats={stats} />
-    </>
-  );
-}
+      <div className="grid grid-cols-3 gap-3">
+        <Stat
+          icon={<Users className="h-4 w-4 text-primary" />}
+          label="Users"
+          value={stats.data?.users ?? 0}
+          to="/admin/users"
+        />
+        <Stat
+          icon={<Store className="h-4 w-4 text-primary" />}
+          label="Vendors"
+          value={stats.data?.vendors ?? 0}
+          to="/admin/vendors"
+        />
+        <Stat
+          icon={<BadgeCheck className="h-4 w-4 text-amber-500" />}
+          label="Pending"
+          value={stats.data?.pending ?? 0}
+          to="/admin/verification"
+        />
+      </div>
 
-function AdminTabsInner({ unread, stats }: { unread: number; stats: { data?: { users: number; vendors: number; pending: number } } }) {
-  const [tab, setTab] = useState("overview");
-  return (
-    <Tabs value={tab} onValueChange={setTab} className="w-full">
-      <TabsMenu
-        value={tab}
-        items={[
-          { value: "overview", label: "Overview" },
-          { value: "manage", label: "Manage" },
-          { value: "messages", label: "Messages", badge: unread },
-        ]}
-      />
-
-      <TabsContent value="overview" className="mt-4 space-y-3">
-        <div className="grid grid-cols-3 gap-3">
-          <Stat
-            icon={<Users className="h-4 w-4 text-primary" />}
-            label="Users"
-            value={stats.data?.users ?? 0}
-            to="/admin/users"
-          />
-          <Stat
-            icon={<Store className="h-4 w-4 text-primary" />}
-            label="Vendors"
-            value={stats.data?.vendors ?? 0}
-            to="/admin/vendors"
-          />
-          <Stat
-            icon={<BadgeCheck className="h-4 w-4 text-amber-500" />}
-            label="Pending"
-            value={stats.data?.pending ?? 0}
-            to="/admin/verification"
-          />
-        </div>
-      </TabsContent>
-
-      <TabsContent value="manage" className="mt-4 space-y-2">
+      <div className="space-y-2">
+        <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          Menu
+        </h3>
         <QuickRow to="/admin/bookings" icon={<CalendarCheck className="h-4 w-4" />} label="Bookings" />
         <QuickRow to="/admin/payments" icon={<CreditCard className="h-4 w-4" />} label="Payments" />
         <QuickRow to="/admin/content" icon={<FileText className="h-4 w-4" />} label="Content" />
         <QuickRow to="/admin/verification" icon={<BadgeCheck className="h-4 w-4" />} label="Verification" />
         <QuickRow to="/admin/settings" icon={<ShieldCheck className="h-4 w-4" />} label="Settings" />
-      </TabsContent>
-
-      <TabsContent value="messages" className="mt-4">
-        <Card className="text-center">
-          <MessageCircle className="mx-auto h-8 w-8 text-primary" />
-          <p className="mt-2 text-sm font-medium">
-            {unread > 0 ? `${unread} new message${unread === 1 ? "" : "s"}` : "No new messages"}
-          </p>
-          <Link
-            to="/messages"
-            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
-          >
-            Open inbox
-          </Link>
-        </Card>
-      </TabsContent>
-    </Tabs>
+        <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
+      </div>
+    </div>
   );
 }
 
