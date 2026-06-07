@@ -17,14 +17,14 @@ import {
   CreditCard,
   FileText,
   BadgeCheck,
-  ChevronDown,
+  
 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { Card } from "@/components/common/Card";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { ImageUploader } from "@/components/common/ImageUploader";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/lib/supabase";
 import { vendorsApi } from "@/services/api/vendors.api";
@@ -35,56 +35,6 @@ export const Route = createFileRoute("/_authenticated/profile")({
   component: ProfilePage,
 });
 
-type TabItem = { value: string; label: string; badge?: number };
-
-function TabsMenu({ value, items }: { value: string; items: TabItem[] }) {
-  const [open, setOpen] = useState(false);
-  const current = items.find((i) => i.value === value) ?? items[0];
-  return (
-    <div className="relative w-full select-none">
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground shadow-sm"
-      >
-        <span className="inline-flex items-center gap-2">
-          {current.label}
-          {current.badge ? (
-            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
-              {current.badge > 9 ? "9+" : current.badge}
-            </span>
-          ) : null}
-        </span>
-        <ChevronDown
-          className={`h-4 w-4 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-      {open && (
-        <div
-          className="absolute z-20 mt-2 w-full rounded-xl border border-border bg-card p-1 shadow-lg"
-          onClick={() => setOpen(false)}
-        >
-          <TabsList className="flex w-full flex-col h-auto gap-1 bg-transparent p-0">
-            {items.map((i) => (
-              <TabsTrigger
-                key={i.value}
-                value={i.value}
-                className="relative w-full justify-start"
-              >
-                {i.label}
-                {i.badge ? (
-                  <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
-                    {i.badge > 9 ? "9+" : i.badge}
-                  </span>
-                ) : null}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </div>
-      )}
-    </div>
-  );
-}
 
 function ProfilePage() {
   const { user, profile, loading, signOut, refreshProfile } = useAuth();
@@ -368,103 +318,34 @@ function CustomerTabs({ userId }: { userId: string }) {
   const unreadMsgs = useUnreadMessagesCount();
   const unread = unreadMsgs.data ?? 0;
 
-  const [tab, setTab] = useState("overview");
-
   return (
-    <Tabs value={tab} onValueChange={setTab} className="w-full">
-      <TabsMenu
-        value={tab}
-        items={[
-          { value: "overview", label: "Overview" },
-          { value: "bookings", label: "Bookings" },
-          { value: "saved", label: "Saved" },
-          { value: "messages", label: "Messages", badge: unread },
-        ]}
-      />
+    <div className="space-y-5">
+      <div className="grid grid-cols-2 gap-3">
+        <Stat
+          icon={<CalendarCheck className="h-4 w-4" />}
+          label="My bookings"
+          value={counts.data?.bookings ?? 0}
+          to="/bookings"
+        />
+        <Stat
+          icon={<Heart className="h-4 w-4" />}
+          iconTone="rose"
+          label="Saved vendors"
+          value={counts.data?.saved ?? 0}
+          to="/saved"
+        />
+      </div>
 
-      <TabsContent value="overview" className="mt-4 space-y-5">
-        <div className="grid grid-cols-2 gap-3">
-          <Stat
-            icon={<CalendarCheck className="h-4 w-4" />}
-            label="My bookings"
-            value={counts.data?.bookings ?? 0}
-            to="/bookings"
-          />
-          <Stat
-            icon={<Heart className="h-4 w-4" />}
-            iconTone="rose"
-            label="Saved vendors"
-            value={counts.data?.saved ?? 0}
-            to="/saved"
-          />
-        </div>
-        <div className="space-y-3">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
-            Quick actions
-          </h3>
-          <div className="grid grid-cols-2 gap-3">
-            <QuickLink to="/vendors" variant="primary" icon={<Store />}>
-              Browse vendors
-            </QuickLink>
-            <QuickLink to="/bookings/new" icon={<CalendarCheck />}>
-              New booking
-            </QuickLink>
-            <QuickLink to="/messages" icon={<MessageCircle />}>
-              Messages
-            </QuickLink>
-            <QuickLink to="/vendor/register" icon={<Briefcase />}>
-              Become a vendor
-            </QuickLink>
-          </div>
-        </div>
-      </TabsContent>
-
-
-      <TabsContent value="bookings" className="mt-4">
-        <Card className="text-center">
-          <CalendarCheck className="mx-auto h-8 w-8 text-primary" />
-          <p className="mt-2 text-sm font-medium">
-            {counts.data?.bookings ?? 0} bookings
-          </p>
-          <Link
-            to="/bookings"
-            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
-          >
-            Open bookings
-          </Link>
-        </Card>
-      </TabsContent>
-
-      <TabsContent value="saved" className="mt-4">
-        <Card className="text-center">
-          <Heart className="mx-auto h-8 w-8 text-rose-500" />
-          <p className="mt-2 text-sm font-medium">
-            {counts.data?.saved ?? 0} saved vendors
-          </p>
-          <Link
-            to="/saved"
-            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
-          >
-            Open favorites
-          </Link>
-        </Card>
-      </TabsContent>
-
-      <TabsContent value="messages" className="mt-4">
-        <Card className="text-center">
-          <MessageCircle className="mx-auto h-8 w-8 text-primary" />
-          <p className="mt-2 text-sm font-medium">
-            {unread > 0 ? `${unread} new message${unread === 1 ? "" : "s"}` : "No new messages"}
-          </p>
-          <Link
-            to="/messages"
-            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
-          >
-            Open inbox
-          </Link>
-        </Card>
-      </TabsContent>
-    </Tabs>
+      <div className="space-y-2">
+        <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          Menu
+        </h3>
+        <QuickRow to="/bookings" icon={<CalendarCheck className="h-4 w-4" />} label="Bookings" />
+        <QuickRow to="/saved" icon={<Heart className="h-4 w-4" />} label="Saved vendors" />
+        <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
+        <QuickRow to="/vendor/register" icon={<Briefcase className="h-4 w-4" />} label="Become a vendor" />
+      </div>
+    </div>
   );
 }
 
@@ -513,163 +394,45 @@ function VendorTabs({ userId }: { userId: string }) {
   const portfolio = portfolioQ.data ?? [];
   const services = servicesQ.data ?? [];
 
-  const [tab, setTab] = useState("overview");
-
   return (
-    <Tabs value={tab} onValueChange={setTab} className="w-full">
-      <TabsMenu
-        value={tab}
-        items={[
-          { value: "overview", label: "Overview" },
-          { value: "manage", label: "Manage" },
-          { value: "work", label: "Photos" },
-          { value: "services", label: "Services" },
-          { value: "messages", label: "Messages", badge: unread },
-        ]}
-      />
+    <div className="space-y-5">
+      <div className="grid grid-cols-2 gap-3">
+        <Stat
+          icon={<Briefcase className="h-4 w-4 text-primary" />}
+          label="Portfolio items"
+          value={portfolio.length}
+        />
+        <Stat
+          icon={<Award className="h-4 w-4 text-amber-500" />}
+          label="Services"
+          value={services.length}
+        />
+      </div>
 
-      <TabsContent value="manage" className="mt-4 space-y-3">
+      <Card>
+        <h3 className="mb-1 text-sm font-semibold">{vendor.business_name}</h3>
+        <p className="text-xs text-muted-foreground capitalize">
+          {vendor.business_type} · Status: {vendor.verification_status}
+        </p>
         <Link
-          to="/vendor/manage"
-          className="flex items-center justify-between rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/15 via-primary/10 to-accent/30 px-4 py-3 shadow-sm transition hover:shadow-md"
+          to="/vendors/$vendorId"
+          params={{ vendorId: vendor.id }}
+          className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium hover:bg-accent"
         >
-          <span className="flex items-center gap-2 text-sm font-semibold">
-            <Briefcase className="h-4 w-4 text-primary" /> Open vendor management
-          </span>
-          <span className="text-xs text-muted-foreground">Go →</span>
+          View public page
         </Link>
-        <Card>
-          <h3 className="mb-2 text-sm font-semibold">What you can manage</h3>
-          <ul className="space-y-2 text-xs text-muted-foreground">
-            <li>• Upload cover image and portfolio photos</li>
-            <li>• Edit business details and contact info</li>
-            <li>• Add or remove services and pricing</li>
-            <li>• View your public vendor page</li>
-          </ul>
-        </Card>
-      </TabsContent>
+      </Card>
 
-
-      <TabsContent value="overview" className="mt-4 space-y-3">
-        <div className="grid grid-cols-2 gap-3">
-          <Stat
-            icon={<Briefcase className="h-4 w-4 text-primary" />}
-            label="Portfolio items"
-            value={portfolio.length}
-          />
-          <Stat
-            icon={<Award className="h-4 w-4 text-amber-500" />}
-            label="Services"
-            value={services.length}
-          />
-        </div>
-        <Card>
-          <h3 className="mb-2 text-sm font-semibold">{vendor.business_name}</h3>
-          <p className="text-xs text-muted-foreground capitalize">
-            {vendor.business_type} · Status: {vendor.verification_status}
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <QuickLink to="/vendor/manage" icon={<Briefcase className="h-4 w-4" />}>
-              Manage listing
-            </QuickLink>
-            <Link
-              to="/vendors/$vendorId"
-              params={{ vendorId: vendor.id }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium hover:bg-accent"
-            >
-              View public page
-            </Link>
-          </div>
-        </Card>
-      </TabsContent>
-
-      <TabsContent value="work" className="mt-4">
-        {portfolio.length === 0 ? (
-          <Card className="text-center">
-            <Briefcase className="mx-auto h-8 w-8 text-primary" />
-            <p className="mt-2 text-sm font-medium">No work uploaded yet</p>
-            <p className="text-xs text-muted-foreground">
-              Showcase past events to attract more clients.
-            </p>
-            <Link
-              to="/vendor/manage"
-              className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
-            >
-              Add portfolio item
-            </Link>
-          </Card>
-        ) : (
-          <div className="grid grid-cols-2 gap-2">
-            {portfolio.map((p: any) => (
-              <div
-                key={p.id}
-                className="aspect-square overflow-hidden rounded-xl bg-muted"
-              >
-                {p.image_url ? (
-                  <img
-                    src={p.image_url}
-                    alt={p.title ?? "work"}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center text-xs text-muted-foreground">
-                    {p.title ?? "Untitled"}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
-      </TabsContent>
-
-      <TabsContent value="services" className="mt-4 space-y-2">
-        {services.length === 0 ? (
-          <Card className="text-center">
-            <Award className="mx-auto h-8 w-8 text-amber-500" />
-            <p className="mt-2 text-sm font-medium">No services listed</p>
-            <Link
-              to="/vendor/manage"
-              className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
-            >
-              Add a service
-            </Link>
-          </Card>
-        ) : (
-          services.map((s: any) => (
-            <Card key={s.id} className="flex items-center justify-between">
-              <div className="min-w-0">
-                <p className="truncate text-sm font-medium">{s.name}</p>
-                {s.description && (
-                  <p className="truncate text-xs text-muted-foreground">
-                    {s.description}
-                  </p>
-                )}
-              </div>
-              {s.price != null && (
-                <span className="ml-2 shrink-0 text-sm font-semibold text-primary">
-                  ${s.price}
-                </span>
-              )}
-            </Card>
-          ))
-        )}
-      </TabsContent>
-
-      <TabsContent value="messages" className="mt-4">
-        <Card className="text-center">
-          <MessageCircle className="mx-auto h-8 w-8 text-primary" />
-          <p className="mt-2 text-sm font-medium">
-            {unread > 0 ? `${unread} new message${unread === 1 ? "" : "s"}` : "No new messages"}
-          </p>
-          <Link
-            to="/messages"
-            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
-          >
-            Open inbox
-          </Link>
-        </Card>
-      </TabsContent>
-    </Tabs>
+      <div className="space-y-2">
+        <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          Menu
+        </h3>
+        <QuickRow to="/vendor/manage" icon={<Briefcase className="h-4 w-4" />} label="Manage listing" />
+        <QuickRow to="/vendor/manage" icon={<Award className="h-4 w-4" />} label="Photos & portfolio" />
+        <QuickRow to="/vendor/manage" icon={<FileText className="h-4 w-4" />} label="Services & pricing" />
+        <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
+      </div>
+    </div>
   );
 }
 
@@ -698,7 +461,7 @@ function AdminTabs() {
   const unread = unreadMsgs.data ?? 0;
 
   return (
-    <>
+    <div className="space-y-5">
       <Link
         to="/admin"
         className="flex items-center justify-between rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/15 via-primary/10 to-accent/30 px-4 py-3 shadow-sm transition hover:shadow-md"
@@ -709,70 +472,39 @@ function AdminTabs() {
         <span className="text-xs text-muted-foreground">Go →</span>
       </Link>
 
-    <AdminTabsInner unread={unread} stats={stats} />
-    </>
-  );
-}
+      <div className="grid grid-cols-3 gap-3">
+        <Stat
+          icon={<Users className="h-4 w-4 text-primary" />}
+          label="Users"
+          value={stats.data?.users ?? 0}
+          to="/admin/users"
+        />
+        <Stat
+          icon={<Store className="h-4 w-4 text-primary" />}
+          label="Vendors"
+          value={stats.data?.vendors ?? 0}
+          to="/admin/vendors"
+        />
+        <Stat
+          icon={<BadgeCheck className="h-4 w-4 text-amber-500" />}
+          label="Pending"
+          value={stats.data?.pending ?? 0}
+          to="/admin/verification"
+        />
+      </div>
 
-function AdminTabsInner({ unread, stats }: { unread: number; stats: { data?: { users: number; vendors: number; pending: number } } }) {
-  const [tab, setTab] = useState("overview");
-  return (
-    <Tabs value={tab} onValueChange={setTab} className="w-full">
-      <TabsMenu
-        value={tab}
-        items={[
-          { value: "overview", label: "Overview" },
-          { value: "manage", label: "Manage" },
-          { value: "messages", label: "Messages", badge: unread },
-        ]}
-      />
-
-      <TabsContent value="overview" className="mt-4 space-y-3">
-        <div className="grid grid-cols-3 gap-3">
-          <Stat
-            icon={<Users className="h-4 w-4 text-primary" />}
-            label="Users"
-            value={stats.data?.users ?? 0}
-            to="/admin/users"
-          />
-          <Stat
-            icon={<Store className="h-4 w-4 text-primary" />}
-            label="Vendors"
-            value={stats.data?.vendors ?? 0}
-            to="/admin/vendors"
-          />
-          <Stat
-            icon={<BadgeCheck className="h-4 w-4 text-amber-500" />}
-            label="Pending"
-            value={stats.data?.pending ?? 0}
-            to="/admin/verification"
-          />
-        </div>
-      </TabsContent>
-
-      <TabsContent value="manage" className="mt-4 space-y-2">
+      <div className="space-y-2">
+        <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          Menu
+        </h3>
         <QuickRow to="/admin/bookings" icon={<CalendarCheck className="h-4 w-4" />} label="Bookings" />
         <QuickRow to="/admin/payments" icon={<CreditCard className="h-4 w-4" />} label="Payments" />
         <QuickRow to="/admin/content" icon={<FileText className="h-4 w-4" />} label="Content" />
         <QuickRow to="/admin/verification" icon={<BadgeCheck className="h-4 w-4" />} label="Verification" />
         <QuickRow to="/admin/settings" icon={<ShieldCheck className="h-4 w-4" />} label="Settings" />
-      </TabsContent>
-
-      <TabsContent value="messages" className="mt-4">
-        <Card className="text-center">
-          <MessageCircle className="mx-auto h-8 w-8 text-primary" />
-          <p className="mt-2 text-sm font-medium">
-            {unread > 0 ? `${unread} new message${unread === 1 ? "" : "s"}` : "No new messages"}
-          </p>
-          <Link
-            to="/messages"
-            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
-          >
-            Open inbox
-          </Link>
-        </Card>
-      </TabsContent>
-    </Tabs>
+        <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
+      </div>
+    </div>
   );
 }
 
@@ -816,21 +548,28 @@ function QuickRow({
   to,
   icon,
   label,
+  badge,
 }: {
   to: string;
   icon: React.ReactNode;
   label: string;
+  badge?: number;
 }) {
   return (
     <Link
       to={to}
-      className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-3 text-sm font-medium hover:bg-accent"
+      className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium shadow-sm transition hover:bg-accent hover:shadow-md"
     >
-      <span className="flex items-center gap-2">
-        {icon}
+      <span className="flex items-center gap-2.5">
+        <span className="text-primary">{icon}</span>
         {label}
+        {badge && badge > 0 ? (
+          <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
+            {badge > 9 ? "9+" : badge}
+          </span>
+        ) : null}
       </span>
-      <span className="text-xs text-muted-foreground">Open</span>
+      <span className="text-xs text-muted-foreground">Open →</span>
     </Link>
   );
 }
