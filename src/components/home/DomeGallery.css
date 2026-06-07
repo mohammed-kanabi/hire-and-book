@@ -156,16 +156,4 @@ main.sphere-main {
   filter: var(--image-filter, none);
 }
 
-.edge-fade {
-  position: absolute;
-  left: 0; right: 0;
-  height: 120px;
-  z-index: 5;
-  pointer-events: none;
-  background: linear-gradient(to bottom, transparent, var(--overlay-blur-color, #120F17));
-}
-
-.edge-fade--top { top: 0; transform: rotate(180deg); }
-.edge-fade--bottom { bottom: 0; }
-
 body.dg-scroll-lock { overflow: hidden; }
