@@ -54,7 +54,14 @@ export function useUpload() {
         cacheControl: "3600",
       });
       if (error) throw error;
-      const { data: pub } = supabase.storage.from(bucket).getPublicUrl(path);
+      // Buckets are private — use a long-lived signed URL so the image
+      // is actually viewable (getPublicUrl is unusable for private buckets).
+      const TEN_YEARS = 60 * 60 * 24 * 365 * 10;
+      const { data: signed, error: signErr } = await supabase.storage
+        .from(bucket)
+        .createSignedUrl(path, TEN_YEARS);
+      if (signErr) throw signErr;
+      const pub = { publicUrl: signed.signedUrl };
       setProgress(100);
       return { path, publicUrl: pub.publicUrl };
     } finally {
