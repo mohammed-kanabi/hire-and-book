@@ -168,7 +168,7 @@ function VendorManagePage() {
           </TabsContent>
 
           <TabsContent value="portfolio" className="mt-4">
-            <PortfolioManager vendorId={vendor.id} />
+            <PortfolioManager vendorId={vendor.id} userId={userId!} />
           </TabsContent>
 
           <TabsContent value="services" className="mt-4">
