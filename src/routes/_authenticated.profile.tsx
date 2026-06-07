@@ -318,11 +318,11 @@ function CustomerTabs({ userId }: { userId: string }) {
 
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-4 select-none">
-        <TabsTrigger value="overview">Overview</TabsTrigger>
-        <TabsTrigger value="bookings">Bookings</TabsTrigger>
-        <TabsTrigger value="saved">Saved</TabsTrigger>
-        <TabsTrigger value="messages" className="relative">
+      <TabsList className="flex w-full flex-col h-auto gap-1 select-none">
+        <TabsTrigger value="overview" className="w-full justify-start">Overview</TabsTrigger>
+        <TabsTrigger value="bookings" className="w-full justify-start">Bookings</TabsTrigger>
+        <TabsTrigger value="saved" className="w-full justify-start">Saved</TabsTrigger>
+        <TabsTrigger value="messages" className="relative w-full justify-start">
           Messages
           {unread > 0 && (
             <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
@@ -465,12 +465,12 @@ function VendorTabs({ userId }: { userId: string }) {
 
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-5 select-none">
-        <TabsTrigger value="overview">Overview</TabsTrigger>
-        <TabsTrigger value="manage">Manage</TabsTrigger>
-        <TabsTrigger value="work">Photos</TabsTrigger>
-        <TabsTrigger value="services">Services</TabsTrigger>
-        <TabsTrigger value="messages" className="relative">
+      <TabsList className="flex w-full flex-col h-auto gap-1 select-none">
+        <TabsTrigger value="overview" className="w-full justify-start">Overview</TabsTrigger>
+        <TabsTrigger value="manage" className="w-full justify-start">Manage</TabsTrigger>
+        <TabsTrigger value="work" className="w-full justify-start">Photos</TabsTrigger>
+        <TabsTrigger value="services" className="w-full justify-start">Services</TabsTrigger>
+        <TabsTrigger value="messages" className="relative w-full justify-start">
           Messages
           {unread > 0 && (
             <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
@@ -662,10 +662,10 @@ function AdminTabs() {
       </Link>
 
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-3 select-none">
-        <TabsTrigger value="overview">Overview</TabsTrigger>
-        <TabsTrigger value="manage">Manage</TabsTrigger>
-        <TabsTrigger value="messages" className="relative">
+      <TabsList className="flex w-full flex-col h-auto gap-1 select-none">
+        <TabsTrigger value="overview" className="w-full justify-start">Overview</TabsTrigger>
+        <TabsTrigger value="manage" className="w-full justify-start">Manage</TabsTrigger>
+        <TabsTrigger value="messages" className="relative w-full justify-start">
           Messages
           {unread > 0 && (
             <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
