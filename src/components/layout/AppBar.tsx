@@ -4,8 +4,7 @@ import { Moon, Sun } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { NotificationBell } from "@/components/common/NotificationBell";
-import silavLogo from "@/assets/silav-logo.png";
-import silavName from "@/assets/silav-name.png";
+import silavLockup from "@/assets/silav-lockup.png";
 
 function useTheme() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -42,16 +41,9 @@ export function AppBar() {
         aria-label="Silav Weddings — home"
       >
         <img
-          src={silavLogo}
+          src={silavLockup}
           alt="Silav Weddings"
-          width={32}
-          height={32}
-          className="h-8 w-8 object-contain"
-        />
-        <img
-          src={silavName}
-          alt="Silav Weddings"
-          className="h-6 w-auto object-contain"
+          className="h-9 w-auto object-contain"
         />
       </Link>
 

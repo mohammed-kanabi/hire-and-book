@@ -8,8 +8,7 @@ import { NotificationBell } from "@/components/common/NotificationBell";
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
 import { cn } from "@/lib/utils";
-import silavLogo from "@/assets/silav-logo.png";
-import silavName from "@/assets/silav-name.png";
+import silavLockup from "@/assets/silav-lockup.png";
 
 interface NavLink {
   to: string;
@@ -82,16 +81,9 @@ export function Navbar() {
             aria-label="Silav Weddings — home"
           >
             <img
-              src={silavLogo}
+              src={silavLockup}
               alt="Silav Weddings"
-              width={36}
-              height={36}
-              className="h-9 w-9 object-contain"
-            />
-            <img
-              src={silavName}
-              alt="Silav Weddings"
-              className="h-7 w-auto object-contain"
+              className="h-10 w-auto object-contain"
             />
           </Link>
           <nav className="hidden items-center gap-1 md:flex">
