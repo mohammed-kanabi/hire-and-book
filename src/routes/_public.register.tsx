@@ -11,7 +11,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
 
 export const Route = createFileRoute("/_public/register")({
-  head: () => ({ meta: [{ title: "Sign up — Evently" }] }),
+  head: () => ({ meta: [{ title: "Sign up — Silav" }] }),
   component: RegisterPage,
 });
 

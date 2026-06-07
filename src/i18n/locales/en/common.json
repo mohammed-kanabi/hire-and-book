@@ -1,5 +1,5 @@
 {
-  "app_name": "Evently",
+  "app_name": "Silav",
   "tagline": "Plan unforgettable moments with trusted vendors",
   "save": "Save",
   "cancel": "Cancel",
@@ -81,7 +81,7 @@
     "company": "Company",
     "legal": "Legal",
     "follow_us": "Follow us",
-    "rights": "© {{year}} Evently. All rights reserved."
+    "rights": "© {{year}} Silav. All rights reserved."
   },
   "links": {
     "home": "Home",

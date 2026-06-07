@@ -8,6 +8,7 @@ import { NotificationBell } from "@/components/common/NotificationBell";
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
 import { cn } from "@/lib/utils";
+import silavLogo from "@/assets/silav-logo.png";
 
 interface NavLink {
   to: string;
@@ -77,13 +78,17 @@ export function Navbar() {
             to="/"
             className="flex items-center gap-2"
             onClick={scrollTopIfSame("/")}
-            aria-label="Evently — home"
+            aria-label="Silav — home"
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-brand text-base shadow-card">
-              <span aria-hidden>🎉</span>
-            </span>
+            <img
+              src={silavLogo}
+              alt="Silav"
+              width={36}
+              height={36}
+              className="h-9 w-9 object-contain"
+            />
             <span className="text-lg font-bold tracking-tight text-foreground">
-              Evently
+              Silav
             </span>
           </Link>
           <nav className="hidden items-center gap-1 md:flex">

@@ -1,5 +1,5 @@
 /**
- * Evently — Supabase Database types.
+ * Silav — Supabase Database types.
  *
  * This file is hand-written to match the Step 1 schema so the strict TS build
  * is green from day one. To regenerate from the live database (recommended

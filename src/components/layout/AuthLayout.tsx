@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Sparkles, ShieldCheck, Heart, Star } from "lucide-react";
+import { ShieldCheck, Heart, Star } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { useTranslate } from "@/hooks/useTranslate";
+import silavLogo from "@/assets/silav-logo.png";
 
 export interface AuthLayoutProps {
   title: string;
@@ -36,10 +37,10 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
         </div>
 
         <Link to="/" className="relative z-10 inline-flex items-center gap-2 text-lg font-semibold">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15 ring-1 ring-white/25 backdrop-blur-md">
-            <Sparkles className="h-5 w-5" />
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/95 ring-1 ring-white/25 backdrop-blur-md">
+            <img src={silavLogo} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
           </span>
-          Evently
+          Silav
         </Link>
 
         <div className="relative z-10 space-y-6">
@@ -55,7 +56,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           </div>
         </div>
 
-        <div className="relative z-10 text-xs opacity-70">© {new Date().getFullYear()} Evently</div>
+        <div className="relative z-10 text-xs opacity-70">© {new Date().getFullYear()} Silav</div>
       </aside>
 
       {/* Form panel */}
@@ -69,10 +70,10 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
 
           <div className="relative z-10 flex items-center justify-between px-6 pt-6">
             <Link to="/" className="inline-flex items-center gap-2 text-base font-semibold">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15 ring-1 ring-white/25 backdrop-blur-md">
-                <Sparkles className="h-5 w-5" />
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/95 ring-1 ring-white/25 backdrop-blur-md">
+                <img src={silavLogo} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
               </span>
-              Evently
+              Silav
             </Link>
             <div className="[&_*]:!text-primary-foreground">
               <LanguageSwitcher />

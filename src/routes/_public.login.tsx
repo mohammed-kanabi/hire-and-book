@@ -13,7 +13,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
 
 export const Route = createFileRoute("/_public/login")({
-  head: () => ({ meta: [{ title: "Sign in — Evently" }] }),
+  head: () => ({ meta: [{ title: "Sign in — Silav" }] }),
   component: LoginPage,
 });
 

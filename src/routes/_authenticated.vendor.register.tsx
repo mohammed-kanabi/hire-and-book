@@ -26,7 +26,7 @@ import {
 } from "@/utils/validators";
 
 export const Route = createFileRoute("/_authenticated/vendor/register")({
-  head: () => ({ meta: [{ title: "Become a vendor — Evently" }] }),
+  head: () => ({ meta: [{ title: "Become a vendor — Silav" }] }),
   component: VendorRegisterPage,
 });
 

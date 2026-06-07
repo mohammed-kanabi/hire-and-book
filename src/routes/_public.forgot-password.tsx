@@ -13,7 +13,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
 
 export const Route = createFileRoute("/_public/forgot-password")({
-  head: () => ({ meta: [{ title: "Forgot password — Evently" }] }),
+  head: () => ({ meta: [{ title: "Forgot password — Silav" }] }),
   component: ForgotPage,
 });
 
