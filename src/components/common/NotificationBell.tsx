@@ -42,8 +42,7 @@ export function NotificationBell() {
 
   const markAllRead = async () => {
     if (!user) return;
-    await supabase
-      .from("notifications" as never)
+    await (supabase.from("notifications" as never) as any)
       .update({ read_at: new Date().toISOString() })
       .eq("user_id", user.id)
       .is("read_at", null);
