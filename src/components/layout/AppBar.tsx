@@ -37,7 +37,7 @@ export function AppBar() {
   const { theme, toggle } = useTheme();
   const router = useRouter();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const showBack = !ROOT_PATHS.has(pathname.replace(/\/$/, "") || "/");
+  const showBack = !NO_BACK_PATHS.has(pathname.replace(/\/$/, "") || "/");
 
   return (
     <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-border bg-background/80 px-4 py-3 backdrop-blur-md">
