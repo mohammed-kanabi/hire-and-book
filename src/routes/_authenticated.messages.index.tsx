@@ -1,6 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { MessageCircle } from "lucide-react";
+import { toast } from "sonner";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { Card } from "@/components/common/Card";
@@ -10,6 +12,9 @@ import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/_authenticated/messages/")({
   head: () => ({ meta: [{ title: "Messages — Silav Weddings" }] }),
+  validateSearch: (s: Record<string, unknown>) => ({
+    vendorId: typeof s.vendorId === "string" ? s.vendorId : undefined,
+  }),
   component: MessagesPage,
 });
 
