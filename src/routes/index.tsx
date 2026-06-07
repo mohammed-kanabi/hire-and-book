@@ -16,6 +16,7 @@ import { useTranslate } from "@/hooks/useTranslate";
 import Stack from "@/components/home/Stack";
 import DomeGallery, { type DomeGalleryHandle } from "@/components/home/DomeGallery";
 import { listActiveHeroImages } from "@/lib/api/hero-gallery.functions";
+import { listActiveRealMoments } from "@/lib/api/real-moments.functions";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { vendorsApi } from "@/services/api/vendors.api";
@@ -26,6 +27,13 @@ const heroImagesQuery = queryOptions({
   queryFn: () => listActiveHeroImages(),
   staleTime: 5 * 60_000,
 });
+
+const realMomentsQuery = queryOptions({
+  queryKey: ["real-moments", "active"],
+  queryFn: () => listActiveRealMoments(),
+  staleTime: 5 * 60_000,
+});
+
 
 const featuredVendorsQuery = queryOptions({
   queryKey: ["vendors", "featured", 3],
@@ -62,9 +70,11 @@ export const Route = createFileRoute("/")({
   }),
   loader: ({ context }) => {
     context.queryClient.ensureQueryData(heroImagesQuery);
+    context.queryClient.prefetchQuery(realMomentsQuery);
     context.queryClient.prefetchQuery(featuredVendorsQuery);
     context.queryClient.prefetchQuery(vendorStatsQuery);
   },
+
   errorComponent: ({ error }) => (
     <div role="alert" className="p-8 text-center text-sm text-muted-foreground">
       Failed to load homepage: {error.message}
@@ -78,6 +88,8 @@ function HomePage() {
   const { t } = useTranslate("common");
   const { data: heroImages } = useSuspenseQuery(heroImagesQuery);
   const { data: featuredVendors = [] } = useQuery(featuredVendorsQuery);
+  const { data: realMoments = [] } = useQuery(realMomentsQuery);
+
   const { data: vendorStats } = useQuery(vendorStatsQuery);
   const galleryImages = heroImages.map((img) => ({ src: img.image_url, alt: img.alt }));
 
@@ -277,30 +289,31 @@ function HomePage() {
             className="flex justify-center"
           >
             <div className="w-[300px] h-[380px] sm:w-[380px] sm:h-[460px] md:w-[420px] md:h-[520px]">
-              <Stack
-                randomRotation
-                sensitivity={140}
-                sendToBackOnClick
-                autoplay
-                autoplayDelay={3200}
-                pauseOnHover
-                cards={[
-                  "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=700",
-                  "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=700",
-                  "https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&q=80&w=700",
-                  "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=700",
-                  "https://images.unsplash.com/photo-1525772764200-be829a350797?auto=format&fit=crop&q=80&w=700",
-                ].map((src, i) => (
-                  <img
-                    key={i}
-                    src={src}
-                    alt=""
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  />
-                ))}
-              />
+              {realMoments.length > 0 ? (
+                <Stack
+                  randomRotation
+                  sensitivity={140}
+                  sendToBackOnClick
+                  autoplay
+                  autoplayDelay={3200}
+                  pauseOnHover
+                  cards={realMoments.map((m) => (
+                    <img
+                      key={m.id}
+                      src={m.image_url}
+                      alt={m.caption}
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    />
+                  ))}
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center rounded-2xl border border-dashed text-sm text-muted-foreground">
+                  No moments yet.
+                </div>
+              )}
             </div>
           </motion.div>
+
         </div>
       </section>
 
