@@ -313,12 +313,23 @@ function CustomerTabs({ userId }: { userId: string }) {
     },
   });
 
+  const unreadMsgs = useUnreadMessagesCount();
+  const unread = unreadMsgs.data ?? 0;
+
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-3">
+      <TabsList className="grid w-full grid-cols-4">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="bookings">Bookings</TabsTrigger>
         <TabsTrigger value="saved">Saved</TabsTrigger>
+        <TabsTrigger value="messages" className="relative">
+          Messages
+          {unread > 0 && (
+            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
+              {unread > 9 ? "9+" : unread}
+            </span>
+          )}
+        </TabsTrigger>
       </TabsList>
 
       <TabsContent value="overview" className="mt-4 space-y-5">
@@ -385,6 +396,21 @@ function CustomerTabs({ userId }: { userId: string }) {
             className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
           >
             Open favorites
+          </Link>
+        </Card>
+      </TabsContent>
+
+      <TabsContent value="messages" className="mt-4">
+        <Card className="text-center">
+          <MessageCircle className="mx-auto h-8 w-8 text-primary" />
+          <p className="mt-2 text-sm font-medium">
+            {unread > 0 ? `${unread} new message${unread === 1 ? "" : "s"}` : "No new messages"}
+          </p>
+          <Link
+            to="/messages"
+            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
+          >
+            Open inbox
           </Link>
         </Card>
       </TabsContent>
