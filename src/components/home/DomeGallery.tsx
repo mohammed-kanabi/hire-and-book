@@ -26,6 +26,8 @@ interface DomeGalleryProps {
   autoplaySpeed?: number; // degrees per second
   pauseOnHover?: boolean;
   pauseOnTouch?: boolean;
+  initialRotation?: { x: number; y: number };
+  onRotationChange?: (rotation: { x: number; y: number }) => void;
 }
 
 const DEFAULT_IMAGES: ImageItem[] = [
