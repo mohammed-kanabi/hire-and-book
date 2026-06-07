@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
-import { Moon, Sun, ArrowLeft } from "lucide-react";
+import { Moon, Sun, ArrowLeft, ShieldCheck } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { NotificationBell } from "@/components/common/NotificationBell";
