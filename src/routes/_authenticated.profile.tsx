@@ -17,6 +17,7 @@ import {
   CreditCard,
   FileText,
   BadgeCheck,
+  ChevronDown,
 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
@@ -33,6 +34,57 @@ export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({ meta: [{ title: "Profile — Silav Weddings" }] }),
   component: ProfilePage,
 });
+
+type TabItem = { value: string; label: string; badge?: number };
+
+function TabsMenu({ value, items }: { value: string; items: TabItem[] }) {
+  const [open, setOpen] = useState(false);
+  const current = items.find((i) => i.value === value) ?? items[0];
+  return (
+    <div className="relative w-full select-none">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="flex w-full items-center justify-between rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground shadow-sm"
+      >
+        <span className="inline-flex items-center gap-2">
+          {current.label}
+          {current.badge ? (
+            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
+              {current.badge > 9 ? "9+" : current.badge}
+            </span>
+          ) : null}
+        </span>
+        <ChevronDown
+          className={`h-4 w-4 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      {open && (
+        <div
+          className="absolute z-20 mt-2 w-full rounded-xl border border-border bg-card p-1 shadow-lg"
+          onClick={() => setOpen(false)}
+        >
+          <TabsList className="flex w-full flex-col h-auto gap-1 bg-transparent p-0">
+            {items.map((i) => (
+              <TabsTrigger
+                key={i.value}
+                value={i.value}
+                className="relative w-full justify-start"
+              >
+                {i.label}
+                {i.badge ? (
+                  <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
+                    {i.badge > 9 ? "9+" : i.badge}
+                  </span>
+                ) : null}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function ProfilePage() {
   const { user, profile, loading, signOut, refreshProfile } = useAuth();
@@ -316,21 +368,19 @@ function CustomerTabs({ userId }: { userId: string }) {
   const unreadMsgs = useUnreadMessagesCount();
   const unread = unreadMsgs.data ?? 0;
 
+  const [tab, setTab] = useState("overview");
+
   return (
-    <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="flex w-full flex-col h-auto gap-1 select-none">
-        <TabsTrigger value="overview" className="w-full justify-start">Overview</TabsTrigger>
-        <TabsTrigger value="bookings" className="w-full justify-start">Bookings</TabsTrigger>
-        <TabsTrigger value="saved" className="w-full justify-start">Saved</TabsTrigger>
-        <TabsTrigger value="messages" className="relative w-full justify-start">
-          Messages
-          {unread > 0 && (
-            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
-              {unread > 9 ? "9+" : unread}
-            </span>
-          )}
-        </TabsTrigger>
-      </TabsList>
+    <Tabs value={tab} onValueChange={setTab} className="w-full">
+      <TabsMenu
+        value={tab}
+        items={[
+          { value: "overview", label: "Overview" },
+          { value: "bookings", label: "Bookings" },
+          { value: "saved", label: "Saved" },
+          { value: "messages", label: "Messages", badge: unread },
+        ]}
+      />
 
       <TabsContent value="overview" className="mt-4 space-y-5">
         <div className="grid grid-cols-2 gap-3">
@@ -463,22 +513,20 @@ function VendorTabs({ userId }: { userId: string }) {
   const portfolio = portfolioQ.data ?? [];
   const services = servicesQ.data ?? [];
 
+  const [tab, setTab] = useState("overview");
+
   return (
-    <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="flex w-full flex-col h-auto gap-1 select-none">
-        <TabsTrigger value="overview" className="w-full justify-start">Overview</TabsTrigger>
-        <TabsTrigger value="manage" className="w-full justify-start">Manage</TabsTrigger>
-        <TabsTrigger value="work" className="w-full justify-start">Photos</TabsTrigger>
-        <TabsTrigger value="services" className="w-full justify-start">Services</TabsTrigger>
-        <TabsTrigger value="messages" className="relative w-full justify-start">
-          Messages
-          {unread > 0 && (
-            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
-              {unread > 9 ? "9+" : unread}
-            </span>
-          )}
-        </TabsTrigger>
-      </TabsList>
+    <Tabs value={tab} onValueChange={setTab} className="w-full">
+      <TabsMenu
+        value={tab}
+        items={[
+          { value: "overview", label: "Overview" },
+          { value: "manage", label: "Manage" },
+          { value: "work", label: "Photos" },
+          { value: "services", label: "Services" },
+          { value: "messages", label: "Messages", badge: unread },
+        ]}
+      />
 
       <TabsContent value="manage" className="mt-4 space-y-3">
         <Link
@@ -661,19 +709,23 @@ function AdminTabs() {
         <span className="text-xs text-muted-foreground">Go →</span>
       </Link>
 
-    <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="flex w-full flex-col h-auto gap-1 select-none">
-        <TabsTrigger value="overview" className="w-full justify-start">Overview</TabsTrigger>
-        <TabsTrigger value="manage" className="w-full justify-start">Manage</TabsTrigger>
-        <TabsTrigger value="messages" className="relative w-full justify-start">
-          Messages
-          {unread > 0 && (
-            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
-              {unread > 9 ? "9+" : unread}
-            </span>
-          )}
-        </TabsTrigger>
-      </TabsList>
+    <AdminTabsInner unread={unread} stats={stats} />
+    </>
+  );
+}
+
+function AdminTabsInner({ unread, stats }: { unread: number; stats: { data?: { users: number; vendors: number; pending: number } } }) {
+  const [tab, setTab] = useState("overview");
+  return (
+    <Tabs value={tab} onValueChange={setTab} className="w-full">
+      <TabsMenu
+        value={tab}
+        items={[
+          { value: "overview", label: "Overview" },
+          { value: "manage", label: "Manage" },
+          { value: "messages", label: "Messages", badge: unread },
+        ]}
+      />
 
       <TabsContent value="overview" className="mt-4 space-y-3">
         <div className="grid grid-cols-3 gap-3">
@@ -721,7 +773,6 @@ function AdminTabs() {
         </Card>
       </TabsContent>
     </Tabs>
-    </>
   );
 }
 
