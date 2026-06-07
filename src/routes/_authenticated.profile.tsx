@@ -24,7 +24,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import { Card } from "@/components/common/Card";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { ImageUploader } from "@/components/common/ImageUploader";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/lib/supabase";
 import { vendorsApi } from "@/services/api/vendors.api";
