@@ -108,12 +108,12 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const refresh = async () => {
-    const { data } = await supabase
+    const { data } = await (supabase as any)
       .from("site_settings")
       .select("key, value")
       .in("key", ["website", "theme"]);
     if (data) {
-      for (const row of data) {
+      for (const row of data as Array<{ key: string; value: unknown }>) {
         if (row.key === "website") {
           setWebsite({ ...DEFAULT_WEBSITE, ...(row.value as Partial<WebsiteSettings>) });
         }
