@@ -48,7 +48,7 @@ function AdminSettingsPage() {
 
       <div className="grid gap-3 sm:grid-cols-2">
         {sections.map((s) => (
-          <Link key={s.to} to={s.to} className="block">
+          <Link key={s.to} to={s.to as string} className="block">
             <Card className="h-full p-4 transition hover:border-primary/40 hover:shadow-md">
               <div className="flex items-center justify-between">
                 {s.icon}
