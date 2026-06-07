@@ -7,9 +7,9 @@ import type { ButtonProps, ButtonSize, ButtonVariant } from "./Button.types";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-primary-foreground hover:bg-[#4338ca] shadow-sm hover:shadow-md hover:-translate-y-px focus-visible:ring-primary/40",
+    "bg-primary text-primary-foreground hover-bg-primary-hover shadow-sm hover:shadow-md hover:-translate-y-px focus-visible:ring-primary/40",
   secondary:
-    "bg-secondary text-secondary-foreground hover:bg-[#db2777] shadow-sm hover:shadow-md hover:-translate-y-px focus-visible:ring-secondary/40",
+    "bg-secondary text-secondary-foreground hover-bg-secondary-hover shadow-sm hover:shadow-md hover:-translate-y-px focus-visible:ring-secondary/40",
   outline:
     "border border-primary text-primary bg-transparent hover:bg-primary/10 focus-visible:ring-ring/40",
   ghost:
@@ -18,7 +18,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/40",
   link: "bg-transparent text-primary underline-offset-4 hover:underline focus-visible:ring-ring/40 p-0 h-auto",
   gradient:
-    "bg-gradient-brand text-white shadow-sm hover:shadow-md hover:-translate-y-px focus-visible:ring-primary/40",
+    "bg-gradient-brand text-primary-foreground shadow-sm hover:shadow-md hover:-translate-y-px focus-visible:ring-primary/40",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
