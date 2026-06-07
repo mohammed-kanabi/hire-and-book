@@ -355,20 +355,20 @@ function HomePage() {
               label: "Photographers",
               sub: "124 Verified Pros",
               img: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&q=80&w=800",
-              span: "h-64 sm:h-72",
+              span: "h-56 sm:h-72",
             },
             {
               label: "Stunning Venues",
               sub: "From historic estates to modern lofts.",
               img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1200",
-              span: "row-span-2 min-h-[440px] md:col-span-2 md:row-span-2 md:min-h-[576px]",
+              span: "h-56 sm:h-72 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[576px]",
               variant: "featured",
             },
             {
               label: "DJs & Music",
               sub: "89 Verified Pros",
               img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=800",
-              span: "h-64 sm:h-72",
+              span: "h-56 sm:h-72",
             },
             {
               label: "Caterers",
