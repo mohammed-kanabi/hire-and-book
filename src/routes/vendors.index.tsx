@@ -85,6 +85,10 @@ function VendorsPage() {
           : "all",
       city: search.city,
       minRating: search.rating,
+      minPrice: search.minPrice,
+      maxPrice: search.maxPrice,
+      featuredOnly: search.featured === 1,
+      hasReviews: search.reviewed === 1,
       sort: search.sort ?? "rating",
       page: search.page ?? 1,
       pageSize: 12,
@@ -103,6 +107,10 @@ function VendorsPage() {
         if (!next.cat || next.cat === "all") delete next.cat;
         if (!next.city) delete next.city;
         if (!next.rating) delete next.rating;
+        if (!next.minPrice) delete next.minPrice;
+        if (!next.maxPrice) delete next.maxPrice;
+        if (!next.featured) delete next.featured;
+        if (!next.reviewed) delete next.reviewed;
         if (!next.sort || next.sort === "rating") delete next.sort;
         if (!next.page || next.page === 1) delete next.page;
         return next;
