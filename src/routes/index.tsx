@@ -361,7 +361,7 @@ function HomePage() {
               label: "Stunning Venues",
               sub: "From historic estates to modern lofts.",
               img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1200",
-              span: "col-span-2 h-56 sm:h-72 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[576px]",
+              span: "h-56 sm:h-72 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[576px]",
               variant: "featured",
             },
             {
