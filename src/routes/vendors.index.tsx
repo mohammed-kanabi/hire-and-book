@@ -22,7 +22,7 @@ type Search = {
 };
 
 export const Route = createFileRoute("/vendors/")({
-  head: () => ({ meta: [{ title: "Vendors — Evently" }] }),
+  head: () => ({ meta: [{ title: "Vendors — Silav" }] }),
   validateSearch: (s: Record<string, unknown>): Search => ({
     q: typeof s.q === "string" ? s.q : undefined,
     cat: typeof s.cat === "string" ? s.cat : undefined,

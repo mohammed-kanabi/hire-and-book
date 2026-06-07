@@ -6,7 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "Dashboard — Evently" }] }),
+  head: () => ({ meta: [{ title: "Dashboard — Silav" }] }),
   component: DashboardPage,
 });
 

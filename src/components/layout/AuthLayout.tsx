@@ -39,7 +39,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15 ring-1 ring-white/25 backdrop-blur-md">
             <Sparkles className="h-5 w-5" />
           </span>
-          Evently
+          Silav
         </Link>
 
         <div className="relative z-10 space-y-6">
@@ -55,7 +55,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           </div>
         </div>
 
-        <div className="relative z-10 text-xs opacity-70">© {new Date().getFullYear()} Evently</div>
+        <div className="relative z-10 text-xs opacity-70">© {new Date().getFullYear()} Silav</div>
       </aside>
 
       {/* Form panel */}
@@ -72,7 +72,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15 ring-1 ring-white/25 backdrop-blur-md">
                 <Sparkles className="h-5 w-5" />
               </span>
-              Evently
+              Silav
             </Link>
             <div className="[&_*]:!text-primary-foreground">
               <LanguageSwitcher />

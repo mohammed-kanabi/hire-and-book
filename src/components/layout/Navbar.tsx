@@ -77,13 +77,13 @@ export function Navbar() {
             to="/"
             className="flex items-center gap-2"
             onClick={scrollTopIfSame("/")}
-            aria-label="Evently — home"
+            aria-label="Silav — home"
           >
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-brand text-base shadow-card">
               <span aria-hidden>🎉</span>
             </span>
             <span className="text-lg font-bold tracking-tight text-foreground">
-              Evently
+              Silav
             </span>
           </Link>
           <nav className="hidden items-center gap-1 md:flex">

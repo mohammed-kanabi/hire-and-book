@@ -5,7 +5,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import { useTranslate } from "@/hooks/useTranslate";
 
 export const Route = createFileRoute("/unauthorized")({
-  head: () => ({ meta: [{ title: "403 — Evently" }] }),
+  head: () => ({ meta: [{ title: "403 — Silav" }] }),
   component: UnauthorizedPage,
 });
 

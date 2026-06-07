@@ -37,12 +37,12 @@ export function AppBar() {
       <Link
         to="/"
         className="inline-flex items-center gap-2 rounded-md font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        aria-label="Evently — home"
+        aria-label="Silav — home"
       >
         <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
           <Sparkles className="h-4 w-4" />
         </span>
-        <span className="text-base tracking-tight">Evently</span>
+        <span className="text-base tracking-tight">Silav</span>
       </Link>
 
       <div className="flex items-center gap-2 sm:gap-3">
