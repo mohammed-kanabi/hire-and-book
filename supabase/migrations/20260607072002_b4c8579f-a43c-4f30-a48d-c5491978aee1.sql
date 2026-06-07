@@ -1,0 +1,1 @@
+ALTER TABLE public.gallery_preferences ADD COLUMN active_step integer NOT NULL DEFAULT 0;
