@@ -72,20 +72,6 @@ function HomePage() {
           className="relative z-10 h-[78vh] min-h-[520px] w-full"
         >
           <PersistedDomeGallery galleryImages={galleryImages} />
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.9, ease: "easeOut" }}
-            className="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex justify-center"
-          >
-            <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-purple-400" />
-              <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-300">
-                Drag to explore
-              </span>
-            </div>
-          </motion.div>
         </motion.div>
       </section>
 
