@@ -103,6 +103,8 @@
   --shadow-card-hover: 0 1px 0 rgba(255,255,255,0.9) inset, 0 18px 48px rgba(139,92,246,0.18);
   --shadow-ring-primary: 0 8px 32px -8px rgba(139,92,246,0.40);
   --shadow-glow: 0 0 40px rgba(245,158,11,0.35);
+  --shadow-tabbar: 0 20px 50px -20px color-mix(in oklch, var(--primary) 35%, transparent), 0 4px 12px -4px color-mix(in oklch, var(--primary) 15%, transparent), inset 0 1px 0 color-mix(in oklch, var(--background) 90%, transparent);
+  --shadow-tabbar-active: 0 8px 20px -6px color-mix(in oklch, var(--primary) 55%, transparent), inset 0 1px 0 color-mix(in oklch, var(--background) 25%, transparent);
   --glass-blur: 18px;
   --glass-bg: rgba(255,255,255,0.60);
   --glass-bg-strong: rgba(255,255,255,0.80);
