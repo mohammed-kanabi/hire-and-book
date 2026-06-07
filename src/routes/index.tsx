@@ -265,8 +265,8 @@ function HomePage() {
       {/* ===== HOW IT WORKS — editorial step numbers ===== */}
       {/* ===== HOW IT WORKS — editorial zigzag ===== */}
       {/* ===== FEATURED VENDORS — magazine index ===== */}
-      <section className="py-24">
-        <div className="mb-12 flex items-end justify-between gap-6">
+      <section className="py-12">
+        <div className="mb-8 flex items-end justify-between gap-6">
           <div>
             <p className="text-sm font-medium text-primary">Editor's Picks</p>
             <h3 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
@@ -282,7 +282,7 @@ function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
               name: "Aurora Studio",
@@ -308,7 +308,7 @@ function HomePage() {
               to="/vendors"
               className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
                 <img
                   src={v.img}
                   alt={v.name}
@@ -319,17 +319,17 @@ function HomePage() {
                   {v.rating}
                 </div>
               </div>
-              <div className="pt-4">
+              <div className="pt-3">
                 <h4 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">
                   {v.name}
                 </h4>
-                <p className="mt-1 text-sm text-muted-foreground">{v.category}</p>
+                <p className="mt-0.5 text-sm text-muted-foreground">{v.category}</p>
               </div>
             </Link>
           ))}
         </div>
 
-        <div className="mt-10 text-center sm:hidden">
+        <div className="mt-6 text-center sm:hidden">
           <Link
             to="/vendors"
             className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
