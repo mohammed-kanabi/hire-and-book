@@ -197,9 +197,9 @@ function VendorDashboard({ userId }: { userId: string }) {
               Status: {vendor.verification_status}
             </p>
           </div>
-          <Button asChild>
-            <Link to="/vendor/manage">Manage listing</Link>
-          </Button>
+          <Link to="/vendor/manage" className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground shadow-sm hover:shadow-md">
+            Manage listing
+          </Link>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
