@@ -7,7 +7,7 @@ import {
   Star,
 } from "lucide-react";
 import { motion } from "motion/react";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { useGesture } from "@use-gesture/react";
 
