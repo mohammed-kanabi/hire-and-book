@@ -4,7 +4,8 @@ import { ShieldCheck, Heart, Star } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { useTranslate } from "@/hooks/useTranslate";
-import silavLogo from "@/assets/silav-logo.png";
+import silavLogoAsset from "@/assets/silav-logo.png.asset.json";
+const silavLogo = silavLogoAsset.url;
 
 export interface AuthLayoutProps {
   title: string;
