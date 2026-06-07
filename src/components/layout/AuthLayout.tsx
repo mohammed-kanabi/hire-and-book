@@ -75,23 +75,30 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           <div className="pointer-events-none absolute -bottom-20 -start-20 h-56 w-56 rounded-full bg-accent/40 blur-3xl" />
           <div className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]" />
 
-          <div className="relative z-10 flex items-center justify-between px-6 pt-6">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={goBack}
-                aria-label="Go back"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-primary-foreground ring-1 ring-white/25 backdrop-blur-md transition hover:bg-white/25"
-              >
-                <ArrowLeft className="h-5 w-5 rtl:rotate-180" />
-              </button>
-              <Link to="/" className="inline-flex min-w-0 items-center text-base font-semibold">
-                <span className="inline-flex items-center rounded-xl bg-white/95 px-2.5 py-1.5 ring-1 ring-white/25 backdrop-blur-md">
-                  <img src={silavLockup} alt="Silav Weddings" dir="ltr" className="h-8 max-w-[140px] object-contain sm:h-9 sm:max-w-[160px]" />
-                </span>
-              </Link>
-            </div>
-            <div className="[&_*]:!text-primary-foreground">
+          <div className="relative z-10 flex items-center justify-between gap-3 px-5 pt-5">
+            <button
+              type="button"
+              onClick={goBack}
+              aria-label="Go back"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 text-primary-foreground ring-1 ring-white/30 backdrop-blur-md transition hover:bg-white/25 active:scale-95"
+            >
+              <ArrowLeft className="h-5 w-5 rtl:rotate-180" />
+            </button>
+            <Link
+              to="/"
+              aria-label="Silav Weddings — Home"
+              className="inline-flex min-w-0 flex-1 items-center justify-center"
+            >
+              <span className="inline-flex items-center rounded-2xl bg-white px-4 py-2 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.35)] ring-1 ring-white/60">
+                <img
+                  src={silavLockup}
+                  alt="Silav Weddings"
+                  dir="ltr"
+                  className="h-9 max-w-[160px] object-contain"
+                />
+              </span>
+            </Link>
+            <div className="shrink-0 [&_*]:!text-primary-foreground">
               <LanguageSwitcher />
             </div>
           </div>
