@@ -70,22 +70,7 @@ function HomePage() {
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 h-[78vh] min-h-[520px] w-full"
         >
-          <DomeGallery
-            images={galleryImages.length > 0 ? galleryImages : undefined}
-            grayscale={false}
-            fit={0.62}
-            minRadius={420}
-            padFactor={0.16}
-            overlayBlurColor="#020617"
-            imageBorderRadius="18px"
-            openedImageBorderRadius="24px"
-            openedImageWidth="340px"
-            openedImageHeight="400px"
-            autoplay
-            autoplaySpeed={2.5}
-            pauseOnHover
-            pauseOnTouch
-          />
+          <PersistedDomeGallery galleryImages={galleryImages} />
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
