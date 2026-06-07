@@ -412,15 +412,15 @@ function HomePage() {
                     {c.variant === "wide" ? (
                       <>
                         <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-slate-900/40" />
-                        <div className="absolute inset-0 flex flex-col justify-between gap-6 p-10 text-white sm:flex-row sm:items-end">
+                        <div className="absolute inset-0 flex flex-col justify-between gap-4 p-5 text-white sm:gap-6 sm:p-10 sm:flex-row sm:items-end">
                           <div className="max-w-xl">
-                            <span className="mb-3 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider backdrop-blur">
+                            <span className="mb-2 inline-block rounded-full bg-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur sm:mb-3 sm:text-xs">
                               Featured
                             </span>
-                            <p className="text-3xl font-bold sm:text-4xl">{c.label}</p>
-                            <p className="mt-2 text-white/80">{c.sub}</p>
+                            <p className="text-xl font-bold sm:text-3xl md:text-4xl">{c.label}</p>
+                            <p className="mt-1 text-sm text-white/80 sm:mt-2 sm:text-base">{c.sub}</p>
                           </div>
-                          <div className="inline-flex items-center gap-2 self-start rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-lg transition-transform group-hover:translate-x-1 sm:self-auto">
+                          <div className="inline-flex items-center gap-2 self-start rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-900 shadow-lg transition-transform group-hover:translate-x-1 sm:px-5 sm:py-3 sm:text-sm sm:self-auto">
                             <span>View all planners</span>
                             <ArrowRight className="h-4 w-4" />
                           </div>
@@ -429,22 +429,22 @@ function HomePage() {
                     ) : (
                       <>
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent mx-0" />
-                        <div className="absolute bottom-6 left-6 text-white">
+                        <div className="absolute bottom-4 left-4 right-4 text-white sm:bottom-6 sm:left-6 sm:right-auto">
                           {c.variant === "featured" && (
-                            <span className="mb-3 inline-block rounded-full bg-indigo-600 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+                            <span className="mb-2 inline-block rounded-full bg-indigo-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white sm:mb-3 sm:px-3 sm:text-xs">
                               Most Popular
                             </span>
                           )}
                           <p
                             className={`font-semibold ${
-                              c.variant === "featured" ? "text-3xl font-bold" : "text-xl"
+                              c.variant === "featured" ? "text-xl font-bold sm:text-3xl" : "text-base sm:text-xl"
                             }`}
                           >
                             {c.label}
                           </p>
                           <p
                             className={`text-white/80 ${
-                              c.variant === "featured" ? "text-lg" : "text-sm"
+                              c.variant === "featured" ? "text-xs sm:text-lg" : "text-xs sm:text-sm"
                             }`}
                           >
                             {c.sub}
