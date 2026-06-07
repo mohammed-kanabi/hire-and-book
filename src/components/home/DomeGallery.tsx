@@ -1,4 +1,13 @@
-import { useEffect, useMemo, useRef, useCallback, useState, type CSSProperties } from "react";
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { useGesture } from "@use-gesture/react";
 import "./DomeGallery.css";
 
@@ -28,6 +37,11 @@ interface DomeGalleryProps {
   pauseOnTouch?: boolean;
   initialRotation?: { x: number; y: number };
   onRotationChange?: (rotation: { x: number; y: number }) => void;
+}
+
+export interface DomeGalleryHandle {
+  rotateTo: (y: number, opts?: { animate?: boolean; durationMs?: number }) => void;
+  getRotation: () => { x: number; y: number };
 }
 
 const DEFAULT_IMAGES: ImageItem[] = [
@@ -96,7 +110,7 @@ function computeItemBaseRotation(offsetX: number, offsetY: number, sizeX: number
   return { rotateX, rotateY };
 }
 
-export default function DomeGallery({
+const DomeGallery = forwardRef<DomeGalleryHandle, DomeGalleryProps>(function DomeGallery({
   images = DEFAULT_IMAGES,
   fit = 0.5,
   fitBasis = "auto",
@@ -120,7 +134,7 @@ export default function DomeGallery({
   pauseOnTouch = true,
   initialRotation,
   onRotationChange,
-}: DomeGalleryProps) {
+}, ref) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const mainRef = useRef<HTMLElement | null>(null);
   const sphereRef = useRef<HTMLDivElement | null>(null);
