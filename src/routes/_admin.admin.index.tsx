@@ -14,7 +14,7 @@ import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { supabase } from "@/lib/supabase";
 import { useTranslate } from "@/hooks/useTranslate";
 
-export const Route = createFileRoute("/_admin/admin")({
+export const Route = createFileRoute("/_admin/admin/")({
   head: () => ({ meta: [{ title: "Admin — Silav Weddings" }] }),
   component: AdminDashboardPage,
 });
