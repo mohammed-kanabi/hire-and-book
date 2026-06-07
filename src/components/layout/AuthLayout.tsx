@@ -102,7 +102,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
 
         <div className="relative z-10 -mt-8 flex flex-1 items-start justify-center px-4 pb-10 sm:px-6 lg:mt-0 lg:items-center lg:px-10">
           <div className="w-full max-w-md">
-            <div className="rounded-3xl border border-border/60 bg-card/80 p-8 shadow-[0_24px_60px_-24px_rgba(80,20,80,0.25)] backdrop-blur-xl sm:p-10">
+            <div className="rounded-3xl border border-border/60 bg-card/80 p-8 shadow-auth-panel backdrop-blur-xl sm:p-10">
               <div className="mb-7 space-y-2 text-center lg:text-start">
                 <h1 className="bg-gradient-brand bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-4xl">
                   {title}

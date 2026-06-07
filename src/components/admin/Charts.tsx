@@ -55,14 +55,14 @@ export function PieChart({ items, size = 160 }: { items: Item[]; size?: number }
   let acc = 0;
   const r = size / 2;
   const palette = [
-    "hsl(var(--primary))",
-    "hsl(var(--accent))",
-    "hsl(var(--secondary))",
-    "hsl(var(--muted-foreground))",
-    "oklch(0.7 0.12 30)",
-    "oklch(0.7 0.12 140)",
-    "oklch(0.7 0.12 220)",
-    "oklch(0.7 0.12 320)",
+    "var(--chart-1)",
+    "var(--chart-2)",
+    "var(--chart-3)",
+    "var(--chart-4)",
+    "var(--chart-5)",
+    "var(--primary)",
+    "var(--secondary)",
+    "var(--accent)",
   ];
   return (
     <svg viewBox={`0 0 ${size} ${size}`} className="block" style={{ width: size, height: size }}>

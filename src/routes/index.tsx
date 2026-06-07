@@ -52,16 +52,12 @@ function HomePage() {
     <AppShell>
       {/* ===== HERO ===== */}
       <section
-        className="relative overflow-hidden bg-slate-950 text-white font-['Outfit',sans-serif]"
+        className="relative overflow-hidden bg-hero text-primary-foreground font-['Outfit',sans-serif]"
       >
         {/* Ambient purple wash */}
         <div
           aria-hidden
-          className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[140%] w-[140%] -translate-x-1/2 -translate-y-1/2 rounded-full"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(168,85,247,0.28) 0%, rgba(236,72,153,0.12) 40%, transparent 70%)",
-          }}
+          className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[140%] w-[140%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-hero-ambient"
         />
 
         {/* Full-bleed DomeGallery — fills the entire hero */}
@@ -535,7 +531,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
         fit={0.62}
         minRadius={420}
         padFactor={0.16}
-        overlayBlurColor="#020617"
+        overlayBlurColor="var(--hero-overlay)"
         imageBorderRadius="18px"
         openedImageBorderRadius="24px"
         openedImageWidth="340px"

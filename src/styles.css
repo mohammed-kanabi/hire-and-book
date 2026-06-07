@@ -103,6 +103,14 @@
   --shadow-card-hover: 0 1px 0 rgba(255,255,255,0.9) inset, 0 18px 48px rgba(139,92,246,0.18);
   --shadow-ring-primary: 0 8px 32px -8px rgba(139,92,246,0.40);
   --shadow-glow: 0 0 40px rgba(245,158,11,0.35);
+  --shadow-auth-panel: 0 24px 60px -24px color-mix(in oklch, var(--primary) 25%, transparent);
+  /* Hero ambient + overlay tokens (used by index hero + DomeGallery) */
+  --hero-bg: oklch(0.18 0.06 292.72);                  /* deep purple-slate */
+  --hero-overlay: #0b0716;                              /* matches --hero-bg for JS props */
+  --hero-ambient: radial-gradient(circle,
+    color-mix(in oklch, var(--primary) 28%, transparent) 0%,
+    color-mix(in oklch, var(--secondary) 14%, transparent) 40%,
+    transparent 70%);
   --shadow-tabbar: 0 20px 50px -20px color-mix(in oklch, var(--primary) 35%, transparent), 0 4px 12px -4px color-mix(in oklch, var(--primary) 15%, transparent), inset 0 1px 0 color-mix(in oklch, var(--background) 90%, transparent);
   --shadow-tabbar-active: 0 8px 20px -6px color-mix(in oklch, var(--primary) 55%, transparent), inset 0 1px 0 color-mix(in oklch, var(--background) 25%, transparent);
   --glass-blur: 18px;
@@ -133,8 +141,10 @@
   --popover-foreground: oklch(0.97 0.01 80);
   --primary: oklch(0.70 0.20 292.72);              /* bright violet */
   --primary-foreground: oklch(1.0000 0.0000 0);
+  --primary-hover: oklch(0.62 0.22 292.72);
   --secondary: oklch(0.82 0.15 70.08);              /* bright amber */
   --secondary-foreground: oklch(0.15 0.03 292.72);
+  --secondary-hover: oklch(0.75 0.17 70.08);
   --muted: oklch(0.28 0.04 292.72 / 0.50);
   --muted-foreground: oklch(0.75 0.03 80);
   --accent: oklch(0.85 0.05 292.72);                /* soft lavender accent */
@@ -215,6 +225,23 @@
 }
 @utility shadow-glow {
   box-shadow: var(--shadow-glow);
+}
+@utility shadow-auth-panel {
+  box-shadow: var(--shadow-auth-panel);
+}
+@utility bg-hero-ambient {
+  background: var(--hero-ambient);
+}
+@utility bg-hero {
+  background-color: var(--hero-bg);
+}
+
+/* Hover variants for brand buttons — read from theme tokens */
+@utility hover-bg-primary-hover {
+  &:hover { background-color: var(--primary-hover); }
+}
+@utility hover-bg-secondary-hover {
+  &:hover { background-color: var(--secondary-hover); }
 }
 
 /* ===== Glassmorphism utilities ===== */
