@@ -5,11 +5,19 @@ import {
   Star,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { useTranslate } from "@/hooks/useTranslate";
 import Stack from "@/components/home/Stack";
 import DomeGallery from "@/components/home/DomeGallery";
+import { listActiveHeroImages } from "@/lib/api/hero-gallery.functions";
+
+const heroImagesQuery = queryOptions({
+  queryKey: ["hero-gallery", "active"],
+  queryFn: () => listActiveHeroImages(),
+  staleTime: 5 * 60_000,
+});
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,12 +28,21 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Browse trusted vendors and book in minutes." },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(heroImagesQuery),
+  errorComponent: ({ error }) => (
+    <div role="alert" className="p-8 text-center text-sm text-slate-600">
+      Failed to load homepage: {error.message}
+    </div>
+  ),
+  notFoundComponent: () => <div className="p-8 text-center">Page not found.</div>,
   component: HomePage,
 });
 
 function HomePage() {
   const { t } = useTranslate("common");
   const reduce = useReducedMotion();
+  const { data: heroImages } = useSuspenseQuery(heroImagesQuery);
+  const galleryImages = heroImages.map((img) => ({ src: img.image_url, alt: img.alt }));
 
   const fadeUp = {
     hidden: { opacity: 0, y: reduce ? 0 : 24 },
@@ -101,6 +118,7 @@ function HomePage() {
             />
             <div className="relative mx-auto aspect-square w-full max-w-[360px] sm:max-w-[460px]">
               <DomeGallery
+                images={galleryImages.length > 0 ? galleryImages : undefined}
                 grayscale={false}
                 fit={0.55}
                 minRadius={360}
