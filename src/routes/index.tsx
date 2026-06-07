@@ -88,6 +88,8 @@ function HomePage() {
   const { t } = useTranslate("common");
   const { data: heroImages } = useSuspenseQuery(heroImagesQuery);
   const { data: featuredVendors = [] } = useQuery(featuredVendorsQuery);
+  const { data: realMoments = [] } = useQuery(realMomentsQuery);
+
   const { data: vendorStats } = useQuery(vendorStatsQuery);
   const galleryImages = heroImages.map((img) => ({ src: img.image_url, alt: img.alt }));
 
