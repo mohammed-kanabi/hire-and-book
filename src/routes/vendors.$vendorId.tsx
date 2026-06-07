@@ -205,7 +205,7 @@ function VendorProfilePage() {
             label="Portfolio"
             value={String(portfolio?.length ?? 0)}
             sub="photos"
-            icon={<Sparkles className="h-4 w-4 text-primary" />}
+            icon={<Briefcase className="h-4 w-4 text-primary" />}
           />
           <StatTile
             label="Availability"
