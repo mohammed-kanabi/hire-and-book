@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import {
   ArrowLeft,
+  Award,
+  Briefcase,
   CalendarCheck,
   CheckCircle2,
   ExternalLink,
@@ -10,7 +12,6 @@ import {
   MessageCircle,
   Share2,
   ShieldCheck,
-  Sparkles,
   Star,
 } from "lucide-react";
 
