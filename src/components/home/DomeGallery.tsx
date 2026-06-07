@@ -136,6 +136,12 @@ export default function DomeGallery({
   const openStartedAtRef = useRef(0);
   const lastDragEndAt = useRef(0);
 
+  // Autoplay + pause state
+  const autoplayRAF = useRef<number | null>(null);
+  const isHoveredRef = useRef(false);
+  const isTouchedRef = useRef(false);
+  const lastAutoplayTimeRef = useRef(0);
+
   const scrollLockedRef = useRef(false);
   const lockScroll = useCallback(() => {
     if (scrollLockedRef.current) return;
