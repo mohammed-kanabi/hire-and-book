@@ -97,6 +97,7 @@ export function AppBar() {
 
       <div className="flex items-center gap-2 sm:gap-3">
         <LanguageSwitcher />
+        <AdminLink />
         <button
           type="button"
           onClick={toggle}
