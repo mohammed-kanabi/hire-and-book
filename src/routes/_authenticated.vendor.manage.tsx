@@ -60,14 +60,14 @@ function VendorManagePage() {
     return (
       <AppShell withSidebar>
         <EmptyState
-          title="No vendor profile yet"
-          description="Create your business listing to start receiving inquiries."
+          title="Become a vendor"
+          description="Submit a verification request to start listing your business. An admin will review and approve your application."
           action={
             <Link
               to="/vendor/register"
               className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground"
             >
-              <PlusCircle className="h-4 w-4" /> Create vendor profile
+              <PlusCircle className="h-4 w-4" /> Request verification
             </Link>
           }
         />
