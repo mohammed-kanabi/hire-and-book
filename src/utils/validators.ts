@@ -20,12 +20,6 @@ export const vendorBusinessSchema = z.object({
   state: z.string().trim().max(120).optional().or(z.literal("")),
   country: z.string().trim().max(120).optional().or(z.literal("")),
   postal_code: z.string().trim().max(20).optional().or(z.literal("")),
-  website: z
-    .string()
-    .trim()
-    .url()
-    .optional()
-    .or(z.literal("")),
 });
 export type VendorBusinessForm = z.infer<typeof vendorBusinessSchema>;
 
