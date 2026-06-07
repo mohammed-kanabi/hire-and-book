@@ -1,13 +1,13 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useMemo } from "react";
-import { Search, SlidersHorizontal, Sparkles, X } from "lucide-react";
+import { Search, Sparkles, X } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { EmptyState } from "@/components/common/EmptyState";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { Pagination } from "@/components/common/Pagination";
-import { VendorCard } from "@/components/vendors/VendorCard";
+import { VendorBentoCard, type BentoSize } from "@/components/vendors/VendorBentoCard";
 import { useVendorList } from "@/services/queries/useVendors";
 import { useCategories } from "@/services/queries/useCategories";
 import type { VendorFilters, VendorSort, BusinessType } from "@/@types/vendor.types";
@@ -47,6 +47,17 @@ export const Route = createFileRoute("/vendors/")({
   }),
   component: VendorsPage,
 });
+
+// Bento pattern repeats every 7 items: hero, regular, regular, wide, regular, tall, regular
+const BENTO_PATTERN: BentoSize[] = [
+  "hero",
+  "regular",
+  "regular",
+  "wide",
+  "regular",
+  "tall",
+  "regular",
+];
 
 function VendorsPage() {
   const { t } = useTranslation("vendors");
@@ -111,48 +122,53 @@ function VendorsPage() {
 
   return (
     <AppShell>
-      <div className="space-y-8">
-        {/* Hero */}
-        <section className="relative overflow-hidden rounded-3xl border border-border/60 bg-gradient-to-br from-primary/10 via-background to-accent/10 px-6 py-10 sm:px-10 sm:py-14">
+      <div className="space-y-10">
+        {/* Editorial Hero */}
+        <section className="relative overflow-hidden rounded-[2rem] border border-border/50 bg-gradient-brand-soft px-6 py-12 sm:px-12 sm:py-16">
+          {/* Aurora blobs */}
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-primary/20 blur-3xl"
+            className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-primary/25 blur-[100px]"
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-accent/20 blur-3xl"
+            className="pointer-events-none absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-secondary/25 blur-[100px]"
           />
-          <div className="relative max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+
+          <div className="relative max-w-3xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-white/70 px-3 py-1 text-xs font-medium text-primary backdrop-blur">
               <Sparkles className="h-3.5 w-3.5" />
               {t("card.verified")}
             </span>
-            <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
+            <h1
+              className="mt-5 text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl"
+              style={{ fontFamily: "var(--font-editorial)" }}
+            >
               {t("page_title")}
             </h1>
-            <p className="mt-3 text-base text-muted-foreground sm:text-lg">
+            <p className="mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
               {t("page_subtitle")}
             </p>
 
             {/* Search */}
-            <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-2 sm:flex-row">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Search className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <input
                   type="search"
                   value={filters.query ?? ""}
                   onChange={(e) => update({ q: e.target.value, page: 1 })}
                   placeholder={t("filters.search_placeholder")}
-                  className="h-12 w-full rounded-full border border-border bg-background/80 pl-11 pr-4 text-sm shadow-sm backdrop-blur transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  className="h-13 sm:h-14 w-full rounded-full border border-border bg-white/85 pl-12 pr-4 text-sm shadow-card backdrop-blur transition focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15"
                 />
               </div>
-              <div className="relative sm:w-56">
+              <div className="relative sm:w-60">
                 <input
                   type="text"
                   value={filters.city ?? ""}
                   onChange={(e) => update({ city: e.target.value, page: 1 })}
                   placeholder={t("filters.city_placeholder")}
-                  className="h-12 w-full rounded-full border border-border bg-background/80 px-4 text-sm shadow-sm backdrop-blur transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  className="h-13 sm:h-14 w-full rounded-full border border-border bg-white/85 px-5 text-sm shadow-card backdrop-blur transition focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15"
                 />
               </div>
             </div>
@@ -176,8 +192,8 @@ function VendorsPage() {
                 className={cn(
                   "shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition",
                   active
-                    ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                    : "border-border bg-card text-foreground hover:border-primary/40 hover:bg-primary/5",
+                    ? "border-transparent bg-foreground text-background shadow-md"
+                    : "border-border bg-card/70 text-foreground backdrop-blur hover:border-primary/40 hover:bg-primary/5",
                 )}
               >
                 {chip.label}
@@ -187,10 +203,15 @@ function VendorsPage() {
         </div>
 
         {/* Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/60 bg-card/50 px-4 py-3 backdrop-blur">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 text-sm">
-            <SlidersHorizontal className="h-4 w-4 text-muted-foreground" />
-            <span className="font-medium">
+            <span
+              className="text-2xl font-semibold tracking-tight"
+              style={{ fontFamily: "var(--font-editorial)" }}
+            >
+              {data ? data.total : "—"}
+            </span>
+            <span className="text-muted-foreground">
               {data ? t("list.results", { count: data.total }) : "—"}
             </span>
             {hasActiveFilters && (
@@ -205,15 +226,12 @@ function VendorsPage() {
             )}
           </div>
           <div className="flex items-center gap-2 text-sm">
-            <label className="text-xs text-muted-foreground">
-              {t("filters.sort")}
-            </label>
             <select
               value={filters.sort ?? "rating"}
               onChange={(e) =>
                 update({ sort: e.target.value as VendorSort, page: 1 })
               }
-              className="h-9 rounded-full border border-border bg-background px-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="h-10 rounded-full border border-border bg-card/70 px-4 text-sm backdrop-blur focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             >
               <option value="rating">{t("filters.sort_rating")}</option>
               <option value="newest">{t("filters.sort_newest")}</option>
@@ -224,7 +242,7 @@ function VendorsPage() {
               onChange={(e) =>
                 update({ rating: Number(e.target.value) || undefined, page: 1 })
               }
-              className="h-9 rounded-full border border-border bg-background px-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="h-10 rounded-full border border-border bg-card/70 px-4 text-sm backdrop-blur focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             >
               <option value="0">{t("filters.any_rating")}</option>
               <option value="3">3+ ★</option>
@@ -234,7 +252,7 @@ function VendorsPage() {
           </div>
         </div>
 
-        {/* Results */}
+        {/* Results — Bento Grid */}
         {isLoading ? (
           <div className="flex justify-center py-20">
             <LoadingSpinner />
@@ -255,9 +273,13 @@ function VendorsPage() {
           />
         ) : (
           <>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {data.data.map((v) => (
-                <VendorCard key={v.id} vendor={v} />
+            <div className="grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[200px] sm:grid-cols-4 sm:gap-4 lg:auto-rows-[220px]">
+              {data.data.map((v, i) => (
+                <VendorBentoCard
+                  key={v.id}
+                  vendor={v}
+                  size={BENTO_PATTERN[i % BENTO_PATTERN.length]}
+                />
               ))}
             </div>
             <Pagination
