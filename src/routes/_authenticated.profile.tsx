@@ -709,19 +709,23 @@ function AdminTabs() {
         <span className="text-xs text-muted-foreground">Go →</span>
       </Link>
 
-    <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="flex w-full flex-col h-auto gap-1 select-none">
-        <TabsTrigger value="overview" className="w-full justify-start">Overview</TabsTrigger>
-        <TabsTrigger value="manage" className="w-full justify-start">Manage</TabsTrigger>
-        <TabsTrigger value="messages" className="relative w-full justify-start">
-          Messages
-          {unread > 0 && (
-            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
-              {unread > 9 ? "9+" : unread}
-            </span>
-          )}
-        </TabsTrigger>
-      </TabsList>
+    <AdminTabsInner unread={unread} stats={stats} />
+    </>
+  );
+}
+
+function AdminTabsInner({ unread, stats }: { unread: number; stats: ReturnType<typeof useQuery> }) {
+  const [tab, setTab] = useState("overview");
+  return (
+    <Tabs value={tab} onValueChange={setTab} className="w-full">
+      <TabsMenu
+        value={tab}
+        items={[
+          { value: "overview", label: "Overview" },
+          { value: "manage", label: "Manage" },
+          { value: "messages", label: "Messages", badge: unread },
+        ]}
+      />
 
       <TabsContent value="overview" className="mt-4 space-y-3">
         <div className="grid grid-cols-3 gap-3">
