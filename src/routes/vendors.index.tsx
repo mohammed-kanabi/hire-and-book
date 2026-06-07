@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useMemo } from "react";
-import { Search, SlidersHorizontal, Sparkles, X } from "lucide-react";
+import { ChevronDown, Search as SearchIcon, SlidersHorizontal, MapPin } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -26,11 +26,11 @@ type Search = {
 export const Route = createFileRoute("/vendors/")({
   head: () => ({
     meta: [
-      { title: "Find Wedding Vendors — Silav Weddings" },
+      { title: "Discover Wedding Vendors — Silav Weddings" },
       {
         name: "description",
         content:
-          "Discover verified wedding photographers, venues, caterers and more across Kurdistan and Iraq.",
+          "Curated wedding photographers, venues, caterers, and decor across Kurdistan and Iraq.",
       },
     ],
   }),
@@ -102,64 +102,56 @@ function VendorsPage() {
   ];
 
   const activeCategory = filters.category ?? "all";
-  const hasActiveFilters =
-    !!filters.query ||
-    !!filters.city ||
-    (filters.minRating ?? 0) > 0 ||
-    activeCategory !== "all";
 
   return (
     <AppShell>
-      <div className="space-y-8">
+      <div className="-mx-4 -mt-4 bg-slate-50 pb-12 sm:-mx-6 sm:-mt-6 lg:-mx-8">
         {/* Hero */}
-        <section className="relative overflow-hidden rounded-3xl border border-border/60 bg-gradient-to-br from-primary/10 via-background to-accent/10 px-6 py-10 sm:px-10 sm:py-14">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-primary/20 blur-3xl"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-accent/20 blur-3xl"
-          />
-          <div className="relative max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-              <Sparkles className="h-3.5 w-3.5" />
-              {t("card.verified")}
-            </span>
-            <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
-              {t("page_title")}
+        <section className="rounded-b-[48px] bg-white px-6 pb-10 pt-12 shadow-sm sm:px-10 sm:pt-16">
+          <header className="mx-auto mb-8 max-w-3xl">
+            <h1
+              style={{ fontFamily: "'Playfair Display', serif" }}
+              className="text-4xl font-bold leading-tight text-slate-900 sm:text-5xl"
+            >
+              Discover your
+              <br />
+              <span className="italic text-amber-700">dream vendors</span>
             </h1>
-            <p className="mt-3 text-base text-muted-foreground sm:text-lg">
+            <p className="mt-3 text-sm text-slate-500 sm:text-base">
               {t("page_subtitle")}
             </p>
+          </header>
 
-            {/* Search */}
-            <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <input
-                  type="search"
-                  value={filters.query ?? ""}
-                  onChange={(e) => update({ query: e.target.value, page: 1 })}
-                  placeholder={t("filters.search_placeholder")}
-                  className="h-12 w-full rounded-full border border-border bg-background/80 pl-11 pr-4 text-sm shadow-sm backdrop-blur transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                />
+          <div className="mx-auto max-w-3xl space-y-4">
+            <div className="group relative">
+              <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+              <input
+                type="search"
+                value={filters.query ?? ""}
+                onChange={(e) => update({ query: e.target.value, page: 1 })}
+                placeholder={t("filters.search_placeholder")}
+                className="w-full rounded-2xl border border-slate-100 bg-slate-50 py-4 pl-12 pr-4 text-sm shadow-inner transition-all focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 group-hover:bg-white"
+              />
+            </div>
+
+            <div className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 transition-colors hover:bg-white">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-50">
+                <MapPin className="h-4 w-4 text-amber-600" />
               </div>
-              <div className="relative sm:w-56">
-                <input
-                  type="text"
-                  value={filters.city ?? ""}
-                  onChange={(e) => update({ city: e.target.value, page: 1 })}
-                  placeholder={t("filters.city_placeholder")}
-                  className="h-12 w-full rounded-full border border-border bg-background/80 px-4 text-sm shadow-sm backdrop-blur transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                />
-              </div>
+              <input
+                type="text"
+                value={filters.city ?? ""}
+                onChange={(e) => update({ city: e.target.value, page: 1 })}
+                placeholder={t("filters.city_placeholder")}
+                className="flex-1 bg-transparent text-sm font-semibold text-slate-700 placeholder:font-normal placeholder:text-slate-400 focus:outline-none"
+              />
+              <ChevronDown className="h-4 w-4 text-slate-400" />
             </div>
           </div>
         </section>
 
         {/* Category chips */}
-        <div className="-mx-2 flex gap-2 overflow-x-auto px-2 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex gap-2 overflow-x-auto px-6 py-8 sm:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {categoryChips.map((chip) => {
             const active = activeCategory === chip.value;
             return (
@@ -173,10 +165,10 @@ function VendorsPage() {
                   })
                 }
                 className={cn(
-                  "shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition",
+                  "whitespace-nowrap rounded-full px-6 py-2.5 text-xs font-bold tracking-wide transition-all",
                   active
-                    ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                    : "border-border bg-card text-foreground hover:border-primary/40 hover:bg-primary/5",
+                    ? "bg-slate-900 text-white shadow-md"
+                    : "border border-slate-100 bg-white text-slate-500 hover:border-amber-200 hover:text-slate-900",
                 )}
               >
                 {chip.label}
@@ -185,83 +177,100 @@ function VendorsPage() {
           })}
         </div>
 
-        {/* Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/60 bg-card/50 px-4 py-3 backdrop-blur">
-          <div className="flex items-center gap-3 text-sm">
-            <SlidersHorizontal className="h-4 w-4 text-muted-foreground" />
-            <span className="font-medium">
-              {data ? t("list.results", { count: data.total }) : "—"}
-            </span>
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={reset}
-                className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground transition hover:border-destructive/40 hover:text-destructive"
-              >
-                <X className="h-3 w-3" />
-                {t("filters.reset")}
-              </button>
-            )}
+        {/* Listings header */}
+        <div className="mb-6 flex items-center justify-between px-6 sm:px-10">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
+              {t("card.verified")} providers
+            </p>
+            <p className="text-xs font-medium text-slate-500">
+              {data
+                ? t("list.results", { count: data.total })
+                : t("list.empty_title")}
+              {filters.city ? ` in ${filters.city}` : ""}
+            </p>
           </div>
-          <div className="flex items-center gap-2 text-sm">
-            <label className="text-xs text-muted-foreground">
-              {t("filters.sort")}
-            </label>
-            <select
-              value={filters.sort ?? "rating"}
-              onChange={(e) =>
-                update({ sort: e.target.value as VendorSort, page: 1 })
-              }
-              className="h-9 rounded-full border border-border bg-background px-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-            >
-              <option value="rating">{t("filters.sort_rating")}</option>
-              <option value="newest">{t("filters.sort_newest")}</option>
-              <option value="name">{t("filters.sort_name")}</option>
-            </select>
-            <select
-              value={String(filters.minRating ?? 0)}
-              onChange={(e) =>
-                update({ minRating: Number(e.target.value) || 0, page: 1 })
-              }
-              className="h-9 rounded-full border border-border bg-background px-3 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-            >
-              <option value="0">{t("filters.any_rating")}</option>
-              <option value="3">3+ ★</option>
-              <option value="4">4+ ★</option>
-              <option value="4.5">4.5+ ★</option>
-            </select>
+          <div className="flex items-center gap-2">
+            <div className="relative">
+              <select
+                value={filters.sort ?? "rating"}
+                onChange={(e) =>
+                  update({ sort: e.target.value as VendorSort, page: 1 })
+                }
+                className="appearance-none rounded-xl border border-slate-100 bg-white py-2 pl-3 pr-8 text-xs font-bold text-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+              >
+                <option value="rating">{t("filters.sort_rating")}</option>
+                <option value="newest">{t("filters.sort_newest")}</option>
+                <option value="name">{t("filters.sort_name")}</option>
+              </select>
+              <SlidersHorizontal className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-amber-600" />
+            </div>
+            <div className="relative">
+              <select
+                value={String(filters.minRating ?? 0)}
+                onChange={(e) =>
+                  update({ minRating: Number(e.target.value) || 0, page: 1 })
+                }
+                className="appearance-none rounded-xl border border-slate-100 bg-white py-2 pl-3 pr-8 text-xs font-bold text-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+              >
+                <option value="0">{t("filters.any_rating")}</option>
+                <option value="3">3+ ★</option>
+                <option value="4">4+ ★</option>
+                <option value="4.5">4.5+ ★</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+            </div>
           </div>
         </div>
 
-        {/* Results */}
-        {isLoading ? (
-          <div className="flex justify-center py-20">
-            <LoadingSpinner />
-          </div>
-        ) : isError ? (
-          <EmptyState
-            title="Could not load vendors"
-            description={error instanceof Error ? error.message : "Try again later."}
-          />
-        ) : !data || data.data.length === 0 ? (
-          <EmptyState
-            title={t("list.empty_title")}
-            description={t("list.empty_description")}
-          />
-        ) : (
-          <>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {data.data.map((v) => (
-                <VendorCard key={v.id} vendor={v} />
-              ))}
+        {/* Listings */}
+        <div className="px-6 sm:px-10">
+          {isLoading ? (
+            <div className="flex justify-center py-20">
+              <LoadingSpinner />
             </div>
-            <Pagination
-              page={data.page}
-              totalPages={totalPages}
-              onPageChange={(p) => update({ page: p })}
+          ) : isError ? (
+            <EmptyState
+              title="Could not load vendors"
+              description={
+                error instanceof Error ? error.message : "Try again later."
+              }
             />
-          </>
-        )}
+          ) : !data || data.data.length === 0 ? (
+            <div className="rounded-[40px] border border-slate-100 bg-white p-10 text-center">
+              <EmptyState
+                title={t("list.empty_title")}
+                description={t("list.empty_description")}
+              />
+              <button
+                type="button"
+                onClick={reset}
+                className="mt-4 rounded-xl bg-slate-900 px-5 py-2.5 text-xs font-bold uppercase tracking-wide text-white"
+              >
+                {t("filters.reset")}
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="space-y-8 md:grid md:grid-cols-2 md:gap-8 md:space-y-0 xl:grid-cols-3">
+                {data.data.map((v, idx) => (
+                  <VendorCard
+                    key={v.id}
+                    vendor={v}
+                    featured={idx === 0 && filters.page === 1}
+                  />
+                ))}
+              </div>
+              <div className="mt-10">
+                <Pagination
+                  page={data.page}
+                  totalPages={totalPages}
+                  onPageChange={(p) => update({ page: p })}
+                />
+              </div>
+            </>
+          )}
+        </div>
       </div>
     </AppShell>
   );
