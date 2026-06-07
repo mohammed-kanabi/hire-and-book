@@ -32,6 +32,7 @@ export function ImageUploader({
   label,
   aspect = "square",
   className,
+  compact = false,
 }: ImageUploaderProps) {
   const { upload, uploading } = useUpload();
   const inputRef = useRef<HTMLInputElement>(null);
