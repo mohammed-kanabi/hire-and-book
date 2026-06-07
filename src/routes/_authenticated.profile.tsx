@@ -439,6 +439,9 @@ function VendorTabs({ userId }: { userId: string }) {
     queryFn: () => vendorsApi.services(vendor!.id),
   });
 
+  const unreadMsgs = useUnreadMessagesCount();
+  const unread = unreadMsgs.data ?? 0;
+
   if (!vendor) {
     return (
       <Card className="text-center">
@@ -462,11 +465,19 @@ function VendorTabs({ userId }: { userId: string }) {
 
   return (
     <Tabs defaultValue="overview" className="w-full">
-      <TabsList className="grid w-full grid-cols-4">
+      <TabsList className="grid w-full grid-cols-5">
         <TabsTrigger value="overview">Overview</TabsTrigger>
         <TabsTrigger value="manage">Manage</TabsTrigger>
         <TabsTrigger value="work">Photos</TabsTrigger>
         <TabsTrigger value="services">Services</TabsTrigger>
+        <TabsTrigger value="messages" className="relative">
+          Messages
+          {unread > 0 && (
+            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
+              {unread > 9 ? "9+" : unread}
+            </span>
+          )}
+        </TabsTrigger>
       </TabsList>
 
       <TabsContent value="manage" className="mt-4 space-y-3">
