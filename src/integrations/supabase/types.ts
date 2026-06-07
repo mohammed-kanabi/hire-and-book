@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       gallery_preferences: {
         Row: {
+          active_step: number
           autoplay: boolean
           created_at: string
           rotation_x: number
@@ -24,6 +25,7 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          active_step?: number
           autoplay?: boolean
           created_at?: string
           rotation_x?: number
@@ -32,6 +34,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          active_step?: number
           autoplay?: boolean
           created_at?: string
           rotation_x?: number
