@@ -1,6 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { HomeIcon, Storefront, MagnifyingGlass, CalendarDots, UserCircle } from "@phosphor-icons/react";
-import type { LucideIcon } from "lucide-react";
+import { House, Store, Search, CalendarHeart, CircleUserRound, type LucideIcon } from "lucide-react";
 
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
@@ -9,7 +8,7 @@ import { cn } from "@/lib/utils";
 interface Tab {
   to: string;
   label: string;
-  icon: React.ComponentType<{ size?: number; weight?: string; className?: string }>;
+  icon: LucideIcon;
 }
 
 /** Native-app-style fixed bottom navigation. Always visible. */
@@ -19,18 +18,18 @@ export function MobileTabBar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   const tabs: Tab[] = [
-    { to: "/", label: t("nav.home"), icon: HomeIcon },
-    { to: "/vendors", label: t("nav.vendors"), icon: Storefront },
-    { to: "/search", label: t("nav.search", { defaultValue: "Search" }), icon: MagnifyingGlass },
+    { to: "/", label: t("nav.home"), icon: House },
+    { to: "/vendors", label: t("nav.vendors"), icon: Store },
+    { to: "/search", label: t("nav.search", { defaultValue: "Search" }), icon: Search },
     {
       to: isAuthenticated ? "/bookings" : "/login",
       label: t("nav.my_bookings"),
-      icon: CalendarDots,
+      icon: CalendarHeart,
     },
     {
       to: isAuthenticated ? "/profile" : "/login",
       label: isAuthenticated ? t("nav.profile") : t("nav.sign_in"),
-      icon: UserCircle,
+      icon: CircleUserRound,
     },
   ];
 
@@ -83,9 +82,8 @@ export function MobileTabBar() {
                   )}
                 >
                   <Icon
-                    size={22}
-                    weight={active ? "fill" : "regular"}
-                    className="transition-all duration-300"
+                    className="h-[1.2rem] w-[1.2rem] transition-all duration-300"
+                    strokeWidth={active ? 2.5 : 2}
                   />
                 </span>
                 <span
