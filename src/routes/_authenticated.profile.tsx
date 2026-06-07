@@ -636,22 +636,36 @@ function AdminTabs() {
 function QuickLink({
   to,
   icon,
+  variant = "default",
   children,
 }: {
   to: string;
   icon: React.ReactNode;
+  variant?: "default" | "primary";
   children: React.ReactNode;
 }) {
+  if (variant === "primary") {
+    return (
+      <Link
+        to={to}
+        className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-primary p-4 text-primary-foreground shadow-lg shadow-primary/20 transition active:scale-95"
+      >
+        <span className="[&_svg]:h-6 [&_svg]:w-6">{icon}</span>
+        <span className="text-xs font-semibold">{children}</span>
+      </Link>
+    );
+  }
   return (
     <Link
       to={to}
-      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-medium text-primary-foreground shadow-sm hover:shadow-md"
+      className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-border/60 bg-card p-4 text-foreground shadow-sm transition hover:border-primary/40 hover:shadow-md active:scale-95"
     >
-      {icon}
-      {children}
+      <span className="text-primary [&_svg]:h-6 [&_svg]:w-6">{icon}</span>
+      <span className="text-xs font-semibold">{children}</span>
     </Link>
   );
 }
+
 
 function QuickRow({
   to,
