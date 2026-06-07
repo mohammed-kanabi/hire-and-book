@@ -1,10 +1,19 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { Moon, Sun } from "lucide-react";
+import { Link, useRouter, useRouterState } from "@tanstack/react-router";
+import { Moon, Sun, ArrowLeft } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { NotificationBell } from "@/components/common/NotificationBell";
 import silavLockup from "@/assets/silav-lockup.png";
+
+const ROOT_PATHS = new Set([
+  "/",
+  "/vendors",
+  "/search",
+  "/bookings",
+  "/profile",
+  "/dashboard",
+]);
 
 function useTheme() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -32,21 +41,39 @@ function useTheme() {
 
 export function AppBar() {
   const { theme, toggle } = useTheme();
+  const router = useRouter();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const showBack = !ROOT_PATHS.has(pathname.replace(/\/$/, "") || "/");
 
   return (
     <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-border bg-background/80 px-4 py-3 backdrop-blur-md">
-      <Link
-        to="/"
-        className="inline-flex min-w-0 items-center gap-2 rounded-md font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        aria-label="Silav Weddings — home"
-      >
-        <img
-          src={silavLockup}
-          alt="Silav Weddings"
-          dir="ltr"
-          className="h-12 max-w-[180px] object-contain sm:h-14 sm:max-w-[240px] md:h-16 md:max-w-[280px]"
-        />
-      </Link>
+      <div className="flex min-w-0 items-center gap-2">
+        {showBack && (
+          <button
+            type="button"
+            onClick={() => {
+              if (window.history.length > 1) router.history.back();
+              else router.navigate({ to: "/" });
+            }}
+            aria-label="Go back"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <ArrowLeft className="h-5 w-5 rtl:rotate-180" />
+          </button>
+        )}
+        <Link
+          to="/"
+          className="inline-flex min-w-0 items-center gap-2 rounded-md font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          aria-label="Silav Weddings — home"
+        >
+          <img
+            src={silavLockup}
+            alt="Silav Weddings"
+            dir="ltr"
+            className="h-12 max-w-[180px] object-contain sm:h-14 sm:max-w-[240px] md:h-16 md:max-w-[280px]"
+          />
+        </Link>
+      </div>
 
       <div className="flex items-center gap-2 sm:gap-3">
         <LanguageSwitcher />
