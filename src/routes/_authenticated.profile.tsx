@@ -1,18 +1,644 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { toast } from "sonner";
+import {
+  User as UserIcon,
+  Mail,
+  ShieldCheck,
+  Store,
+  CalendarCheck,
+  Heart,
+  MessageCircle,
+  LogOut,
+  Save,
+  Briefcase,
+  Award,
+  Users,
+  CreditCard,
+  FileText,
+  BadgeCheck,
+  Camera,
+} from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
-import { PlaceholderPage } from "@/components/common/PlaceholderPage";
-import { useTranslate } from "@/hooks/useTranslate";
+import { Card } from "@/components/common/Card";
+import { LoadingSpinner } from "@/components/common/LoadingSpinner";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/lib/supabase";
+import { vendorsApi } from "@/services/api/vendors.api";
 
 export const Route = createFileRoute("/_authenticated/profile")({
+  head: () => ({ meta: [{ title: "Profile — Silav Weddings" }] }),
   component: ProfilePage,
 });
 
 function ProfilePage() {
-  const { t } = useTranslate("common");
+  const { user, profile, loading, signOut, refreshProfile } = useAuth();
+
+  if (loading || !user) {
+    return (
+      <AppShell>
+        <div className="flex h-64 items-center justify-center">
+          <LoadingSpinner />
+        </div>
+      </AppShell>
+    );
+  }
+
+  const role = (profile?.role ?? "customer") as "customer" | "vendor" | "admin";
+
   return (
-    <AppShell withSidebar>
-      <PlaceholderPage title={t("pages.profile")} />
+    <AppShell>
+      <div className="space-y-5">
+        <ProfileHeader
+          user={user}
+          profile={profile}
+          role={role}
+          onSignOut={async () => {
+            try {
+              await signOut();
+            } catch (e) {
+              toast.error("Failed to sign out");
+            }
+          }}
+        />
+
+        <EditProfileCard
+          userId={user.id}
+          displayName={(profile as any)?.display_name ?? ""}
+          avatarUrl={(profile as any)?.avatar_url ?? ""}
+          onSaved={refreshProfile}
+        />
+
+        {role === "customer" && <CustomerTabs userId={user.id} />}
+        {role === "vendor" && <VendorTabs userId={user.id} />}
+        {role === "admin" && <AdminTabs />}
+      </div>
     </AppShell>
+  );
+}
+
+/* ---------------------------- Profile header ---------------------------- */
+
+function ProfileHeader({
+  user,
+  profile,
+  role,
+  onSignOut,
+}: {
+  user: { email?: string | null };
+  profile: any;
+  role: "customer" | "vendor" | "admin";
+  onSignOut: () => void;
+}) {
+  const name =
+    profile?.display_name ||
+    [profile?.first_name, profile?.last_name].filter(Boolean).join(" ") ||
+    user.email ||
+    "Member";
+  const initials = name
+    .split(" ")
+    .map((s: string) => s[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+  const roleLabel =
+    role === "admin" ? "Administrator" : role === "vendor" ? "Vendor" : "Customer";
+
+  return (
+    <Card padded={false} className="overflow-hidden">
+      <div className="h-24 bg-gradient-to-br from-primary/30 via-primary/15 to-accent" />
+      <div className="px-4 pb-4 -mt-10">
+        <div className="flex items-end gap-3">
+          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-4 border-card bg-muted">
+            {profile?.avatar_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={profile.avatar_url}
+                alt={name}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-primary/10 text-xl font-bold text-primary">
+                {initials || <UserIcon className="h-6 w-6" />}
+              </div>
+            )}
+          </div>
+          <div className="flex-1 min-w-0 pb-1">
+            <h1 className="truncate text-xl font-bold">{name}</h1>
+            <p className="flex items-center gap-1 text-xs text-muted-foreground">
+              <Mail className="h-3 w-3" /> {user.email}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
+            <ShieldCheck className="h-3 w-3" /> {roleLabel}
+          </span>
+          <button
+            type="button"
+            onClick={onSignOut}
+            className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent"
+          >
+            <LogOut className="h-3.5 w-3.5" /> Sign out
+          </button>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+/* --------------------------- Edit profile form -------------------------- */
+
+function EditProfileCard({
+  userId,
+  displayName,
+  avatarUrl,
+  onSaved,
+}: {
+  userId: string;
+  displayName: string;
+  avatarUrl: string;
+  onSaved: () => Promise<void> | void;
+}) {
+  const [name, setName] = useState(displayName);
+  const [avatar, setAvatar] = useState(avatarUrl);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => setName(displayName), [displayName]);
+  useEffect(() => setAvatar(avatarUrl), [avatarUrl]);
+
+  const handleSave = async () => {
+    setSaving(true);
+    const { error } = await supabase
+      .from("profiles")
+      .update({ display_name: name || null, avatar_url: avatar || null } as any)
+      .eq("id", userId);
+    setSaving(false);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success("Profile updated");
+    await onSaved();
+  };
+
+  return (
+    <Card>
+      <h2 className="mb-3 flex items-center gap-2 text-base font-semibold">
+        <UserIcon className="h-4 w-4 text-primary" /> Account details
+      </h2>
+      <div className="space-y-3">
+        <div>
+          <label className="mb-1 block text-xs font-medium text-muted-foreground">
+            Display name
+          </label>
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Your name"
+            className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-primary"
+          />
+        </div>
+        <div>
+          <label className="mb-1 flex items-center gap-1 text-xs font-medium text-muted-foreground">
+            <Camera className="h-3 w-3" /> Avatar URL
+          </label>
+          <input
+            value={avatar}
+            onChange={(e) => setAvatar(e.target.value)}
+            placeholder="https://…"
+            className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-primary"
+          />
+        </div>
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={saving}
+          className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground shadow-sm hover:shadow-md disabled:opacity-50"
+        >
+          <Save className="h-4 w-4" /> {saving ? "Saving…" : "Save changes"}
+        </button>
+      </div>
+    </Card>
+  );
+}
+
+/* ----------------------------- Stat tile -------------------------------- */
+
+function Stat({
+  icon,
+  label,
+  value,
+  to,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: number | string;
+  to?: string;
+}) {
+  const body = (
+    <Card className="h-full transition hover:border-primary/40 hover:shadow-md">
+      <div className="flex items-center justify-between">
+        <span className="text-xs text-muted-foreground">{label}</span>
+        {icon}
+      </div>
+      <p className="mt-2 text-2xl font-bold">{value}</p>
+    </Card>
+  );
+  return to ? <Link to={to}>{body}</Link> : body;
+}
+
+/* ------------------------------ Helpers --------------------------------- */
+
+const safeCount = async (
+  p: PromiseLike<{ count: number | null }>,
+): Promise<number> => {
+  try {
+    return (await p).count ?? 0;
+  } catch {
+    return 0;
+  }
+};
+
+/* --------------------------- Customer tabs ------------------------------ */
+
+function CustomerTabs({ userId }: { userId: string }) {
+  const counts = useQuery({
+    queryKey: ["profile-customer", userId],
+    queryFn: async () => {
+      const head = { count: "exact" as const, head: true };
+      const [bookings, saved] = await Promise.all([
+        safeCount(
+          supabase
+            .from("bookings" as never)
+            .select("*", head)
+            .eq("user_id", userId),
+        ),
+        safeCount(
+          supabase
+            .from("saved_vendors" as never)
+            .select("*", head)
+            .eq("user_id", userId),
+        ),
+      ]);
+      return { bookings, saved };
+    },
+  });
+
+  return (
+    <Tabs defaultValue="overview" className="w-full">
+      <TabsList className="grid w-full grid-cols-3">
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="bookings">Bookings</TabsTrigger>
+        <TabsTrigger value="saved">Saved</TabsTrigger>
+      </TabsList>
+
+      <TabsContent value="overview" className="mt-4 space-y-3">
+        <div className="grid grid-cols-2 gap-3">
+          <Stat
+            icon={<CalendarCheck className="h-4 w-4 text-primary" />}
+            label="My bookings"
+            value={counts.data?.bookings ?? 0}
+            to="/bookings"
+          />
+          <Stat
+            icon={<Heart className="h-4 w-4 text-rose-500" />}
+            label="Saved vendors"
+            value={counts.data?.saved ?? 0}
+            to="/saved"
+          />
+        </div>
+        <Card>
+          <h3 className="mb-2 text-sm font-semibold">Quick actions</h3>
+          <div className="flex flex-wrap gap-2">
+            <QuickLink to="/vendors" icon={<Store className="h-4 w-4" />}>
+              Browse vendors
+            </QuickLink>
+            <QuickLink to="/bookings/new" icon={<CalendarCheck className="h-4 w-4" />}>
+              New booking
+            </QuickLink>
+            <QuickLink to="/messages" icon={<MessageCircle className="h-4 w-4" />}>
+              Messages
+            </QuickLink>
+            <QuickLink to="/vendor/register" icon={<Briefcase className="h-4 w-4" />}>
+              Become a vendor
+            </QuickLink>
+          </div>
+        </Card>
+      </TabsContent>
+
+      <TabsContent value="bookings" className="mt-4">
+        <Card className="text-center">
+          <CalendarCheck className="mx-auto h-8 w-8 text-primary" />
+          <p className="mt-2 text-sm font-medium">
+            {counts.data?.bookings ?? 0} bookings
+          </p>
+          <Link
+            to="/bookings"
+            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
+          >
+            Open bookings
+          </Link>
+        </Card>
+      </TabsContent>
+
+      <TabsContent value="saved" className="mt-4">
+        <Card className="text-center">
+          <Heart className="mx-auto h-8 w-8 text-rose-500" />
+          <p className="mt-2 text-sm font-medium">
+            {counts.data?.saved ?? 0} saved vendors
+          </p>
+          <Link
+            to="/saved"
+            className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
+          >
+            Open favorites
+          </Link>
+        </Card>
+      </TabsContent>
+    </Tabs>
+  );
+}
+
+/* ----------------------------- Vendor tabs ------------------------------ */
+
+function VendorTabs({ userId }: { userId: string }) {
+  const vendorQ = useQuery({
+    queryKey: ["vendor", "byUser", userId],
+    queryFn: () => vendorsApi.getByUser(userId),
+  });
+  const vendor = vendorQ.data;
+
+  const portfolioQ = useQuery({
+    enabled: !!vendor?.id,
+    queryKey: ["vendor-portfolio", vendor?.id],
+    queryFn: () => vendorsApi.portfolio(vendor!.id),
+  });
+
+  const servicesQ = useQuery({
+    enabled: !!vendor?.id,
+    queryKey: ["vendor-services", vendor?.id],
+    queryFn: () => vendorsApi.services(vendor!.id),
+  });
+
+  if (!vendor) {
+    return (
+      <Card className="text-center">
+        <Store className="mx-auto h-10 w-10 text-primary" />
+        <h3 className="mt-2 text-base font-semibold">No vendor profile yet</h3>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Create your business listing to start receiving bookings.
+        </p>
+        <Link
+          to="/vendor/register"
+          className="mt-3 inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground"
+        >
+          Create vendor profile
+        </Link>
+      </Card>
+    );
+  }
+
+  const portfolio = portfolioQ.data ?? [];
+  const services = servicesQ.data ?? [];
+
+  return (
+    <Tabs defaultValue="overview" className="w-full">
+      <TabsList className="grid w-full grid-cols-3">
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="work">My work</TabsTrigger>
+        <TabsTrigger value="services">Services</TabsTrigger>
+      </TabsList>
+
+      <TabsContent value="overview" className="mt-4 space-y-3">
+        <div className="grid grid-cols-2 gap-3">
+          <Stat
+            icon={<Briefcase className="h-4 w-4 text-primary" />}
+            label="Portfolio items"
+            value={portfolio.length}
+          />
+          <Stat
+            icon={<Award className="h-4 w-4 text-amber-500" />}
+            label="Services"
+            value={services.length}
+          />
+        </div>
+        <Card>
+          <h3 className="mb-2 text-sm font-semibold">{vendor.business_name}</h3>
+          <p className="text-xs text-muted-foreground capitalize">
+            {vendor.business_type} · Status: {vendor.verification_status}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <QuickLink to="/vendor/manage" icon={<Briefcase className="h-4 w-4" />}>
+              Manage listing
+            </QuickLink>
+            <Link
+              to="/vendors/$vendorId"
+              params={{ vendorId: vendor.id }}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium hover:bg-accent"
+            >
+              View public page
+            </Link>
+          </div>
+        </Card>
+      </TabsContent>
+
+      <TabsContent value="work" className="mt-4">
+        {portfolio.length === 0 ? (
+          <Card className="text-center">
+            <Briefcase className="mx-auto h-8 w-8 text-primary" />
+            <p className="mt-2 text-sm font-medium">No work uploaded yet</p>
+            <p className="text-xs text-muted-foreground">
+              Showcase past events to attract more clients.
+            </p>
+            <Link
+              to="/vendor/manage"
+              className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
+            >
+              Add portfolio item
+            </Link>
+          </Card>
+        ) : (
+          <div className="grid grid-cols-2 gap-2">
+            {portfolio.map((p: any) => (
+              <div
+                key={p.id}
+                className="aspect-square overflow-hidden rounded-xl bg-muted"
+              >
+                {p.image_url ? (
+                  <img
+                    src={p.image_url}
+                    alt={p.title ?? "work"}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-xs text-muted-foreground">
+                    {p.title ?? "Untitled"}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </TabsContent>
+
+      <TabsContent value="services" className="mt-4 space-y-2">
+        {services.length === 0 ? (
+          <Card className="text-center">
+            <Award className="mx-auto h-8 w-8 text-amber-500" />
+            <p className="mt-2 text-sm font-medium">No services listed</p>
+            <Link
+              to="/vendor/manage"
+              className="mt-3 inline-flex h-9 items-center rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground"
+            >
+              Add a service
+            </Link>
+          </Card>
+        ) : (
+          services.map((s: any) => (
+            <Card key={s.id} className="flex items-center justify-between">
+              <div className="min-w-0">
+                <p className="truncate text-sm font-medium">{s.name}</p>
+                {s.description && (
+                  <p className="truncate text-xs text-muted-foreground">
+                    {s.description}
+                  </p>
+                )}
+              </div>
+              {s.price != null && (
+                <span className="ml-2 shrink-0 text-sm font-semibold text-primary">
+                  ${s.price}
+                </span>
+              )}
+            </Card>
+          ))
+        )}
+      </TabsContent>
+    </Tabs>
+  );
+}
+
+/* ------------------------------ Admin tabs ------------------------------ */
+
+function AdminTabs() {
+  const stats = useQuery({
+    queryKey: ["profile-admin-stats"],
+    queryFn: async () => {
+      const head = { count: "exact" as const, head: true };
+      const [users, vendors, pending] = await Promise.all([
+        safeCount(supabase.from("profiles").select("*", head)),
+        safeCount(supabase.from("vendors").select("*", head)),
+        safeCount(
+          supabase
+            .from("vendors")
+            .select("*", head)
+            .eq("verification_status", "pending"),
+        ),
+      ]);
+      return { users, vendors, pending };
+    },
+  });
+
+  return (
+    <Tabs defaultValue="overview" className="w-full">
+      <TabsList className="grid w-full grid-cols-2">
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="manage">Manage</TabsTrigger>
+      </TabsList>
+
+      <TabsContent value="overview" className="mt-4 space-y-3">
+        <div className="grid grid-cols-3 gap-3">
+          <Stat
+            icon={<Users className="h-4 w-4 text-primary" />}
+            label="Users"
+            value={stats.data?.users ?? 0}
+            to="/admin/users"
+          />
+          <Stat
+            icon={<Store className="h-4 w-4 text-primary" />}
+            label="Vendors"
+            value={stats.data?.vendors ?? 0}
+            to="/admin/vendors"
+          />
+          <Stat
+            icon={<BadgeCheck className="h-4 w-4 text-amber-500" />}
+            label="Pending"
+            value={stats.data?.pending ?? 0}
+            to="/admin/verification"
+          />
+        </div>
+        <Card>
+          <h3 className="mb-2 text-sm font-semibold">Admin shortcuts</h3>
+          <div className="flex flex-wrap gap-2">
+            <QuickLink to="/admin" icon={<ShieldCheck className="h-4 w-4" />}>
+              Dashboard
+            </QuickLink>
+            <QuickLink to="/admin/users" icon={<Users className="h-4 w-4" />}>
+              Users
+            </QuickLink>
+            <QuickLink to="/admin/vendors" icon={<Store className="h-4 w-4" />}>
+              Vendors
+            </QuickLink>
+          </div>
+        </Card>
+      </TabsContent>
+
+      <TabsContent value="manage" className="mt-4 space-y-2">
+        <QuickRow to="/admin/bookings" icon={<CalendarCheck className="h-4 w-4" />} label="Bookings" />
+        <QuickRow to="/admin/payments" icon={<CreditCard className="h-4 w-4" />} label="Payments" />
+        <QuickRow to="/admin/content" icon={<FileText className="h-4 w-4" />} label="Content" />
+        <QuickRow to="/admin/verification" icon={<BadgeCheck className="h-4 w-4" />} label="Verification" />
+        <QuickRow to="/admin/settings" icon={<ShieldCheck className="h-4 w-4" />} label="Settings" />
+      </TabsContent>
+    </Tabs>
+  );
+}
+
+/* --------------------------- Small components --------------------------- */
+
+function QuickLink({
+  to,
+  icon,
+  children,
+}: {
+  to: string;
+  icon: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <Link
+      to={to}
+      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-medium text-primary-foreground shadow-sm hover:shadow-md"
+    >
+      {icon}
+      {children}
+    </Link>
+  );
+}
+
+function QuickRow({
+  to,
+  icon,
+  label,
+}: {
+  to: string;
+  icon: React.ReactNode;
+  label: string;
+}) {
+  return (
+    <Link
+      to={to}
+      className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-3 text-sm font-medium hover:bg-accent"
+    >
+      <span className="flex items-center gap-2">
+        {icon}
+        {label}
+      </span>
+      <span className="text-xs text-muted-foreground">Open</span>
+    </Link>
   );
 }
