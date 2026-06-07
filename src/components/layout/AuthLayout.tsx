@@ -3,6 +3,7 @@ import { Link, useRouter } from "@tanstack/react-router";
 import { ShieldCheck, Heart, Star, ArrowLeft } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
+import { AppBar } from "@/components/layout/AppBar";
 import { useTranslate } from "@/hooks/useTranslate";
 import silavLockup from "@/assets/silav-lockup.png";
 
