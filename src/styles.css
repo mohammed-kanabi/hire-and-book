@@ -230,6 +230,15 @@
     letter-spacing: -0.02em;
   }
 
+  /* Arabic / Kurdish (Sorani) use Noto Kufi Arabic by default */
+  :lang(ar), :lang(ckb),
+  [dir="rtl"], [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3,
+  [dir="rtl"] h4, [dir="rtl"] h5, [dir="rtl"] h6,
+  [dir="rtl"] input, [dir="rtl"] textarea, [dir="rtl"] button, [dir="rtl"] select {
+    font-family: "Noto Kufi Arabic", var(--font-sans);
+    letter-spacing: 0;
+  }
+
   html, body {
     /* Prevent any rogue child from causing horizontal scroll on small screens */
     overflow-x: clip;
