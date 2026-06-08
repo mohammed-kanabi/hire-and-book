@@ -9,25 +9,27 @@ import {
   Layers,
 } from "lucide-react";
 
-import { Card } from "@/components/common/Card";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { supabase } from "@/lib/supabase";
-import { useTranslate } from "@/hooks/useTranslate";
 
 export const Route = createFileRoute("/_admin/admin/")({
   head: () => ({ meta: [{ title: "Admin — Silav Weddings" }] }),
   component: AdminDashboardPage,
 });
 
-function AdminDashboardPage() {
-  const { t } = useTranslate("common");
+const SERIF = "'Newsreader', ui-serif, Georgia, serif";
 
+function AdminDashboardPage() {
   const metrics = useQuery({
     queryKey: ["admin", "metrics", "core"],
     queryFn: async () => {
       const head = { count: "exact" as const, head: true };
       const safe = async (p: PromiseLike<{ count: number | null }>) => {
-        try { return (await p).count ?? 0; } catch { return 0; }
+        try {
+          return (await p).count ?? 0;
+        } catch {
+          return 0;
+        }
       };
       const [users, vendors, approved, pending, services, portfolio] =
         await Promise.all([
@@ -52,73 +54,183 @@ function AdminDashboardPage() {
     },
   });
 
-  const tiles = [
-    { label: "Users", value: metrics.data?.users, icon: <Users className="h-5 w-5 text-primary" />, to: "/admin/users" },
-    { label: "Vendors", value: metrics.data?.vendors, icon: <Store className="h-5 w-5 text-primary" />, to: "/admin/vendors" },
-    { label: "Approved", value: metrics.data?.approved, icon: <ShieldCheck className="h-5 w-5 text-emerald-600" />, to: "/admin/vendors" },
-    { label: "Pending review", value: metrics.data?.pending, icon: <ShieldCheck className="h-5 w-5 text-amber-600" />, to: "/admin/verification" },
-    { label: "Services", value: metrics.data?.services, icon: <Layers className="h-5 w-5 text-primary" />, to: "/admin/content" },
-    { label: "Portfolio photos", value: metrics.data?.portfolio, icon: <ImageIcon className="h-5 w-5 text-primary" />, to: "/admin/content" },
-  ];
+  const d = metrics.data;
 
   return (
-    <>
-      <div className="space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <p className="text-sm text-muted-foreground">Overview</p>
-            <h1 className="text-3xl font-bold">{t("pages.admin_dashboard")}</h1>
-          </div>
-          <Link
-            to="/admin/settings"
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-primary px-4 text-sm font-medium text-primary hover:bg-primary/10"
-          >
-            <SettingsIcon className="h-4 w-4" /> Platform settings
-          </Link>
+    <div className="space-y-8 text-[#3A3335]">
+      {/* Editorial header */}
+      <header>
+        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#8C857D]">
+          Overview
+        </span>
+        <h1
+          className="mt-1 text-4xl italic leading-tight text-[#3A3335] lg:text-5xl"
+          style={{ fontFamily: SERIF }}
+        >
+          Admin dashboard
+        </h1>
+        <p className="mt-2 max-w-md text-sm text-[#8C857D]">
+          A calm view of everything happening across the platform — vendors,
+          users, content, and bookings.
+        </p>
+        <Link
+          to="/admin/settings"
+          className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#E8E2DA] bg-white px-4 py-2 text-sm font-medium text-[#3A3335] transition-colors hover:bg-[#F2EDE4]"
+        >
+          <SettingsIcon className="h-4 w-4 text-[#D97757]" strokeWidth={1.75} />
+          Platform settings
+        </Link>
+      </header>
+
+      {/* Stats */}
+      {metrics.isLoading ? (
+        <div className="flex h-40 items-center justify-center">
+          <LoadingSpinner />
         </div>
+      ) : (
+        <section className="grid grid-cols-1 gap-3">
+          <StatCard
+            label="Users"
+            value={d?.users}
+            to="/admin/users"
+            icon={<Users className="h-6 w-6" strokeWidth={1.5} />}
+          />
+          <StatCard
+            label="Vendors"
+            value={d?.vendors}
+            to="/admin/vendors"
+            icon={<Store className="h-6 w-6" strokeWidth={1.5} />}
+          />
 
-        {metrics.isLoading ? (
-          <div className="flex h-40 items-center justify-center">
-            <LoadingSpinner />
+          <div className="grid grid-cols-2 gap-3">
+            <MiniStat
+              label="Approved"
+              value={d?.approved}
+              dotClass="bg-emerald-500"
+              to="/admin/vendors"
+            />
+            <MiniStat
+              label="Pending"
+              value={d?.pending}
+              dotClass="bg-amber-500"
+              to="/admin/verification"
+            />
           </div>
-        ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {tiles.map((tile) => (
-              <Link key={tile.label} to={tile.to} className="block">
-                <Card className="h-full transition hover:border-primary/40 hover:shadow-md">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm text-muted-foreground">{tile.label}</p>
-                    {tile.icon}
-                  </div>
-                  <p className="mt-2 text-3xl font-bold">{tile.value ?? "—"}</p>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        )}
 
-        <Card>
-          <h2 className="mb-3 text-lg font-semibold">Quick links</h2>
-          <div className="flex flex-wrap gap-2">
-            {[
-              { to: "/admin/users", label: "Manage users" },
-              { to: "/admin/vendors", label: "Manage vendors" },
-              { to: "/admin/verification", label: "Verification queue" },
-              { to: "/admin/content", label: "Homepage content" },
-              { to: "/admin/bookings", label: "Bookings" },
-              { to: "/admin/payments", label: "Payments" },
-            ].map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                className="inline-flex h-9 items-center rounded-lg border border-border px-3 text-sm font-medium text-foreground hover:bg-accent"
-              >
-                {l.label}
-              </Link>
-            ))}
-          </div>
-        </Card>
+          <StatCard
+            label="Services"
+            value={d?.services}
+            to="/admin/content"
+            icon={<Layers className="h-6 w-6" strokeWidth={1.5} />}
+          />
+          <StatCard
+            label="Portfolio photos"
+            value={d?.portfolio}
+            to="/admin/content"
+            icon={<ImageIcon className="h-6 w-6" strokeWidth={1.5} />}
+          />
+          <StatCard
+            label="Verification queue"
+            value={d?.pending}
+            to="/admin/verification"
+            icon={<ShieldCheck className="h-6 w-6" strokeWidth={1.5} />}
+          />
+        </section>
+      )}
+
+      {/* Quick links */}
+      <section className="border-t border-[#E8E2DA] pt-6">
+        <h2
+          className="mb-4 text-xl italic text-[#3A3335]"
+          style={{ fontFamily: SERIF }}
+        >
+          Quick links
+        </h2>
+        <div className="flex flex-wrap gap-2">
+          {[
+            { to: "/admin/users", label: "Manage users" },
+            { to: "/admin/vendors", label: "Manage vendors" },
+            { to: "/admin/verification", label: "Verification queue" },
+            { to: "/admin/content", label: "Homepage content" },
+            { to: "/admin/bookings", label: "Bookings" },
+            { to: "/admin/payments", label: "Payments" },
+            { to: "/admin/support", label: "Support inbox" },
+            { to: "/admin/theme", label: "Theme studio" },
+          ].map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="rounded-full border border-[#E8E2DA] bg-white px-4 py-1.5 text-xs font-medium text-[#3A3335] transition-colors hover:border-[#D97757] hover:text-[#D97757]"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ----------------------------- Stat tiles ----------------------------- */
+
+function StatCard({
+  label,
+  value,
+  icon,
+  to,
+}: {
+  label: string;
+  value: number | undefined;
+  icon: React.ReactNode;
+  to: string;
+}) {
+  return (
+    <Link
+      to={to}
+      className="flex items-start justify-between rounded-2xl border border-[#E8E2DA] bg-[#FAF7F2] p-5 transition-colors hover:border-[#D97757]/40 hover:bg-white"
+    >
+      <div className="flex flex-col">
+        <span className="text-sm text-[#8C857D]">{label}</span>
+        <span
+          className="mt-1 text-3xl font-semibold text-[#3A3335]"
+          style={{ fontFamily: SERIF }}
+        >
+          {value ?? "—"}
+        </span>
       </div>
-    </>
+      <span className="text-[#D97757] opacity-60">{icon}</span>
+    </Link>
+  );
+}
+
+function MiniStat({
+  label,
+  value,
+  dotClass,
+  to,
+}: {
+  label: string;
+  value: number | undefined;
+  dotClass: string;
+  to: string;
+}) {
+  return (
+    <Link
+      to={to}
+      className="rounded-2xl border border-[#E8E2DA] bg-[#FAF7F2] p-5 transition-colors hover:border-[#D97757]/40 hover:bg-white"
+    >
+      <span className="text-xs uppercase tracking-wider text-[#8C857D]">
+        {label}
+      </span>
+      <div className="mt-1 flex items-center justify-between">
+        <span
+          className="text-2xl text-[#3A3335]"
+          style={{ fontFamily: SERIF }}
+        >
+          {value ?? "—"}
+        </span>
+        <span className={`h-2 w-2 rounded-full ${dotClass}`} />
+      </div>
+    </Link>
   );
 }
