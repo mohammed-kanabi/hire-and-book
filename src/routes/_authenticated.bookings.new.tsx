@@ -19,6 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 const searchSchema = z.object({
   vendorId: z.string().optional(),
