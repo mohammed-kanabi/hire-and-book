@@ -73,11 +73,13 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
         <div className="lg:hidden">
           <AppBar />
         </div>
+
+        {/* Desktop-only floating back button (mobile uses in-hero back) */}
         <button
           type="button"
           onClick={goBack}
           aria-label="Go back"
-          className="fixed left-4 top-4 z-[60] inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-md transition hover:bg-muted lg:left-6 lg:top-6"
+          className="fixed left-6 top-6 z-[60] hidden h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-md transition hover:bg-muted lg:inline-flex"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
@@ -89,7 +91,15 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
           <div className="pointer-events-none absolute -bottom-20 -start-20 h-56 w-56 rounded-full bg-accent/40 blur-3xl" />
           <div className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]" />
 
-          <div className="relative z-10 px-6 pb-10 pt-8 space-y-3">
+          <div className="relative z-10 px-6 pb-10 pt-6 space-y-3">
+            <button
+              type="button"
+              onClick={goBack}
+              aria-label="Go back"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-primary-foreground ring-1 ring-white/25 backdrop-blur-md transition hover:bg-white/25 rtl:rotate-180"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
             <h2 className="text-3xl font-bold leading-tight tracking-tight">
               {t("auth:branding.tagline")}
             </h2>
@@ -102,6 +112,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
             </div>
           </div>
         </div>
+
 
         {/* Desktop header (language switcher only) */}
         <header className="relative z-10 hidden items-center justify-end px-6 py-5 lg:flex lg:px-10">
