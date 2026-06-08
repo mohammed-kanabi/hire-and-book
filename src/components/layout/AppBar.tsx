@@ -103,59 +103,61 @@ export function AppBar() {
   }
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-border bg-background/80 px-4 py-3 backdrop-blur-md">
-      <div className="flex min-w-0 items-center gap-2">
-        <Link
-          to="/"
-          className="inline-flex min-w-0 items-center gap-2 rounded-md font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          aria-label="Silav Weddings — home"
-        >
-          <img
-            src={silavLockup}
-            alt="Silav Weddings"
-            dir="ltr"
-            className="h-12 max-w-[180px] object-contain sm:h-14 sm:max-w-[240px] md:h-16 md:max-w-[280px]"
-          />
-        </Link>
-      </div>
+    <div className="sticky top-0 z-30 px-3 pt-3">
+      <header className="flex items-center justify-between gap-2 rounded-full border border-border/60 bg-background/80 px-4 py-2 shadow-sm backdrop-blur-md">
+        <div className="flex min-w-0 items-center gap-2">
+          <Link
+            to="/"
+            className="inline-flex min-w-0 items-center gap-2 rounded-full font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            aria-label="Silav Weddings — home"
+          >
+            <img
+              src={silavLockup}
+              alt="Silav Weddings"
+              dir="ltr"
+              className="h-10 max-w-[140px] object-contain sm:h-11 sm:max-w-[180px] md:h-12 md:max-w-[220px]"
+            />
+          </Link>
+        </div>
 
-      <div className="flex items-center gap-2 sm:gap-3">
-        <LanguageSwitcher />
-        <AdminLink />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button
-              type="button"
-              aria-label="Theme"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {mode === "system" ? (
-                <Monitor className="h-[1.15rem] w-[1.15rem]" />
-              ) : mode === "dark" ? (
-                <Moon className="h-[1.15rem] w-[1.15rem]" />
-              ) : (
-                <Sun className="h-[1.15rem] w-[1.15rem]" />
-              )}
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={() => setTheme("light")}>
-              <Sun className="mr-2 h-4 w-4" /> Light
-              {mode === "light" && <span className="ml-auto text-xs text-muted-foreground">✓</span>}
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setTheme("dark")}>
-              <Moon className="mr-2 h-4 w-4" /> Dark
-              {mode === "dark" && <span className="ml-auto text-xs text-muted-foreground">✓</span>}
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setTheme("system")}>
-              <Monitor className="mr-2 h-4 w-4" /> System
-              {mode === "system" && <span className="ml-auto text-xs text-muted-foreground">✓</span>}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <LanguageSwitcher />
+          <AdminLink />
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                aria-label="Theme"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {mode === "system" ? (
+                  <Monitor className="h-[1.15rem] w-[1.15rem]" />
+                ) : mode === "dark" ? (
+                  <Moon className="h-[1.15rem] w-[1.15rem]" />
+                ) : (
+                  <Sun className="h-[1.15rem] w-[1.15rem]" />
+                )}
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => setTheme("light")}>
+                <Sun className="mr-2 h-4 w-4" /> Light
+                {mode === "light" && <span className="ml-auto text-xs text-muted-foreground">✓</span>}
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setTheme("dark")}>
+                <Moon className="mr-2 h-4 w-4" /> Dark
+                {mode === "dark" && <span className="ml-auto text-xs text-muted-foreground">✓</span>}
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setTheme("system")}>
+                <Monitor className="mr-2 h-4 w-4" /> System
+                {mode === "system" && <span className="ml-auto text-xs text-muted-foreground">✓</span>}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
 
-        <NotificationBell />
-      </div>
-    </header>
+          <NotificationBell />
+        </div>
+      </header>
+    </div>
   );
 }
