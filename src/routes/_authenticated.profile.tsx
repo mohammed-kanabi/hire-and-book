@@ -94,6 +94,7 @@ function ProfileHero({
   onSignOut: () => void;
   onSaved: () => Promise<void> | void;
 }) {
+  const { t } = useTranslate("common");
   const emailName = user.email?.split("@")[0] ?? "";
   const initialName =
     profile?.display_name ||
@@ -116,7 +117,11 @@ function ProfileHero({
     .slice(0, 2)
     .toUpperCase();
   const roleLabel =
-    role === "admin" ? "Administrator" : role === "vendor" ? "Vendor" : "Customer";
+    role === "admin"
+      ? t("profile_page.role_admin")
+      : role === "vendor"
+        ? t("profile_page.role_vendor")
+        : t("profile_page.role_customer");
 
   const save = async (patch: { display_name?: string | null; avatar_url?: string | null }) => {
     setSaving(true);
@@ -136,13 +141,13 @@ function ProfileHero({
   const handleAvatarChange = async (url: string) => {
     setAvatar(url);
     const ok = await save({ avatar_url: url || null });
-    if (ok) toast.success(url ? "Photo updated" : "Photo removed");
+    if (ok) toast.success(url ? t("profile_page.photo_updated") : t("profile_page.photo_removed"));
   };
 
   const handleNameSave = async () => {
     const ok = await save({ display_name: name.trim() || null });
     if (ok) {
-      toast.success("Name updated");
+      toast.success(t("profile_page.name_updated"));
       setEditing(false);
     }
   };
