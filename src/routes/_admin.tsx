@@ -20,7 +20,8 @@ import { supabase } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 
 /**
- * Admin gate + admin panel shell with vertical tab rail.
+ * Admin gate + admin panel shell — "Editorial Calm" (Claude Opus inspired).
+ * Paper-cream surfaces, hairline borders, clay-coral accent, serif headings.
  * Client-only (ssr: false) — depends on Supabase localStorage session.
  */
 export const Route = createFileRoute("/_admin")({
@@ -61,7 +62,6 @@ const ADMIN_TABS: AdminTab[] = [
   { to: "/admin/theme", label: "Theme", icon: Palette },
   { to: "/admin/settings", label: "Settings", icon: SettingsIcon },
   { to: "/", label: "Back to store", icon: Home },
-
 ];
 
 function AdminLayout() {
@@ -72,12 +72,26 @@ function AdminLayout() {
 
   return (
     <AppShell fullBleed wide hideMobileTabBar>
-      <div className="flex min-h-[calc(100vh-4rem)]">
-        {/* Vertical tab rail */}
+      <div className="claude-admin flex min-h-[calc(100vh-4rem)] bg-[#FBF9F6] text-[#3A3335]">
+        {/* Vertical tab rail — editorial calm */}
         <nav
           aria-label="Admin sections"
-          className="sticky top-0 z-10 flex w-[72px] shrink-0 flex-col gap-1 border-r border-border bg-card/60 px-1.5 py-3 backdrop-blur lg:w-[220px] lg:px-3 lg:py-6"
+          className="sticky top-0 z-10 flex w-[78px] shrink-0 flex-col gap-1 border-r border-[#E8E2DA] bg-[#FAF7F2] px-1.5 py-5 lg:w-[220px] lg:items-stretch lg:px-3 lg:py-7"
         >
+          {/* Brand mark */}
+          <div className="mb-3 flex items-center justify-center lg:justify-start lg:px-1">
+            <span
+              aria-hidden
+              className="h-7 w-7 rounded-sm bg-[#D97757]"
+            />
+            <span
+              className="ml-2 hidden text-base italic tracking-tight text-[#3A3335] lg:inline"
+              style={{ fontFamily: "'Newsreader', serif" }}
+            >
+              Silav admin
+            </span>
+          </div>
+
           {ADMIN_TABS.map((tab) => {
             const Icon = tab.icon;
             const active = isActive(tab);
@@ -87,20 +101,17 @@ function AdminLayout() {
                 to={tab.to}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group relative flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium transition lg:flex-row lg:gap-3 lg:px-3 lg:py-2.5 lg:text-sm",
+                  "group relative flex flex-col items-center gap-1 rounded-lg px-1 py-2 text-[10px] font-medium transition-colors lg:flex-row lg:gap-3 lg:px-3 lg:py-2.5 lg:text-sm",
                   active
-                    ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                    ? "bg-[#F2EDE4] text-[#D97757]"
+                    : "text-[#8C857D] hover:bg-[#F2EDE4] hover:text-[#3A3335]",
                 )}
+                style={{ fontFamily: "'Inter', system-ui, sans-serif" }}
               >
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute left-0 top-1/2 h-6 w-0.5 -translate-y-1/2 rounded-r-full transition-all",
-                    active ? "bg-primary opacity-100" : "opacity-0",
-                  )}
+                <Icon
+                  className="h-5 w-5 shrink-0"
+                  strokeWidth={1.5}
                 />
-                <Icon className="h-5 w-5 shrink-0" strokeWidth={1.75} />
                 <span className="truncate leading-tight">{tab.label}</span>
               </Link>
             );
@@ -108,7 +119,10 @@ function AdminLayout() {
         </nav>
 
         {/* Content */}
-        <div className="min-w-0 flex-1 px-4 py-6 lg:px-10 lg:py-10">
+        <div
+          className="min-w-0 flex-1 px-5 py-8 lg:px-10 lg:py-10"
+          style={{ fontFamily: "'Inter', system-ui, sans-serif" }}
+        >
           <Outlet />
         </div>
       </div>
