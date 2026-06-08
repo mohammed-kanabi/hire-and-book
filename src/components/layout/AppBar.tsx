@@ -56,8 +56,14 @@ function useTheme() {
       applyDarkClass(e.matches);
       updateThemeColor(e.matches);
     };
-    mql.addEventListener("change", onChange);
-    return () => mql.removeEventListener("change", onChange);
+    if (typeof mql.addEventListener === "function") {
+      mql.addEventListener("change", onChange);
+      return () => mql.removeEventListener("change", onChange);
+    } else {
+      // Legacy Safari (<14)
+      mql.addListener(onChange as any);
+      return () => mql.removeListener(onChange as any);
+    }
   }, [mode]);
 
   const setTheme = (next: ThemeMode) => {
