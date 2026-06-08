@@ -57,6 +57,7 @@ const ADMIN_TABS: AdminTab[] = [
   { to: "/admin/content", label: "Content", icon: FileText },
   { to: "/admin/theme", label: "Theme", icon: Palette },
   { to: "/admin/settings", label: "Settings", icon: SettingsIcon },
+  { to: "/", label: "Back to store", icon: Home },
 ];
 
 function AdminLayout() {
