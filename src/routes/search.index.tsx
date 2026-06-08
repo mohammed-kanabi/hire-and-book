@@ -321,11 +321,11 @@ function SearchPage() {
 
         {showFilters && (
           <Card>
-            <CardContent className="grid gap-4 p-4 md:grid-cols-2 lg:grid-cols-3">
-              <div className="space-y-2">
+            <CardContent className="grid gap-4 p-4 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="space-y-2 min-w-0">
                 <Label>Category</Label>
                 <Select value={localCategory} onValueChange={(v) => setLocalCategory(v)}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">All categories</SelectItem>
                     {categoryOptions.map((o) => (
@@ -335,15 +335,15 @@ function SearchPage() {
                 </Select>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2 min-w-0">
                 <Label>City</Label>
-                <Input value={localCity} onChange={(e) => setLocalCity(e.target.value)} placeholder="Erbil, Duhok…" />
+                <Input value={localCity} onChange={(e) => setLocalCity(e.target.value)} placeholder="Erbil, Duhok…" className="w-full" />
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2 min-w-0">
                 <Label>Sort by</Label>
                 <Select value={localSort} onValueChange={(v) => setLocalSort(v as NonNullable<Search["sort"]>)}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="rating">Top rated</SelectItem>
                     <SelectItem value="newest">Newest</SelectItem>
@@ -397,15 +397,15 @@ function SearchPage() {
                 <Switch id="reviews" checked={localHasReviews} onCheckedChange={(v) => setLocalHasReviews(v)} />
               </div>
 
-              <div className="flex items-end gap-2 md:col-span-2 lg:col-span-3">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:col-span-2 xl:col-span-3">
                 <Button
                   onClick={applyFilters}
                   disabled={!filtersChanged}
-                  className="flex-1"
+                  className="w-full sm:flex-1"
                 >
                   Apply Filters
                 </Button>
-                <Button variant="outline" onClick={clearFilters} className="gap-2">
+                <Button variant="outline" onClick={clearFilters} className="w-full sm:w-auto gap-2 whitespace-nowrap">
                   <X className="h-4 w-4" /> Clear Filters
                 </Button>
               </div>
