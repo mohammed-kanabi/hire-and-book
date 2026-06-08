@@ -1,10 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
-import { Moon, Sun, ArrowLeft, ShieldCheck } from "lucide-react";
+import { Moon, Sun, Monitor, ArrowLeft, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { NotificationBell } from "@/components/common/NotificationBell";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import silavLockup from "@/assets/silav-lockup.png";
 
 // Home is the only page that hides the back button.
@@ -13,27 +19,42 @@ const NO_BACK_PATHS = new Set<string>(["/"]);
 // Pages that hide the full AppBar and show only a floating back button.
 const MINIMAL_BAR_PREFIXES = ["/vendors/", "/bookings/", "/reviews/"];
 
+type ThemeMode = "light" | "dark" | "system";
+
+function applyDarkClass(isDark: boolean) {
+  document.documentElement.classList.toggle("dark", isDark);
+}
+
 function useTheme() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [mode, setMode] = useState<ThemeMode>("system");
 
   useEffect(() => {
-    const stored = (localStorage.getItem("theme") as "light" | "dark" | null);
-    const initial =
-      stored ??
-      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    setTheme(initial);
-    document.documentElement.classList.toggle("dark", initial === "dark");
+    const stored = localStorage.getItem("theme") as ThemeMode | null;
+    const initial: ThemeMode = stored ?? "system";
+    setMode(initial);
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    applyDarkClass(initial === "dark" || (initial === "system" && mql.matches));
   }, []);
 
-  const toggle = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    document.documentElement.classList.toggle("dark", next === "dark");
+  // React to OS theme changes while in "system" mode.
+  useEffect(() => {
+    if (mode !== "system") return;
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = (e: MediaQueryListEvent) => applyDarkClass(e.matches);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, [mode]);
+
+  const setTheme = (next: ThemeMode) => {
     localStorage.setItem("theme", next);
-    setTheme(next);
+    setMode(next);
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    applyDarkClass(next === "dark" || (next === "system" && mql.matches));
   };
 
-  return { theme, toggle };
+  return { mode, setTheme };
 }
+
 
 function AdminLink() {
   const { isAdmin } = useAuth();
@@ -50,7 +71,7 @@ function AdminLink() {
 }
 
 export function AppBar() {
-  const { theme, toggle } = useTheme();
+  const { mode, setTheme } = useTheme();
   const router = useRouter();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const normalized = pathname.replace(/\/$/, "") || "/";
@@ -110,14 +131,38 @@ export function AppBar() {
       <div className="flex items-center gap-2 sm:gap-3">
         <LanguageSwitcher />
         <AdminLink />
-        <button
-          type="button"
-          onClick={toggle}
-          aria-label="Toggle theme"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          {theme === "dark" ? <Sun className="h-[1.15rem] w-[1.15rem]" /> : <Moon className="h-[1.15rem] w-[1.15rem]" />}
-        </button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              type="button"
+              aria-label="Theme"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {mode === "system" ? (
+                <Monitor className="h-[1.15rem] w-[1.15rem]" />
+              ) : mode === "dark" ? (
+                <Moon className="h-[1.15rem] w-[1.15rem]" />
+              ) : (
+                <Sun className="h-[1.15rem] w-[1.15rem]" />
+              )}
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onClick={() => setTheme("light")}>
+              <Sun className="mr-2 h-4 w-4" /> Light
+              {mode === "light" && <span className="ml-auto text-xs text-muted-foreground">✓</span>}
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setTheme("dark")}>
+              <Moon className="mr-2 h-4 w-4" /> Dark
+              {mode === "dark" && <span className="ml-auto text-xs text-muted-foreground">✓</span>}
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setTheme("system")}>
+              <Monitor className="mr-2 h-4 w-4" /> System
+              {mode === "system" && <span className="ml-auto text-xs text-muted-foreground">✓</span>}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+
         <NotificationBell />
       </div>
     </header>
