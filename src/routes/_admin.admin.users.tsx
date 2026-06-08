@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import {
   Users as UsersIcon,
@@ -12,11 +13,14 @@ import {
   Calendar,
   ArrowUpDown,
   Check,
+  Trash2,
 } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/hooks/useAuth";
+import { adminDeleteUser } from "@/lib/api/admin-control.functions";
 
 export const Route = createFileRoute("/_admin/admin/users")({
   component: AdminUsersPage,
