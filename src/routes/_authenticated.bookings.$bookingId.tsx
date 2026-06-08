@@ -36,7 +36,7 @@ export const Route = createFileRoute("/_authenticated/bookings/$bookingId")({
 
 function BookingDetailsPage() {
   const { bookingId } = Route.useParams();
-  const navigate = useNavigate();
+  
   const [booking, setBooking] = useState<BookingDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
