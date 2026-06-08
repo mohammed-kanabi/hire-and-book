@@ -300,6 +300,7 @@ const safeCount = async (
 /* --------------------------- Customer tabs ------------------------------ */
 
 function CustomerTabs({ userId }: { userId: string }) {
+  const { t } = useTranslate("common");
   const counts = useQuery({
     queryKey: ["profile-customer", userId],
     queryFn: async () => {
@@ -330,14 +331,14 @@ function CustomerTabs({ userId }: { userId: string }) {
       <div className="grid grid-cols-2 gap-3">
         <Stat
           icon={<CalendarCheck className="h-4 w-4" />}
-          label="My bookings"
+          label={t("profile_page.stats.my_bookings")}
           value={counts.data?.bookings ?? 0}
           to="/bookings"
         />
         <Stat
           icon={<Heart className="h-4 w-4" />}
           iconTone="rose"
-          label="Saved vendors"
+          label={t("profile_page.stats.saved_vendors")}
           value={counts.data?.saved ?? 0}
           to="/saved"
         />
@@ -345,14 +346,14 @@ function CustomerTabs({ userId }: { userId: string }) {
 
       <div className="space-y-2">
         <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-          Menu
+          {t("profile_page.menu")}
         </h3>
-        <QuickRow to="/bookings" icon={<CalendarCheck className="h-4 w-4" />} label="Bookings" />
-        <QuickRow to="/saved" icon={<Heart className="h-4 w-4" />} label="Saved vendors" />
-        <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
-        <QuickRow to="/support" icon={<LifeBuoy className="h-4 w-4" />} label="Chat with us" />
-        <QuickRow to="/vendor/register" icon={<Briefcase className="h-4 w-4" />} label="Become a vendor" />
-        <QuickRow to="/settings" icon={<SettingsIcon className="h-4 w-4" />} label="Settings" />
+        <QuickRow to="/bookings" icon={<CalendarCheck className="h-4 w-4" />} label={t("profile_page.links.bookings")} />
+        <QuickRow to="/saved" icon={<Heart className="h-4 w-4" />} label={t("profile_page.links.saved_vendors")} />
+        <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label={t("profile_page.links.messages")} badge={unread} />
+        <QuickRow to="/support" icon={<LifeBuoy className="h-4 w-4" />} label={t("profile_page.links.support")} />
+        <QuickRow to="/vendor/register" icon={<Briefcase className="h-4 w-4" />} label={t("profile_page.links.become_vendor")} />
+        <QuickRow to="/settings" icon={<SettingsIcon className="h-4 w-4" />} label={t("profile_page.links.settings")} />
 
       </div>
     </div>
@@ -362,6 +363,7 @@ function CustomerTabs({ userId }: { userId: string }) {
 /* ----------------------------- Vendor tabs ------------------------------ */
 
 function VendorTabs({ userId }: { userId: string }) {
+  const { t } = useTranslate("common");
   const vendorQ = useQuery({
     queryKey: ["vendor", "byUser", userId],
     queryFn: () => vendorsApi.getByUser(userId),
@@ -385,15 +387,15 @@ function VendorTabs({ userId }: { userId: string }) {
     return (
       <Card className="text-center">
         <Store className="mx-auto h-10 w-10 text-primary" />
-        <h3 className="mt-2 text-base font-semibold">No vendor profile yet</h3>
+        <h3 className="mt-2 text-base font-semibold">{t("profile_page.vendor.no_profile_title")}</h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Create your business listing to start receiving bookings.
+          {t("profile_page.vendor.no_profile_desc")}
         </p>
         <Link
           to="/vendor/register"
           className="mt-3 inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground"
         >
-          Create vendor profile
+          {t("profile_page.vendor.create_profile")}
         </Link>
       </Card>
     );
@@ -407,12 +409,12 @@ function VendorTabs({ userId }: { userId: string }) {
       <div className="grid grid-cols-2 gap-3">
         <Stat
           icon={<Briefcase className="h-4 w-4 text-primary" />}
-          label="Portfolio items"
+          label={t("profile_page.stats.portfolio_items")}
           value={portfolio.length}
         />
         <Stat
           icon={<Award className="h-4 w-4 text-amber-500" />}
-          label="Services"
+          label={t("profile_page.stats.services")}
           value={services.length}
         />
       </div>
@@ -420,24 +422,24 @@ function VendorTabs({ userId }: { userId: string }) {
       <Card>
         <h3 className="mb-1 text-sm font-semibold">{vendor.business_name}</h3>
         <p className="text-xs text-muted-foreground capitalize">
-          {vendor.business_type} · Status: {vendor.verification_status}
+          {vendor.business_type} · {t("profile_page.vendor.status")}: {vendor.verification_status}
         </p>
         <Link
           to="/vendors/$vendorId"
           params={{ vendorId: vendor.id }}
           className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium hover:bg-accent"
         >
-          View public page
+          {t("profile_page.vendor.view_public")}
         </Link>
       </Card>
 
       <div className="space-y-2">
         <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-          Vendor tools
+          {t("profile_page.vendor.tools")}
         </h3>
-        <QuickRow to="/vendor/manage" search={{ tab: "details" }} icon={<Briefcase className="h-4 w-4" />} label="Manage listing" />
-        <QuickRow to="/vendor/manage" search={{ tab: "portfolio" }} icon={<Award className="h-4 w-4" />} label="Photos & portfolio" />
-        <QuickRow to="/vendor/manage" search={{ tab: "services" }} icon={<FileText className="h-4 w-4" />} label="Services & pricing" />
+        <QuickRow to="/vendor/manage" search={{ tab: "details" }} icon={<Briefcase className="h-4 w-4" />} label={t("profile_page.links.manage_listing")} />
+        <QuickRow to="/vendor/manage" search={{ tab: "portfolio" }} icon={<Award className="h-4 w-4" />} label={t("profile_page.links.photos_portfolio")} />
+        <QuickRow to="/vendor/manage" search={{ tab: "services" }} icon={<FileText className="h-4 w-4" />} label={t("profile_page.links.services_pricing")} />
       </div>
     </div>
   );
@@ -446,6 +448,7 @@ function VendorTabs({ userId }: { userId: string }) {
 /* ------------------------------ Admin panel ----------------------------- */
 
 function AdminPanelLink() {
+  const { t } = useTranslate("common");
   return (
     <div className="space-y-3">
       <Link
@@ -453,9 +456,9 @@ function AdminPanelLink() {
         className="flex items-center justify-center gap-2 rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/15 via-primary/10 to-accent/30 px-4 py-4 shadow-sm transition hover:shadow-md"
       >
         <ShieldCheck className="h-5 w-5 text-primary" />
-        <span className="text-sm font-semibold">Go to admin panel</span>
+        <span className="text-sm font-semibold">{t("profile_page.admin.go_to_panel")}</span>
       </Link>
-      <QuickRow to="/admin/support" icon={<LifeBuoy className="h-4 w-4" />} label="Support inbox" />
+      <QuickRow to="/admin/support" icon={<LifeBuoy className="h-4 w-4" />} label={t("profile_page.admin.support_inbox")} />
     </div>
   );
 }
