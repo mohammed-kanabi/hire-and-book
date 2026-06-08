@@ -76,10 +76,14 @@ function SupportPage() {
   }
 
   return (
-    <AppShell>
-      <h1 className="mb-4 text-xl font-bold">Chat with us</h1>
+    <AppShell wide>
+      <div className="mb-4 flex items-center gap-2">
+        <MessageCircle className="h-5 w-5 text-primary" />
+        <h1 className="text-xl font-bold">Chat with us</h1>
+      </div>
 
-      <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
+      <div className="grid gap-4 lg:grid-cols-[320px_1fr]">
+
         {/* Thread list */}
         <div className="space-y-3">
           <button
@@ -131,7 +135,7 @@ function SupportPage() {
         </div>
 
         {/* Chat pane */}
-        <div className="min-h-[60vh]">
+        <div className="h-[calc(100vh-12rem)] min-h-[520px]">
           {activeId && user ? (
             <ChatPane threadId={activeId} userId={user.id} isAdmin={false} />
           ) : (
@@ -205,7 +209,7 @@ export function ChatPane({
   }
 
   return (
-    <Card className="flex h-full min-h-[60vh] flex-col p-0 overflow-hidden">
+    <Card className="flex h-full min-h-[420px] flex-col p-0 overflow-hidden">
       <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto p-4">
         {msgsQ.isLoading ? (
           <div className="flex justify-center py-8"><LoadingSpinner /></div>
