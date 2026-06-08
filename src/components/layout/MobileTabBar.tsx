@@ -42,7 +42,7 @@ export function MobileTabBar() {
       className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[420px] safe-bottom px-3 pb-3 pt-1"
     >
       <ul
-        className="relative flex items-stretch justify-between rounded-[28px] bg-white px-2 py-2 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.18)] ring-1 ring-slate-200/80"
+        className="relative flex items-stretch justify-between rounded-[28px] bg-card px-2 py-2 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.18)] ring-1 ring-border backdrop-blur-xl dark:bg-card/80"
       >
         {tabs.map((tab, idx) => {
           const Icon = tab.icon;
@@ -54,7 +54,7 @@ export function MobileTabBar() {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "group relative flex flex-col items-center justify-center gap-1 rounded-2xl px-1 pt-2 pb-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
-                  active ? "text-primary" : "text-slate-400 hover:text-slate-600",
+                  active ? "text-primary" : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {/* Backlight glow behind active icon */}
