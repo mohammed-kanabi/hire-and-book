@@ -193,6 +193,7 @@ export function ChatPane({
     e.preventDefault();
     const trimmed = body.trim();
     if (!trimmed || sending) return;
+    if (!isAdmin && !(await checkRateLimit("support_message"))) return;
     setSending(true);
     const { error } = await supabase.from("support_messages" as never).insert({
       thread_id: threadId,
