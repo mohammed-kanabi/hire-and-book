@@ -40,6 +40,7 @@ export const Route = createFileRoute("/_authenticated/profile")({
 
 function ProfilePage() {
   const { user, profile, loading, signOut, refreshProfile } = useAuth();
+  const { t } = useTranslate("common");
 
   if (loading || !user) {
     return (
@@ -64,7 +65,7 @@ function ProfilePage() {
             try {
               await signOut();
             } catch {
-              toast.error("Failed to sign out");
+              toast.error(t("profile_page.sign_out_failed"));
             }
           }}
           onSaved={refreshProfile}
