@@ -76,6 +76,7 @@ const FONT_OPTIONS = [
   "Playfair Display",
   "Lora",
   "Bebas Neue",
+  "Noto Kufi Arabic",
 ];
 
 const RADIUS_OPTIONS = [
