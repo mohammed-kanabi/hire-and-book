@@ -39,7 +39,7 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[420px] safe-bottom px-3 pb-3 pt-1"
+      className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[420px] px-3 pb-[max(env(safe-area-inset-bottom),0.25rem)] pt-1"
     >
       <ul
         className="relative flex items-stretch justify-between rounded-[28px] bg-card px-2 py-2 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.18)] ring-1 ring-border backdrop-blur-xl dark:bg-card/80"
