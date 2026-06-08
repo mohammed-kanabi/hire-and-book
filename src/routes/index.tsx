@@ -116,14 +116,11 @@ function HomePage() {
           className="relative z-10 h-[65vh] min-h-[460px] w-full overflow-hidden rounded-[2.5rem] bg-background shadow-gallery"
         >
           <PersistedDomeGallery galleryImages={galleryImages} />
-          <div className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-end bg-gradient-to-t from-black/70 via-black/20 to-transparent p-6 sm:p-10">
-            <h1 className="text-xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
-              Silav Weddings — The Premier Wedding Vendor Marketplace
-            </h1>
-            <p className="mt-2 max-w-xl text-sm text-white/80 sm:text-base">
-              Discover trusted photographers, venues, caterers, and more to make your celebration unforgettable.
-            </p>
-          </div>
+          {/* Visually hidden H1 retained for SEO/accessibility */}
+          <h1 className="sr-only">
+            Silav Weddings — The Premier Wedding Vendor Marketplace
+          </h1>
+
         </motion.div>
       </section>
 
