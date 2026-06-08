@@ -119,7 +119,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootShell({ children }: { children: ReactNode }) {
   // Pre-hydration theme bootstrap: applies persisted theme before React mounts
   // to avoid a light/dark flash on refresh. Stored under localStorage "theme".
-  const themeBootstrap = `(function(){try{var t=localStorage.getItem('theme');if(!t)t='system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');else document.documentElement.classList.remove('dark');}catch(e){}})();`;
+  const themeBootstrap = `(function(){try{var t=localStorage.getItem('theme');if(!t)t='system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');else document.documentElement.classList.remove('dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#0F0C15':'#FAFAFA');}catch(e){}})();`;
   return (
     <html lang="en">
       <head>
