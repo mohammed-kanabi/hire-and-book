@@ -12,14 +12,32 @@ export interface WebsiteSettings {
 }
 
 export interface ThemeSettings {
+  // Brand
   primary: string;
+  primary_foreground: string;
   secondary: string;
+  secondary_foreground: string;
   accent: string;
+  // Surfaces
   background: string;
   foreground: string;
   card: string;
+  popover: string;
+  muted: string;
+  muted_foreground: string;
   border: string;
+  input: string;
+  ring: string;
+  // States
   destructive: string;
+  success: string;
+  warning: string;
+  info: string;
+  // Navigation / hero
+  sidebar: string;
+  sidebar_foreground: string;
+  hero_bg: string;
+  // Shape & type
   radius: string;
   font_heading: string;
   font_body: string;
@@ -36,13 +54,26 @@ export const DEFAULT_WEBSITE: WebsiteSettings = {
 
 export const DEFAULT_THEME: ThemeSettings = {
   primary: "#8B5CF6",
+  primary_foreground: "#FFFFFF",
   secondary: "#F59E0B",
+  secondary_foreground: "#111827",
   accent: "#E9E2FF",
   background: "#FAFAFA",
   foreground: "#111827",
   card: "#FFFFFF",
+  popover: "#FFFFFF",
+  muted: "#F3F4F6",
+  muted_foreground: "#6B7280",
   border: "#E5E7EB",
+  input: "#E5E7EB",
+  ring: "#8B5CF6",
   destructive: "#EF4444",
+  success: "#10B981",
+  warning: "#F59E0B",
+  info: "#3B82F6",
+  sidebar: "#FFFFFF",
+  sidebar_foreground: "#111827",
+  hero_bg: "#8B5CF6",
   radius: "1rem",
   font_heading: "Outfit",
   font_body: "Figtree",
