@@ -76,7 +76,9 @@ function SupportPage() {
   }
 
   return (
-    <AppShell title="Chat with us">
+    <AppShell>
+      <h1 className="mb-4 text-xl font-bold">Chat with us</h1>
+
       <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
         {/* Thread list */}
         <div className="space-y-3">
