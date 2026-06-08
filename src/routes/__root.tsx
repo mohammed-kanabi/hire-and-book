@@ -83,18 +83,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "silavweddings" },
+      { name: "description", content: "A vendor marketplace and booking platform for users to find and book services." },
       { name: "author", content: "Lovable" },
-      { name: "theme-color", content: "#FAFAFA" },
+      // Mirrors --primary token in src/styles.css (HTML meta cannot read CSS vars).
+      { name: "theme-color", content: "#8B5CF6" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { name: "apple-mobile-web-app-title", content: "Silav Weddings" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "silavweddings" },
+      { property: "og:description", content: "A vendor marketplace and booking platform for users to find and book services." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "silavweddings" },
+      { name: "twitter:description", content: "A vendor marketplace and booking platform for users to find and book services." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f135dcdd-c9d9-44ad-bdb0-f6f996cff9e0/id-preview-3cb0be17--b31fc4b8-d0d2-4338-be3d-2b3939952526.lovable.app-1780930052739.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f135dcdd-c9d9-44ad-bdb0-f6f996cff9e0/id-preview-3cb0be17--b31fc4b8-d0d2-4338-be3d-2b3939952526.lovable.app-1780930052739.png" },
     ],
     links: [
       {
@@ -117,14 +122,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
-  // Pre-hydration theme bootstrap: applies persisted theme before React mounts
-  // to avoid a light/dark flash on refresh. Stored under localStorage "theme".
-  const themeBootstrap = `(function(){try{var t=localStorage.getItem('theme');if(!t)t='system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');else document.documentElement.classList.remove('dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#0F0C15':'#FAFAFA');}catch(e){}})();`;
   return (
     <html lang="en">
       <head>
         <HeadContent />
-        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
       </head>
       <body>
         {children}
@@ -133,7 +134,6 @@ function RootShell({ children }: { children: ReactNode }) {
     </html>
   );
 }
-
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
