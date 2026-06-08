@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, Calendar, Loader2, MapPin, StickyNote, Trash2 } from "lucide-react";
+import { Calendar, Loader2, MapPin, StickyNote, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
 
