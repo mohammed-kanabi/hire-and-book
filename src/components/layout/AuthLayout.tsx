@@ -70,15 +70,15 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
       {/* Form panel */}
       <main className="relative flex min-h-dvh flex-col">
         {/* Standard AppBar — consistent across all pages */}
-        <div className="relative lg:hidden">
+        <div className="sticky top-0 z-40 lg:hidden">
           <AppBar />
           <button
             type="button"
             onClick={goBack}
             aria-label="Go back"
-            className="absolute left-3 top-1/2 z-10 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border/60 bg-background/90 text-foreground shadow-sm backdrop-blur-md transition hover:bg-muted"
+            className="absolute left-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/60 bg-background/90 text-foreground shadow-sm backdrop-blur-md transition hover:bg-muted"
           >
-            <ArrowLeft className="h-4.5 w-4.5" />
+            <ArrowLeft className="h-5 w-5" />
           </button>
         </div>
 
