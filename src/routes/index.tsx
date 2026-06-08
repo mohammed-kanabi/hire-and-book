@@ -290,19 +290,19 @@ function HomePage() {
             transition={{ duration: 0.55 }}
           >
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              Real moments
+              {t("home.moments.eyebrow")}
             </span>
             <h3 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Swipe through celebrations made on Silav Weddings.
+              {t("home.moments.title")}
             </h3>
             <p className="mt-4 max-w-md text-muted-foreground">
-              Drag or tap the top card to flip through real weddings, dinners and parties — each one planned with vendors from our marketplace.
+              {t("home.moments.subtitle")}
             </p>
             <Link
               to="/vendors"
               className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-all hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
             >
-              Start your own <ArrowRight className="h-4 w-4" />
+              {t("home.moments.cta")} <ArrowRight className="h-4 w-4" />
             </Link>
           </motion.div>
           <motion.div
