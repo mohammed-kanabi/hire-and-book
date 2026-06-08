@@ -79,14 +79,24 @@ export const Route = createFileRoute("/")({
     context.queryClient.prefetchQuery(vendorStatsQuery);
   },
 
-  errorComponent: ({ error }) => (
-    <div role="alert" className="p-8 text-center text-sm text-muted-foreground">
-      Failed to load homepage: {error.message}
-    </div>
-  ),
-  notFoundComponent: () => <div className="p-8 text-center">Page not found.</div>,
+  errorComponent: ErrorBoundary,
+  notFoundComponent: NotFoundBoundary,
   component: HomePage,
 });
+
+function ErrorBoundary({ error }: { error: Error }) {
+  const { t } = useTranslate("common");
+  return (
+    <div role="alert" className="p-8 text-center text-sm text-muted-foreground">
+      {t("home.load_failed", { message: error.message })}
+    </div>
+  );
+}
+
+function NotFoundBoundary() {
+  const { t } = useTranslate("common");
+  return <div className="p-8 text-center">{t("home.not_found")}</div>;
+}
 
 function HomePage() {
   const { t } = useTranslate("common");
@@ -99,7 +109,9 @@ function HomePage() {
 
   const countLabel = (type: BusinessType) => {
     const n = vendorStats?.[type] ?? 0;
-    return n > 0 ? `${n} Verified Pro${n === 1 ? "" : "s"}` : "Coming soon";
+    return n > 0
+      ? t("home.categories.verified_pros", { count: n })
+      : t("home.categories.coming_soon");
   };
 
   return (
@@ -137,10 +149,10 @@ function HomePage() {
           className="mb-16 flex flex-col items-center text-center"
         >
           <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            Find your perfect team
+            {t("home.categories.title")}
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-            Explore our curated collection of verified industry professionals ready to make your vision a reality.
+            {t("home.categories.subtitle")}
           </p>
         </motion.div>
 
@@ -153,43 +165,43 @@ function HomePage() {
             variant?: "featured" | "wide" | "default";
           }> = [
             {
-              label: "Photographers",
+              label: t("home.categories.photographers"),
               sub: countLabel("photography"),
               img: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&q=80&w=800",
               span: "h-56 sm:h-72",
             },
             {
-              label: "Stunning Venues",
+              label: t("home.categories.venues"),
               sub: vendorStats?.venue
-                ? `${vendorStats.venue} verified venue${vendorStats.venue === 1 ? "" : "s"}`
-                : "From historic estates to modern lofts.",
+                ? t("home.categories.verified_venues", { count: vendorStats.venue })
+                : t("home.categories.venues_default_sub"),
               img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1200",
               span: "col-span-2 h-56 sm:h-72 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[576px]",
               variant: "featured",
             },
             {
-              label: "Entertainment",
+              label: t("home.categories.entertainment"),
               sub: countLabel("entertainment"),
               img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=800",
               span: "h-56 sm:h-72",
             },
             {
-              label: "Caterers",
+              label: t("home.categories.caterers"),
               sub: countLabel("catering"),
               img: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=800",
               span: "col-span-2 h-56 sm:h-80 lg:col-span-2",
             },
             {
-              label: "Decoration",
+              label: t("home.categories.decoration"),
               sub: countLabel("decoration"),
               img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=800",
               span: "col-span-2 h-56 sm:h-80 md:col-span-1 lg:col-span-2",
             },
             {
-              label: "All other vendors",
+              label: t("home.categories.other"),
               sub: vendorStats?.other
-                ? `${vendorStats.other} more professional${vendorStats.other === 1 ? "" : "s"}`
-                : "The masterminds behind every seamless celebration.",
+                ? t("home.categories.more_pros", { count: vendorStats.other })
+                : t("home.categories.other_default_sub"),
               img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1200",
               span: "col-span-4 h-72 sm:h-80 md:col-span-3 lg:col-span-4",
               variant: "wide",
@@ -220,13 +232,13 @@ function HomePage() {
                         <div className="absolute inset-0 flex flex-col justify-between gap-4 p-5 text-primary-foreground sm:gap-6 sm:p-10 sm:flex-row sm:items-end">
                           <div className="max-w-xl">
                             <span className="mb-2 inline-block rounded-full bg-background/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur sm:mb-3 sm:text-xs">
-                              Featured
+                              {t("home.categories.featured_badge")}
                             </span>
                             <p className="text-xl font-bold sm:text-3xl md:text-4xl">{c.label}</p>
                             <p className="mt-1 text-sm text-primary-foreground/80 sm:mt-2 sm:text-base">{c.sub}</p>
                           </div>
                           <div className="inline-flex items-center gap-2 self-start rounded-full bg-card px-4 py-2 text-xs font-semibold text-foreground shadow-lg transition-transform group-hover:translate-x-1 sm:px-5 sm:py-3 sm:text-sm sm:self-auto">
-                            <span>View all planners</span>
+                            <span>{t("home.categories.view_all_planners")}</span>
                             <ArrowRight className="h-4 w-4" />
                           </div>
                         </div>
@@ -237,7 +249,7 @@ function HomePage() {
                         <div className="absolute bottom-3 left-3 right-3 text-primary-foreground sm:bottom-6 sm:left-6 sm:right-auto">
                           {c.variant === "featured" && (
                             <span className="mb-1.5 inline-block rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary-foreground sm:mb-3 sm:px-3 sm:py-1 sm:text-xs">
-                              Most Popular
+                              {t("home.categories.popular_badge")}
                             </span>
                           )}
                           <p
@@ -278,19 +290,19 @@ function HomePage() {
             transition={{ duration: 0.55 }}
           >
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              Real moments
+              {t("home.moments.eyebrow")}
             </span>
             <h3 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Swipe through celebrations made on Silav Weddings.
+              {t("home.moments.title")}
             </h3>
             <p className="mt-4 max-w-md text-muted-foreground">
-              Drag or tap the top card to flip through real weddings, dinners and parties — each one planned with vendors from our marketplace.
+              {t("home.moments.subtitle")}
             </p>
             <Link
               to="/vendors"
               className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-all hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
             >
-              Start your own <ArrowRight className="h-4 w-4" />
+              {t("home.moments.cta")} <ArrowRight className="h-4 w-4" />
             </Link>
           </motion.div>
           <motion.div
@@ -320,7 +332,7 @@ function HomePage() {
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center rounded-2xl border border-dashed text-sm text-muted-foreground">
-                  No moments yet.
+                  {t("home.moments.empty")}
                 </div>
               )}
             </div>
@@ -334,16 +346,16 @@ function HomePage() {
         <section className="py-12">
           <div className="mb-8 flex items-end justify-between gap-6">
             <div>
-              <p className="text-sm font-medium text-primary">Editor's Picks</p>
+              <p className="text-sm font-medium text-primary">{t("home.featured.eyebrow")}</p>
               <h3 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                Top vendors this week
+                {t("home.featured.title")}
               </h3>
             </div>
             <Link
               to="/vendors"
               className="group hidden items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium text-foreground/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 sm:inline-flex"
             >
-              View all
+              {t("home.featured.view_all")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
@@ -393,7 +405,7 @@ function HomePage() {
               to="/vendors"
               className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
             >
-              View all vendors <ArrowRight className="h-4 w-4" />
+              {t("home.featured.view_all_mobile")} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </section>
@@ -413,14 +425,14 @@ function HomePage() {
             </div>
 
             <h2 className="text-3xl font-extrabold leading-[1.15] tracking-tight text-foreground">
-              Ready to plan{" "}
+              {t("home.cta.title_prefix")}{" "}
               <span className="bg-gradient-to-r from-secondary to-rose bg-clip-text text-transparent">
-                your event?
+                {t("home.cta.title_highlight")}
               </span>
             </h2>
 
             <p className="mt-4 text-[15px] font-medium leading-relaxed text-muted-foreground">
-              Browse trusted vendors and book your perfect venue in minutes.
+              {t("home.cta.subtitle")}
             </p>
 
             <div className="mt-10 flex w-full flex-col gap-3">
@@ -428,7 +440,7 @@ function HomePage() {
                 to="/vendors"
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-foreground px-6 py-4 text-base font-bold text-background transition-all hover:bg-foreground/90 hover:shadow-xl active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
               >
-                Get started
+                {t("home.cta.primary")}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
 
@@ -436,7 +448,7 @@ function HomePage() {
                 to="/register"
                 className="inline-flex w-full items-center justify-center rounded-2xl border border-border bg-card px-6 py-4 text-base font-bold text-foreground transition-all hover:border-foreground/20 hover:bg-muted active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
               >
-                Become a vendor
+                {t("home.cta.secondary")}
               </Link>
             </div>
 
@@ -447,7 +459,7 @@ function HomePage() {
                 <div className="h-8 w-8 rounded-full border-2 border-card bg-primary/40 shadow-sm ring-1 ring-border" />
               </div>
               <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                2k+ active hosts
+                {t("home.cta.active_hosts")}
               </span>
             </div>
           </div>
@@ -460,6 +472,7 @@ function HomePage() {
 type GalleryImage = { src: string; alt: string };
 
 function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[] }) {
+  const { t } = useTranslate("common");
   const { user } = useAuth();
   const userId = user?.id ?? null;
 
@@ -643,11 +656,11 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
       <button
         type="button"
         onClick={toggleAutoplay}
-        aria-label={prefs.autoplay ? "Pause gallery" : "Play gallery"}
+        aria-label={prefs.autoplay ? t("home.gallery.pause_aria") : t("home.gallery.play_aria")}
         className="absolute right-5 top-5 z-20 inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-foreground/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-foreground backdrop-blur-md transition hover:bg-foreground/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/60"
       >
         {prefs.autoplay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-        {prefs.autoplay ? "Pause" : "Play"}
+        {prefs.autoplay ? t("home.gallery.pause") : t("home.gallery.play")}
       </button>
 
       {/* Swipeable pagination dots */}
@@ -658,7 +671,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
       >
         <div
           role="tablist"
-          aria-label="Gallery rotation"
+          aria-label={t("home.gallery.rotation_label")}
           className="flex select-none items-center gap-2 rounded-full border border-foreground/10 bg-foreground/5 px-3 py-2 backdrop-blur-md"
         >
           {Array.from({ length: STEP_COUNT }).map((_, i) => {
@@ -669,7 +682,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                aria-label={`Go to step ${i + 1} of ${STEP_COUNT}`}
+                aria-label={t("home.gallery.step_aria", { current: i + 1, total: STEP_COUNT })}
                 onClick={() => goToStep(i)}
                 className={`rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/70 ${
                   isActive

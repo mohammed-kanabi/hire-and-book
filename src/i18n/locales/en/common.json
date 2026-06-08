@@ -77,7 +77,63 @@
   "tagline_full": "Plan unforgettable moments with trusted vendors. Compare prices, see real reviews, and book in minutes.",
   "home": {
     "hero_title": "Silav Weddings — The Premier Wedding Vendor Marketplace",
-    "hero_subtitle": "Discover trusted photographers, venues, caterers and more — all in one place."
+    "hero_subtitle": "Discover trusted photographers, venues, caterers and more — all in one place.",
+    "meta_title": "Silav Weddings — Vendor Marketplace & Bookings",
+    "meta_description": "Browse trusted wedding vendors and book in minutes.",
+    "og_description": "Browse trusted wedding vendors, view portfolios, and book your perfect team in minutes.",
+    "load_failed": "Failed to load homepage: {{message}}",
+    "not_found": "Page not found.",
+    "categories": {
+      "title": "Find your perfect team",
+      "subtitle": "Explore our curated collection of verified industry professionals ready to make your vision a reality.",
+      "photographers": "Photographers",
+      "venues": "Stunning Venues",
+      "entertainment": "Entertainment",
+      "caterers": "Caterers",
+      "decoration": "Decoration",
+      "other": "All other vendors",
+      "featured_badge": "Featured",
+      "popular_badge": "Most Popular",
+      "view_all_planners": "View all planners",
+      "venues_default_sub": "From historic estates to modern lofts.",
+      "other_default_sub": "The masterminds behind every seamless celebration.",
+      "coming_soon": "Coming soon",
+      "verified_pros_one": "{{count}} Verified Pro",
+      "verified_pros_other": "{{count}} Verified Pros",
+      "verified_venues_one": "{{count}} verified venue",
+      "verified_venues_other": "{{count}} verified venues",
+      "more_pros_one": "{{count}} more professional",
+      "more_pros_other": "{{count}} more professionals"
+    },
+    "moments": {
+      "eyebrow": "Real moments",
+      "title": "Swipe through celebrations made on Silav Weddings.",
+      "subtitle": "Drag or tap the top card to flip through real weddings, dinners and parties — each one planned with vendors from our marketplace.",
+      "cta": "Start your own",
+      "empty": "No moments yet."
+    },
+    "featured": {
+      "eyebrow": "Editor's Picks",
+      "title": "Top vendors this week",
+      "view_all": "View all",
+      "view_all_mobile": "View all vendors"
+    },
+    "cta": {
+      "title_prefix": "Ready to plan",
+      "title_highlight": "your event?",
+      "subtitle": "Browse trusted vendors and book your perfect venue in minutes.",
+      "primary": "Get started",
+      "secondary": "Become a vendor",
+      "active_hosts": "2k+ active hosts"
+    },
+    "gallery": {
+      "pause": "Pause",
+      "play": "Play",
+      "pause_aria": "Pause gallery",
+      "play_aria": "Play gallery",
+      "rotation_label": "Gallery rotation",
+      "step_aria": "Go to step {{current}} of {{total}}"
+    }
   },
   "footer": {
     "tagline": "Find and book trusted event vendors.",
