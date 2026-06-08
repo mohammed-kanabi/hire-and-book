@@ -209,7 +209,7 @@ export function ChatPane({
   }
 
   return (
-    <Card className="flex h-full min-h-[420px] flex-col p-0 overflow-hidden">
+    <Card className="flex h-full min-h-[280px] flex-col p-0 overflow-hidden">
       <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto p-4">
         {msgsQ.isLoading ? (
           <div className="flex justify-center py-8"><LoadingSpinner /></div>
