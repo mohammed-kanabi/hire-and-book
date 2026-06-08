@@ -135,7 +135,7 @@ function SupportPage() {
         </div>
 
         {/* Chat pane */}
-        <div className="min-h-[60vh]">
+        <div className="h-[calc(100vh-12rem)] min-h-[520px]">
           {activeId && user ? (
             <ChatPane threadId={activeId} userId={user.id} isAdmin={false} />
           ) : (
