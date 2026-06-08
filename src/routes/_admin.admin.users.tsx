@@ -382,8 +382,8 @@ function AdminUsersPage() {
                   </div>
                 </div>
 
-                {/* Role select */}
-                <div className="shrink-0">
+                {/* Role select + delete */}
+                <div className="flex shrink-0 items-center gap-2">
                   <div className="relative">
                     <select
                       value={u.role}
@@ -404,6 +404,29 @@ function AdminUsersPage() {
                       strokeWidth={1.5}
                     />
                   </div>
+                  <button
+                    type="button"
+                    disabled={
+                      deletingId === u.id || currentUser?.id === u.id
+                    }
+                    title={
+                      currentUser?.id === u.id
+                        ? "You cannot delete your own account here"
+                        : "Delete user"
+                    }
+                    onClick={() => {
+                      if (
+                        window.confirm(
+                          `Permanently delete user "${name}"? This removes their auth record and all related data.`,
+                        )
+                      ) {
+                        deleteUser.mutate(u.id);
+                      }
+                    }}
+                    className="inline-flex h-9 items-center justify-center rounded-full border border-[#E8E2DA] bg-white px-2.5 text-[#3A3335] transition hover:border-[#D97757]/40 hover:text-[#D97757] disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  </button>
                 </div>
               </div>
             );
