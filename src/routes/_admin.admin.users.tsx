@@ -117,6 +117,17 @@ function AdminUsersPage() {
     onError: (e) => toast.error(e instanceof Error ? e.message : "Failed"),
   });
 
+  const deleteUser = useMutation({
+    mutationFn: async (id: string) => deleteUserFn({ data: { userId: id } }),
+    onMutate: (id) => setDeletingId(id),
+    onSettled: () => setDeletingId(null),
+    onSuccess: () => {
+      toast.success("User deleted");
+      qc.invalidateQueries({ queryKey: ["admin", "profiles"] });
+    },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Delete failed"),
+  });
+
   const rows = q.data ?? [];
 
   const counts = useMemo(() => {
