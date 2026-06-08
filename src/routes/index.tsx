@@ -120,6 +120,9 @@ function HomePage() {
           <h1 className="sr-only">
             {t("home.hero_title")}
           </h1>
+          <p className="sr-only">
+            {t("home.hero_subtitle")}
+          </p>
 
         </motion.div>
       </section>
