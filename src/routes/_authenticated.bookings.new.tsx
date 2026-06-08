@@ -19,6 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 const searchSchema = z.object({
   vendorId: z.string().optional(),
@@ -92,6 +93,10 @@ function BookingsNewPage() {
     const user = userRes.user;
     if (!user) {
       toast.error("You must be signed in");
+      setSubmitting(false);
+      return;
+    }
+    if (!(await checkRateLimit("booking_create"))) {
       setSubmitting(false);
       return;
     }

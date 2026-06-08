@@ -8,6 +8,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/lib/supabase";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 export const Route = createFileRoute("/_authenticated/messages/$conversationId")({
   head: () => ({ meta: [{ title: "Conversation — Silav Weddings" }] }),
@@ -81,6 +82,9 @@ function ConversationPage() {
 
   const send = useMutation({
     mutationFn: async (body: string) => {
+      if (!(await checkRateLimit("chat_message"))) {
+        throw new Error("rate_limited");
+      }
       const { error } = await (supabase.from("messages" as never) as any).insert({
         conversation_id: conversationId,
         sender_id: user!.id,
@@ -96,7 +100,10 @@ function ConversationPage() {
       qc.invalidateQueries({ queryKey: ["messages", conversationId] });
       qc.invalidateQueries({ queryKey: ["my-conversations"] });
     },
-    onError: (e: any) => toast.error(e.message ?? "Failed to send"),
+    onError: (e: any) => {
+      if (e?.message === "rate_limited") return; // toast already shown
+      toast.error(e.message ?? "Failed to send");
+    },
   });
 
   const conv = convQ.data;

@@ -10,6 +10,7 @@ import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 export const Route = createFileRoute("/_authenticated/support")({
   head: () => ({ meta: [{ title: "Chat with us — Support" }] }),
@@ -62,6 +63,7 @@ function SupportPage() {
 
   async function createThread() {
     if (!user) return;
+    if (!(await checkRateLimit("support_thread"))) return;
     const { data, error } = await supabase
       .from("support_threads" as never)
       .insert({ user_id: user.id, subject: "Support request" } as never)
@@ -191,6 +193,7 @@ export function ChatPane({
     e.preventDefault();
     const trimmed = body.trim();
     if (!trimmed || sending) return;
+    if (!isAdmin && !(await checkRateLimit("support_message"))) return;
     setSending(true);
     const { error } = await supabase.from("support_messages" as never).insert({
       thread_id: threadId,

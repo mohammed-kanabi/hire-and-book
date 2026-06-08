@@ -9,6 +9,7 @@ import { Card } from "@/components/common/Card";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/lib/supabase";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 export const Route = createFileRoute("/_authenticated/messages/")({
   head: () => ({ meta: [{ title: "Messages — Silav Weddings" }] }),
@@ -45,6 +46,10 @@ function MessagesPage() {
           .maybeSingle();
         let convId = (existing as any)?.id as string | undefined;
         if (!convId) {
+          if (!(await checkRateLimit("conversation_create"))) {
+            navigate({ to: "/messages", search: {}, replace: true });
+            return;
+          }
           const { data: created, error } = await (
             supabase.from("conversations" as never) as any
           )
