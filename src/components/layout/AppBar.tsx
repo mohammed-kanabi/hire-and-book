@@ -25,6 +25,16 @@ function applyDarkClass(isDark: boolean) {
   document.documentElement.classList.toggle("dark", isDark);
 }
 
+const THEME_COLOR_LIGHT = "#FAFAFA";
+const THEME_COLOR_DARK = "#0F0C15";
+
+function updateThemeColor(isDark: boolean) {
+  const meta = document.querySelector('meta[name="theme-color"]') as HTMLMetaElement | null;
+  if (meta) {
+    meta.setAttribute("content", isDark ? THEME_COLOR_DARK : THEME_COLOR_LIGHT);
+  }
+}
+
 function useTheme() {
   const [mode, setMode] = useState<ThemeMode>("system");
 
