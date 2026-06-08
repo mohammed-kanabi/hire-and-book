@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, Calendar, Loader2, MapPin, StickyNote, Trash2 } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Calendar, Loader2, MapPin, StickyNote, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
 
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/_authenticated/bookings/$bookingId")({
 
 function BookingDetailsPage() {
   const { bookingId } = Route.useParams();
-  const navigate = useNavigate();
+  
   const [booking, setBooking] = useState<BookingDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -71,10 +71,6 @@ function BookingDetailsPage() {
   return (
     <AppShell withSidebar>
       <div className="mx-auto w-full max-w-2xl space-y-4 p-4 md:p-6">
-        <Button variant="ghost" size="sm" onClick={() => navigate({ to: "/bookings" })}>
-          <ArrowLeft className="mr-1 h-4 w-4" />
-          Back
-        </Button>
 
         {loading ? (
           <div className="flex justify-center py-16 text-muted-foreground">

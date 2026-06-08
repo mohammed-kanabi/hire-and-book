@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Send, ArrowLeft } from "lucide-react";
+import { Send } from "lucide-react";
 import { toast } from "sonner";
 
 import { AppShell } from "@/components/layout/AppShell";
@@ -114,13 +114,6 @@ function ConversationPage() {
     <AppShell fullBleed>
       <div className="flex h-[calc(100vh-180px)] flex-col">
         <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-border bg-background/95 px-4 py-3 backdrop-blur">
-          <Link
-            to="/messages"
-            aria-label="Back to messages"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-accent"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </Link>
           <div className="h-9 w-9 overflow-hidden rounded-full bg-primary/10">
             {conv?.vendor?.cover_image_url ? (
               <img
