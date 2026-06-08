@@ -513,6 +513,7 @@ function QuickRow({
   badge?: number;
   search?: Record<string, string>;
 }) {
+  const { t } = useTranslate("common");
   return (
     <Link
       to={to}
@@ -528,7 +529,7 @@ function QuickRow({
           </span>
         ) : null}
       </span>
-      <span className="text-xs text-muted-foreground">Open →</span>
+      <span className="text-xs text-muted-foreground">{t("profile_page.links.open")}</span>
     </Link>
   );
 }
