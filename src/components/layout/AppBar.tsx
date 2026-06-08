@@ -43,7 +43,9 @@ function useTheme() {
     const initial: ThemeMode = stored ?? "system";
     setMode(initial);
     const mql = window.matchMedia("(prefers-color-scheme: dark)");
-    applyDarkClass(initial === "dark" || (initial === "system" && mql.matches));
+    const isDark = initial === "dark" || (initial === "system" && mql.matches);
+    applyDarkClass(isDark);
+    updateThemeColor(isDark);
   }, []);
 
   // React to OS theme changes while in "system" mode.
