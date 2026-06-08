@@ -11,6 +11,7 @@ import {
   Settings as SettingsIcon,
   Home,
   LifeBuoy,
+  Briefcase,
   type LucideIcon,
 } from "lucide-react";
 
