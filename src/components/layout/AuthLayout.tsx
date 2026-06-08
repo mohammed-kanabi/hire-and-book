@@ -47,7 +47,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
 
         <Link to="/" className="relative z-10 inline-flex min-w-0 items-center text-lg font-semibold">
           <span className="inline-flex items-center rounded-xl bg-white/95 px-3 py-2 ring-1 ring-white/25 backdrop-blur-md">
-            <img src={silavLockup} alt="Silav Weddings" dir="ltr" className="h-9 max-w-[160px] object-contain lg:h-10 lg:max-w-[200px]" />
+            <img src={silavLockup} alt="Silav Weddings" dir="ltr" className="h-11 max-w-[180px] object-contain lg:h-12 lg:max-w-[240px]" />
           </span>
         </Link>
 
