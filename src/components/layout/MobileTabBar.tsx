@@ -53,29 +53,29 @@ export function MobileTabBar() {
                 to={tab.to}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group relative flex flex-col items-center justify-center gap-1 rounded-2xl px-1 pt-2 pb-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/40",
-                  active ? "text-slate-900" : "text-slate-400 hover:text-slate-600",
+                  "group relative flex flex-col items-center justify-center gap-1 rounded-2xl px-1 pt-2 pb-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+                  active ? "text-primary" : "text-slate-400 hover:text-slate-600",
                 )}
               >
-                {/* Bold radial glow behind active icon */}
+                {/* Backlight glow behind active icon */}
                 <span
                   aria-hidden
                   className={cn(
-                    "pointer-events-none absolute left-1/2 top-1 h-12 w-12 -translate-x-1/2 rounded-full bg-slate-900/25 blur-xl transition-opacity duration-300",
+                    "pointer-events-none absolute left-1/2 top-1 h-12 w-12 -translate-x-1/2 rounded-full bg-primary/30 blur-xl transition-opacity duration-300",
                     active ? "opacity-100" : "opacity-0",
                   )}
                 />
                 <span className="relative flex h-6 w-6 items-center justify-center">
                   <Icon
                     className="h-[22px] w-[22px]"
-                    strokeWidth={active ? 2.75 : 1.75}
-                    fill={active ? "currentColor" : "none"}
+                    strokeWidth={1.75}
+                    fill="none"
                   />
                 </span>
                 <span
                   className={cn(
-                    "text-[11px] leading-none tracking-tight transition-all duration-200",
-                    active ? "font-bold text-slate-900" : "font-medium",
+                    "text-[11px] leading-none tracking-tight font-medium transition-colors duration-200",
+                    active && "text-primary",
                   )}
                 >
                   {tab.label}
@@ -84,7 +84,7 @@ export function MobileTabBar() {
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute -bottom-0.5 left-1/2 h-[3px] -translate-x-1/2 rounded-full bg-slate-900 shadow-[0_0_12px_2px_rgba(15,23,42,0.55)] transition-all duration-300 ease-out",
+                    "absolute -bottom-0.5 left-1/2 h-[3px] -translate-x-1/2 rounded-full bg-primary shadow-[0_0_12px_2px_hsl(var(--primary)/0.55)] transition-all duration-300 ease-out",
                     active ? "w-10 opacity-100" : "w-0 opacity-0",
                   )}
                 />
