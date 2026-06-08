@@ -373,8 +373,6 @@ function VendorTabs({ userId }: { userId: string }) {
     queryFn: () => vendorsApi.services(vendor!.id),
   });
 
-  const unreadMsgs = useUnreadMessagesCount();
-  const unread = unreadMsgs.data ?? 0;
 
   if (!vendor) {
     return (
