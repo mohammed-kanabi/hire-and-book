@@ -64,7 +64,9 @@ function useTheme() {
     localStorage.setItem("theme", next);
     setMode(next);
     const mql = window.matchMedia("(prefers-color-scheme: dark)");
-    applyDarkClass(next === "dark" || (next === "system" && mql.matches));
+    const isDark = next === "dark" || (next === "system" && mql.matches);
+    applyDarkClass(isDark);
+    updateThemeColor(isDark);
   };
 
   return { mode, setTheme };
