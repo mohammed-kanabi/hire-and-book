@@ -46,6 +46,10 @@ function MessagesPage() {
           .maybeSingle();
         let convId = (existing as any)?.id as string | undefined;
         if (!convId) {
+          if (!(await checkRateLimit("conversation_create"))) {
+            navigate({ to: "/messages", search: {}, replace: true });
+            return;
+          }
           const { data: created, error } = await (
             supabase.from("conversations" as never) as any
           )
