@@ -65,12 +65,12 @@ function AdminLayout() {
     tab.exact ? pathname === tab.to : pathname === tab.to || pathname.startsWith(tab.to + "/");
 
   return (
-    <AppShell fullBleed>
-      <div className="flex min-h-[calc(100vh-8rem)]">
+    <AppShell fullBleed wide hideMobileTabBar>
+      <div className="flex min-h-[calc(100vh-4rem)]">
         {/* Vertical tab rail */}
         <nav
           aria-label="Admin sections"
-          className="sticky top-0 z-10 flex w-[68px] shrink-0 flex-col gap-1 border-r border-border bg-card/60 px-1.5 py-3 backdrop-blur"
+          className="sticky top-0 z-10 flex w-[72px] shrink-0 flex-col gap-1 border-r border-border bg-card/60 px-1.5 py-3 backdrop-blur lg:w-[220px] lg:px-3 lg:py-6"
         >
           {ADMIN_TABS.map((tab) => {
             const Icon = tab.icon;
@@ -81,7 +81,7 @@ function AdminLayout() {
                 to={tab.to}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group relative flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium transition",
+                  "group relative flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium transition lg:flex-row lg:gap-3 lg:px-3 lg:py-2.5 lg:text-sm",
                   active
                     ? "bg-primary/10 text-primary"
                     : "text-muted-foreground hover:bg-accent hover:text-foreground",
@@ -94,7 +94,7 @@ function AdminLayout() {
                     active ? "bg-primary opacity-100" : "opacity-0",
                   )}
                 />
-                <Icon className="h-5 w-5" strokeWidth={1.75} />
+                <Icon className="h-5 w-5 shrink-0" strokeWidth={1.75} />
                 <span className="truncate leading-tight">{tab.label}</span>
               </Link>
             );
@@ -102,7 +102,7 @@ function AdminLayout() {
         </nav>
 
         {/* Content */}
-        <div className="min-w-0 flex-1 px-3 py-4">
+        <div className="min-w-0 flex-1 px-4 py-6 lg:px-10 lg:py-10">
           <Outlet />
         </div>
       </div>
