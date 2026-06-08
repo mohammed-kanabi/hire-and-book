@@ -8,6 +8,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/lib/supabase";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 export const Route = createFileRoute("/_authenticated/messages/$conversationId")({
   head: () => ({ meta: [{ title: "Conversation — Silav Weddings" }] }),
