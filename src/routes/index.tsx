@@ -332,7 +332,7 @@ function HomePage() {
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center rounded-2xl border border-dashed text-sm text-muted-foreground">
-                  No moments yet.
+                  {t("home.moments.empty")}
                 </div>
               )}
             </div>
