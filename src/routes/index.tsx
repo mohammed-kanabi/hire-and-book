@@ -149,10 +149,10 @@ function HomePage() {
           className="mb-16 flex flex-col items-center text-center"
         >
           <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            Find your perfect team
+            {t("home.categories.title")}
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-            Explore our curated collection of verified industry professionals ready to make your vision a reality.
+            {t("home.categories.subtitle")}
           </p>
         </motion.div>
 
@@ -165,43 +165,43 @@ function HomePage() {
             variant?: "featured" | "wide" | "default";
           }> = [
             {
-              label: "Photographers",
+              label: t("home.categories.photographers"),
               sub: countLabel("photography"),
               img: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&q=80&w=800",
               span: "h-56 sm:h-72",
             },
             {
-              label: "Stunning Venues",
+              label: t("home.categories.venues"),
               sub: vendorStats?.venue
-                ? `${vendorStats.venue} verified venue${vendorStats.venue === 1 ? "" : "s"}`
-                : "From historic estates to modern lofts.",
+                ? t("home.categories.verified_venues", { count: vendorStats.venue })
+                : t("home.categories.venues_default_sub"),
               img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1200",
               span: "col-span-2 h-56 sm:h-72 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[576px]",
               variant: "featured",
             },
             {
-              label: "Entertainment",
+              label: t("home.categories.entertainment"),
               sub: countLabel("entertainment"),
               img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=800",
               span: "h-56 sm:h-72",
             },
             {
-              label: "Caterers",
+              label: t("home.categories.caterers"),
               sub: countLabel("catering"),
               img: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=800",
               span: "col-span-2 h-56 sm:h-80 lg:col-span-2",
             },
             {
-              label: "Decoration",
+              label: t("home.categories.decoration"),
               sub: countLabel("decoration"),
               img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=800",
               span: "col-span-2 h-56 sm:h-80 md:col-span-1 lg:col-span-2",
             },
             {
-              label: "All other vendors",
+              label: t("home.categories.other"),
               sub: vendorStats?.other
-                ? `${vendorStats.other} more professional${vendorStats.other === 1 ? "" : "s"}`
-                : "The masterminds behind every seamless celebration.",
+                ? t("home.categories.more_pros", { count: vendorStats.other })
+                : t("home.categories.other_default_sub"),
               img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1200",
               span: "col-span-4 h-72 sm:h-80 md:col-span-3 lg:col-span-4",
               variant: "wide",
