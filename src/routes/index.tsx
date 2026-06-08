@@ -425,14 +425,14 @@ function HomePage() {
             </div>
 
             <h2 className="text-3xl font-extrabold leading-[1.15] tracking-tight text-foreground">
-              Ready to plan{" "}
+              {t("home.cta.title_prefix")}{" "}
               <span className="bg-gradient-to-r from-secondary to-rose bg-clip-text text-transparent">
-                your event?
+                {t("home.cta.title_highlight")}
               </span>
             </h2>
 
             <p className="mt-4 text-[15px] font-medium leading-relaxed text-muted-foreground">
-              Browse trusted vendors and book your perfect venue in minutes.
+              {t("home.cta.subtitle")}
             </p>
 
             <div className="mt-10 flex w-full flex-col gap-3">
@@ -440,7 +440,7 @@ function HomePage() {
                 to="/vendors"
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-foreground px-6 py-4 text-base font-bold text-background transition-all hover:bg-foreground/90 hover:shadow-xl active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
               >
-                Get started
+                {t("home.cta.primary")}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
 
@@ -448,7 +448,7 @@ function HomePage() {
                 to="/register"
                 className="inline-flex w-full items-center justify-center rounded-2xl border border-border bg-card px-6 py-4 text-base font-bold text-foreground transition-all hover:border-foreground/20 hover:bg-muted active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
               >
-                Become a vendor
+                {t("home.cta.secondary")}
               </Link>
             </div>
 
@@ -459,7 +459,7 @@ function HomePage() {
                 <div className="h-8 w-8 rounded-full border-2 border-card bg-primary/40 shadow-sm ring-1 ring-border" />
               </div>
               <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                2k+ active hosts
+                {t("home.cta.active_hosts")}
               </span>
             </div>
           </div>
