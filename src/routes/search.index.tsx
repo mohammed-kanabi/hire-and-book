@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Search as SearchIcon, MapPin, Star, Loader2, SlidersHorizontal, X } from "lucide-react";
 
@@ -82,32 +82,64 @@ function SearchPage() {
 
   const [input, setInput] = useState(search.q ?? "");
   const term = useDebounced(input.trim(), 300);
-  const [city, setCity] = useState(search.city ?? "");
-  const cityTerm = useDebounced(city.trim(), 300);
   const [results, setResults] = useState<VendorHit[]>([]);
   const [loading, setLoading] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
 
-  const category = search.category ?? "all";
-  const minRating = search.minRating ?? 0;
-  const minPrice = search.minPrice ?? 0;
-  const maxPrice = search.maxPrice ?? 0;
-  const featured = search.featured ?? false;
-  const hasReviews = search.hasReviews ?? false;
-  const sort = search.sort ?? "rating";
+  // Applied values from URL
+  const appliedCategory = search.category ?? "all";
+  const appliedCity = search.city ?? "";
+  const appliedMinRating = search.minRating ?? 0;
+  const appliedMinPrice = search.minPrice ?? 0;
+  const appliedMaxPrice = search.maxPrice ?? 0;
+  const appliedFeatured = search.featured ?? false;
+  const appliedHasReviews = search.hasReviews ?? false;
+  const appliedSort = search.sort ?? "rating";
 
-  const patch = (p: Partial<Search>) =>
-    navigate({ search: (prev: Search) => ({ ...prev, ...p }), replace: true });
+  // Local filter panel state (does not auto-sync to URL)
+  const [localCategory, setLocalCategory] = useState(appliedCategory);
+  const [localCity, setLocalCity] = useState(appliedCity);
+  const [localMinRating, setLocalMinRating] = useState(appliedMinRating);
+  const [localMinPrice, setLocalMinPrice] = useState(appliedMinPrice);
+  const [localMaxPrice, setLocalMaxPrice] = useState(appliedMaxPrice);
+  const [localFeatured, setLocalFeatured] = useState(appliedFeatured);
+  const [localHasReviews, setLocalHasReviews] = useState(appliedHasReviews);
+  const [localSort, setLocalSort] = useState<NonNullable<Search["sort"]>>(appliedSort);
 
-  // sync q and city to URL
+  const patch = useCallback(
+    (p: Partial<Search>) =>
+      navigate({ search: (prev: Search) => ({ ...prev, ...p }), replace: true }),
+    [navigate],
+  );
+
+  // Sync search text to URL
   useEffect(() => {
     patch({ q: term || undefined });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [term]);
+  }, [term, patch]);
+
+  // Sync local panel state when URL changes while panel is closed
   useEffect(() => {
-    patch({ city: cityTerm || undefined });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cityTerm]);
+    if (!showFilters) {
+      setLocalCategory(appliedCategory);
+      setLocalCity(appliedCity);
+      setLocalMinRating(appliedMinRating);
+      setLocalMinPrice(appliedMinPrice);
+      setLocalMaxPrice(appliedMaxPrice);
+      setLocalFeatured(appliedFeatured);
+      setLocalHasReviews(appliedHasReviews);
+      setLocalSort(appliedSort);
+    }
+  }, [
+    showFilters,
+    appliedCategory,
+    appliedCity,
+    appliedMinRating,
+    appliedMinPrice,
+    appliedMaxPrice,
+    appliedFeatured,
+    appliedHasReviews,
+    appliedSort,
+  ]);
 
   useEffect(() => {
     let cancelled = false;
@@ -116,10 +148,10 @@ function SearchPage() {
 
       // Budget filter — restrict by vendor_services
       let budgetIds: string[] | null = null;
-      if (minPrice > 0 || maxPrice > 0) {
+      if (appliedMinPrice > 0 || appliedMaxPrice > 0) {
         let sq = supabase.from("vendor_services").select("vendor_id");
-        if (minPrice > 0) sq = sq.gte("price", minPrice);
-        if (maxPrice > 0) sq = sq.lte("price", maxPrice);
+        if (appliedMinPrice > 0) sq = sq.gte("price", appliedMinPrice);
+        if (appliedMaxPrice > 0) sq = sq.lte("price", appliedMaxPrice);
         const { data: svc } = await sq;
         budgetIds = Array.from(
           new Set((svc ?? []).map((s) => s.vendor_id).filter(Boolean) as string[]),
@@ -141,11 +173,11 @@ function SearchPage() {
         .eq("verification_status", "approved")
         .limit(60);
 
-      if (category !== "all") query = query.eq("business_type", category);
-      if (cityTerm) query = query.ilike("city", `%${cityTerm}%`);
-      if (minRating > 0) query = query.gte("rating", minRating);
-      if (featured) query = query.eq("is_featured", true);
-      if (hasReviews) query = query.gt("total_reviews", 0);
+      if (appliedCategory !== "all") query = query.eq("business_type", appliedCategory);
+      if (appliedCity) query = query.ilike("city", `%${appliedCity}%`);
+      if (appliedMinRating > 0) query = query.gte("rating", appliedMinRating);
+      if (appliedFeatured) query = query.eq("is_featured", true);
+      if (appliedHasReviews) query = query.gt("total_reviews", 0);
       if (budgetIds) query = query.in("id", budgetIds);
       if (term) {
         query = query.or(
@@ -153,14 +185,14 @@ function SearchPage() {
         );
       }
 
-      if (sort === "newest") query = query.order("created_at", { ascending: false });
-      else if (sort === "name") query = query.order("business_name", { ascending: true });
+      if (appliedSort === "newest") query = query.order("created_at", { ascending: false });
+      else if (appliedSort === "name") query = query.order("business_name", { ascending: true });
       else query = query.order("rating", { ascending: false });
 
       const { data } = await query;
       let rows = (data as VendorHit[]) ?? [];
       // price sorts: client-side based on min service price
-      if (sort === "price_asc" || sort === "price_desc") {
+      if (appliedSort === "price_asc" || appliedSort === "price_desc") {
         const ids = rows.map((r) => r.id);
         if (ids.length) {
           const { data: svc } = await supabase
@@ -175,7 +207,7 @@ function SearchPage() {
           rows = [...rows].sort((a, b) => {
             const av = min.get(a.id) ?? Infinity;
             const bv = min.get(b.id) ?? Infinity;
-            return sort === "price_asc" ? av - bv : bv - av;
+            return appliedSort === "price_asc" ? av - bv : bv - av;
           });
         }
       }
@@ -187,7 +219,17 @@ function SearchPage() {
     return () => {
       cancelled = true;
     };
-  }, [term, cityTerm, category, minRating, minPrice, maxPrice, featured, hasReviews, sort]);
+  }, [
+    term,
+    appliedCategory,
+    appliedCity,
+    appliedMinRating,
+    appliedMinPrice,
+    appliedMaxPrice,
+    appliedFeatured,
+    appliedHasReviews,
+    appliedSort,
+  ]);
 
   const heading = useMemo(
     () => (term ? `Results for "${term}"` : "Discover vendors"),
@@ -195,21 +237,58 @@ function SearchPage() {
   );
 
   const activeCount =
-    (category !== "all" ? 1 : 0) +
-    (cityTerm ? 1 : 0) +
-    (minRating > 0 ? 1 : 0) +
-    (minPrice > 0 || maxPrice > 0 ? 1 : 0) +
-    (featured ? 1 : 0) +
-    (hasReviews ? 1 : 0);
+    (appliedCategory !== "all" ? 1 : 0) +
+    (appliedCity ? 1 : 0) +
+    (appliedMinRating > 0 ? 1 : 0) +
+    (appliedMinPrice > 0 || appliedMaxPrice > 0 ? 1 : 0) +
+    (appliedFeatured ? 1 : 0) +
+    (appliedHasReviews ? 1 : 0);
 
-  const resetAll = () => {
-    setInput("");
-    setCity("");
-    navigate({ search: {}, replace: true });
+  const applyFilters = () => {
+    navigate({
+      search: (prev: Search) => ({
+        ...prev,
+        q: term || undefined,
+        category: localCategory === "all" ? undefined : localCategory,
+        city: localCity || undefined,
+        minRating: localMinRating || undefined,
+        minPrice: localMinPrice || undefined,
+        maxPrice: localMaxPrice || undefined,
+        featured: localFeatured || undefined,
+        hasReviews: localHasReviews || undefined,
+        sort: localSort,
+      }),
+      replace: true,
+    });
+  };
+
+  const clearFilters = () => {
+    setLocalCategory("all");
+    setLocalCity("");
+    setLocalMinRating(0);
+    setLocalMinPrice(0);
+    setLocalMaxPrice(0);
+    setLocalFeatured(false);
+    setLocalHasReviews(false);
+    setLocalSort("rating");
+    navigate({
+      search: (prev: Search) => ({ q: prev.q }),
+      replace: true,
+    });
   };
 
   const categoryOptions = categories?.map((c) => ({ value: c.slug, label: c.name })) ??
     BUSINESS_TYPES.map((b) => ({ value: b, label: b.replace(/_/g, " ") }));
+
+  const filtersChanged =
+    localCategory !== appliedCategory ||
+    localCity !== appliedCity ||
+    localMinRating !== appliedMinRating ||
+    localMinPrice !== appliedMinPrice ||
+    localMaxPrice !== appliedMaxPrice ||
+    localFeatured !== appliedFeatured ||
+    localHasReviews !== appliedHasReviews ||
+    localSort !== appliedSort;
 
   return (
     <AppShell>
@@ -245,7 +324,7 @@ function SearchPage() {
             <CardContent className="grid gap-4 p-4 md:grid-cols-2 lg:grid-cols-3">
               <div className="space-y-2">
                 <Label>Category</Label>
-                <Select value={category} onValueChange={(v) => patch({ category: v === "all" ? undefined : v })}>
+                <Select value={localCategory} onValueChange={(v) => setLocalCategory(v)}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">All categories</SelectItem>
@@ -258,12 +337,12 @@ function SearchPage() {
 
               <div className="space-y-2">
                 <Label>City</Label>
-                <Input value={city} onChange={(e) => setCity(e.target.value)} placeholder="Erbil, Duhok…" />
+                <Input value={localCity} onChange={(e) => setLocalCity(e.target.value)} placeholder="Erbil, Duhok…" />
               </div>
 
               <div className="space-y-2">
                 <Label>Sort by</Label>
-                <Select value={sort} onValueChange={(v) => patch({ sort: v as Search["sort"] })}>
+                <Select value={localSort} onValueChange={(v) => setLocalSort(v as NonNullable<Search["sort"]>)}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="rating">Top rated</SelectItem>
@@ -276,13 +355,13 @@ function SearchPage() {
               </div>
 
               <div className="space-y-2">
-                <Label>Minimum rating: {minRating || "Any"}</Label>
+                <Label>Minimum rating: {localMinRating || "Any"}</Label>
                 <Slider
-                  value={[minRating]}
+                  value={[localMinRating]}
                   min={0}
                   max={5}
                   step={0.5}
-                  onValueChange={(v) => patch({ minRating: v[0] || undefined })}
+                  onValueChange={(v) => setLocalMinRating(v[0])}
                 />
               </div>
 
@@ -291,8 +370,8 @@ function SearchPage() {
                 <Input
                   type="number"
                   min={0}
-                  value={minPrice || ""}
-                  onChange={(e) => patch({ minPrice: Number(e.target.value) || undefined })}
+                  value={localMinPrice || ""}
+                  onChange={(e) => setLocalMinPrice(Number(e.target.value) || 0)}
                   placeholder="0"
                 />
               </div>
@@ -302,25 +381,32 @@ function SearchPage() {
                 <Input
                   type="number"
                   min={0}
-                  value={maxPrice || ""}
-                  onChange={(e) => patch({ maxPrice: Number(e.target.value) || undefined })}
+                  value={localMaxPrice || ""}
+                  onChange={(e) => setLocalMaxPrice(Number(e.target.value) || 0)}
                   placeholder="Any"
                 />
               </div>
 
               <div className="flex items-center justify-between rounded-lg border p-3">
                 <Label htmlFor="featured" className="cursor-pointer">Featured only</Label>
-                <Switch id="featured" checked={featured} onCheckedChange={(v) => patch({ featured: v || undefined })} />
+                <Switch id="featured" checked={localFeatured} onCheckedChange={(v) => setLocalFeatured(v)} />
               </div>
 
               <div className="flex items-center justify-between rounded-lg border p-3">
                 <Label htmlFor="reviews" className="cursor-pointer">Has reviews</Label>
-                <Switch id="reviews" checked={hasReviews} onCheckedChange={(v) => patch({ hasReviews: v || undefined })} />
+                <Switch id="reviews" checked={localHasReviews} onCheckedChange={(v) => setLocalHasReviews(v)} />
               </div>
 
-              <div className="flex items-end">
-                <Button variant="ghost" onClick={resetAll} className="w-full gap-2">
-                  <X className="h-4 w-4" /> Reset all
+              <div className="flex items-end gap-2 md:col-span-2 lg:col-span-3">
+                <Button
+                  onClick={applyFilters}
+                  disabled={!filtersChanged}
+                  className="flex-1"
+                >
+                  Apply Filters
+                </Button>
+                <Button variant="outline" onClick={clearFilters} className="gap-2">
+                  <X className="h-4 w-4" /> Clear Filters
                 </Button>
               </div>
             </CardContent>
