@@ -96,6 +96,10 @@ function BookingsNewPage() {
       setSubmitting(false);
       return;
     }
+    if (!(await checkRateLimit("booking_create"))) {
+      setSubmitting(false);
+      return;
+    }
     const eventAt = new Date(`${date}T${time || "10:00"}:00`).toISOString();
     const { data, error } = await supabase
       .from("bookings")
