@@ -86,8 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Lovable App" },
       { name: "description", content: "Lovable Generated Project" },
       { name: "author", content: "Lovable" },
-      // Mirrors --primary token in src/styles.css (HTML meta cannot read CSS vars).
-      { name: "theme-color", content: "#8B5CF6" },
+      { name: "theme-color", content: "#FAFAFA" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { name: "apple-mobile-web-app-title", content: "Silav Weddings" },
