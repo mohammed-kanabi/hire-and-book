@@ -100,7 +100,10 @@ function ConversationPage() {
       qc.invalidateQueries({ queryKey: ["messages", conversationId] });
       qc.invalidateQueries({ queryKey: ["my-conversations"] });
     },
-    onError: (e: any) => toast.error(e.message ?? "Failed to send"),
+    onError: (e: any) => {
+      if (e?.message === "rate_limited") return; // toast already shown
+      toast.error(e.message ?? "Failed to send");
+    },
   });
 
   const conv = convQ.data;
