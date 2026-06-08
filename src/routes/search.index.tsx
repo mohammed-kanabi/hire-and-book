@@ -97,7 +97,7 @@ function SearchPage() {
   const sort = search.sort ?? "rating";
 
   const patch = (p: Partial<Search>) =>
-    navigate({ search: (prev) => ({ ...prev, ...p }), replace: true });
+    navigate({ search: (prev: Search) => ({ ...prev, ...p }), replace: true });
 
   // sync q and city to URL
   useEffect(() => {
