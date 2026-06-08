@@ -116,16 +116,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap",
         media: "print",
-        // @ts-expect-error -- standard HTML attribute, not in the link typings
         onload: "this.media='all'",
-      },
-      // Fallback for users with JS disabled — load the same stylesheet normally.
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap",
-        // @ts-expect-error -- noscript wrapper not supported by head links typings
-        "data-noscript": "true",
-      },
+      } as unknown as { rel: string; href: string },
     ],
   }),
   shellComponent: RootShell,
