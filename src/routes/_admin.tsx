@@ -11,6 +11,7 @@ import {
   Settings as SettingsIcon,
   Home,
   LifeBuoy,
+  Briefcase,
   type LucideIcon,
 } from "lucide-react";
 
@@ -53,6 +54,7 @@ const ADMIN_TABS: AdminTab[] = [
   { to: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
   { to: "/admin/users", label: "Users", icon: Users },
   { to: "/admin/vendors", label: "Vendors", icon: Store },
+  { to: "/admin/services", label: "Services", icon: Briefcase },
   { to: "/admin/verification", label: "Verify", icon: BadgeCheck },
   { to: "/admin/bookings", label: "Bookings", icon: CalendarCheck },
   { to: "/admin/payments", label: "Payments", icon: CreditCard },

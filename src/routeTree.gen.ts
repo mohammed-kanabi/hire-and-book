@@ -49,6 +49,7 @@ import { Route as AdminAdminUsersRouteImport } from './routes/_admin.admin.users
 import { Route as AdminAdminThemeRouteImport } from './routes/_admin.admin.theme'
 import { Route as AdminAdminSupportRouteImport } from './routes/_admin.admin.support'
 import { Route as AdminAdminSettingsRouteImport } from './routes/_admin.admin.settings'
+import { Route as AdminAdminServicesRouteImport } from './routes/_admin.admin.services'
 import { Route as AdminAdminPaymentsRouteImport } from './routes/_admin.admin.payments'
 import { Route as AdminAdminContentRouteImport } from './routes/_admin.admin.content'
 import { Route as AdminAdminBookingsRouteImport } from './routes/_admin.admin.bookings'
@@ -258,6 +259,11 @@ const AdminAdminSettingsRoute = AdminAdminSettingsRouteImport.update({
   path: '/admin/settings',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAdminServicesRoute = AdminAdminServicesRouteImport.update({
+  id: '/admin/services',
+  path: '/admin/services',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminAdminPaymentsRoute = AdminAdminPaymentsRouteImport.update({
   id: '/admin/payments',
   path: '/admin/payments',
@@ -307,6 +313,7 @@ export interface FileRoutesByFullPath {
   '/admin/bookings': typeof AdminAdminBookingsRoute
   '/admin/content': typeof AdminAdminContentRoute
   '/admin/payments': typeof AdminAdminPaymentsRoute
+  '/admin/services': typeof AdminAdminServicesRoute
   '/admin/settings': typeof AdminAdminSettingsRoute
   '/admin/support': typeof AdminAdminSupportRoute
   '/admin/theme': typeof AdminAdminThemeRoute
@@ -350,6 +357,7 @@ export interface FileRoutesByTo {
   '/admin/bookings': typeof AdminAdminBookingsRoute
   '/admin/content': typeof AdminAdminContentRoute
   '/admin/payments': typeof AdminAdminPaymentsRoute
+  '/admin/services': typeof AdminAdminServicesRoute
   '/admin/settings': typeof AdminAdminSettingsRoute
   '/admin/support': typeof AdminAdminSupportRoute
   '/admin/theme': typeof AdminAdminThemeRoute
@@ -397,6 +405,7 @@ export interface FileRoutesById {
   '/_admin/admin/bookings': typeof AdminAdminBookingsRoute
   '/_admin/admin/content': typeof AdminAdminContentRoute
   '/_admin/admin/payments': typeof AdminAdminPaymentsRoute
+  '/_admin/admin/services': typeof AdminAdminServicesRoute
   '/_admin/admin/settings': typeof AdminAdminSettingsRoute
   '/_admin/admin/support': typeof AdminAdminSupportRoute
   '/_admin/admin/theme': typeof AdminAdminThemeRoute
@@ -442,6 +451,7 @@ export interface FileRouteTypes {
     | '/admin/bookings'
     | '/admin/content'
     | '/admin/payments'
+    | '/admin/services'
     | '/admin/settings'
     | '/admin/support'
     | '/admin/theme'
@@ -485,6 +495,7 @@ export interface FileRouteTypes {
     | '/admin/bookings'
     | '/admin/content'
     | '/admin/payments'
+    | '/admin/services'
     | '/admin/settings'
     | '/admin/support'
     | '/admin/theme'
@@ -531,6 +542,7 @@ export interface FileRouteTypes {
     | '/_admin/admin/bookings'
     | '/_admin/admin/content'
     | '/_admin/admin/payments'
+    | '/_admin/admin/services'
     | '/_admin/admin/settings'
     | '/_admin/admin/support'
     | '/_admin/admin/theme'
@@ -850,6 +862,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAdminSettingsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/admin/services': {
+      id: '/_admin/admin/services'
+      path: '/admin/services'
+      fullPath: '/admin/services'
+      preLoaderRoute: typeof AdminAdminServicesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/_admin/admin/payments': {
       id: '/_admin/admin/payments'
       path: '/admin/payments'
@@ -885,6 +904,7 @@ interface AdminRouteChildren {
   AdminAdminBookingsRoute: typeof AdminAdminBookingsRoute
   AdminAdminContentRoute: typeof AdminAdminContentRoute
   AdminAdminPaymentsRoute: typeof AdminAdminPaymentsRoute
+  AdminAdminServicesRoute: typeof AdminAdminServicesRoute
   AdminAdminSettingsRoute: typeof AdminAdminSettingsRoute
   AdminAdminSupportRoute: typeof AdminAdminSupportRoute
   AdminAdminThemeRoute: typeof AdminAdminThemeRoute
@@ -898,6 +918,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAdminBookingsRoute: AdminAdminBookingsRoute,
   AdminAdminContentRoute: AdminAdminContentRoute,
   AdminAdminPaymentsRoute: AdminAdminPaymentsRoute,
+  AdminAdminServicesRoute: AdminAdminServicesRoute,
   AdminAdminSettingsRoute: AdminAdminSettingsRoute,
   AdminAdminSupportRoute: AdminAdminSupportRoute,
   AdminAdminThemeRoute: AdminAdminThemeRoute,
