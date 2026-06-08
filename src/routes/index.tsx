@@ -656,11 +656,11 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
       <button
         type="button"
         onClick={toggleAutoplay}
-        aria-label={prefs.autoplay ? "Pause gallery" : "Play gallery"}
+        aria-label={prefs.autoplay ? t("home.gallery.pause_aria") : t("home.gallery.play_aria")}
         className="absolute right-5 top-5 z-20 inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-foreground/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-foreground backdrop-blur-md transition hover:bg-foreground/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/60"
       >
         {prefs.autoplay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-        {prefs.autoplay ? "Pause" : "Play"}
+        {prefs.autoplay ? t("home.gallery.pause") : t("home.gallery.play")}
       </button>
 
       {/* Swipeable pagination dots */}
