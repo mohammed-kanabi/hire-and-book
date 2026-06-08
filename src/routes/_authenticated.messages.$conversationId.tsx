@@ -82,6 +82,9 @@ function ConversationPage() {
 
   const send = useMutation({
     mutationFn: async (body: string) => {
+      if (!(await checkRateLimit("chat_message"))) {
+        throw new Error("rate_limited");
+      }
       const { error } = await (supabase.from("messages" as never) as any).insert({
         conversation_id: conversationId,
         sender_id: user!.id,
