@@ -34,7 +34,7 @@ type Tab = "hero" | "moments";
 function AdminContentPage() {
   const [tab, setTab] = useState<Tab>("hero");
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-6 pb-32 sm:pb-10">
+    <div className="w-full space-y-6">
       <header>
         <h1 className="text-2xl font-bold tracking-tight">Site content</h1>
         <p className="mt-1 text-sm text-muted-foreground">
