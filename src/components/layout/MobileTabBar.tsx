@@ -44,11 +44,11 @@ export function MobileTabBar() {
       <ul
         className="relative flex items-stretch justify-between rounded-[28px] bg-white px-2 py-2 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.18)] ring-1 ring-slate-200/80"
       >
-        {tabs.map((tab) => {
+        {tabs.map((tab, idx) => {
           const Icon = tab.icon;
           const active = isActive(tab.to);
           return (
-            <li key={tab.to} className="relative flex-1">
+            <li key={`${tab.label}-${idx}`} className="relative flex-1">
               <Link
                 to={tab.to}
                 aria-current={active ? "page" : undefined}
