@@ -69,9 +69,9 @@ function ProfilePage() {
           onSaved={refreshProfile}
         />
 
-        {role === "customer" && <CustomerTabs userId={user.id} />}
+        {role === "admin" && <AdminPanelLink />}
         {role === "vendor" && <VendorTabs userId={user.id} />}
-        {role === "admin" && <AdminTabs />}
+        <CustomerTabs userId={user.id} />
       </div>
     </AppShell>
   );
@@ -373,8 +373,6 @@ function VendorTabs({ userId }: { userId: string }) {
     queryFn: () => vendorsApi.services(vendor!.id),
   });
 
-  const unreadMsgs = useUnreadMessagesCount();
-  const unread = unreadMsgs.data ?? 0;
 
   if (!vendor) {
     return (
@@ -428,23 +426,19 @@ function VendorTabs({ userId }: { userId: string }) {
 
       <div className="space-y-2">
         <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-          Menu
+          Vendor tools
         </h3>
         <QuickRow to="/vendor/manage" search={{ tab: "details" }} icon={<Briefcase className="h-4 w-4" />} label="Manage listing" />
         <QuickRow to="/vendor/manage" search={{ tab: "portfolio" }} icon={<Award className="h-4 w-4" />} label="Photos & portfolio" />
         <QuickRow to="/vendor/manage" search={{ tab: "services" }} icon={<FileText className="h-4 w-4" />} label="Services & pricing" />
-        <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
-        <QuickRow to="/support" icon={<LifeBuoy className="h-4 w-4" />} label="Chat with us" />
-        <QuickRow to="/settings" icon={<SettingsIcon className="h-4 w-4" />} label="Settings" />
-
       </div>
     </div>
   );
 }
 
-/* ------------------------------ Admin tabs ------------------------------ */
+/* ------------------------------ Admin panel ----------------------------- */
 
-function AdminTabs() {
+function AdminPanelLink() {
   return (
     <div className="space-y-3">
       <Link
@@ -455,7 +449,6 @@ function AdminTabs() {
         <span className="text-sm font-semibold">Go to admin panel</span>
       </Link>
       <QuickRow to="/admin/support" icon={<LifeBuoy className="h-4 w-4" />} label="Support inbox" />
-      <QuickRow to="/settings" icon={<SettingsIcon className="h-4 w-4" />} label="Settings" />
     </div>
   );
 }
