@@ -34,7 +34,7 @@ type Tab = "hero" | "moments";
 function AdminContentPage() {
   const [tab, setTab] = useState<Tab>("hero");
   return (
-    <div className="space-y-6">
+    <div className="mx-auto w-full max-w-4xl space-y-6 pb-32 sm:pb-10">
       <header>
         <h1 className="text-2xl font-bold tracking-tight">Site content</h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -42,11 +42,11 @@ function AdminContentPage() {
         </p>
       </header>
 
-      <div className="inline-flex rounded-full border bg-card p-1">
+      <div className="flex w-full overflow-x-auto sm:inline-flex sm:w-auto rounded-full border bg-card p-1">
         <button
           type="button"
           onClick={() => setTab("hero")}
-          className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
+          className={`flex-1 sm:flex-none whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition ${
             tab === "hero" ? "bg-primary text-primary-foreground" : "text-foreground/70 hover:text-foreground"
           }`}
         >
@@ -55,7 +55,7 @@ function AdminContentPage() {
         <button
           type="button"
           onClick={() => setTab("moments")}
-          className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
+          className={`flex-1 sm:flex-none whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition ${
             tab === "moments" ? "bg-primary text-primary-foreground" : "text-foreground/70 hover:text-foreground"
           }`}
         >
@@ -175,13 +175,13 @@ function HeroForm({
         folder={folder}
         aspect="wide"
       />
-      <div className="grid gap-3 sm:grid-cols-[1fr_120px_auto]">
+      <div className="grid gap-3 sm:grid-cols-2">
         <input
           type="text"
           placeholder="Alt text"
           value={value.alt}
           onChange={(e) => onChange({ ...value, alt: e.target.value })}
-          className="rounded-md border px-3 py-2 text-sm"
+          className="rounded-md border bg-background px-3 py-2 text-sm sm:col-span-2"
         />
         <input
           type="number"
@@ -189,9 +189,9 @@ function HeroForm({
           placeholder="Position"
           value={value.position}
           onChange={(e) => onChange({ ...value, position: Number(e.target.value) || 0 })}
-          className="rounded-md border px-3 py-2 text-sm"
+          className="rounded-md border bg-background px-3 py-2 text-sm"
         />
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <label className="flex items-center gap-1.5 text-xs">
             <input
               type="checkbox"
@@ -203,7 +203,7 @@ function HeroForm({
           <button
             type="submit"
             disabled={saving || !value.image_url}
-            className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-50"
           >
             <Save className="h-3.5 w-3.5" /> {saving ? "Saving…" : submitLabel}
           </button>
@@ -370,13 +370,13 @@ function MomentForm({
         folder={folder}
         aspect="square"
       />
-      <div className="grid gap-3 sm:grid-cols-[1fr_120px_auto]">
+      <div className="grid gap-3 sm:grid-cols-2">
         <input
           type="text"
           placeholder="Caption (optional)"
           value={value.caption}
           onChange={(e) => onChange({ ...value, caption: e.target.value })}
-          className="rounded-md border px-3 py-2 text-sm"
+          className="rounded-md border bg-background px-3 py-2 text-sm sm:col-span-2"
         />
         <input
           type="number"
@@ -384,9 +384,9 @@ function MomentForm({
           placeholder="Position"
           value={value.position}
           onChange={(e) => onChange({ ...value, position: Number(e.target.value) || 0 })}
-          className="rounded-md border px-3 py-2 text-sm"
+          className="rounded-md border bg-background px-3 py-2 text-sm"
         />
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <label className="flex items-center gap-1.5 text-xs">
             <input
               type="checkbox"
@@ -398,7 +398,7 @@ function MomentForm({
           <button
             type="submit"
             disabled={saving || !value.image_url}
-            className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-50"
           >
             <Save className="h-3.5 w-3.5" /> {saving ? "Saving…" : submitLabel}
           </button>
