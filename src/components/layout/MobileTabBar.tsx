@@ -54,7 +54,7 @@ export function MobileTabBar() {
       className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[420px] safe-bottom px-3 pb-3 pt-1"
     >
       <ul
-        className="relative flex items-stretch justify-between rounded-[28px] bg-[#0f1623] px-2 py-2 shadow-[0_18px_40px_-12px_rgba(8,12,24,0.55)] ring-1 ring-white/5"
+        className="relative flex items-stretch justify-between rounded-[28px] bg-white px-2 py-2 shadow-[0_18px_40px_-12px_rgba(15,23,42,0.18)] ring-1 ring-slate-200/80"
       >
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -68,14 +68,14 @@ export function MobileTabBar() {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "group relative flex flex-col items-center justify-center gap-1 rounded-2xl px-1 pt-2 pb-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
-                  active ? "text-white" : "text-white/45 hover:text-white/70",
+                  active ? "text-primary" : "text-slate-400 hover:text-slate-600",
                 )}
               >
                 {/* Soft radial glow behind active icon */}
                 <span
                   aria-hidden
                   className={cn(
-                    "pointer-events-none absolute left-1/2 top-1 h-10 w-10 -translate-x-1/2 rounded-full bg-sky-400/35 blur-xl transition-opacity duration-300",
+                    "pointer-events-none absolute left-1/2 top-1 h-10 w-10 -translate-x-1/2 rounded-full bg-primary/20 blur-xl transition-opacity duration-300",
                     active ? "opacity-100" : "opacity-0",
                   )}
                 />
@@ -96,7 +96,7 @@ export function MobileTabBar() {
                 <span
                   className={cn(
                     "text-[11px] leading-none tracking-tight transition-all duration-200",
-                    active ? "font-bold text-white" : "font-medium",
+                    active ? "font-bold text-primary" : "font-medium",
                   )}
                 >
                   {tab.label}
@@ -105,7 +105,7 @@ export function MobileTabBar() {
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute -bottom-0.5 left-1/2 h-[3px] -translate-x-1/2 rounded-full bg-sky-400 shadow-[0_0_12px_2px_rgba(56,189,248,0.9)] transition-all duration-300 ease-out",
+                    "absolute -bottom-0.5 left-1/2 h-[3px] -translate-x-1/2 rounded-full bg-primary shadow-[0_0_12px_2px_hsl(var(--primary)/0.55)] transition-all duration-300 ease-out",
                     active ? "w-10 opacity-100" : "w-0 opacity-0",
                   )}
                 />
@@ -113,6 +113,7 @@ export function MobileTabBar() {
             </li>
           );
         })}
+
       </ul>
       <style>{`
         @keyframes tabPop {
