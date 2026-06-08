@@ -77,6 +77,22 @@ function SupportPage() {
     setActiveId((data as unknown as Thread).id);
   }
 
+  async function deleteThread(id: string) {
+    if (!user) return;
+    if (!confirm("Delete this conversation? This cannot be undone.")) return;
+    const { error } = await supabase
+      .from("support_threads" as never)
+      .delete()
+      .eq("id", id);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success("Conversation deleted");
+    if (activeId === id) setActiveId(null);
+    await qc.invalidateQueries({ queryKey: ["support-threads", user.id] });
+  }
+
   return (
     <AppShell wide>
       <div className="mb-4 flex items-center gap-2">
