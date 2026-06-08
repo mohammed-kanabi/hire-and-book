@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { queryOptions } from "@tanstack/react-query";
 import {
-  
   Award,
   CalendarCheck,
   CheckCircle2,
@@ -26,9 +26,43 @@ import {
   useVendorReviewsPreview,
   useVendorServices,
 } from "@/services/queries/useVendors";
+import { vendorsApi } from "@/services/api/vendors.api";
+
+const vendorQueryOptions = (id: string) =>
+  queryOptions({
+    queryKey: ["vendors", "detail", id],
+    queryFn: () => vendorsApi.get(id),
+  });
 
 export const Route = createFileRoute("/vendors/$vendorId")({
-  head: () => ({ meta: [{ title: "Vendor — Silav Weddings" }] }),
+  loader: ({ params, context }) =>
+    context.queryClient.ensureQueryData(vendorQueryOptions(params.vendorId)),
+  head: ({ loaderData, params }) => {
+    const vendor = loaderData;
+    const name = vendor?.business_name ?? "Vendor";
+    const description = vendor?.description
+      ? `${vendor.description.slice(0, 155)}${vendor.description.length > 155 ? "..." : ""}`
+      : `View ${name} on Silav Weddings and book trusted wedding vendors.`;
+    return {
+      meta: [
+        { title: `${name} — Silav Weddings` },
+        { name: "description", content: description },
+        { property: "og:title", content: `${name} — Silav Weddings` },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "profile" },
+        { property: "og:url", content: `https://hubble-book.lovable.app/vendors/${params.vendorId}` },
+      ],
+      links: [
+        { rel: "canonical", href: `https://hubble-book.lovable.app/vendors/${params.vendorId}` },
+      ],
+    };
+  },
+  errorComponent: ({ error }) => (
+    <div role="alert" className="p-8 text-center text-sm text-muted-foreground">
+      Failed to load vendor: {error.message}
+    </div>
+  ),
+  notFoundComponent: () => <div className="p-8 text-center">Vendor not found.</div>,
   component: VendorProfilePage,
 });
 
