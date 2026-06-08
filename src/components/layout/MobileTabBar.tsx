@@ -31,7 +31,7 @@ export function MobileTabBar() {
       label: isAuthenticated ? t("nav.profile") : t("nav.sign_in"),
       icon: CircleUserRound,
     },
-  ].filter((tab, idx, arr) => arr.findIndex((t) => t.to === tab.to) === idx);
+  ];
 
   const isActive = (to: string) =>
     to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(to + "/");
