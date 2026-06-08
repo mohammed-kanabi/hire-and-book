@@ -68,7 +68,7 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-30 border-b border-border bg-white/95 backdrop-blur transition-transform duration-300 supports-[backdrop-filter]:bg-white/80",
+        "fixed inset-x-0 top-0 z-30 border-b border-border bg-background/95 backdrop-blur transition-transform duration-300 supports-[backdrop-filter]:bg-background/80",
         hidden && !mobileOpen ? "-translate-y-full" : "translate-y-0",
       )}
     >
