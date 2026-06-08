@@ -81,14 +81,7 @@ function VendorProfilePage() {
   return (
     <AppShell>
       <div className="space-y-10">
-        {/* Back */}
-        <Link
-          to="/vendors"
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          {t("page_title")}
-        </Link>
+
 
         {/* HERO — editorial split */}
         <section className="relative">
