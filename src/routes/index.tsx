@@ -65,7 +65,7 @@ export const Route = createFileRoute("/")({
       { title: "Silav Weddings — Vendor Marketplace & Bookings" },
       { name: "description", content: "Browse trusted wedding vendors and book in minutes." },
       { property: "og:title", content: "Silav Weddings — Vendor Marketplace & Bookings" },
-      { property: "og:description", content: "Browse trusted vendors and book in minutes." },
+      { property: "og:description", content: "Browse trusted wedding vendors, view portfolios, and book your perfect team in minutes." },
       { property: "og:url", content: "https://hubble-book.lovable.app/" },
     ],
     links: [
