@@ -671,7 +671,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
       >
         <div
           role="tablist"
-          aria-label="Gallery rotation"
+          aria-label={t("home.gallery.rotation_label")}
           className="flex select-none items-center gap-2 rounded-full border border-foreground/10 bg-foreground/5 px-3 py-2 backdrop-blur-md"
         >
           {Array.from({ length: STEP_COUNT }).map((_, i) => {
@@ -682,7 +682,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                aria-label={`Go to step ${i + 1} of ${STEP_COUNT}`}
+                aria-label={t("home.gallery.step_aria", { current: i + 1, total: STEP_COUNT })}
                 onClick={() => goToStep(i)}
                 className={`rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/70 ${
                   isActive
