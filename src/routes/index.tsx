@@ -113,6 +113,14 @@ function HomePage() {
       ? t("home.categories.verified_pros", { count: n })
       : t("home.categories.coming_soon");
   };
+
+  return (
+    <AppShell>
+      {/* ===== HERO ===== */}
+      <section
+        className="relative bg-background text-foreground font-['Outfit',sans-serif] pt-3 sm:pt-6"
+      >
+        {/* Full-bleed DomeGallery — fills the entire hero */}
         <motion.div
           initial={{ opacity: 0, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
