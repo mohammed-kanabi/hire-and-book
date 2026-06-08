@@ -18,7 +18,7 @@ import {
   FileText,
   BadgeCheck,
   LifeBuoy,
-  
+  Settings as SettingsIcon,
 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
