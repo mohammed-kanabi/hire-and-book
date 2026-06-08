@@ -181,7 +181,7 @@ function ProfileHero({
                 <input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
+                  placeholder={t("profile_page.your_name")}
                   autoFocus
                   className="h-9 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-primary"
                 />
@@ -192,7 +192,7 @@ function ProfileHero({
                   className="inline-flex h-9 items-center gap-1 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground disabled:opacity-50"
                 >
                   <Save className="h-3.5 w-3.5" />
-                  {saving ? "…" : "Save"}
+                  {saving ? "…" : t("profile_page.save")}
                 </button>
                 <button
                   type="button"
@@ -202,7 +202,7 @@ function ProfileHero({
                   }}
                   className="text-xs font-medium text-muted-foreground hover:text-foreground"
                 >
-                  Cancel
+                  {t("profile_page.cancel")}
                 </button>
               </div>
             ) : (
@@ -215,7 +215,7 @@ function ProfileHero({
                   onClick={() => setEditing(true)}
                   className="shrink-0 text-sm font-medium text-primary hover:underline"
                 >
-                  Edit
+                  {t("profile_page.edit")}
                 </button>
               </div>
             )}
@@ -232,7 +232,7 @@ function ProfileHero({
           onClick={onSignOut}
           className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
         >
-          <LogOut className="h-4 w-4" /> Log out
+          <LogOut className="h-4 w-4" /> {t("profile_page.log_out")}
         </button>
 
         <span className="sr-only">{initials}</span>
