@@ -76,10 +76,14 @@ function SupportPage() {
   }
 
   return (
-    <AppShell>
-      <h1 className="mb-4 text-xl font-bold">Chat with us</h1>
+    <AppShell wide>
+      <div className="mb-4 flex items-center gap-2">
+        <MessageCircle className="h-5 w-5 text-primary" />
+        <h1 className="text-xl font-bold">Chat with us</h1>
+      </div>
 
-      <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
+      <div className="grid gap-4 lg:grid-cols-[320px_1fr]">
+
         {/* Thread list */}
         <div className="space-y-3">
           <button
