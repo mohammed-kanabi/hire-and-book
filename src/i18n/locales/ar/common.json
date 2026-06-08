@@ -203,5 +203,50 @@
     "verify_email_desc": "افحص بريدك للحصول على رابط التحقق لتفعيل حسابك.",
     "coming_soon": "قريبًا",
     "coming_soon_desc": "هذا القسم قيد الإنشاء وسيكون متاحًا في الخطوات القادمة."
+  },
+  "profile_page": {
+    "role_admin": "مسؤول",
+    "role_vendor": "مورد",
+    "role_customer": "عميل",
+    "your_name": "اسمك",
+    "edit": "تعديل",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "log_out": "تسجيل الخروج",
+    "name_updated": "تم تحديث الاسم",
+    "photo_updated": "تم تحديث الصورة",
+    "photo_removed": "تمت إزالة الصورة",
+    "sign_out_failed": "فشل تسجيل الخروج",
+    "stats": {
+      "my_bookings": "حجوزاتي",
+      "saved_vendors": "الموردون المحفوظون",
+      "portfolio_items": "عناصر المعرض",
+      "services": "الخدمات"
+    },
+    "menu": "القائمة",
+    "links": {
+      "bookings": "الحجوزات",
+      "saved_vendors": "الموردون المحفوظون",
+      "messages": "الرسائل",
+      "support": "تحدث معنا",
+      "become_vendor": "كن موردًا",
+      "settings": "الإعدادات",
+      "manage_listing": "إدارة القائمة",
+      "photos_portfolio": "الصور والمعرض",
+      "services_pricing": "الخدمات والأسعار",
+      "open": "فتح ←"
+    },
+    "vendor": {
+      "no_profile_title": "لا يوجد ملف مورد بعد",
+      "no_profile_desc": "أنشئ قائمتك التجارية لبدء استقبال الحجوزات.",
+      "create_profile": "إنشاء ملف مورد",
+      "view_public": "عرض الصفحة العامة",
+      "status": "الحالة",
+      "tools": "أدوات المورد"
+    },
+    "admin": {
+      "go_to_panel": "الذهاب إلى لوحة الإدارة",
+      "support_inbox": "صندوق الدعم"
+    }
   }
 }
