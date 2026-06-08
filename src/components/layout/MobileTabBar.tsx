@@ -71,23 +71,32 @@ export function MobileTabBar() {
                   active ? "text-white" : "text-white/45 hover:text-white/70",
                 )}
               >
+                {/* Soft radial glow behind active icon */}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "pointer-events-none absolute left-1/2 top-1 h-10 w-10 -translate-x-1/2 rounded-full bg-sky-400/35 blur-xl transition-opacity duration-300",
+                    active ? "opacity-100" : "opacity-0",
+                  )}
+                />
                 <span
                   aria-hidden
                   className={cn(
                     "relative flex h-6 w-6 items-center justify-center transition-transform duration-300 ease-out",
-                    tapped && "animate-[tabPop_0.45s_ease-out]",
+                    active && "animate-[tabFloat_2.4s_ease-in-out_infinite]",
+                    tapped && "!animate-[tabPop_0.5s_cubic-bezier(0.34,1.56,0.64,1)]",
                   )}
                 >
                   <Icon
                     className="h-[22px] w-[22px]"
-                    strokeWidth={active ? 2.25 : 1.75}
+                    strokeWidth={active ? 2.5 : 1.75}
                     fill={active ? "currentColor" : "none"}
                   />
                 </span>
                 <span
                   className={cn(
                     "text-[11px] leading-none tracking-tight transition-all duration-200",
-                    active ? "font-semibold" : "font-medium",
+                    active ? "font-bold text-white" : "font-medium",
                   )}
                 >
                   {tab.label}
@@ -96,8 +105,8 @@ export function MobileTabBar() {
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute -bottom-0.5 left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.7)] transition-all duration-300 ease-out",
-                    active ? "w-7 opacity-100" : "w-0 opacity-0",
+                    "absolute -bottom-0.5 left-1/2 h-[3px] -translate-x-1/2 rounded-full bg-sky-400 shadow-[0_0_12px_2px_rgba(56,189,248,0.9)] transition-all duration-300 ease-out",
+                    active ? "w-10 opacity-100" : "w-0 opacity-0",
                   )}
                 />
               </Link>
@@ -108,11 +117,16 @@ export function MobileTabBar() {
       <style>{`
         @keyframes tabPop {
           0% { transform: scale(1); }
-          35% { transform: scale(0.82); }
-          70% { transform: scale(1.18); }
-          100% { transform: scale(1); }
+          35% { transform: scale(0.78) rotate(-6deg); }
+          70% { transform: scale(1.25) rotate(4deg); }
+          100% { transform: scale(1) rotate(0); }
+        }
+        @keyframes tabFloat {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-2px); }
         }
       `}</style>
+
     </nav>
   );
 }
