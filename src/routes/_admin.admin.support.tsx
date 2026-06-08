@@ -46,11 +46,12 @@ function AdminSupportPage() {
       let profiles: Record<string, ProfileLite> = {};
       if (userIds.length > 0) {
         const { data: pdata } = await supabase
-          .from("profiles")
+          .from("profiles" as never)
           .select("id, display_name, avatar_url")
           .in("id", userIds);
-        profiles = Object.fromEntries(((pdata ?? []) as ProfileLite[]).map((p) => [p.id, p]));
+        profiles = Object.fromEntries(((pdata ?? []) as unknown as ProfileLite[]).map((p) => [p.id, p]));
       }
+
       return { threads, profiles };
     },
     refetchInterval: 10000,
