@@ -405,7 +405,7 @@ function HomePage() {
               to="/vendors"
               className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
             >
-              View all vendors <ArrowRight className="h-4 w-4" />
+              {t("home.featured.view_all_mobile")} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </section>
