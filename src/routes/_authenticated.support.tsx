@@ -135,7 +135,7 @@ function SupportPage() {
         </div>
 
         {/* Chat pane */}
-        <div className="h-[calc(100vh-12rem)] min-h-[520px]">
+        <div className="h-[55vh] min-h-[320px] lg:h-[calc(100vh-12rem)] lg:min-h-[520px]">
           {activeId && user ? (
             <ChatPane threadId={activeId} userId={user.id} isAdmin={false} />
           ) : (
@@ -209,7 +209,7 @@ export function ChatPane({
   }
 
   return (
-    <Card className="flex h-full min-h-[420px] flex-col p-0 overflow-hidden">
+    <Card className="flex h-full min-h-[280px] flex-col p-0 overflow-hidden">
       <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto p-4">
         {msgsQ.isLoading ? (
           <div className="flex justify-center py-8"><LoadingSpinner /></div>
