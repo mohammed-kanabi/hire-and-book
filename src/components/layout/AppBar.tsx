@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useRouter, useRouterState } from "@tanstack/react-router";
-import { Moon, Sun, Monitor, ArrowLeft, ShieldCheck } from "lucide-react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { Moon, Sun, Monitor, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
@@ -13,10 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import silavLockup from "@/assets/silav-lockup.png";
 
-// Home is the only page that hides the back button.
-const NO_BACK_PATHS = new Set<string>(["/"]);
-
-// Pages that hide the full AppBar and show only a floating back button.
+// Pages that hide the full AppBar (detail views).
 const MINIMAL_BAR_PREFIXES = ["/vendors/", "/bookings/", "/reviews/"];
 
 type ThemeMode = "light" | "dark" | "system";
