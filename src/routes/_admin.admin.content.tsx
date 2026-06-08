@@ -34,7 +34,7 @@ type Tab = "hero" | "moments";
 function AdminContentPage() {
   const [tab, setTab] = useState<Tab>("hero");
   return (
-    <div className="space-y-6">
+    <div className="mx-auto w-full max-w-4xl space-y-6 pb-32 sm:pb-10">
       <header>
         <h1 className="text-2xl font-bold tracking-tight">Site content</h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -42,11 +42,11 @@ function AdminContentPage() {
         </p>
       </header>
 
-      <div className="inline-flex rounded-full border bg-card p-1">
+      <div className="flex w-full overflow-x-auto sm:inline-flex sm:w-auto rounded-full border bg-card p-1">
         <button
           type="button"
           onClick={() => setTab("hero")}
-          className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
+          className={`flex-1 sm:flex-none whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition ${
             tab === "hero" ? "bg-primary text-primary-foreground" : "text-foreground/70 hover:text-foreground"
           }`}
         >
@@ -55,7 +55,7 @@ function AdminContentPage() {
         <button
           type="button"
           onClick={() => setTab("moments")}
-          className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
+          className={`flex-1 sm:flex-none whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition ${
             tab === "moments" ? "bg-primary text-primary-foreground" : "text-foreground/70 hover:text-foreground"
           }`}
         >
