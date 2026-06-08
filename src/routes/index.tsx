@@ -472,6 +472,7 @@ function HomePage() {
 type GalleryImage = { src: string; alt: string };
 
 function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[] }) {
+  const { t } = useTranslate("common");
   const { user } = useAuth();
   const userId = user?.id ?? null;
 
