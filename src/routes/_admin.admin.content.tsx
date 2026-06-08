@@ -370,13 +370,13 @@ function MomentForm({
         folder={folder}
         aspect="square"
       />
-      <div className="grid gap-3 sm:grid-cols-[1fr_120px_auto]">
+      <div className="grid gap-3 sm:grid-cols-2">
         <input
           type="text"
           placeholder="Caption (optional)"
           value={value.caption}
           onChange={(e) => onChange({ ...value, caption: e.target.value })}
-          className="rounded-md border px-3 py-2 text-sm"
+          className="rounded-md border bg-background px-3 py-2 text-sm sm:col-span-2"
         />
         <input
           type="number"
@@ -384,9 +384,9 @@ function MomentForm({
           placeholder="Position"
           value={value.position}
           onChange={(e) => onChange({ ...value, position: Number(e.target.value) || 0 })}
-          className="rounded-md border px-3 py-2 text-sm"
+          className="rounded-md border bg-background px-3 py-2 text-sm"
         />
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <label className="flex items-center gap-1.5 text-xs">
             <input
               type="checkbox"
@@ -398,7 +398,7 @@ function MomentForm({
           <button
             type="submit"
             disabled={saving || !value.image_url}
-            className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-50"
           >
             <Save className="h-3.5 w-3.5" /> {saving ? "Saving…" : submitLabel}
           </button>
