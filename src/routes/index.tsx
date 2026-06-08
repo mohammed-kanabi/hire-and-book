@@ -79,14 +79,24 @@ export const Route = createFileRoute("/")({
     context.queryClient.prefetchQuery(vendorStatsQuery);
   },
 
-  errorComponent: ({ error }) => (
-    <div role="alert" className="p-8 text-center text-sm text-muted-foreground">
-      Failed to load homepage: {error.message}
-    </div>
-  ),
-  notFoundComponent: () => <div className="p-8 text-center">Page not found.</div>,
+  errorComponent: ErrorBoundary,
+  notFoundComponent: NotFoundBoundary,
   component: HomePage,
 });
+
+function ErrorBoundary({ error }: { error: Error }) {
+  const { t } = useTranslate("common");
+  return (
+    <div role="alert" className="p-8 text-center text-sm text-muted-foreground">
+      {t("home.load_failed", { message: error.message })}
+    </div>
+  );
+}
+
+function NotFoundBoundary() {
+  const { t } = useTranslate("common");
+  return <div className="p-8 text-center">{t("home.not_found")}</div>;
+}
 
 function HomePage() {
   const { t } = useTranslate("common");
