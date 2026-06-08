@@ -95,48 +95,19 @@ function AdminLink() {
 
 export function AppBar() {
   const { mode, setTheme } = useTheme();
-  const router = useRouter();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const normalized = pathname.replace(/\/$/, "") || "/";
-  const showBack = !NO_BACK_PATHS.has(normalized) && !normalized.startsWith("/admin");
   const minimal = MINIMAL_BAR_PREFIXES.some(
     (p) => pathname.startsWith(p) && pathname !== p.replace(/\/$/, ""),
   );
 
-  const goBack = () => {
-    if (window.history.length > 1) router.history.back();
-    else router.navigate({ to: "/" });
-  };
-
-  // Minimal floating back button for detail pages (no full app bar)
+  // Minimal pages: render no app bar at all (back button removed)
   if (minimal) {
-    return (
-      <div className="pointer-events-none sticky top-3 z-30 flex justify-start px-3">
-        <button
-          type="button"
-          onClick={goBack}
-          aria-label="Go back"
-          className="pointer-events-auto inline-flex h-10 w-10 items-center justify-center rounded-full bg-background/80 text-foreground shadow-md backdrop-blur-md transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <ArrowLeft className="h-5 w-5 rtl:rotate-180" />
-        </button>
-      </div>
-    );
+    return null;
   }
 
   return (
     <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-border bg-background/80 px-4 py-3 backdrop-blur-md">
       <div className="flex min-w-0 items-center gap-2">
-        {showBack && (
-          <button
-            type="button"
-            onClick={goBack}
-            aria-label="Go back"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ArrowLeft className="h-5 w-5 rtl:rotate-180" />
-          </button>
-        )}
         <Link
           to="/"
           className="inline-flex min-w-0 items-center gap-2 rounded-md font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
