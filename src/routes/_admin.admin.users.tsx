@@ -67,10 +67,13 @@ const ROLE_META: Record<
 
 function AdminUsersPage() {
   const qc = useQueryClient();
+  const { user: currentUser } = useAuth();
+  const deleteUserFn = useServerFn(adminDeleteUser);
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<"all" | RoleKey>("all");
   const [sortBy, setSortBy] = useState<"newest" | "oldest" | "name">("newest");
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const q = useQuery({
     queryKey: ["admin", "profiles"],
