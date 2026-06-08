@@ -345,6 +345,7 @@ function CustomerTabs({ userId }: { userId: string }) {
         <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
         <QuickRow to="/support" icon={<LifeBuoy className="h-4 w-4" />} label="Chat with us" />
         <QuickRow to="/vendor/register" icon={<Briefcase className="h-4 w-4" />} label="Become a vendor" />
+        <QuickRow to="/settings" icon={<SettingsIcon className="h-4 w-4" />} label="Settings" />
 
       </div>
     </div>
