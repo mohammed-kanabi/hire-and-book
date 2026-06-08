@@ -1,0 +1,17 @@
+# Silav Weddings
+
+> Silav Weddings is a vendor marketplace for couples to discover, compare, and book trusted wedding professionals — photographers, venues, caterers, decorators, and entertainment — in one place.
+
+## Pages
+
+- [Home](/): Featured vendors, real-couple moments, and how Silav Weddings works.
+- [Browse vendors](/vendors): Search wedding vendors by category, city, and rating.
+- [Advanced search](/search/advanced): Filter vendors with detailed criteria.
+- [About](/about): Our mission and team behind Silav Weddings.
+- [Contact](/contact): Get in touch with the Silav Weddings team.
+- [Help center](/help): Guides for couples and vendors using the platform.
+
+## Optional
+
+- [Privacy policy](/privacy): How we handle your data.
+- [Terms of service](/terms): Platform usage terms.
