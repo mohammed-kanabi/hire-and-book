@@ -63,6 +63,7 @@ function SupportPage() {
 
   async function createThread() {
     if (!user) return;
+    if (!(await checkRateLimit("support_thread"))) return;
     const { data, error } = await supabase
       .from("support_threads" as never)
       .insert({ user_id: user.id, subject: "Support request" } as never)
