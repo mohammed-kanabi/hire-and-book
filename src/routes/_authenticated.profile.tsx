@@ -17,6 +17,7 @@ import {
   CreditCard,
   FileText,
   BadgeCheck,
+  LifeBuoy,
   
 } from "lucide-react";
 
@@ -342,7 +343,9 @@ function CustomerTabs({ userId }: { userId: string }) {
         <QuickRow to="/bookings" icon={<CalendarCheck className="h-4 w-4" />} label="Bookings" />
         <QuickRow to="/saved" icon={<Heart className="h-4 w-4" />} label="Saved vendors" />
         <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
+        <QuickRow to="/support" icon={<LifeBuoy className="h-4 w-4" />} label="Chat with us" />
         <QuickRow to="/vendor/register" icon={<Briefcase className="h-4 w-4" />} label="Become a vendor" />
+
       </div>
     </div>
   );
@@ -430,6 +433,8 @@ function VendorTabs({ userId }: { userId: string }) {
         <QuickRow to="/vendor/manage" search={{ tab: "portfolio" }} icon={<Award className="h-4 w-4" />} label="Photos & portfolio" />
         <QuickRow to="/vendor/manage" search={{ tab: "services" }} icon={<FileText className="h-4 w-4" />} label="Services & pricing" />
         <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
+        <QuickRow to="/support" icon={<LifeBuoy className="h-4 w-4" />} label="Chat with us" />
+
       </div>
     </div>
   );
@@ -439,7 +444,7 @@ function VendorTabs({ userId }: { userId: string }) {
 
 function AdminTabs() {
   return (
-    <div className="space-y-5">
+    <div className="space-y-3">
       <Link
         to="/admin"
         className="flex items-center justify-center gap-2 rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/15 via-primary/10 to-accent/30 px-4 py-4 shadow-sm transition hover:shadow-md"
@@ -447,9 +452,11 @@ function AdminTabs() {
         <ShieldCheck className="h-5 w-5 text-primary" />
         <span className="text-sm font-semibold">Go to admin panel</span>
       </Link>
+      <QuickRow to="/admin/support" icon={<LifeBuoy className="h-4 w-4" />} label="Support inbox" />
     </div>
   );
 }
+
 
 /* --------------------------- Small components --------------------------- */
 
