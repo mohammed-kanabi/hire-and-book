@@ -18,7 +18,7 @@ import {
   FileText,
   BadgeCheck,
   LifeBuoy,
-  
+  Settings as SettingsIcon,
 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
@@ -345,6 +345,7 @@ function CustomerTabs({ userId }: { userId: string }) {
         <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
         <QuickRow to="/support" icon={<LifeBuoy className="h-4 w-4" />} label="Chat with us" />
         <QuickRow to="/vendor/register" icon={<Briefcase className="h-4 w-4" />} label="Become a vendor" />
+        <QuickRow to="/settings" icon={<SettingsIcon className="h-4 w-4" />} label="Settings" />
 
       </div>
     </div>
@@ -434,6 +435,7 @@ function VendorTabs({ userId }: { userId: string }) {
         <QuickRow to="/vendor/manage" search={{ tab: "services" }} icon={<FileText className="h-4 w-4" />} label="Services & pricing" />
         <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
         <QuickRow to="/support" icon={<LifeBuoy className="h-4 w-4" />} label="Chat with us" />
+        <QuickRow to="/settings" icon={<SettingsIcon className="h-4 w-4" />} label="Settings" />
 
       </div>
     </div>
@@ -453,6 +455,7 @@ function AdminTabs() {
         <span className="text-sm font-semibold">Go to admin panel</span>
       </Link>
       <QuickRow to="/admin/support" icon={<LifeBuoy className="h-4 w-4" />} label="Support inbox" />
+      <QuickRow to="/settings" icon={<SettingsIcon className="h-4 w-4" />} label="Settings" />
     </div>
   );
 }

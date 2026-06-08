@@ -1,7 +1,21 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { KeyRound, User as UserIcon, Mail, LogOut, Bell, Shield, Loader2 } from "lucide-react";
+import {
+  KeyRound,
+  User as UserIcon,
+  Mail,
+  LogOut,
+  Bell,
+  Shield,
+  Loader2,
+  Languages,
+  Trash2,
+  Smartphone,
+  AlertTriangle,
+  Check,
+} from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { Card } from "@/components/common/Card";
@@ -10,9 +24,23 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/lib/supabase";
+import { useTranslate } from "@/hooks/useTranslate";
+import type { SupportedLanguage } from "@/i18n/config";
+import { deleteMyAccount } from "@/lib/api/account.functions";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({ meta: [{ title: "Settings — Silav Weddings" }] }),
@@ -38,20 +66,23 @@ function SettingsPage() {
         <header className="space-y-1">
           <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
           <p className="text-sm text-muted-foreground">
-            Manage your account, security, and preferences.
+            Manage your account, security, language, and preferences.
           </p>
         </header>
 
         <Tabs defaultValue="account" className="w-full">
-          <TabsList className="grid h-auto w-full grid-cols-3 rounded-2xl bg-muted p-1">
+          <TabsList className="grid h-auto w-full grid-cols-4 rounded-2xl bg-muted p-1">
             <TabsTrigger value="account" className="rounded-xl py-2 text-xs sm:text-sm">
               <UserIcon className="mr-1.5 h-3.5 w-3.5" /> Account
             </TabsTrigger>
             <TabsTrigger value="security" className="rounded-xl py-2 text-xs sm:text-sm">
               <Shield className="mr-1.5 h-3.5 w-3.5" /> Security
             </TabsTrigger>
+            <TabsTrigger value="appearance" className="rounded-xl py-2 text-xs sm:text-sm">
+              <Languages className="mr-1.5 h-3.5 w-3.5" /> Language
+            </TabsTrigger>
             <TabsTrigger value="preferences" className="rounded-xl py-2 text-xs sm:text-sm">
-              <Bell className="mr-1.5 h-3.5 w-3.5" /> Preferences
+              <Bell className="mr-1.5 h-3.5 w-3.5" /> Alerts
             </TabsTrigger>
           </TabsList>
 
@@ -68,11 +99,17 @@ function SettingsPage() {
                 }
               }}
             />
+            <DangerZone />
           </TabsContent>
 
           <TabsContent value="security" className="mt-4 space-y-4">
             <ChangePasswordSection />
             <ChangeEmailSection currentEmail={user.email ?? ""} />
+            <SessionsSection />
+          </TabsContent>
+
+          <TabsContent value="appearance" className="mt-4 space-y-4">
+            <LanguageSection />
           </TabsContent>
 
           <TabsContent value="preferences" className="mt-4 space-y-4">
@@ -279,11 +316,80 @@ function ChangeEmailSection({ currentEmail }: { currentEmail: string }) {
   );
 }
 
+function SessionsSection() {
+  const [loading, setLoading] = useState(false);
+  const signOutOthers = async () => {
+    setLoading(true);
+    const { error } = await supabase.auth.signOut({ scope: "others" });
+    setLoading(false);
+    if (error) return toast.error(error.message);
+    toast.success("Signed out of all other devices");
+  };
+  return (
+    <Card>
+      <h2 className="mb-1 flex items-center gap-2 text-base font-semibold">
+        <Smartphone className="h-4 w-4" /> Active sessions
+      </h2>
+      <p className="mb-4 text-sm text-muted-foreground">
+        If you used your account on a shared device, sign out of all other sessions to stay secure.
+      </p>
+      <Button variant="outline" onClick={signOutOthers} disabled={loading}>
+        {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+        Sign out of all other devices
+      </Button>
+    </Card>
+  );
+}
+
+/* ------------------------------ Appearance ------------------------------- */
+
+const LANGUAGES: { code: SupportedLanguage; label: string; native: string }[] = [
+  { code: "en", label: "English", native: "English" },
+  { code: "ar", label: "Arabic", native: "العربية" },
+  { code: "ckb", label: "Kurdish (Sorani)", native: "کوردی" },
+];
+
+function LanguageSection() {
+  const { currentLang, changeLanguage } = useTranslate("common");
+  return (
+    <Card>
+      <h2 className="mb-1 text-base font-semibold">Language</h2>
+      <p className="mb-4 text-sm text-muted-foreground">
+        Choose the language used across the app. Layout adapts for right-to-left scripts automatically.
+      </p>
+      <div className="space-y-2">
+        {LANGUAGES.map((l) => {
+          const active = l.code === currentLang;
+          return (
+            <button
+              key={l.code}
+              type="button"
+              onClick={() => void changeLanguage(l.code)}
+              className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition ${
+                active
+                  ? "border-primary bg-primary/5"
+                  : "border-border bg-card hover:bg-muted/40"
+              }`}
+            >
+              <div>
+                <div className="text-sm font-semibold">{l.native}</div>
+                <div className="text-xs text-muted-foreground">{l.label}</div>
+              </div>
+              {active && <Check className="h-4 w-4 text-primary" />}
+            </button>
+          );
+        })}
+      </div>
+    </Card>
+  );
+}
+
 /* ------------------------------ Preferences ------------------------------ */
 
 function PreferencesSection() {
   const [notif, setNotif] = useState(true);
   const [marketing, setMarketing] = useState(false);
+  const [bookings, setBookings] = useState(true);
   return (
     <Card>
       <h2 className="mb-4 text-base font-semibold">Notifications</h2>
@@ -293,6 +399,12 @@ function PreferencesSection() {
           description="Booking updates, messages, and reminders"
           checked={notif}
           onChange={setNotif}
+        />
+        <ToggleRow
+          label="Booking emails"
+          description="Confirmations, reminders, and changes"
+          checked={bookings}
+          onChange={setBookings}
         />
         <ToggleRow
           label="Marketing emails"
@@ -340,5 +452,76 @@ function ToggleRow({
         />
       </button>
     </label>
+  );
+}
+
+/* ------------------------------ Danger zone ------------------------------ */
+
+function DangerZone() {
+  const [confirmText, setConfirmText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const navigate = useNavigate();
+  const deleteFn = useServerFn(deleteMyAccount);
+
+  const onConfirm = async () => {
+    if (confirmText !== "DELETE") {
+      toast.error("Type DELETE to confirm");
+      return;
+    }
+    setBusy(true);
+    try {
+      await deleteFn({});
+      await supabase.auth.signOut();
+      toast.success("Account deleted");
+      navigate({ to: "/" });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to delete account");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Card className="border-destructive/40">
+      <h2 className="mb-1 flex items-center gap-2 text-base font-semibold text-destructive">
+        <AlertTriangle className="h-4 w-4" /> Danger zone
+      </h2>
+      <p className="mb-4 text-sm text-muted-foreground">
+        Permanently delete your account and all related data. This action cannot be undone.
+      </p>
+      <AlertDialog>
+        <AlertDialogTrigger asChild>
+          <Button variant="destructive">
+            <Trash2 className="mr-2 h-4 w-4" /> Delete my account
+          </Button>
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete your account?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This permanently deletes your profile, bookings, messages, and any vendor
+              listing you own. Type <span className="font-mono font-bold">DELETE</span> to confirm.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <Input
+            value={confirmText}
+            onChange={(e) => setConfirmText(e.target.value)}
+            placeholder="DELETE"
+            className="mt-2"
+          />
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={() => setConfirmText("")}>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={onConfirm}
+              disabled={busy || confirmText !== "DELETE"}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Delete forever
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </Card>
   );
 }
