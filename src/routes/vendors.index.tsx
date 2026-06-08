@@ -182,6 +182,7 @@ function VendorsPage() {
                 value={filters.query ?? ""}
                 onChange={(e) => update({ q: e.target.value, page: 1 })}
                 placeholder={t("filters.search_placeholder")}
+                aria-label={t("filters.search_placeholder")}
                 className="h-14 w-full border-b-2 border-border bg-transparent pe-10 ps-0 text-lg text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-foreground focus:outline-none"
               />
               <Search className="pointer-events-none absolute bottom-4 end-0 h-5 w-5 text-muted-foreground" />
@@ -192,6 +193,7 @@ function VendorsPage() {
                 value={filters.city ?? ""}
                 onChange={(e) => update({ city: e.target.value, page: 1 })}
                 placeholder={t("filters.city_placeholder")}
+                aria-label={t("filters.city_placeholder")}
                 className="h-14 w-full border-b-2 border-border bg-transparent pe-10 ps-0 text-lg text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-foreground focus:outline-none"
               />
               <MapPin className="pointer-events-none absolute bottom-4 end-0 h-5 w-5 text-muted-foreground" />
