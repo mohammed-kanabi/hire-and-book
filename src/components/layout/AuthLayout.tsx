@@ -70,7 +70,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
       {/* Form panel */}
       <main className="relative flex min-h-dvh flex-col">
         {/* Standard AppBar — consistent across all pages */}
-        <div className="lg:hidden [&>header]:rounded-none [&>header]:border-b-0 [&>header]:shadow-none">
+        <div className="lg:hidden [&>header]:rounded-none [&>header]:border-b-0 [&>header]:shadow-none [&>header]:m-0 [&>header]:mb-0 [&>header]:static">
           <AppBar />
         </div>
 
