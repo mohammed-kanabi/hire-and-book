@@ -74,7 +74,7 @@
   /* "Purple & Amber" — modern energetic palette.
    * Vibrant purple primary, warm amber secondary, clean light surfaces.
    */
-  --radius: 1rem;
+  --radius: 0.5rem;
   --background: oklch(0.9851 0.0000 0);          /* #FAFAFA off-white */
   --foreground: oklch(0.2101 0.0318 264.66);      /* #111827 ink */
   --card: oklch(1.0000 0.0000 0 / 0.92);          /* #FFFFFF */
