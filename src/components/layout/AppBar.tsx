@@ -25,6 +25,16 @@ function applyDarkClass(isDark: boolean) {
   document.documentElement.classList.toggle("dark", isDark);
 }
 
+const THEME_COLOR_LIGHT = "#FAFAFA";
+const THEME_COLOR_DARK = "#0F0C15";
+
+function updateThemeColor(isDark: boolean) {
+  const meta = document.querySelector('meta[name="theme-color"]') as HTMLMetaElement | null;
+  if (meta) {
+    meta.setAttribute("content", isDark ? THEME_COLOR_DARK : THEME_COLOR_LIGHT);
+  }
+}
+
 function useTheme() {
   const [mode, setMode] = useState<ThemeMode>("system");
 
@@ -33,14 +43,19 @@ function useTheme() {
     const initial: ThemeMode = stored ?? "system";
     setMode(initial);
     const mql = window.matchMedia("(prefers-color-scheme: dark)");
-    applyDarkClass(initial === "dark" || (initial === "system" && mql.matches));
+    const isDark = initial === "dark" || (initial === "system" && mql.matches);
+    applyDarkClass(isDark);
+    updateThemeColor(isDark);
   }, []);
 
   // React to OS theme changes while in "system" mode.
   useEffect(() => {
     if (mode !== "system") return;
     const mql = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (e: MediaQueryListEvent) => applyDarkClass(e.matches);
+    const onChange = (e: MediaQueryListEvent) => {
+      applyDarkClass(e.matches);
+      updateThemeColor(e.matches);
+    };
     mql.addEventListener("change", onChange);
     return () => mql.removeEventListener("change", onChange);
   }, [mode]);
@@ -49,7 +64,9 @@ function useTheme() {
     localStorage.setItem("theme", next);
     setMode(next);
     const mql = window.matchMedia("(prefers-color-scheme: dark)");
-    applyDarkClass(next === "dark" || (next === "system" && mql.matches));
+    const isDark = next === "dark" || (next === "system" && mql.matches);
+    applyDarkClass(isDark);
+    updateThemeColor(isDark);
   };
 
   return { mode, setTheme };
