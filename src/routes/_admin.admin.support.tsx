@@ -80,6 +80,21 @@ function AdminSupportPage() {
     await qc.invalidateQueries({ queryKey: ["admin-support-threads"] });
   }
 
+  async function deleteThread(id: string) {
+    if (!confirm("Delete this conversation and all its messages?")) return;
+    const { error } = await supabase
+      .from("support_threads" as never)
+      .delete()
+      .eq("id", id);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success("Conversation deleted");
+    if (activeId === id) setActiveId(null);
+    await qc.invalidateQueries({ queryKey: ["admin-support-threads"] });
+  }
+
   return (
     <div className="space-y-4 p-4 lg:p-6">
       <div className="flex items-center gap-2">
