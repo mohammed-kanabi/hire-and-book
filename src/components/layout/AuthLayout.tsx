@@ -70,9 +70,10 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
       {/* Form panel */}
       <main className="relative flex min-h-dvh flex-col">
         {/* Standard AppBar — consistent across all pages */}
-        <div className="lg:hidden">
+        <div className="lg:hidden [&>header]:rounded-none [&>header]:border-b-0 [&>header]:shadow-none">
           <AppBar />
         </div>
+
 
         {/* Desktop-only floating back button (mobile uses in-hero back) */}
         <button
