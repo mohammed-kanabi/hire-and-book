@@ -156,7 +156,6 @@ export function AppBar() {
 
           <NotificationBell />
         </div>
-      </header>
-    </div>
+    </header>
   );
 }
