@@ -71,10 +71,6 @@ function BookingDetailsPage() {
   return (
     <AppShell withSidebar>
       <div className="mx-auto w-full max-w-2xl space-y-4 p-4 md:p-6">
-        <Button variant="ghost" size="sm" onClick={() => navigate({ to: "/bookings" })}>
-          <ArrowLeft className="mr-1 h-4 w-4" />
-          Back
-        </Button>
 
         {loading ? (
           <div className="flex justify-center py-16 text-muted-foreground">
