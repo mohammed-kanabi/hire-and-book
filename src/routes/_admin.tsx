@@ -9,7 +9,7 @@ import {
   FileText,
   Palette,
   Settings as SettingsIcon,
-  Home,
+  
   type LucideIcon,
 } from "lucide-react";
 
