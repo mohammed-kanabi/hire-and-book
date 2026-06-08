@@ -259,6 +259,7 @@ function VendorsPage() {
                 onChange={(e) =>
                   update({ sort: e.target.value as VendorSort, page: 1 })
                 }
+                aria-label={t("filters.sort")}
                 className="h-11 cursor-pointer appearance-none bg-transparent pe-6 text-sm font-medium text-foreground focus:outline-none"
               >
                 <option value="rating">{t("filters.sort_rating")}</option>
