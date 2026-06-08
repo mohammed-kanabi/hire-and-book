@@ -346,16 +346,16 @@ function HomePage() {
         <section className="py-12">
           <div className="mb-8 flex items-end justify-between gap-6">
             <div>
-              <p className="text-sm font-medium text-primary">Editor's Picks</p>
+              <p className="text-sm font-medium text-primary">{t("home.featured.eyebrow")}</p>
               <h3 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                Top vendors this week
+                {t("home.featured.title")}
               </h3>
             </div>
             <Link
               to="/vendors"
               className="group hidden items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium text-foreground/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 sm:inline-flex"
             >
-              View all
+              {t("home.featured.view_all")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
