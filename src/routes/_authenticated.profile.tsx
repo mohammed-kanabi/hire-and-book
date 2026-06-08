@@ -435,6 +435,7 @@ function VendorTabs({ userId }: { userId: string }) {
         <QuickRow to="/vendor/manage" search={{ tab: "services" }} icon={<FileText className="h-4 w-4" />} label="Services & pricing" />
         <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
         <QuickRow to="/support" icon={<LifeBuoy className="h-4 w-4" />} label="Chat with us" />
+        <QuickRow to="/settings" icon={<SettingsIcon className="h-4 w-4" />} label="Settings" />
 
       </div>
     </div>
