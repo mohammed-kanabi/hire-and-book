@@ -62,17 +62,15 @@ const SiteSettingsContext = createContext<SiteSettingsContextValue | null>(null)
 function applyTheme(theme: ThemeSettings) {
   if (typeof document === "undefined") return;
   const r = document.documentElement;
+  // Only override brand tokens inline. Surface tokens (background/foreground/
+  // card/border/input/popover) are intentionally NOT set here so that the
+  // `.dark` class selector in styles.css can take effect — inline styles
+  // would otherwise win over class-scoped variables and break dark mode.
   r.style.setProperty("--primary", theme.primary);
   r.style.setProperty("--primary-hover", theme.primary);
   r.style.setProperty("--secondary", theme.secondary);
   r.style.setProperty("--secondary-hover", theme.secondary);
   r.style.setProperty("--accent", theme.accent);
-  r.style.setProperty("--background", theme.background);
-  r.style.setProperty("--foreground", theme.foreground);
-  r.style.setProperty("--card", theme.card);
-  r.style.setProperty("--popover", theme.card);
-  r.style.setProperty("--border", theme.border);
-  r.style.setProperty("--input", theme.border);
   r.style.setProperty("--destructive", theme.destructive);
   r.style.setProperty("--radius", theme.radius);
   r.style.setProperty(
