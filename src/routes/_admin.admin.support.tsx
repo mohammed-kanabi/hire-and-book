@@ -117,39 +117,51 @@ function AdminSupportPage() {
                 const name = p?.display_name || "User";
                 return (
                   <li key={t.id}>
-                    <button
-                      onClick={() => setActiveId(t.id)}
+                    <div
                       className={cn(
-                        "w-full rounded-xl border px-3 py-2.5 text-left text-sm transition",
+                        "flex items-stretch rounded-xl border text-sm transition",
                         activeId === t.id
                           ? "border-primary bg-primary/10"
                           : "border-border bg-card hover:bg-accent",
                       )}
                     >
-                      <div className="flex items-center gap-2">
-                        {p?.avatar_url ? (
-                          <img src={p.avatar_url} alt="" className="h-7 w-7 rounded-full object-cover" />
-                        ) : (
-                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-muted">
-                            <UserIcon className="h-3.5 w-3.5" />
-                          </span>
-                        )}
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="truncate font-medium">{name}</span>
-                            <span className={cn(
-                              "rounded-full px-2 py-0.5 text-[10px] font-semibold",
-                              t.status === "open" ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" : "bg-muted text-muted-foreground",
-                            )}>
-                              {t.status}
+                      <button
+                        onClick={() => setActiveId(t.id)}
+                        className="flex-1 px-3 py-2.5 text-left"
+                      >
+                        <div className="flex items-center gap-2">
+                          {p?.avatar_url ? (
+                            <img src={p.avatar_url} alt="" className="h-7 w-7 rounded-full object-cover" />
+                          ) : (
+                            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-muted">
+                              <UserIcon className="h-3.5 w-3.5" />
                             </span>
-                          </div>
-                          <div className="truncate text-[11px] text-muted-foreground">
-                            {t.subject} · {new Date(t.last_message_at).toLocaleString()}
+                          )}
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="truncate font-medium">{name}</span>
+                              <span className={cn(
+                                "rounded-full px-2 py-0.5 text-[10px] font-semibold",
+                                t.status === "open" ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" : "bg-muted text-muted-foreground",
+                              )}>
+                                {t.status}
+                              </span>
+                            </div>
+                            <div className="truncate text-[11px] text-muted-foreground">
+                              {t.subject} · {new Date(t.last_message_at).toLocaleString()}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </button>
+                      </button>
+                      <button
+                        onClick={() => deleteThread(t.id)}
+                        className="flex items-center justify-center px-3 text-muted-foreground transition hover:text-destructive"
+                        aria-label="Delete conversation"
+                        title="Delete conversation"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
                   </li>
                 );
               })}
