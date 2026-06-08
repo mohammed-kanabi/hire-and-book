@@ -191,5 +191,50 @@
     "verify_email_desc": "Check your inbox for a verification link to activate your account.",
     "coming_soon": "Coming soon",
     "coming_soon_desc": "This section is under construction and will be available in the next steps."
+  },
+  "profile_page": {
+    "role_admin": "Administrator",
+    "role_vendor": "Vendor",
+    "role_customer": "Customer",
+    "your_name": "Your name",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "log_out": "Log out",
+    "name_updated": "Name updated",
+    "photo_updated": "Photo updated",
+    "photo_removed": "Photo removed",
+    "sign_out_failed": "Failed to sign out",
+    "stats": {
+      "my_bookings": "My bookings",
+      "saved_vendors": "Saved vendors",
+      "portfolio_items": "Portfolio items",
+      "services": "Services"
+    },
+    "menu": "Menu",
+    "links": {
+      "bookings": "Bookings",
+      "saved_vendors": "Saved vendors",
+      "messages": "Messages",
+      "support": "Chat with us",
+      "become_vendor": "Become a vendor",
+      "settings": "Settings",
+      "manage_listing": "Manage listing",
+      "photos_portfolio": "Photos & portfolio",
+      "services_pricing": "Services & pricing",
+      "open": "Open →"
+    },
+    "vendor": {
+      "no_profile_title": "No vendor profile yet",
+      "no_profile_desc": "Create your business listing to start receiving bookings.",
+      "create_profile": "Create vendor profile",
+      "view_public": "View public page",
+      "status": "Status",
+      "tools": "Vendor tools"
+    },
+    "admin": {
+      "go_to_panel": "Go to admin panel",
+      "support_inbox": "Support inbox"
+    }
   }
 }

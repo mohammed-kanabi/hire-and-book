@@ -191,5 +191,50 @@
     "verify_email_desc": "ئیمەیڵەکەت بپشکنە بۆ لینکی پشتڕاستکردنەوە بۆ چالاککردنی هەژمارەکەت.",
     "coming_soon": "بەزووانە",
     "coming_soon_desc": "ئەم بەشە لە ژێر دروستکردندایە و لە هەنگاوەکانی داهاتوودا بەردەست دەبێت."
+  },
+  "profile_page": {
+    "role_admin": "بەڕێوەبەر",
+    "role_vendor": "فرۆشیار",
+    "role_customer": "کڕیار",
+    "your_name": "ناوت",
+    "edit": "دەستکاری",
+    "save": "پاشەکەوت",
+    "cancel": "هەڵوەشاندنەوە",
+    "log_out": "چوونەدەرەوە",
+    "name_updated": "ناو نوێکرایەوە",
+    "photo_updated": "وێنە نوێکرایەوە",
+    "photo_removed": "وێنە سڕایەوە",
+    "sign_out_failed": "چوونەدەرەوە سەرکەوتوو نەبوو",
+    "stats": {
+      "my_bookings": "حجزەکانم",
+      "saved_vendors": "فرۆشیارە پاشەکەوتکراوەکان",
+      "portfolio_items": "بەرهەمەکانی گالەری",
+      "services": "خزمەتگوزارییەکان"
+    },
+    "menu": "لیست",
+    "links": {
+      "bookings": "حجزەکان",
+      "saved_vendors": "فرۆشیارە پاشەکەوتکراوەکان",
+      "messages": "نامەکان",
+      "support": "گفتوگۆ لەگەڵمان",
+      "become_vendor": "ببە بە فرۆشیار",
+      "settings": "ڕێکخستنەکان",
+      "manage_listing": "بەڕێوەبردنی لیست",
+      "photos_portfolio": "وێنە و گالەری",
+      "services_pricing": "خزمەتگوزاری و نرخ",
+      "open": "کردنەوە ←"
+    },
+    "vendor": {
+      "no_profile_title": "هێشتا پرۆفایلی فرۆشیار نییە",
+      "no_profile_desc": "لیستی بازرگانیت دروست بکە بۆ وەرگرتنی حجز.",
+      "create_profile": "دروستکردنی پرۆفایلی فرۆشیار",
+      "view_public": "بینینی پەڕەی گشتی",
+      "status": "دۆخ",
+      "tools": "ئامرازەکانی فرۆشیار"
+    },
+    "admin": {
+      "go_to_panel": "بڕۆ بۆ پانێڵی بەڕێوەبەر",
+      "support_inbox": "سندوقی پشتگیری"
+    }
   }
 }
