@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { MessageCircle, Send, Plus, ShieldCheck } from "lucide-react";
+import { MessageCircle, Send, Plus, ShieldCheck, Trash2 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { Card } from "@/components/common/Card";
@@ -77,6 +77,22 @@ function SupportPage() {
     setActiveId((data as unknown as Thread).id);
   }
 
+  async function deleteThread(id: string) {
+    if (!user) return;
+    if (!confirm("Delete this conversation? This cannot be undone.")) return;
+    const { error } = await supabase
+      .from("support_threads" as never)
+      .delete()
+      .eq("id", id);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success("Conversation deleted");
+    if (activeId === id) setActiveId(null);
+    await qc.invalidateQueries({ queryKey: ["support-threads", user.id] });
+  }
+
   return (
     <AppShell wide>
       <div className="mb-4 flex items-center gap-2">
@@ -108,28 +124,40 @@ function SupportPage() {
             <ul className="space-y-2">
               {(threadsQ.data ?? []).map((t) => (
                 <li key={t.id}>
-                  <button
-                    onClick={() => setActiveId(t.id)}
+                  <div
                     className={cn(
-                      "w-full rounded-xl border px-3 py-2.5 text-left text-sm transition",
+                      "group flex items-stretch rounded-xl border text-sm transition",
                       activeId === t.id
                         ? "border-primary bg-primary/10"
                         : "border-border bg-card hover:bg-accent",
                     )}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-medium truncate">{t.subject}</span>
-                      <span className={cn(
-                        "ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold",
-                        t.status === "open" ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" : "bg-muted text-muted-foreground",
-                      )}>
-                        {t.status}
-                      </span>
-                    </div>
-                    <div className="mt-1 text-[11px] text-muted-foreground">
-                      {new Date(t.last_message_at).toLocaleString()}
-                    </div>
-                  </button>
+                    <button
+                      onClick={() => setActiveId(t.id)}
+                      className="flex-1 px-3 py-2.5 text-left"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-medium truncate">{t.subject}</span>
+                        <span className={cn(
+                          "ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold",
+                          t.status === "open" ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" : "bg-muted text-muted-foreground",
+                        )}>
+                          {t.status}
+                        </span>
+                      </div>
+                      <div className="mt-1 text-[11px] text-muted-foreground">
+                        {new Date(t.last_message_at).toLocaleString()}
+                      </div>
+                    </button>
+                    <button
+                      onClick={() => deleteThread(t.id)}
+                      className="flex items-center justify-center px-3 text-muted-foreground transition hover:text-destructive"
+                      aria-label="Delete conversation"
+                      title="Delete conversation"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </li>
               ))}
             </ul>
