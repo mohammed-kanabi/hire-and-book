@@ -438,71 +438,15 @@ function VendorTabs({ userId }: { userId: string }) {
 /* ------------------------------ Admin tabs ------------------------------ */
 
 function AdminTabs() {
-  const stats = useQuery({
-    queryKey: ["profile-admin-stats"],
-    queryFn: async () => {
-      const head = { count: "exact" as const, head: true };
-      const [users, vendors, pending] = await Promise.all([
-        safeCount(supabase.from("profiles").select("*", head)),
-        safeCount(supabase.from("vendors").select("*", head)),
-        safeCount(
-          supabase
-            .from("vendors")
-            .select("*", head)
-            .eq("verification_status", "pending"),
-        ),
-      ]);
-      return { users, vendors, pending };
-    },
-  });
-
-  const unreadMsgs = useUnreadMessagesCount();
-  const unread = unreadMsgs.data ?? 0;
-
   return (
     <div className="space-y-5">
       <Link
         to="/admin"
-        className="flex items-center justify-between rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/15 via-primary/10 to-accent/30 px-4 py-3 shadow-sm transition hover:shadow-md"
+        className="flex items-center justify-center gap-2 rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/15 via-primary/10 to-accent/30 px-4 py-4 shadow-sm transition hover:shadow-md"
       >
-        <span className="flex items-center gap-2 text-sm font-semibold">
-          <ShieldCheck className="h-4 w-4 text-primary" /> Open admin panel
-        </span>
-        <span className="text-xs text-muted-foreground">Go →</span>
+        <ShieldCheck className="h-5 w-5 text-primary" />
+        <span className="text-sm font-semibold">Go to admin panel</span>
       </Link>
-
-      <div className="grid grid-cols-3 gap-3">
-        <Stat
-          icon={<Users className="h-4 w-4 text-primary" />}
-          label="Users"
-          value={stats.data?.users ?? 0}
-          to="/admin/users"
-        />
-        <Stat
-          icon={<Store className="h-4 w-4 text-primary" />}
-          label="Vendors"
-          value={stats.data?.vendors ?? 0}
-          to="/admin/vendors"
-        />
-        <Stat
-          icon={<BadgeCheck className="h-4 w-4 text-amber-500" />}
-          label="Pending"
-          value={stats.data?.pending ?? 0}
-          to="/admin/verification"
-        />
-      </div>
-
-      <div className="space-y-2">
-        <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-          Menu
-        </h3>
-        <QuickRow to="/admin/bookings" icon={<CalendarCheck className="h-4 w-4" />} label="Bookings" />
-        <QuickRow to="/admin/payments" icon={<CreditCard className="h-4 w-4" />} label="Payments" />
-        <QuickRow to="/admin/content" icon={<FileText className="h-4 w-4" />} label="Content" />
-        <QuickRow to="/admin/verification" icon={<BadgeCheck className="h-4 w-4" />} label="Verification" />
-        <QuickRow to="/admin/settings" icon={<ShieldCheck className="h-4 w-4" />} label="Settings" />
-        <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label="Messages" badge={unread} />
-      </div>
     </div>
   );
 }
