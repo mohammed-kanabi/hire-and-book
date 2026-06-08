@@ -56,7 +56,7 @@ export function AppBar() {
   const router = useRouter();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const normalized = pathname.replace(/\/$/, "") || "/";
-  const showBack = !NO_BACK_PATHS.has(normalized);
+  const showBack = !NO_BACK_PATHS.has(normalized) && !normalized.startsWith("/admin");
   const minimal = MINIMAL_BAR_PREFIXES.some(
     (p) => pathname.startsWith(p) && pathname !== p.replace(/\/$/, ""),
   );
