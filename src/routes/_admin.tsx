@@ -10,8 +10,10 @@ import {
   Palette,
   Settings as SettingsIcon,
   Home,
+  LifeBuoy,
   type LucideIcon,
 } from "lucide-react";
+
 
 import { AppShell } from "@/components/layout/AppShell";
 import { supabase } from "@/lib/supabase";
