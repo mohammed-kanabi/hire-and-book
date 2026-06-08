@@ -52,7 +52,10 @@ function useTheme() {
   useEffect(() => {
     if (mode !== "system") return;
     const mql = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (e: MediaQueryListEvent) => applyDarkClass(e.matches);
+    const onChange = (e: MediaQueryListEvent) => {
+      applyDarkClass(e.matches);
+      updateThemeColor(e.matches);
+    };
     mql.addEventListener("change", onChange);
     return () => mql.removeEventListener("change", onChange);
   }, [mode]);
