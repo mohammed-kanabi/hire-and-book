@@ -118,7 +118,7 @@ function HomePage() {
           <PersistedDomeGallery galleryImages={galleryImages} />
           {/* Visually hidden H1 retained for SEO/accessibility */}
           <h1 className="sr-only">
-            Silav Weddings — The Premier Wedding Vendor Marketplace
+            {t("home.hero_title")}
           </h1>
 
         </motion.div>
