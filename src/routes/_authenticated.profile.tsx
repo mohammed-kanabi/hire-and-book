@@ -455,6 +455,7 @@ function AdminTabs() {
         <span className="text-sm font-semibold">Go to admin panel</span>
       </Link>
       <QuickRow to="/admin/support" icon={<LifeBuoy className="h-4 w-4" />} label="Support inbox" />
+      <QuickRow to="/settings" icon={<SettingsIcon className="h-4 w-4" />} label="Settings" />
     </div>
   );
 }
