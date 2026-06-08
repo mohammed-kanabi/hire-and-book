@@ -12,14 +12,32 @@ export interface WebsiteSettings {
 }
 
 export interface ThemeSettings {
+  // Brand
   primary: string;
+  primary_foreground: string;
   secondary: string;
+  secondary_foreground: string;
   accent: string;
+  // Surfaces
   background: string;
   foreground: string;
   card: string;
+  popover: string;
+  muted: string;
+  muted_foreground: string;
   border: string;
+  input: string;
+  ring: string;
+  // States
   destructive: string;
+  success: string;
+  warning: string;
+  info: string;
+  // Navigation / hero
+  sidebar: string;
+  sidebar_foreground: string;
+  hero_bg: string;
+  // Shape & type
   radius: string;
   font_heading: string;
   font_body: string;
@@ -36,13 +54,26 @@ export const DEFAULT_WEBSITE: WebsiteSettings = {
 
 export const DEFAULT_THEME: ThemeSettings = {
   primary: "#8B5CF6",
+  primary_foreground: "#FFFFFF",
   secondary: "#F59E0B",
+  secondary_foreground: "#111827",
   accent: "#E9E2FF",
   background: "#FAFAFA",
   foreground: "#111827",
   card: "#FFFFFF",
+  popover: "#FFFFFF",
+  muted: "#F3F4F6",
+  muted_foreground: "#6B7280",
   border: "#E5E7EB",
+  input: "#E5E7EB",
+  ring: "#8B5CF6",
   destructive: "#EF4444",
+  success: "#10B981",
+  warning: "#F59E0B",
+  info: "#3B82F6",
+  sidebar: "#FFFFFF",
+  sidebar_foreground: "#111827",
+  hero_bg: "#8B5CF6",
   radius: "1rem",
   font_heading: "Outfit",
   font_body: "Figtree",
@@ -62,25 +93,45 @@ const SiteSettingsContext = createContext<SiteSettingsContextValue | null>(null)
 function applyTheme(theme: ThemeSettings) {
   if (typeof document === "undefined") return;
   const r = document.documentElement;
-  // Only override brand tokens inline. Surface tokens (background/foreground/
-  // card/border/input/popover) are intentionally NOT set here so that the
-  // `.dark` class selector in styles.css can take effect — inline styles
-  // would otherwise win over class-scoped variables and break dark mode.
-  r.style.setProperty("--primary", theme.primary);
-  r.style.setProperty("--primary-hover", theme.primary);
-  r.style.setProperty("--secondary", theme.secondary);
-  r.style.setProperty("--secondary-hover", theme.secondary);
-  r.style.setProperty("--accent", theme.accent);
-  r.style.setProperty("--destructive", theme.destructive);
-  r.style.setProperty("--radius", theme.radius);
-  r.style.setProperty(
-    "--font-display",
-    `"${theme.font_heading}", ui-sans-serif, system-ui, sans-serif`,
-  );
-  r.style.setProperty(
-    "--font-sans",
-    `"${theme.font_body}", ui-sans-serif, system-ui, sans-serif`,
-  );
+  const set = (k: string, v?: string) => {
+    if (v) r.style.setProperty(k, v);
+  };
+  // Brand
+  set("--primary", theme.primary);
+  set("--primary-hover", theme.primary);
+  set("--primary-foreground", theme.primary_foreground);
+  set("--secondary", theme.secondary);
+  set("--secondary-hover", theme.secondary);
+  set("--secondary-foreground", theme.secondary_foreground);
+  set("--accent", theme.accent);
+  // States
+  set("--destructive", theme.destructive);
+  set("--success", theme.success);
+  set("--warning", theme.warning);
+  set("--info", theme.info);
+  // Surfaces (admin override — note dark mode may override via .dark class)
+  set("--muted", theme.muted);
+  set("--muted-foreground", theme.muted_foreground);
+  set("--input", theme.input);
+  set("--ring", theme.ring);
+  // Sidebar / hero
+  set("--sidebar", theme.sidebar);
+  set("--sidebar-foreground", theme.sidebar_foreground);
+  set("--hero-bg", theme.hero_bg);
+  // Shape & type
+  set("--radius", theme.radius);
+  if (theme.font_heading) {
+    r.style.setProperty(
+      "--font-display",
+      `"${theme.font_heading}", ui-sans-serif, system-ui, sans-serif`,
+    );
+  }
+  if (theme.font_body) {
+    r.style.setProperty(
+      "--font-sans",
+      `"${theme.font_body}", ui-sans-serif, system-ui, sans-serif`,
+    );
+  }
 }
 
 function loadGoogleFonts(heading: string, body: string) {
