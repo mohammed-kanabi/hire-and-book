@@ -69,9 +69,9 @@ function ProfilePage() {
           onSaved={refreshProfile}
         />
 
-        {role === "customer" && <CustomerTabs userId={user.id} />}
+        {role === "admin" && <AdminPanelLink />}
         {role === "vendor" && <VendorTabs userId={user.id} />}
-        {role === "admin" && <AdminTabs />}
+        <CustomerTabs userId={user.id} />
       </div>
     </AppShell>
   );
