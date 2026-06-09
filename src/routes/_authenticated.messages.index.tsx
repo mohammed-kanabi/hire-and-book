@@ -67,7 +67,7 @@ function MessagesPage() {
           replace: true,
         });
       } catch (e: any) {
-        toast.error(e.message ?? "Could not open conversation");
+        toast.error(e.message ?? t("messages_page.toast_open_failed"));
         navigate({ to: "/messages", search: {}, replace: true });
       }
     })();
