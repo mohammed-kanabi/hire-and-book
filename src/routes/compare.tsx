@@ -8,6 +8,7 @@ import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { EmptyState } from "@/components/common/EmptyState";
 import { vendorsApi } from "@/features/vendors";
 import { useCompareList } from "@/hooks/useCompareList";
+import type { VendorService, VendorPackage } from "@/@types/vendor.types";
 
 export const Route = createFileRoute("/compare")({
   head: () => ({
@@ -39,10 +40,10 @@ function ComparePage() {
         idList.map(async (id: string) => {
           const [vendor, services, packages] = await Promise.all([
             vendorsApi.get(id),
-            vendorsApi.services(id).catch(() => [] as Awaited<ReturnType<typeof vendorsApi.services>>),
-            vendorsApi.activePackages(id).catch(() => [] as Awaited<ReturnType<typeof vendorsApi.activePackages>>),
+            vendorsApi.services(id).catch(() => [] as VendorService[]),
+            vendorsApi.activePackages(id).catch(() => [] as VendorPackage[]),
           ]);
-          return { id, vendor, services, packages };
+          return { id, vendor, services: services as VendorService[], packages: packages as VendorPackage[] };
         }),
       );
       return results;
