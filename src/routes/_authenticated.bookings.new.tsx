@@ -221,7 +221,7 @@ function BookingsNewPage() {
 
               {packages.length > 0 && (
                 <div className="space-y-2">
-                  <Label>Package</Label>
+                  <Label>{t("package_booking.package")}</Label>
                   <div className="grid gap-2 sm:grid-cols-3">
                     {packages.map((p) => {
                       const active = p.id === packageId;
