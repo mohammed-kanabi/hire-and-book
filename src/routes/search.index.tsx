@@ -296,7 +296,7 @@ function SearchPage() {
     <AppShell>
       <div className="mx-auto w-full max-w-5xl space-y-5 p-4 md:p-6">
         <div className="flex items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold tracking-tight">Search</h1>
+          <h1 className="text-2xl font-bold tracking-tight">{t("search_page.title")}</h1>
           <Button
             variant="outline"
             size="sm"
@@ -304,7 +304,7 @@ function SearchPage() {
             className="gap-2"
           >
             <SlidersHorizontal className="h-4 w-4" />
-            Filters
+            {t("search_page.filters")}
             {activeCount > 0 && (
               <Badge variant="secondary" className="ml-1">{activeCount}</Badge>
             )}
@@ -314,7 +314,7 @@ function SearchPage() {
         <div className="relative">
           <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search vendors, cities, services…"
+            placeholder={t("search_page.search_placeholder")}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             className="pl-9"
