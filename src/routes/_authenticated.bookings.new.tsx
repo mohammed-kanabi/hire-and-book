@@ -265,7 +265,7 @@ function BookingsNewPage() {
 
               <div className="space-y-2">
                 <Label htmlFor="service">
-                  {selectedPackage ? "Service (disabled — package selected)" : "Service (optional)"}
+                  {selectedPackage ? t("package_booking.service_locked") : "Service (optional)"}
                 </Label>
                 <Select
                   value={serviceId}
