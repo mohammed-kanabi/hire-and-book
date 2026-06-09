@@ -56,7 +56,7 @@ function BookingDetailsPage() {
       const { data } = await supabase
         .from("bookings")
         .select(
-          "id, event_date, status, total_price, notes, created_at, vendor_id, vendors(business_name, city, address), vendor_services(name, price)",
+          "id, event_date, status, total_price, notes, created_at, vendor_id, vendors(business_name, city, address), vendor_services(name, price), vendor_packages(id, name, tier, price, currency, description, features)",
         )
         .eq("id", bookingId)
         .maybeSingle();
