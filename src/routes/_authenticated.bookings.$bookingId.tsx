@@ -109,8 +109,11 @@ function BookingDetailsPage() {
               </div>
               <p className="text-sm text-muted-foreground">
                 {booking.vendor_packages
-                  ? `${booking.vendor_packages.tier.toUpperCase()} · ${booking.vendor_packages.name}`
-                  : booking.vendor_services?.name ?? "Custom request"}
+                  ? t("package_booking.summary", {
+                      tier: t(`package_booking.tier_${booking.vendor_packages.tier.toLowerCase()}` as never, { defaultValue: booking.vendor_packages.tier }),
+                      name: booking.vendor_packages.name,
+                    })
+                  : booking.vendor_services?.name ?? t("package_booking.custom_request")}
               </p>
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
@@ -133,7 +136,7 @@ function BookingDetailsPage() {
                       <PackageIcon className="h-4 w-4 text-primary" />
                       <div>
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          {t("package_booking.tier_package", { tier: booking.vendor_packages.tier })}
+                          {t("package_booking.tier_package", { tier: t(`package_booking.tier_${booking.vendor_packages.tier.toLowerCase()}` as never, { defaultValue: booking.vendor_packages.tier }) })}
                         </p>
                         <p className="font-semibold">{booking.vendor_packages.name}</p>
                       </div>

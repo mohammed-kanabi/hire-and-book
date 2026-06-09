@@ -151,11 +151,23 @@ function BookingsNewPage() {
       : selectedService
       ? Number(selectedService.price)
       : 0;
+    const tierLabel = selectedPackage
+      ? t(`package_booking.tier_${selectedPackage.tier.toLowerCase()}` as never, {
+          defaultValue: selectedPackage.tier,
+        })
+      : "";
     const composedNotes = selectedPackage
       ? [
-          `Package: ${selectedPackage.tier.toUpperCase()} — ${selectedPackage.name} (${selectedPackage.currency} ${Number(selectedPackage.price).toLocaleString()})`,
-          packageFeatures.length ? `Includes:\n• ${packageFeatures.join("\n• ")}` : null,
-          notes?.trim() ? `\nCustomer notes:\n${notes.trim()}` : null,
+          t("package_booking.notes_package", {
+            tier: tierLabel,
+            name: selectedPackage.name,
+            currency: selectedPackage.currency,
+            price: Number(selectedPackage.price).toLocaleString(),
+          }),
+          packageFeatures.length
+            ? `${t("package_booking.notes_includes")}\n• ${packageFeatures.join("\n• ")}`
+            : null,
+          notes?.trim() ? `\n${t("package_booking.notes_customer")}\n${notes.trim()}` : null,
         ]
           .filter(Boolean)
           .join("\n")
@@ -177,13 +189,13 @@ function BookingsNewPage() {
     setSubmitting(false);
     if (error) {
       if (error.code === "23505") {
-        toast.error("You already have a booking with this vendor at that time.");
+        toast.error(t("new_booking.duplicate"));
       } else {
         toast.error(error.message);
       }
       return;
     }
-    toast.success("Booking request sent");
+    toast.success(t("new_booking.sent"));
     navigate({ to: "/bookings/$bookingId", params: { bookingId: data.id } });
   }
 
@@ -191,23 +203,23 @@ function BookingsNewPage() {
     <AppShell withSidebar>
       <div className="mx-auto w-full max-w-2xl space-y-6 p-4 md:p-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">New booking</h1>
+          <h1 className="text-2xl font-bold tracking-tight">{t("new_booking.title")}</h1>
           <p className="text-sm text-muted-foreground">
-            Request an appointment with a verified vendor.
+            {t("new_booking.subtitle")}
           </p>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Booking details</CardTitle>
+            <CardTitle className="text-base">{t("new_booking.details")}</CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
-                <Label htmlFor="vendor">Vendor</Label>
+                <Label htmlFor="vendor">{t("new_booking.vendor")}</Label>
                 <Select value={vendorId} onValueChange={setVendorId} disabled={loading}>
                   <SelectTrigger id="vendor">
-                    <SelectValue placeholder={loading ? "Loading…" : "Select a vendor"} />
+                    <SelectValue placeholder={loading ? t("new_booking.loading") : t("new_booking.select_vendor")} />
                   </SelectTrigger>
                   <SelectContent>
                     {vendors.map((v) => (
@@ -237,7 +249,7 @@ function BookingsNewPage() {
                           }`}
                         >
                           <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                            {p.tier}
+                            {t(`package_booking.tier_${p.tier.toLowerCase()}` as never, { defaultValue: p.tier })}
                           </p>
                           <p className="mt-0.5 text-sm font-semibold">{p.name}</p>
                           <p className="mt-1 text-base font-bold text-primary">
@@ -265,7 +277,7 @@ function BookingsNewPage() {
 
               <div className="space-y-2">
                 <Label htmlFor="service">
-                  {selectedPackage ? t("package_booking.service_locked") : "Service (optional)"}
+                  {selectedPackage ? t("package_booking.service_locked") : t("new_booking.service_optional")}
                 </Label>
                 <Select
                   value={serviceId}
@@ -276,10 +288,10 @@ function BookingsNewPage() {
                     <SelectValue
                       placeholder={
                         !vendorId
-                          ? "Choose a vendor first"
+                          ? t("new_booking.choose_vendor_first")
                           : services.length === 0
-                          ? "No services listed"
-                          : "Select a service"
+                          ? t("new_booking.no_services")
+                          : t("new_booking.select_service")
                       }
                     />
                   </SelectTrigger>
@@ -297,7 +309,7 @@ function BookingsNewPage() {
                 <div className="space-y-2">
                   <Label htmlFor="date">
                     <CalendarIcon className="mr-1 inline h-4 w-4" />
-                    Date
+                    {t("new_booking.date")}
                   </Label>
                   <Input
                     id="date"
@@ -309,7 +321,7 @@ function BookingsNewPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="time">Time</Label>
+                  <Label htmlFor="time">{t("new_booking.time")}</Label>
                   <Input
                     id="time"
                     type="time"
@@ -320,11 +332,11 @@ function BookingsNewPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="notes">Notes</Label>
+                <Label htmlFor="notes">{t("new_booking.notes")}</Label>
                 <Textarea
                   id="notes"
                   rows={4}
-                  placeholder="Anything the vendor should know?"
+                  placeholder={t("new_booking.notes_placeholder")}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                 />
@@ -334,7 +346,10 @@ function BookingsNewPage() {
                 <div className="flex items-center justify-between rounded-lg border bg-primary/5 px-3 py-2 text-sm">
                   <span className="font-medium">
                     {selectedPackage
-                      ? `${selectedPackage.tier.toUpperCase()} · ${selectedPackage.name}`
+                      ? t("package_booking.summary", {
+                          tier: t(`package_booking.tier_${selectedPackage.tier.toLowerCase()}` as never, { defaultValue: selectedPackage.tier }),
+                          name: selectedPackage.name,
+                        })
                       : selectedService?.name}
                   </span>
                   <span className="font-bold text-primary">
@@ -351,11 +366,11 @@ function BookingsNewPage() {
                   variant="ghost"
                   onClick={() => navigate({ to: "/bookings" })}
                 >
-                  Cancel
+                  {t("new_booking.cancel")}
                 </Button>
                 <Button type="submit" disabled={submitting}>
                   {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  Send request
+                  {t("new_booking.send")}
                 </Button>
               </div>
             </form>

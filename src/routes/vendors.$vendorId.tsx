@@ -115,7 +115,7 @@ function VendorProfilePage() {
 
   const sections = [
     { id: "about", label: t("profile.about") },
-    { id: "packages", label: "Packages" },
+    { id: "packages", label: t("package_booking.packages_title", { ns: "common" }) },
     { id: "services", label: t("profile.services") },
     { id: "portfolio", label: t("profile.portfolio") },
     { id: "reviews", label: t("profile.reviews") },
@@ -300,7 +300,7 @@ function VendorProfilePage() {
 
             {/* Packages */}
             {packages && packages.length > 0 && (
-              <Section id="packages" title="Packages">
+              <Section id="packages" title={t("package_booking.packages_title", { ns: "common" })}>
                 <div className="grid gap-3 sm:grid-cols-3">
                   {packages.map((p, idx) => {
                     const features = Array.isArray(p.features) ? (p.features as string[]) : [];
@@ -321,7 +321,7 @@ function VendorProfilePage() {
                         )}
 
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          {p.tier}
+                          {t(`package_booking.tier_${p.tier.toLowerCase()}` as never, { ns: "common", defaultValue: p.tier })}
                         </p>
                         <p className="mt-1 text-base font-bold">{p.name}</p>
                         <p className="mt-2 text-2xl font-bold text-primary">
