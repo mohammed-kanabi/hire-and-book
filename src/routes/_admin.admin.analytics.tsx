@@ -55,11 +55,6 @@ function useLivePresence() {
 
   return count;
 }
-    };
-  }, []);
-
-  return count;
-}
 
 /* ---------------- Core Web Vitals (client-side) ---------------- */
 
