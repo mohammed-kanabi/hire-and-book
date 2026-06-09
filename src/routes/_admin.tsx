@@ -86,7 +86,7 @@ function AdminLayout() {
         {/* Vertical tab rail */}
         <nav
           aria-label="Admin sections"
-          className="sticky top-0 z-10 flex w-[72px] shrink-0 flex-col gap-1 border-r border-border bg-card/60 px-1.5 py-3 backdrop-blur lg:w-[220px] lg:px-3 lg:py-6"
+          className="sticky top-0 z-10 flex w-[72px] shrink-0 flex-col gap-1 border-e border-border bg-card/60 px-1.5 py-3 backdrop-blur lg:w-[220px] lg:px-3 lg:py-6"
         >
           {ADMIN_TABS.map((tab) => {
             const Icon = tab.icon;
@@ -107,7 +107,7 @@ function AdminLayout() {
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute left-0 top-1/2 h-6 w-0.5 -translate-y-1/2 rounded-r-full transition-all",
+                    "absolute start-0 top-1/2 h-6 w-0.5 -translate-y-1/2 rounded-e-full transition-all",
                     active ? "bg-primary opacity-100" : "opacity-0",
                   )}
                 />
@@ -117,7 +117,7 @@ function AdminLayout() {
                     <span
                       aria-label={`${issueCount} issue${issueCount === 1 ? "" : "s"}`}
                       className={cn(
-                        "absolute -right-1.5 -top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-semibold text-white shadow",
+                        "absolute -end-1.5 -top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-semibold text-white shadow",
                         hasFail ? "bg-rose-600" : "bg-amber-500",
                       )}
                     >
