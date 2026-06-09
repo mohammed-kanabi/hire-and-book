@@ -133,7 +133,7 @@ function BookingDetailsPage() {
                       <PackageIcon className="h-4 w-4 text-primary" />
                       <div>
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          {booking.vendor_packages.tier} package
+                          {t("package_booking.tier_package", { tier: booking.vendor_packages.tier })}
                         </p>
                         <p className="font-semibold">{booking.vendor_packages.name}</p>
                       </div>
