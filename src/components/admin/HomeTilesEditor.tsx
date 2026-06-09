@@ -7,6 +7,9 @@ import { supabase } from "@/lib/supabase";
 import { useUpload } from "@/hooks/useUpload";
 import { ImageUploader } from "@/components/common/ImageUploader";
 
+export type LocaleCode = "en" | "ar" | "ckb";
+export type I18nMap = Partial<Record<LocaleCode, string>>;
+
 export type HomeTile = {
   id: string;
   tile_key: string;
@@ -18,7 +21,16 @@ export type HomeTile = {
   span_class: string;
   sort_order: number;
   is_active: boolean;
+  label_i18n: I18nMap;
+  sub_i18n: I18nMap;
+  badge_i18n: I18nMap;
 };
+
+const LOCALES: { code: LocaleCode; name: string; dir: "ltr" | "rtl" }[] = [
+  { code: "en", name: "English", dir: "ltr" },
+  { code: "ar", name: "العربية", dir: "rtl" },
+  { code: "ckb", name: "کوردی (Sorani)", dir: "rtl" },
+];
 
 const QUERY_KEY = ["admin", "home-tiles"] as const;
 
