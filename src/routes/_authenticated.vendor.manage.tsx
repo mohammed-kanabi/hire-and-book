@@ -229,6 +229,7 @@ function CoverEditor({
   userId: string;
   onSaved: () => void;
 }) {
+  const { t } = useTranslation("common");
   const [url, setUrl] = useState(vendor.cover_image_url ?? "");
   const [saving, setSaving] = useState(false);
 
@@ -238,9 +239,9 @@ function CoverEditor({
       await vendorsApi.update(vendor.id, { cover_image_url: next || null });
       setUrl(next);
       onSaved();
-      toast.success("Cover updated");
+      toast.success(t("vendor_manage.cover_updated"));
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Update failed");
+      toast.error(e instanceof Error ? e.message : t("vendor_manage.update_failed"));
     } finally {
       setSaving(false);
     }
@@ -258,7 +259,7 @@ function CoverEditor({
       />
       {saving && (
         <div className="pointer-events-none absolute right-3 top-3 rounded-full bg-background/90 px-2 py-0.5 text-[10px] font-medium shadow">
-          Saving…
+          {t("vendor_manage.saving")}
         </div>
       )}
     </div>
