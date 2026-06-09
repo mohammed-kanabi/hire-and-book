@@ -84,7 +84,7 @@ export function Navbar() {
             src={silavLockup}
             alt="Silav Weddings"
             dir="ltr"
-            className="h-14 max-w-[200px] object-contain sm:h-16 sm:max-w-[260px] md:h-20 md:max-w-[320px]"
+            className="h-10 max-w-[140px] object-contain sm:h-16 sm:max-w-[260px] md:h-20 md:max-w-[320px]"
           />
         </Link>
           <nav className="hidden items-center gap-1 md:flex">
