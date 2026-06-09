@@ -115,6 +115,7 @@ function VendorProfilePage() {
 
   const sections = [
     { id: "about", label: t("profile.about") },
+    { id: "packages", label: "Packages" },
     { id: "services", label: t("profile.services") },
     { id: "portfolio", label: t("profile.portfolio") },
     { id: "reviews", label: t("profile.reviews") },
