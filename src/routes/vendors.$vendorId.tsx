@@ -223,6 +223,18 @@ function VendorProfilePage() {
                   >
                     <Share2 className="h-4 w-4" />
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => compare.toggle(vendor.id)}
+                    aria-label={compare.has(vendor.id) ? "Remove from compare" : "Add to compare"}
+                    className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${
+                      compare.has(vendor.id)
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-input bg-background hover:bg-accent"
+                    }`}
+                  >
+                    <GitCompareArrows className="h-4 w-4" />
+                  </button>
                   <Link
                     to="/messages"
                     search={{ vendorId: vendor.id }}
