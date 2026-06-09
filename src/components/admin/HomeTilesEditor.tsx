@@ -1,0 +1,246 @@
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { Pencil, Save, X, Eye, EyeOff } from "lucide-react";
+
+import { supabase } from "@/lib/supabase";
+import { ImageUploader } from "@/components/common/ImageUploader";
+
+export type HomeTile = {
+  id: string;
+  tile_key: string;
+  label: string;
+  sub: string;
+  badge: string;
+  image_url: string;
+  variant: string;
+  span_class: string;
+  sort_order: number;
+  is_active: boolean;
+};
+
+const QUERY_KEY = ["admin", "home-tiles"] as const;
+
+async function fetchTiles(): Promise<HomeTile[]> {
+  const { data, error } = await (supabase.from("home_category_tiles") as any)
+    .select("*")
+    .order("sort_order", { ascending: true });
+  if (error) throw error;
+  return (data ?? []) as HomeTile[];
+}
+
+export function HomeTilesEditor() {
+  const qc = useQueryClient();
+  const { data: tiles = [], isLoading } = useQuery({
+    queryKey: QUERY_KEY,
+    queryFn: fetchTiles,
+  });
+  const [editing, setEditing] = useState<HomeTile | null>(null);
+
+  const save = useMutation({
+    mutationFn: async (tile: HomeTile) => {
+      const { error } = await (supabase.from("home_category_tiles") as any)
+        .update({
+          label: tile.label,
+          sub: tile.sub,
+          badge: tile.badge,
+          image_url: tile.image_url,
+          is_active: tile.is_active,
+        })
+        .eq("id", tile.id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Tile saved");
+      qc.invalidateQueries({ queryKey: QUERY_KEY });
+      qc.invalidateQueries({ queryKey: ["home-tiles"] });
+      setEditing(null);
+    },
+    onError: (e: any) => toast.error(e?.message ?? "Couldn't save tile"),
+  });
+
+  if (isLoading) {
+    return <p className="text-xs text-muted-foreground">Loading tiles…</p>;
+  }
+
+  return (
+    <div className="space-y-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {tiles.map((tile) => (
+          <div
+            key={tile.id}
+            className="flex gap-3 rounded-lg border border-border bg-background p-2"
+          >
+            <div
+              className="h-16 w-20 shrink-0 rounded-md bg-cover bg-center"
+              style={{
+                backgroundImage: tile.image_url ? `url(${tile.image_url})` : undefined,
+                backgroundColor: tile.image_url ? undefined : "var(--muted)",
+              }}
+            />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold">{tile.label}</p>
+              <p className="truncate text-[11px] text-muted-foreground">
+                {tile.sub || "—"}
+              </p>
+              <div className="mt-1 flex items-center gap-2 text-[10px] text-muted-foreground">
+                <span className="rounded bg-muted px-1.5 py-0.5">{tile.tile_key}</span>
+                {tile.badge && (
+                  <span className="rounded bg-primary/10 px-1.5 py-0.5 text-primary">
+                    {tile.badge}
+                  </span>
+                )}
+                {tile.is_active ? (
+                  <Eye className="h-3 w-3" />
+                ) : (
+                  <EyeOff className="h-3 w-3 text-destructive" />
+                )}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setEditing(tile)}
+              className="self-start rounded-md border border-border p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"
+              aria-label="Edit tile"
+            >
+              <Pencil className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        ))}
+      </div>
+
+      {editing && (
+        <TileEditDialog
+          tile={editing}
+          onClose={() => setEditing(null)}
+          onSave={(t) => save.mutate(t)}
+          saving={save.isPending}
+        />
+      )}
+    </div>
+  );
+}
+
+function TileEditDialog({
+  tile,
+  onClose,
+  onSave,
+  saving,
+}: {
+  tile: HomeTile;
+  onClose: () => void;
+  onSave: (tile: HomeTile) => void;
+  saving: boolean;
+}) {
+  const [form, setForm] = useState<HomeTile>(tile);
+  const set = <K extends keyof HomeTile>(k: K, v: HomeTile[K]) =>
+    setForm((p) => ({ ...p, [k]: v }));
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-lg rounded-2xl bg-card p-5 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mb-4 flex items-center justify-between">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              Edit tile
+            </p>
+            <p className="text-base font-semibold">{tile.tile_key}</p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-md p-1 text-muted-foreground hover:bg-accent"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="space-y-3">
+          <label className="block">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              Image
+            </span>
+            <div className="mt-1">
+              <ImageUploader
+                value={form.image_url}
+                onChange={(url) => set("image_url", url)}
+                bucket="covers"
+                folder="home-tiles"
+                aspect="wide"
+              />
+            </div>
+          </label>
+
+          <label className="block">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              Label
+            </span>
+            <input
+              value={form.label}
+              onChange={(e) => set("label", e.target.value)}
+              className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+            />
+          </label>
+
+          <label className="block">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              Subtitle / description
+            </span>
+            <textarea
+              value={form.sub}
+              onChange={(e) => set("sub", e.target.value)}
+              rows={2}
+              className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+            />
+          </label>
+
+          <label className="block">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              Badge (optional)
+            </span>
+            <input
+              value={form.badge}
+              onChange={(e) => set("badge", e.target.value)}
+              placeholder="Popular, Featured…"
+              className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+            />
+          </label>
+
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={form.is_active}
+              onChange={(e) => set("is_active", e.target.checked)}
+            />
+            Active (show on homepage)
+          </label>
+        </div>
+
+        <div className="mt-5 flex justify-end gap-2">
+          <button
+            type="button"
+            onClick={onClose}
+            className="h-9 rounded-md border border-border px-4 text-sm"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            disabled={saving || !form.label.trim()}
+            onClick={() => onSave(form)}
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+          >
+            <Save className="h-3.5 w-3.5" />
+            {saving ? "Saving…" : "Save"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
