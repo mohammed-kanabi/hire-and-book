@@ -9,6 +9,7 @@
     "build:dev": "node scripts/check-i18n.mjs && vite build --mode development",
     "preview": "vite preview",
     "check:i18n": "node scripts/check-i18n.mjs",
+    "report:i18n": "node scripts/report-i18n.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "test:visual": "playwright test",
