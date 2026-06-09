@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { Activity, Gauge, Users, Store, Briefcase, Zap } from "lucide-react";
+import { Activity, Gauge, Users, Store, Briefcase, Zap, Download, FileText } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
 import { Card } from "@/components/common/Card";
