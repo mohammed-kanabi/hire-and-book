@@ -4,6 +4,7 @@ import { Input, Select } from "@/components/forms";
 import { Button } from "@/components/common/Button";
 import { useCategories } from "@/services/queries/useCategories";
 import { BUSINESS_TYPES } from "@/utils/validators";
+import { localizedCategoryName } from "@/services/api/categories.api";
 import type { VendorFilters, VendorSort } from "@/@types/vendor.types";
 
 export interface VendorFiltersProps {
@@ -13,17 +14,20 @@ export interface VendorFiltersProps {
 }
 
 export function VendorFiltersBar({ value, onChange, onReset }: VendorFiltersProps) {
-  const { t } = useTranslation("vendors");
+  const { t, i18n } = useTranslation("vendors");
   const { data: categories } = useCategories();
+  const lang = i18n.resolvedLanguage ?? i18n.language ?? "en";
 
   const categoryOptions = [
     { value: "all", label: t("filters.all_categories") },
-    ...(categories?.map((c) => ({ value: c.slug, label: c.name })) ??
-      BUSINESS_TYPES.map((b) => ({
-        value: b,
-        label: t(`business_types.${b}`),
-      }))),
+    ...(categories && categories.length > 0
+      ? categories.map((c) => ({ value: c.slug, label: localizedCategoryName(c, lang) }))
+      : BUSINESS_TYPES.map((b) => ({
+          value: b,
+          label: t(`business_types.${b}`),
+        }))),
   ];
+
 
   const ratingOptions = [
     { value: "0", label: t("filters.any_rating") },
