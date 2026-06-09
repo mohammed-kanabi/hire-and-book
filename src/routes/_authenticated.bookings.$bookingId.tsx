@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Calendar, Loader2, MapPin, StickyNote, Trash2 } from "lucide-react";
+import { Calendar, Check, Loader2, MapPin, Package as PackageIcon, StickyNote, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
 
@@ -21,6 +21,15 @@ type BookingDetail = {
   vendor_id: string;
   vendors: { business_name: string; city: string | null; address: string | null } | null;
   vendor_services: { name: string; price: number } | null;
+  vendor_packages: {
+    id: string;
+    name: string;
+    tier: string;
+    price: number;
+    currency: string;
+    description: string | null;
+    features: unknown;
+  } | null;
 };
 
 const statusTone: Record<BookingDetail["status"], string> = {
@@ -29,6 +38,7 @@ const statusTone: Record<BookingDetail["status"], string> = {
   completed: "bg-primary/10 text-primary",
   cancelled: "bg-muted text-muted-foreground",
 };
+
 
 export const Route = createFileRoute("/_authenticated/bookings/$bookingId")({
   component: BookingDetailsPage,
