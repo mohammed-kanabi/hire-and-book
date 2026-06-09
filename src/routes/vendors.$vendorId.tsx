@@ -77,6 +77,11 @@ function VendorProfilePage() {
   const { data: portfolio } = useVendorPortfolio(vendorId);
   const { data: availability } = useVendorAvailability(vendorId);
   const { data: reviews } = useVendorReviewsPreview(vendorId);
+  const { data: packages } = useQuery({
+    queryKey: ["vendor", vendorId, "packages", "active"],
+    queryFn: () => vendorsApi.activePackages(vendorId),
+  });
+  const compare = useCompareList();
   const [lightbox, setLightbox] = useState<string | null>(null);
 
   if (isLoading) {
