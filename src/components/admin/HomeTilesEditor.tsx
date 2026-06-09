@@ -54,11 +54,14 @@ export function HomeTilesEditor() {
     mutationFn: async (tile: HomeTile) => {
       const { error } = await (supabase.from("home_category_tiles") as any)
         .update({
-          label: tile.label,
-          sub: tile.sub,
-          badge: tile.badge,
+          label: tile.label_i18n.en || tile.label,
+          sub: tile.sub_i18n.en || tile.sub,
+          badge: tile.badge_i18n.en || tile.badge,
           image_url: tile.image_url,
           is_active: tile.is_active,
+          label_i18n: tile.label_i18n,
+          sub_i18n: tile.sub_i18n,
+          badge_i18n: tile.badge_i18n,
         })
         .eq("id", tile.id);
       if (error) throw error;
