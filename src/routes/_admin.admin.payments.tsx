@@ -15,12 +15,15 @@ import {
   X,
   Building2,
   Package,
+  Download,
+  FileText,
 } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
 import { Card } from "@/components/common/Card";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { cn } from "@/lib/utils";
+import { downloadCSV, downloadPDFReport } from "@/lib/exporters";
 type WalletSearch = z.infer<typeof walletSearchSchema>;
 
 
