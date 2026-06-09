@@ -20,6 +20,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useCategories } from "@/services/queries/useCategories";
 import { BUSINESS_TYPES } from "@/utils/validators";
+import { useTranslate } from "@/hooks/useTranslate";
 
 type Search = {
   q?: string;
@@ -76,6 +77,7 @@ function useDebounced<T>(value: T, ms = 300) {
 }
 
 function SearchPage() {
+  const { t } = useTranslate("common");
   const search = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
   const { data: categories } = useCategories();
@@ -232,8 +234,8 @@ function SearchPage() {
   ]);
 
   const heading = useMemo(
-    () => (term ? `Results for "${term}"` : "Discover vendors"),
-    [term],
+    () => (term ? t("search_page.results_for", { term }) : t("search_page.discover")),
+    [term, t],
   );
 
   const activeCount =
@@ -294,7 +296,7 @@ function SearchPage() {
     <AppShell>
       <div className="mx-auto w-full max-w-5xl space-y-5 p-4 md:p-6">
         <div className="flex items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold tracking-tight">Search</h1>
+          <h1 className="text-2xl font-bold tracking-tight">{t("search_page.title")}</h1>
           <Button
             variant="outline"
             size="sm"
@@ -302,7 +304,7 @@ function SearchPage() {
             className="gap-2"
           >
             <SlidersHorizontal className="h-4 w-4" />
-            Filters
+            {t("search_page.filters")}
             {activeCount > 0 && (
               <Badge variant="secondary" className="ml-1">{activeCount}</Badge>
             )}
@@ -312,7 +314,7 @@ function SearchPage() {
         <div className="relative">
           <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search vendors, cities, services…"
+            placeholder={t("search_page.search_placeholder")}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             className="pl-9"
@@ -323,11 +325,11 @@ function SearchPage() {
           <Card>
             <CardContent className="grid gap-4 p-4 sm:grid-cols-2 xl:grid-cols-3">
               <div className="space-y-2 min-w-0">
-                <Label>Category</Label>
+                <Label>{t("search_page.category")}</Label>
                 <Select value={localCategory} onValueChange={(v) => setLocalCategory(v)}>
                   <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">All categories</SelectItem>
+                    <SelectItem value="all">{t("search_page.all_categories")}</SelectItem>
                     {categoryOptions.map((o) => (
                       <SelectItem key={o.value} value={o.value} className="capitalize">{o.label}</SelectItem>
                     ))}
@@ -336,26 +338,26 @@ function SearchPage() {
               </div>
 
               <div className="space-y-2 min-w-0">
-                <Label>City</Label>
-                <Input value={localCity} onChange={(e) => setLocalCity(e.target.value)} placeholder="Erbil, Duhok…" className="w-full" />
+                <Label>{t("search_page.city")}</Label>
+                <Input value={localCity} onChange={(e) => setLocalCity(e.target.value)} placeholder={t("search_page.city_placeholder")} className="w-full" />
               </div>
 
               <div className="space-y-2 min-w-0">
-                <Label>Sort by</Label>
+                <Label>{t("search_page.sort_by")}</Label>
                 <Select value={localSort} onValueChange={(v) => setLocalSort(v as NonNullable<Search["sort"]>)}>
                   <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="rating">Top rated</SelectItem>
-                    <SelectItem value="newest">Newest</SelectItem>
-                    <SelectItem value="name">Name A–Z</SelectItem>
-                    <SelectItem value="price_asc">Price: low to high</SelectItem>
-                    <SelectItem value="price_desc">Price: high to low</SelectItem>
+                    <SelectItem value="rating">{t("search_page.sort_rating")}</SelectItem>
+                    <SelectItem value="newest">{t("search_page.sort_newest")}</SelectItem>
+                    <SelectItem value="name">{t("search_page.sort_name")}</SelectItem>
+                    <SelectItem value="price_asc">{t("search_page.sort_price_asc")}</SelectItem>
+                    <SelectItem value="price_desc">{t("search_page.sort_price_desc")}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-2">
-                <Label>Minimum rating: {localMinRating || "Any"}</Label>
+                <Label>{t("search_page.min_rating", { value: localMinRating || t("search_page.any") })}</Label>
                 <Slider
                   value={[localMinRating]}
                   min={0}
@@ -366,7 +368,7 @@ function SearchPage() {
               </div>
 
               <div className="space-y-2">
-                <Label>Min price</Label>
+                <Label>{t("search_page.min_price")}</Label>
                 <Input
                   type="number"
                   min={0}
@@ -377,23 +379,23 @@ function SearchPage() {
               </div>
 
               <div className="space-y-2">
-                <Label>Max price</Label>
+                <Label>{t("search_page.max_price")}</Label>
                 <Input
                   type="number"
                   min={0}
                   value={localMaxPrice || ""}
                   onChange={(e) => setLocalMaxPrice(Number(e.target.value) || 0)}
-                  placeholder="Any"
+                  placeholder={t("search_page.any")}
                 />
               </div>
 
               <div className="flex items-center justify-between rounded-lg border p-3">
-                <Label htmlFor="featured" className="cursor-pointer">Featured only</Label>
+                <Label htmlFor="featured" className="cursor-pointer">{t("search_page.featured_only")}</Label>
                 <Switch id="featured" checked={localFeatured} onCheckedChange={(v) => setLocalFeatured(v)} />
               </div>
 
               <div className="flex items-center justify-between rounded-lg border p-3">
-                <Label htmlFor="reviews" className="cursor-pointer">Has reviews</Label>
+                <Label htmlFor="reviews" className="cursor-pointer">{t("search_page.has_reviews")}</Label>
                 <Switch id="reviews" checked={localHasReviews} onCheckedChange={(v) => setLocalHasReviews(v)} />
               </div>
 
@@ -403,10 +405,10 @@ function SearchPage() {
                   disabled={!filtersChanged}
                   className="w-full sm:flex-1"
                 >
-                  Apply Filters
+                  {t("search_page.apply")}
                 </Button>
                 <Button variant="outline" onClick={clearFilters} className="w-full sm:w-auto gap-2 whitespace-nowrap">
-                  <X className="h-4 w-4" /> Clear Filters
+                  <X className="h-4 w-4" /> {t("search_page.clear")}
                 </Button>
               </div>
             </CardContent>
@@ -415,7 +417,7 @@ function SearchPage() {
 
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">{heading}</p>
-          <p className="text-xs text-muted-foreground">{results.length} result{results.length === 1 ? "" : "s"}</p>
+          <p className="text-xs text-muted-foreground">{t("search_page.result", { count: results.length })}</p>
         </div>
 
         {loading ? (
@@ -425,7 +427,7 @@ function SearchPage() {
         ) : results.length === 0 ? (
           <Card>
             <CardContent className="py-10 text-center text-sm text-muted-foreground">
-              No vendors match your filters.
+              {t("search_page.empty")}
             </CardContent>
           </Card>
         ) : (

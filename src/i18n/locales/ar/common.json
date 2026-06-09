@@ -248,5 +248,33 @@
       "go_to_panel": "الذهاب إلى لوحة الإدارة",
       "support_inbox": "صندوق الدعم"
     }
+  },
+  "search_page": {
+    "title": "بحث",
+    "filters": "عوامل التصفية",
+    "search_placeholder": "ابحث عن مورّدين، مدن، خدمات…",
+    "category": "الفئة",
+    "all_categories": "كل الفئات",
+    "city": "المدينة",
+    "city_placeholder": "أربيل، دهوك…",
+    "sort_by": "الترتيب حسب",
+    "sort_rating": "الأعلى تقييمًا",
+    "sort_newest": "الأحدث",
+    "sort_name": "الاسم أ–ي",
+    "sort_price_asc": "السعر: من الأقل إلى الأعلى",
+    "sort_price_desc": "السعر: من الأعلى إلى الأقل",
+    "min_rating": "أدنى تقييم: {{value}}",
+    "any": "أي",
+    "min_price": "أدنى سعر",
+    "max_price": "أعلى سعر",
+    "featured_only": "المميّزون فقط",
+    "has_reviews": "لديه تقييمات",
+    "apply": "تطبيق عوامل التصفية",
+    "clear": "مسح عوامل التصفية",
+    "results_for": "نتائج عن \"{{term}}\"",
+    "discover": "اكتشف المورّدين",
+    "result_one": "نتيجة {{count}}",
+    "result_other": "{{count}} نتيجة",
+    "empty": "لا يوجد مورّدون يطابقون عوامل التصفية."
   }
 }

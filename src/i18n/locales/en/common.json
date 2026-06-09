@@ -236,5 +236,33 @@
       "go_to_panel": "Go to admin panel",
       "support_inbox": "Support inbox"
     }
+  },
+  "search_page": {
+    "title": "Search",
+    "filters": "Filters",
+    "search_placeholder": "Search vendors, cities, services…",
+    "category": "Category",
+    "all_categories": "All categories",
+    "city": "City",
+    "city_placeholder": "Erbil, Duhok…",
+    "sort_by": "Sort by",
+    "sort_rating": "Top rated",
+    "sort_newest": "Newest",
+    "sort_name": "Name A–Z",
+    "sort_price_asc": "Price: low to high",
+    "sort_price_desc": "Price: high to low",
+    "min_rating": "Minimum rating: {{value}}",
+    "any": "Any",
+    "min_price": "Min price",
+    "max_price": "Max price",
+    "featured_only": "Featured only",
+    "has_reviews": "Has reviews",
+    "apply": "Apply Filters",
+    "clear": "Clear Filters",
+    "results_for": "Results for \"{{term}}\"",
+    "discover": "Discover vendors",
+    "result_one": "{{count}} result",
+    "result_other": "{{count}} results",
+    "empty": "No vendors match your filters."
   }
 }
