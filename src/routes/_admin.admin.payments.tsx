@@ -21,6 +21,8 @@ import { supabase } from "@/lib/supabase";
 import { Card } from "@/components/common/Card";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { cn } from "@/lib/utils";
+type WalletSearch = z.infer<typeof walletSearchSchema>;
+
 
 const walletSearchSchema = z.object({
   from: fallback(z.string(), "").default(""),
