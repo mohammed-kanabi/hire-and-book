@@ -481,9 +481,6 @@ function AdminPanelLink() {
         </span>
         <ChevronRight className="relative h-5 w-5 transition group-hover:translate-x-1" />
       </Link>
-      <Section title={t("profile_page.menu")}>
-        <QuickRow to="/admin/support" icon={<LifeBuoy className="h-4 w-4" />} label={t("profile_page.admin.support_inbox")} />
-      </Section>
     </div>
   );
 }
