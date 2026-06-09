@@ -70,6 +70,9 @@ type HomeTileRow = {
   span_class: string;
   sort_order: number;
   is_active: boolean;
+  label_i18n?: Record<string, string> | null;
+  sub_i18n?: Record<string, string> | null;
+  badge_i18n?: Record<string, string> | null;
 };
 
 const homeTilesQuery = queryOptions({
