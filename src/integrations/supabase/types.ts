@@ -21,6 +21,7 @@ export type Database = {
           event_date: string
           id: string
           notes: string | null
+          package_id: string | null
           service_id: string | null
           status: Database["public"]["Enums"]["booking_status"]
           total_price: number
@@ -33,6 +34,7 @@ export type Database = {
           event_date: string
           id?: string
           notes?: string | null
+          package_id?: string | null
           service_id?: string | null
           status?: Database["public"]["Enums"]["booking_status"]
           total_price?: number
@@ -45,6 +47,7 @@ export type Database = {
           event_date?: string
           id?: string
           notes?: string | null
+          package_id?: string | null
           service_id?: string | null
           status?: Database["public"]["Enums"]["booking_status"]
           total_price?: number
@@ -52,6 +55,13 @@ export type Database = {
           vendor_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "bookings_package_id_fkey"
+            columns: ["package_id"]
+            isOneToOne: false
+            referencedRelation: "vendor_packages"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "bookings_service_id_fkey"
             columns: ["service_id"]

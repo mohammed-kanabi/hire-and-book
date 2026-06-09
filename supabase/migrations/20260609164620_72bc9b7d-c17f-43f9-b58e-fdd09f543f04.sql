@@ -1,0 +1,2 @@
+ALTER TABLE public.bookings ADD COLUMN IF NOT EXISTS package_id uuid REFERENCES public.vendor_packages(id) ON DELETE SET NULL;
+CREATE INDEX IF NOT EXISTS bookings_package_id_idx ON public.bookings(package_id);
