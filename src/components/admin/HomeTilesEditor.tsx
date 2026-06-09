@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Pencil, Save, X, Eye, EyeOff } from "lucide-react";
+import { Pencil, Save, X, Eye, EyeOff, Trash2 } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
+import { useUpload } from "@/hooks/useUpload";
 import { ImageUploader } from "@/components/common/ImageUploader";
 
 export type HomeTile = {
