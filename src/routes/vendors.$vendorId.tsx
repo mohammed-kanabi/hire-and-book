@@ -298,6 +298,67 @@ function VendorProfilePage() {
               )}
             </Section>
 
+            {/* Packages */}
+            {packages && packages.length > 0 && (
+              <Section id="packages" title="Packages">
+                <div className="grid gap-3 sm:grid-cols-3">
+                  {packages.map((p, idx) => {
+                    const features = Array.isArray(p.features) ? (p.features as string[]) : [];
+                    const isFeatured = idx === 1 && packages.length >= 2;
+                    return (
+                      <div
+                        key={p.id}
+                        className={`relative rounded-2xl border p-5 ${
+                          isFeatured
+                            ? "border-primary bg-primary/5 shadow-md"
+                            : "border-border/60 bg-background"
+                        }`}
+                      >
+                        {isFeatured && (
+                          <span className="absolute -top-2 left-4 rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary-foreground">
+                            Popular
+                          </span>
+                        )}
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          {p.tier}
+                        </p>
+                        <p className="mt-1 text-base font-bold">{p.name}</p>
+                        <p className="mt-2 text-2xl font-bold text-primary">
+                          {p.currency} {Number(p.price).toLocaleString()}
+                        </p>
+                        {p.description && (
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            {p.description}
+                          </p>
+                        )}
+                        {features.length > 0 && (
+                          <ul className="mt-3 space-y-1.5">
+                            {features.map((f, i) => (
+                              <li key={i} className="flex items-start gap-1.5 text-xs">
+                                <Check className="mt-0.5 h-3 w-3 text-emerald-600" />
+                                <span>{f}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        <Link
+                          to="/bookings/new"
+                          search={{ vendorId: vendor.id }}
+                          className={`mt-4 inline-flex h-9 w-full items-center justify-center rounded-lg text-xs font-semibold ${
+                            isFeatured
+                              ? "bg-primary text-primary-foreground"
+                              : "border border-input hover:bg-accent"
+                          }`}
+                        >
+                          Choose plan
+                        </Link>
+                      </div>
+                    );
+                  })}
+                </div>
+              </Section>
+            )}
+
             {/* Services */}
             <Section id="services" title={t("profile.services")}>
               {services && services.length > 0 ? (
