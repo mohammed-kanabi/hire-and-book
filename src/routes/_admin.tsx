@@ -57,7 +57,7 @@ const ADMIN_TABS: AdminTab[] = [
   { to: "/admin/services", label: "Services", icon: Briefcase },
   { to: "/admin/verification", label: "Verify", icon: BadgeCheck },
   { to: "/admin/bookings", label: "Bookings", icon: CalendarCheck },
-  { to: "/admin/payments", label: "Payments", icon: CreditCard },
+  { to: "/admin/payments", label: "Wallet", icon: Wallet },
   { to: "/admin/content", label: "Content", icon: FileText },
   { to: "/admin/support", label: "Support", icon: LifeBuoy },
   { to: "/admin/theme", label: "Theme", icon: Palette },
