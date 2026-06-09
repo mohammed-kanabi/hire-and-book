@@ -24,15 +24,13 @@ import { Card } from "@/components/common/Card";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { cn } from "@/lib/utils";
 import { downloadCSV, downloadPDFReport } from "@/lib/exporters";
-type WalletSearch = z.infer<typeof walletSearchSchema>;
-
-
 const walletSearchSchema = z.object({
   from: fallback(z.string(), "").default(""),
   to: fallback(z.string(), "").default(""),
   vendorId: fallback(z.string(), "").default(""),
   serviceId: fallback(z.string(), "").default(""),
 });
+type WalletSearch = z.infer<typeof walletSearchSchema>;
 
 export const Route = createFileRoute("/_admin/admin/payments")({
   head: () => ({ meta: [{ title: "Wallet — Admin" }] }),
