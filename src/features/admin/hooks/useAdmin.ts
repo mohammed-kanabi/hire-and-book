@@ -4,7 +4,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 
-import { adminApi } from "@/services/api/admin.api";
+import { adminApi } from "@/features/admin/services/admin.service";
 import type {
   BookingStatus,
   Category,

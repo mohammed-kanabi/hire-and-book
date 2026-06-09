@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { categoriesApi } from "@/services/api/categories.api";
+import { categoriesApi } from "@/features/categories/services/categories.service";
 
 export const categoryKeys = {
   all: ["categories"] as const,

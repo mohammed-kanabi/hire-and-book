@@ -10,7 +10,7 @@ import { Pagination } from "@/components/common/Pagination";
 import { VendorBentoCard, type BentoSize } from "@/components/vendors/VendorBentoCard";
 import { VendorFiltersSheet } from "@/components/vendors/VendorFiltersSheet";
 import { useVendorList } from "@/features/vendors";
-import { useCategories } from "@/services/queries/useCategories";
+import { useCategories } from "@/features/categories";
 import type { VendorFilters, VendorSort, BusinessType } from "@/@types/vendor.types";
 import { BUSINESS_TYPES } from "@/utils/validators";
 import { cn } from "@/lib/utils";
