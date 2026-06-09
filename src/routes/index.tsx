@@ -59,6 +59,32 @@ const vendorStatsQuery = queryOptions({
   staleTime: 60_000,
 });
 
+type HomeTileRow = {
+  id: string;
+  tile_key: string;
+  label: string;
+  sub: string;
+  badge: string;
+  image_url: string;
+  variant: string;
+  span_class: string;
+  sort_order: number;
+  is_active: boolean;
+};
+
+const homeTilesQuery = queryOptions({
+  queryKey: ["home-tiles"],
+  queryFn: async (): Promise<HomeTileRow[]> => {
+    const { data, error } = await (supabase.from("home_category_tiles") as any)
+      .select("*")
+      .eq("is_active", true)
+      .order("sort_order", { ascending: true });
+    if (error) throw error;
+    return (data ?? []) as HomeTileRow[];
+  },
+  staleTime: 60_000,
+});
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
