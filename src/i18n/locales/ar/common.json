@@ -1,4 +1,13 @@
 {
+  "package_booking": {
+    "choose_plan": "اختر الباقة",
+    "popular": "الأكثر شيوعاً",
+    "package": "الباقة",
+    "service_locked": "الخدمة (معطّلة — تم اختيار باقة)",
+    "included": "ما تتضمنه هذه الباقة",
+    "tier_package": "باقة {{tier}}"
+  },
+
   "app_name": "سيلاف",
   "tagline": "خطط للحظات لا تُنسى مع موردين موثوقين",
   "save": "حفظ",
