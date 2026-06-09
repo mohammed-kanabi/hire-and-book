@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { queryOptions } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 import {
   Award,
   CalendarCheck,
@@ -14,6 +14,8 @@ import {
   ShieldCheck,
   Briefcase,
   Star,
+  GitCompareArrows,
+  Check,
 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
@@ -27,6 +29,7 @@ import {
   useVendorServices,
 } from "@/features/vendors";
 import { vendorsApi } from "@/features/vendors";
+import { useCompareList } from "@/hooks/useCompareList";
 
 const vendorQueryOptions = (id: string) =>
   queryOptions({
