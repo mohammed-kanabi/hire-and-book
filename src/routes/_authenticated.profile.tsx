@@ -28,7 +28,7 @@ import { ImageUploader } from "@/components/common/ImageUploader";
 
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/lib/supabase";
-import { vendorsApi } from "@/services/api/vendors.api";
+import { vendorsApi } from "@/features/vendors";
 import { useUnreadMessagesCount } from "@/hooks/useUnreadCounts";
 import { useTranslate } from "@/hooks/useTranslate";
 

@@ -27,7 +27,7 @@ import { Input, Select, TextArea } from "@/components/forms";
 import { useUpload } from "@/hooks/useUpload";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/useAuth";
-import { vendorsApi } from "@/services/api/vendors.api";
+import { vendorsApi } from "@/features/vendors";
 import { BUSINESS_TYPES } from "@/utils/validators";
 import { validateImage } from "@/utils/imageValidation";
 import type { BusinessType } from "@/@types/vendor.types";
