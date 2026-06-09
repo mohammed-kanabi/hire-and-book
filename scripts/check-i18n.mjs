@@ -40,14 +40,40 @@ for (const ns of namespaces) {
       flat[lang] = {};
     }
   }
-  const allKeys = new Set(LANGS.flatMap((l) => Object.keys(flat[l] || {})));
-  for (const key of allKeys) {
-    for (const lang of LANGS) {
+  // i18next plural suffixes — each language declares its own plural forms,
+  // so we compare base keys and require at least one plural form per language.
+  const PLURAL_SUFFIXES = ['_zero', '_one', '_two', '_few', '_many', '_other'];
+  const stripPlural = (k) => {
+    for (const s of PLURAL_SUFFIXES) if (k.endsWith(s)) return { base: k.slice(0, -s.length), plural: true };
+    return { base: k, plural: false };
+  };
+
+  const baseKeys = new Map(); // base -> { plural: bool, langs: Set }
+  for (const lang of LANGS) {
+    for (const key of Object.keys(flat[lang])) {
+      const { base, plural } = stripPlural(key);
+      if (!baseKeys.has(base)) baseKeys.set(base, { plural: false, langs: new Set() });
+      const entry = baseKeys.get(base);
+      if (plural) entry.plural = true;
+      entry.langs.add(lang);
+
       const v = flat[lang][key];
-      if (v === undefined) {
-        errors.push(`[${lang}/${ns}] missing key: ${key}`);
-      } else if (typeof v === 'string' && v.trim() === '') {
+      if (typeof v === 'string' && v.trim() === '') {
         errors.push(`[${lang}/${ns}] empty value for key: ${key}`);
+      }
+    }
+  }
+  for (const [base, { plural, langs }] of baseKeys) {
+    for (const lang of LANGS) {
+      if (langs.has(lang)) continue;
+      if (plural) {
+        // require at least one plural form for this base in this language
+        const hasAny = Object.keys(flat[lang]).some(
+          (k) => stripPlural(k).base === base,
+        );
+        if (!hasAny) errors.push(`[${lang}/${ns}] missing plural key: ${base}_*`);
+      } else {
+        errors.push(`[${lang}/${ns}] missing key: ${base}`);
       }
     }
   }
