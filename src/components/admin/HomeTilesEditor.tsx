@@ -352,7 +352,7 @@ function TileEditDialog({
           </button>
           <button
             type="button"
-            disabled={saving || !form.label.trim()}
+            disabled={saving || !(form.label_i18n.en ?? "").trim()}
             onClick={() => onSave(form)}
             className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-50"
           >
