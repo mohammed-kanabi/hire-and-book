@@ -1,12 +1,15 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Layers, Plus, Pencil, Trash2, Search, Eye, EyeOff } from "lucide-react";
+import { Layers, Plus, Pencil, Trash2, Search, Eye, EyeOff, Sparkles } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { cn } from "@/lib/utils";
+import { translateCategoryName } from "@/lib/api/translate.functions";
 
 export const Route = createFileRoute("/_admin/admin/categories")({
   component: AdminCategoriesPage,
@@ -60,6 +63,7 @@ function slugify(input: string) {
 }
 
 function AdminCategoriesPage() {
+  const { t } = useTranslation("admin");
   const qc = useQueryClient();
   const [search, setSearch] = useState("");
   const [editing, setEditing] = useState<FormState | null>(null);
@@ -100,12 +104,12 @@ function AdminCategoriesPage() {
 
     },
     onSuccess: () => {
-      toast.success("Category saved");
+      toast.success(t("categories.saved"));
       qc.invalidateQueries({ queryKey: ["admin", "categories"] });
       qc.invalidateQueries({ queryKey: ["categories"] });
       setEditing(null);
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : "Save failed"),
+    onError: (e) => toast.error(e instanceof Error ? e.message : t("categories.save_failed")),
   });
 
   const toggleActive = useMutation({
@@ -120,7 +124,7 @@ function AdminCategoriesPage() {
       qc.invalidateQueries({ queryKey: ["admin", "categories"] });
       qc.invalidateQueries({ queryKey: ["categories"] });
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : "Update failed"),
+    onError: (e) => toast.error(e instanceof Error ? e.message : t("categories.update_failed")),
   });
 
   const remove = useMutation({
@@ -129,11 +133,11 @@ function AdminCategoriesPage() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast.success("Category deleted");
+      toast.success(t("categories.deleted"));
       qc.invalidateQueries({ queryKey: ["admin", "categories"] });
       qc.invalidateQueries({ queryKey: ["categories"] });
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : "Delete failed"),
+    onError: (e) => toast.error(e instanceof Error ? e.message : t("categories.delete_failed")),
   });
 
   const categories = q.data ?? [];
@@ -153,13 +157,13 @@ function AdminCategoriesPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#8C857D]">
-            Taxonomy
+            {t("categories.kicker")}
           </p>
           <h1
             className="mt-1 text-3xl text-[#3A3335]"
             style={{ fontFamily: "'Newsreader', serif", fontStyle: "italic" }}
           >
-            Categories
+            {t("categories.heading")}
           </h1>
         </div>
         <button
@@ -173,7 +177,7 @@ function AdminCategoriesPage() {
           className="inline-flex h-10 items-center gap-2 rounded-full bg-[#D97757] px-4 text-sm font-medium text-white transition hover:bg-[#c4684a]"
         >
           <Plus className="h-4 w-4" strokeWidth={1.75} />
-          New category
+          {t("categories.new")}
         </button>
       </div>
 
@@ -182,7 +186,7 @@ function AdminCategoriesPage() {
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search categories…"
+          placeholder={t("categories.search")}
           className="h-10 w-full rounded-full border border-[#E8E2DA] bg-white pl-9 pr-3 text-sm text-[#3A3335] placeholder:text-[#8C857D] outline-none focus:border-[#D97757]"
         />
       </div>
@@ -195,7 +199,7 @@ function AdminCategoriesPage() {
         <div className="rounded-2xl border border-dashed border-[#E8E2DA] bg-[#FAF7F2] py-16 text-center">
           <Layers className="mx-auto h-8 w-8 text-[#8C857D]" strokeWidth={1.5} />
           <p className="mt-3 text-sm text-[#8C857D]">
-            {categories.length === 0 ? "No categories yet." : "No results."}
+            {categories.length === 0 ? t("categories.empty") : t("categories.no_results")}
           </p>
         </div>
       ) : (
@@ -218,7 +222,7 @@ function AdminCategoriesPage() {
                   <span className="inline-flex items-center rounded-full border border-[#E8E2DA] bg-white px-2 py-0.5 font-mono text-[10px] text-[#8C857D]">
                     {c.slug}
                   </span>
-                  <span className="text-[10px] text-[#8C857D]">order {c.sort_order}</span>
+                  <span className="text-[10px] text-[#8C857D]">{t("categories.order")} {c.sort_order}</span>
                 </div>
                 <div className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-[11px] text-[#8C857D]">
                   {c.name_ar && <span>AR: {c.name_ar}</span>}
@@ -230,7 +234,7 @@ function AdminCategoriesPage() {
                 <button
                   type="button"
                   onClick={() => toggleActive.mutate(c)}
-                  title={c.is_active ? "Hide" : "Show"}
+                  title={c.is_active ? t("categories.hide") : t("categories.show")}
                   className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E8E2DA] bg-white px-3 text-xs font-medium text-[#3A3335] transition hover:border-[#D97757]/40 hover:text-[#D97757]"
                 >
                   {c.is_active ? (
@@ -258,12 +262,12 @@ function AdminCategoriesPage() {
                   className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E8E2DA] bg-white px-3 text-xs font-medium text-[#3A3335] transition hover:border-[#D97757]/40 hover:text-[#D97757]"
                 >
                   <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  Edit
+                  {t("categories.edit_btn")}
                 </button>
                 <button
                   type="button"
                   onClick={() => {
-                    if (window.confirm(`Delete category "${c.name}"?`)) remove.mutate(c.id);
+                    if (window.confirm(t("categories.confirm_delete", { name: c.name }))) remove.mutate(c.id);
                   }}
                   className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E8E2DA] bg-white px-3 text-xs font-medium text-[#3A3335] transition hover:border-rose-300 hover:text-rose-600"
                 >
@@ -301,8 +305,34 @@ function CategoryDialog({
   onSave: () => void;
   saving: boolean;
 }) {
+  const { t } = useTranslation("admin");
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) =>
     onChange({ ...form, [k]: v });
+
+  const translate = useServerFn(translateCategoryName);
+  const [translating, setTranslating] = useState(false);
+
+  const handleAiTranslate = async () => {
+    const text = form.name.trim();
+    if (!text) {
+      toast.error(t("categories.ai_need_name"));
+      return;
+    }
+    setTranslating(true);
+    try {
+      const result = await translate({ data: { text } });
+      onChange({
+        ...form,
+        name_ar: result.ar || form.name_ar,
+        name_ckb: result.ckb || form.name_ckb,
+      });
+      toast.success(t("categories.ai_done"));
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : t("categories.ai_failed"));
+    } finally {
+      setTranslating(false);
+    }
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center">
@@ -311,19 +341,30 @@ function CategoryDialog({
           className="text-2xl text-[#3A3335]"
           style={{ fontFamily: "'Newsreader', serif", fontStyle: "italic" }}
         >
-          {form.id ? "Edit category" : "New category"}
+          {form.id ? t("categories.edit") : t("categories.new")}
         </h2>
 
         <div className="mt-4 grid gap-3">
-          <Field label="Name (English)" required>
+          <Field label={t("categories.name_en")} required>
             <input
               value={form.name}
               onChange={(e) => set("name", e.target.value)}
               className={input}
             />
           </Field>
+
+          <button
+            type="button"
+            onClick={handleAiTranslate}
+            disabled={translating || !form.name.trim()}
+            className="inline-flex h-9 w-fit items-center gap-2 rounded-full border border-[#D97757]/30 bg-[#D97757]/10 px-3 text-xs font-medium text-[#D97757] transition hover:bg-[#D97757]/15 disabled:opacity-50"
+          >
+            <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} />
+            {translating ? t("categories.ai_translating") : t("categories.ai_translate")}
+          </button>
+
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Name (Arabic)">
+            <Field label={t("categories.name_ar")}>
               <input
                 value={form.name_ar}
                 onChange={(e) => set("name_ar", e.target.value)}
@@ -331,7 +372,7 @@ function CategoryDialog({
                 className={input}
               />
             </Field>
-            <Field label="Name (Kurdish)">
+            <Field label={t("categories.name_ckb")}>
               <input
                 value={form.name_ckb}
                 onChange={(e) => set("name_ckb", e.target.value)}
@@ -340,7 +381,7 @@ function CategoryDialog({
               />
             </Field>
           </div>
-          <Field label="Slug" hint="lowercase, dashes (auto-filled from name)">
+          <Field label={t("categories.slug")} hint={t("categories.slug_hint")}>
             <input
               value={form.slug}
               onChange={(e) => set("slug", slugify(e.target.value))}
@@ -348,7 +389,7 @@ function CategoryDialog({
               className={cn(input, "font-mono text-xs")}
             />
           </Field>
-          <Field label="Description">
+          <Field label={t("categories.description")}>
             <textarea
               value={form.description}
               onChange={(e) => set("description", e.target.value)}
@@ -357,14 +398,14 @@ function CategoryDialog({
             />
           </Field>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Icon (lucide name)" hint="e.g. Camera, MapPin">
+            <Field label={t("categories.icon")} hint={t("categories.icon_hint")}>
               <input
                 value={form.icon}
                 onChange={(e) => set("icon", e.target.value)}
                 className={input}
               />
             </Field>
-            <Field label="Sort order">
+            <Field label={t("categories.sort_order")}>
               <input
                 type="number"
                 value={form.sort_order}
@@ -373,7 +414,7 @@ function CategoryDialog({
               />
             </Field>
           </div>
-          <Field label="Image URL">
+          <Field label={t("categories.image_url")}>
             <input
               value={form.image_url}
               onChange={(e) => set("image_url", e.target.value)}
@@ -388,7 +429,7 @@ function CategoryDialog({
               onChange={(e) => set("is_active", e.target.checked)}
               className="h-4 w-4 rounded border-[#E8E2DA] text-[#D97757] focus:ring-[#D97757]"
             />
-            Active (visible to users)
+            {t("categories.is_active")}
           </label>
         </div>
 
@@ -398,7 +439,7 @@ function CategoryDialog({
             onClick={onCancel}
             className="inline-flex h-10 items-center rounded-full border border-[#E8E2DA] bg-white px-4 text-sm font-medium text-[#3A3335] hover:border-[#D97757]/40"
           >
-            Cancel
+            {t("categories.cancel")}
           </button>
           <button
             type="button"
@@ -406,7 +447,7 @@ function CategoryDialog({
             onClick={onSave}
             className="inline-flex h-10 items-center rounded-full bg-[#D97757] px-5 text-sm font-medium text-white transition hover:bg-[#c4684a] disabled:opacity-50"
           >
-            {saving ? "Saving…" : "Save category"}
+            {saving ? t("categories.saving") : t("categories.save")}
           </button>
         </div>
       </div>
