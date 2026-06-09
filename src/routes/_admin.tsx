@@ -73,6 +73,9 @@ const ADMIN_TABS: AdminTab[] = [
 
 function AdminLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const monitor = useDoctorMonitor();
+  const issueCount = (monitor.data?.warn ?? 0) + (monitor.data?.fail ?? 0);
+  const hasFail = (monitor.data?.fail ?? 0) > 0;
 
   const isActive = (tab: AdminTab) =>
     tab.exact ? pathname === tab.to : pathname === tab.to || pathname.startsWith(tab.to + "/");
@@ -88,6 +91,7 @@ function AdminLayout() {
           {ADMIN_TABS.map((tab) => {
             const Icon = tab.icon;
             const active = isActive(tab);
+            const showBadge = tab.to === "/admin/doctor" && issueCount > 0;
             return (
               <Link
                 key={tab.to}
@@ -107,8 +111,33 @@ function AdminLayout() {
                     active ? "bg-primary opacity-100" : "opacity-0",
                   )}
                 />
-                <Icon className="h-5 w-5 shrink-0" strokeWidth={1.75} />
+                <span className="relative">
+                  <Icon className="h-5 w-5 shrink-0" strokeWidth={1.75} />
+                  {showBadge ? (
+                    <span
+                      aria-label={`${issueCount} issue${issueCount === 1 ? "" : "s"}`}
+                      className={cn(
+                        "absolute -right-1.5 -top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-semibold text-white shadow",
+                        hasFail ? "bg-rose-600" : "bg-amber-500",
+                      )}
+                    >
+                      {issueCount > 9 ? "9+" : issueCount}
+                    </span>
+                  ) : null}
+                </span>
                 <span className="truncate leading-tight">{tab.label}</span>
+                {showBadge ? (
+                  <span
+                    className={cn(
+                      "ml-auto hidden rounded-full px-1.5 py-0.5 text-[10px] font-semibold lg:inline-flex",
+                      hasFail
+                        ? "bg-rose-100 text-rose-700"
+                        : "bg-amber-100 text-amber-800",
+                    )}
+                  >
+                    {issueCount}
+                  </span>
+                ) : null}
               </Link>
             );
           })}
