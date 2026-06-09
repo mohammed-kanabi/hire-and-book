@@ -7,6 +7,7 @@ import {
   CalendarCheck,
   Wallet,
   Activity,
+  Stethoscope,
   FileText,
   Palette,
   Settings as SettingsIcon,
