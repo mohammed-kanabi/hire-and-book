@@ -165,12 +165,26 @@ function TileEditDialog({
   onSave: (tile: HomeTile) => void;
   saving: boolean;
 }) {
-  const [form, setForm] = useState<HomeTile>(tile);
+  const initialForm: HomeTile = {
+    ...tile,
+    label_i18n: { en: tile.label, ...(tile.label_i18n ?? {}) },
+    sub_i18n: { en: tile.sub, ...(tile.sub_i18n ?? {}) },
+    badge_i18n: { en: tile.badge, ...(tile.badge_i18n ?? {}) },
+  };
+  const [form, setForm] = useState<HomeTile>(initialForm);
   const [currentImageUrl, setCurrentImageUrl] = useState(tile.image_url);
+  const [activeLocale, setActiveLocale] = useState<LocaleCode>("en");
   const { remove } = useUpload();
 
   const set = <K extends keyof HomeTile>(k: K, v: HomeTile[K]) =>
     setForm((p) => ({ ...p, [k]: v }));
+
+  const setI18n = (
+    field: "label_i18n" | "sub_i18n" | "badge_i18n",
+    locale: LocaleCode,
+    value: string,
+  ) =>
+    setForm((p) => ({ ...p, [field]: { ...(p[field] ?? {}), [locale]: value } }));
 
   const handleImageChange = async (newUrl: string) => {
     if (currentImageUrl && currentImageUrl !== newUrl) {
