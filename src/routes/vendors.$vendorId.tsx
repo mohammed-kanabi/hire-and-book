@@ -343,7 +343,7 @@ function VendorProfilePage() {
                         )}
                         <Link
                           to="/bookings/new"
-                          search={{ vendorId: vendor.id }}
+                          search={{ vendorId: vendor.id, packageId: p.id }}
                           className={`mt-4 inline-flex h-9 w-full items-center justify-center rounded-lg text-xs font-semibold ${
                             isFeatured
                               ? "bg-primary text-primary-foreground"
@@ -352,6 +352,7 @@ function VendorProfilePage() {
                         >
                           Choose plan
                         </Link>
+
                       </div>
                     );
                   })}
