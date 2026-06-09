@@ -82,7 +82,8 @@ function AdminLayout() {
 
   return (
     <AppShell fullBleed wide hideMobileTabBar>
-      <div className="flex min-h-[calc(100vh-4rem)]">
+      <div dir="ltr" className="flex min-h-[calc(100vh-4rem)]">
+
         {/* Vertical tab rail */}
         <nav
           aria-label="Admin sections"
