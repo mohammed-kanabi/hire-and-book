@@ -109,7 +109,7 @@ function ComparePage() {
             className="grid gap-3"
             style={{ gridTemplateColumns: `repeat(${data.length}, minmax(220px, 1fr))` }}
           >
-            {data.map(({ id, vendor, services, packages }) => {
+            {data.map(({ id, vendor, services, packages }: { id: string; vendor: Awaited<ReturnType<typeof vendorsApi.get>>; services: VendorService[]; packages: VendorPackage[] }) => {
               if (!vendor) {
                 return (
                   <Card key={id} className="text-xs text-muted-foreground">
