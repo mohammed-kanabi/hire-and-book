@@ -1,14 +1,20 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
+import { zodValidator, fallback } from "@tanstack/zod-adapter";
+import { z } from "zod";
 import {
   Wallet,
   TrendingUp,
   Clock,
   CheckCircle2,
-  XCircle,
   UserCheck,
   Receipt,
   Calculator,
+  Filter,
+  X,
+  Building2,
+  Package,
 } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
@@ -16,8 +22,16 @@ import { Card } from "@/components/common/Card";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { cn } from "@/lib/utils";
 
+const walletSearchSchema = z.object({
+  from: fallback(z.string(), "").default(""),
+  to: fallback(z.string(), "").default(""),
+  vendorId: fallback(z.string(), "").default(""),
+  serviceId: fallback(z.string(), "").default(""),
+});
+
 export const Route = createFileRoute("/_admin/admin/payments")({
   head: () => ({ meta: [{ title: "Wallet — Admin" }] }),
+  validateSearch: zodValidator(walletSearchSchema),
   component: AdminWalletPage,
 });
 
@@ -28,7 +42,10 @@ type BookingRow = {
   status: "pending" | "confirmed" | "completed" | "cancelled";
   total_price: number;
   created_at: string;
+  vendor_id: string | null;
+  service_id: string | null;
   vendors: { business_name: string | null } | null;
+  vendor_services: { name: string | null } | null;
 };
 
 const STATUS_STYLES: Record<BookingRow["status"], string> = {
@@ -44,59 +61,77 @@ function money(n: number) {
 
 const STATUSES: BookingRow["status"][] = ["pending", "confirmed", "completed", "cancelled"];
 
+const PAID = (s: BookingRow["status"]) => s === "completed" || s === "confirmed";
+
 function AdminWalletPage() {
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const { from, to, vendorId, serviceId } = search;
+
   const q = useQuery({
-    queryKey: ["admin", "wallet"],
+    queryKey: ["admin", "wallet", { from, to }],
     queryFn: async () => {
-      // Page through ALL bookings (Supabase caps each request at 1000 rows)
       const pageSize = 1000;
-      let from = 0;
+      let start = 0;
       const all: BookingRow[] = [];
       // eslint-disable-next-line no-constant-condition
       while (true) {
-        const { data, error } = await supabase
+        let query = supabase
           .from("bookings")
           .select(
-            "id, customer_id, event_date, status, total_price, created_at, vendors(business_name)",
+            "id, customer_id, event_date, status, total_price, created_at, vendor_id, service_id, vendors(business_name), vendor_services(name)",
           )
-          .order("created_at", { ascending: false })
-          .range(from, from + pageSize - 1);
+          .order("event_date", { ascending: false })
+          .range(start, start + pageSize - 1);
+        if (from) query = query.gte("event_date", from);
+        if (to) query = query.lte("event_date", to);
+        const { data, error } = await query;
         if (error) throw error;
         const batch = (data ?? []) as unknown as BookingRow[];
         all.push(...batch);
         if (batch.length < pageSize) break;
-        from += pageSize;
+        start += pageSize;
       }
       return all;
     },
   });
 
-  // Backend cross-check: ask Postgres directly for counts per status
-  const check = useQuery({
-    queryKey: ["admin", "wallet", "check"],
-    queryFn: async () => {
-      const results = await Promise.all(
-        STATUSES.map(async (s) => {
-          const { count, error } = await supabase
-            .from("bookings")
-            .select("id", { count: "exact", head: true })
-            .eq("status", s as never);
-          if (error) throw error;
-          return [s, count ?? 0] as const;
-        }),
-      );
-      const { count: total, error: totalErr } = await supabase
-        .from("bookings")
-        .select("id", { count: "exact", head: true });
-      if (totalErr) throw totalErr;
-      return {
-        total: total ?? 0,
-        byStatus: Object.fromEntries(results) as Record<BookingRow["status"], number>,
-      };
-    },
-  });
+  const allRows = q.data ?? [];
 
-  const rows = q.data ?? [];
+  // Build vendor + service option lists from the dataset (within date range)
+  const vendorOptions = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const r of allRows) {
+      if (r.vendor_id) m.set(r.vendor_id, r.vendors?.business_name ?? "Unknown vendor");
+    }
+    return [...m.entries()]
+      .map(([id, name]) => ({ id, name }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [allRows]);
+
+  const serviceOptions = useMemo(() => {
+    const m = new Map<string, { name: string; vendorId: string | null }>();
+    for (const r of allRows) {
+      if (r.service_id && !m.has(r.service_id))
+        m.set(r.service_id, {
+          name: r.vendor_services?.name ?? "Unnamed package",
+          vendorId: r.vendor_id,
+        });
+    }
+    return [...m.entries()]
+      .map(([id, v]) => ({ id, name: v.name, vendorId: v.vendorId }))
+      .filter((s) => !vendorId || s.vendorId === vendorId)
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [allRows, vendorId]);
+
+  // Apply drill-down filters
+  const rows = useMemo(() => {
+    return allRows.filter((r) => {
+      if (vendorId && r.vendor_id !== vendorId) return false;
+      if (serviceId && r.service_id !== serviceId) return false;
+      return true;
+    });
+  }, [allRows, vendorId, serviceId]);
 
   const totalsByStatus = rows.reduce(
     (acc, r) => {
@@ -118,65 +153,70 @@ function AdminWalletPage() {
   const pipeline = earned + upcoming;
   const pendingValue = totalsByStatus.pending.sum;
   const servedCustomerIds = new Set(
-    rows
-      .filter((r) => r.status === "completed" || r.status === "confirmed")
-      .map((r) => r.customer_id),
+    rows.filter((r) => PAID(r.status)).map((r) => r.customer_id),
   );
   const paidBookings = totalsByStatus.completed.count + totalsByStatus.confirmed.count;
   const avgBooking = paidBookings ? pipeline / paidBookings : 0;
 
   const tiles = [
-    {
-      label: "Money collected",
-      hint: "Sum of completed bookings",
-      value: money(earned),
-      icon: <Wallet className="h-5 w-5 text-emerald-600" />,
-    },
-    {
-      label: "Upcoming revenue",
-      hint: "Confirmed but not yet completed",
-      value: money(upcoming),
-      icon: <TrendingUp className="h-5 w-5 text-sky-600" />,
-    },
-    {
-      label: "Pending value",
-      hint: "Awaiting vendor confirmation",
-      value: money(pendingValue),
-      icon: <Clock className="h-5 w-5 text-amber-600" />,
-    },
-    {
-      label: "Customers served",
-      hint: "Unique buyers (confirmed + completed)",
-      value: servedCustomerIds.size.toLocaleString(),
-      icon: <UserCheck className="h-5 w-5 text-primary" />,
-    },
-    {
-      label: "Paid bookings",
-      hint: "Confirmed + completed count",
-      value: paidBookings.toLocaleString(),
-      icon: <Receipt className="h-5 w-5 text-primary" />,
-    },
-    {
-      label: "Avg ticket size",
-      hint: "Pipeline ÷ paid bookings",
-      value: money(avgBooking),
-      icon: <Calculator className="h-5 w-5 text-primary" />,
-    },
+    { label: "Money collected", hint: "Completed bookings", value: money(earned), icon: <Wallet className="h-5 w-5 text-emerald-600" /> },
+    { label: "Upcoming revenue", hint: "Confirmed bookings", value: money(upcoming), icon: <TrendingUp className="h-5 w-5 text-sky-600" /> },
+    { label: "Pending value", hint: "Awaiting confirmation", value: money(pendingValue), icon: <Clock className="h-5 w-5 text-amber-600" /> },
+    { label: "Customers served", hint: "Unique paid buyers", value: servedCustomerIds.size.toLocaleString(), icon: <UserCheck className="h-5 w-5 text-primary" /> },
+    { label: "Paid bookings", hint: "Confirmed + completed", value: paidBookings.toLocaleString(), icon: <Receipt className="h-5 w-5 text-primary" /> },
+    { label: "Avg ticket size", hint: "Pipeline ÷ paid", value: money(avgBooking), icon: <Calculator className="h-5 w-5 text-primary" /> },
   ];
 
-  // Top vendors by money collected
-  const byVendor = new Map<string, { name: string; revenue: number; bookings: number }>();
-  for (const r of rows) {
-    if (r.status !== "completed" && r.status !== "confirmed") continue;
-    const name = r.vendors?.business_name ?? "Unknown vendor";
-    const cur = byVendor.get(name) ?? { name, revenue: 0, bookings: 0 };
-    cur.revenue += Number(r.total_price) || 0;
-    cur.bookings += 1;
-    byVendor.set(name, cur);
-  }
-  const topVendors = Array.from(byVendor.values())
-    .sort((a, b) => b.revenue - a.revenue)
-    .slice(0, 5);
+  // Drill-down aggregations
+  type Agg = { id: string; name: string; revenue: number; bookings: number; customers: Set<string> };
+  const groupBy = (key: "vendor_id" | "service_id") => {
+    const m = new Map<string, Agg>();
+    for (const r of rows) {
+      if (!PAID(r.status)) continue;
+      const id = r[key];
+      if (!id) continue;
+      const name =
+        key === "vendor_id"
+          ? (r.vendors?.business_name ?? "Unknown vendor")
+          : (r.vendor_services?.name ?? "Unnamed package");
+      const cur = m.get(id) ?? { id, name, revenue: 0, bookings: 0, customers: new Set<string>() };
+      cur.revenue += Number(r.total_price) || 0;
+      cur.bookings += 1;
+      cur.customers.add(r.customer_id);
+      m.set(id, cur);
+    }
+    return [...m.values()].sort((a, b) => b.revenue - a.revenue);
+  };
+  const byCompany = useMemo(() => groupBy("vendor_id"), [rows]);
+  const byPackage = useMemo(() => groupBy("service_id"), [rows]);
+
+  const setSearch = (patch: Partial<typeof search>) =>
+    navigate({ search: (prev) => ({ ...prev, ...patch }) });
+
+  const hasFilters = !!(from || to || vendorId || serviceId);
+
+  const presets = [
+    { label: "7d", days: 7 },
+    { label: "30d", days: 30 },
+    { label: "90d", days: 90 },
+    { label: "YTD", ytd: true },
+  ] as const;
+  const applyPreset = (p: (typeof presets)[number]) => {
+    const today = new Date();
+    const toStr = today.toISOString().slice(0, 10);
+    let fromStr: string;
+    if ("ytd" in p) {
+      fromStr = `${today.getFullYear()}-01-01`;
+    } else {
+      const d = new Date(today);
+      d.setDate(d.getDate() - p.days);
+      fromStr = d.toISOString().slice(0, 10);
+    }
+    setSearch({ from: fromStr, to: toStr });
+  };
+
+  const selectedVendor = vendorOptions.find((v) => v.id === vendorId);
+  const selectedService = serviceOptions.find((s) => s.id === serviceId);
 
   return (
     <div className="space-y-6">
@@ -184,9 +224,104 @@ function AdminWalletPage() {
         <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Finance</p>
         <h1 className="text-3xl font-bold">Wallet</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          How many users took a service and how much money the platform collected.
+          Filter by date range, company or package to see exactly how many users took a service and where the money came from.
         </p>
       </header>
+
+      {/* Filters */}
+      <Card className="space-y-3 p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <Filter className="h-4 w-4 text-muted-foreground" />
+          <span className="text-sm font-semibold">Filters</span>
+          <div className="ml-auto flex flex-wrap gap-1">
+            {presets.map((p) => (
+              <button
+                key={p.label}
+                type="button"
+                onClick={() => applyPreset(p)}
+                className="h-7 rounded-md border border-border px-2 text-xs font-medium hover:bg-accent"
+              >
+                {p.label}
+              </button>
+            ))}
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={() => setSearch({ from: "", to: "", vendorId: "", serviceId: "" })}
+                className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-xs font-medium hover:bg-accent"
+              >
+                <X className="h-3 w-3" /> Clear
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <label className="flex flex-col gap-1 text-xs">
+            <span className="font-medium text-muted-foreground">Event date from</span>
+            <input
+              type="date"
+              value={from}
+              onChange={(e) => setSearch({ from: e.target.value })}
+              className="h-9 rounded-md border border-border bg-background px-2 text-sm"
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-xs">
+            <span className="font-medium text-muted-foreground">Event date to</span>
+            <input
+              type="date"
+              value={to}
+              onChange={(e) => setSearch({ to: e.target.value })}
+              className="h-9 rounded-md border border-border bg-background px-2 text-sm"
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-xs">
+            <span className="font-medium text-muted-foreground">Company</span>
+            <select
+              value={vendorId}
+              onChange={(e) => setSearch({ vendorId: e.target.value, serviceId: "" })}
+              className="h-9 rounded-md border border-border bg-background px-2 text-sm"
+            >
+              <option value="">All companies ({vendorOptions.length})</option>
+              {vendorOptions.map((v) => (
+                <option key={v.id} value={v.id}>{v.name}</option>
+              ))}
+            </select>
+          </label>
+          <label className="flex flex-col gap-1 text-xs">
+            <span className="font-medium text-muted-foreground">Package</span>
+            <select
+              value={serviceId}
+              onChange={(e) => setSearch({ serviceId: e.target.value })}
+              className="h-9 rounded-md border border-border bg-background px-2 text-sm"
+            >
+              <option value="">All packages ({serviceOptions.length})</option>
+              {serviceOptions.map((s) => (
+                <option key={s.id} value={s.id}>{s.name}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        {(selectedVendor || selectedService || from || to) && (
+          <div className="flex flex-wrap gap-1.5 text-xs">
+            {from && (
+              <span className="rounded-full bg-accent px-2 py-0.5">From {from}</span>
+            )}
+            {to && (
+              <span className="rounded-full bg-accent px-2 py-0.5">To {to}</span>
+            )}
+            {selectedVendor && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5">
+                <Building2 className="h-3 w-3" /> {selectedVendor.name}
+              </span>
+            )}
+            {selectedService && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5">
+                <Package className="h-3 w-3" /> {selectedService.name}
+              </span>
+            )}
+          </div>
+        )}
+      </Card>
 
       {q.isLoading ? (
         <div className="flex justify-center py-10">
@@ -198,6 +333,7 @@ function AdminWalletPage() {
         </Card>
       ) : (
         <>
+          {/* KPIs */}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {tiles.map((t) => (
               <Card key={t.label} className="p-4">
@@ -213,172 +349,132 @@ function AdminWalletPage() {
             ))}
           </div>
 
+          {/* Status breakdown */}
+          <section className="space-y-3">
+            <h2 className="text-sm font-semibold text-muted-foreground">Breakdown by status</h2>
+            <Card className="divide-y divide-border">
+              {STATUSES.map((s) => (
+                <div key={s} className="flex items-center justify-between p-3 text-sm">
+                  <span className="flex items-center gap-2 capitalize">
+                    <span className={cn("rounded-full px-2 py-0.5 text-xs font-medium capitalize", STATUS_STYLES[s])}>
+                      {s}
+                    </span>
+                    <span className="text-muted-foreground">{totalsByStatus[s].count} bookings</span>
+                  </span>
+                  <span className="font-semibold">{money(totalsByStatus[s].sum)}</span>
+                </div>
+              ))}
+            </Card>
+          </section>
+
+          {/* Drill-down by company and package */}
           <div className="grid gap-6 lg:grid-cols-2">
             <section className="space-y-3">
-              <h2 className="text-sm font-semibold text-muted-foreground">
-                Breakdown by status
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
+                <Building2 className="h-4 w-4" /> Money by company
               </h2>
               <Card className="divide-y divide-border">
-                {(Object.keys(totalsByStatus) as BookingRow["status"][]).map((s) => (
-                  <div key={s} className="flex items-center justify-between p-3 text-sm">
-                    <span className="flex items-center gap-2 capitalize">
-                      <span
+                {byCompany.length === 0 ? (
+                  <p className="p-4 text-sm text-muted-foreground">No paid bookings in this range.</p>
+                ) : (
+                  byCompany.map((v) => {
+                    const isActive = vendorId === v.id;
+                    return (
+                      <Link
+                        key={v.id}
+                        from={Route.fullPath}
+                        search={(prev) => ({ ...prev, vendorId: isActive ? "" : v.id, serviceId: "" })}
                         className={cn(
-                          "rounded-full px-2 py-0.5 text-xs font-medium capitalize",
-                          STATUS_STYLES[s],
+                          "flex items-center justify-between p-3 text-sm transition hover:bg-accent",
+                          isActive && "bg-primary/5",
                         )}
                       >
-                        {s}
-                      </span>
-                      <span className="text-muted-foreground">
-                        {totalsByStatus[s].count} bookings
-                      </span>
-                    </span>
-                    <span className="font-semibold">{money(totalsByStatus[s].sum)}</span>
-                  </div>
-                ))}
+                        <div className="min-w-0">
+                          <p className="truncate font-medium">{v.name}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {v.bookings} bookings · {v.customers.size} customer{v.customers.size === 1 ? "" : "s"}
+                          </p>
+                        </div>
+                        <span className="font-semibold">{money(v.revenue)}</span>
+                      </Link>
+                    );
+                  })
+                )}
               </Card>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-sm font-semibold text-muted-foreground">
-                Top vendors by money collected
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
+                <Package className="h-4 w-4" /> Money by package
               </h2>
               <Card className="divide-y divide-border">
-                {topVendors.length === 0 ? (
-                  <p className="p-4 text-sm text-muted-foreground">No paid bookings yet.</p>
+                {byPackage.length === 0 ? (
+                  <p className="p-4 text-sm text-muted-foreground">No paid bookings in this range.</p>
                 ) : (
-                  topVendors.map((v) => (
-                    <div key={v.name} className="flex items-center justify-between p-3 text-sm">
-                      <div className="min-w-0">
-                        <p className="truncate font-medium">{v.name}</p>
-                        <p className="text-xs text-muted-foreground">{v.bookings} bookings</p>
-                      </div>
-                      <span className="font-semibold">{money(v.revenue)}</span>
-                    </div>
-                  ))
+                  byPackage.map((s) => {
+                    const isActive = serviceId === s.id;
+                    return (
+                      <Link
+                        key={s.id}
+                        from={Route.fullPath}
+                        search={(prev) => ({ ...prev, serviceId: isActive ? "" : s.id })}
+                        className={cn(
+                          "flex items-center justify-between p-3 text-sm transition hover:bg-accent",
+                          isActive && "bg-primary/5",
+                        )}
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate font-medium">{s.name}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {s.bookings} bookings · {s.customers.size} customer{s.customers.size === 1 ? "" : "s"}
+                          </p>
+                        </div>
+                        <span className="font-semibold">{money(s.revenue)}</span>
+                      </Link>
+                    );
+                  })
                 )}
               </Card>
             </section>
           </div>
 
+          {/* Transactions */}
           <section className="space-y-3">
             <h2 className="text-sm font-semibold text-muted-foreground">
-              Backend consistency check
+              Transactions{" "}
+              <span className="font-normal text-muted-foreground">
+                ({rows.length}{rows.length > 50 ? " — showing latest 50" : ""})
+              </span>
             </h2>
-            <Card className="p-4 text-sm">
-              {check.isLoading ? (
-                <p className="text-muted-foreground">Cross-checking with database…</p>
-              ) : check.error ? (
-                <p className="text-rose-700">
-                  Check failed: {(check.error as Error).message}
-                </p>
-              ) : (
-                <>
-                  {(() => {
-                    const clientTotal = rows.length;
-                    const dbTotal = check.data!.total;
-                    const paidClient =
-                      totalsByStatus.completed.count + totalsByStatus.confirmed.count;
-                    const pendingClient = totalsByStatus.pending.count;
-                    const paidDb =
-                      check.data!.byStatus.completed + check.data!.byStatus.confirmed;
-                    const pendingDb = check.data!.byStatus.pending;
-                    const ok =
-                      clientTotal === dbTotal &&
-                      paidClient === paidDb &&
-                      pendingClient === pendingDb &&
-                      STATUSES.every(
-                        (s) => totalsByStatus[s].count === check.data!.byStatus[s],
-                      );
-                    return (
-                      <div className="space-y-2">
-                        <div
-                          className={cn(
-                            "rounded px-3 py-2 font-medium",
-                            ok
-                              ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200"
-                              : "bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200",
-                          )}
-                        >
-                          {ok
-                            ? "✓ Wallet totals match the database exactly."
-                            : "⚠ Mismatch between displayed totals and database counts."}
-                        </div>
-                        <div className="grid gap-2 sm:grid-cols-2">
-                          <div className="rounded border border-border p-2">
-                            <p className="text-xs text-muted-foreground">Total bookings</p>
-                            <p className="font-mono">
-                              UI: {clientTotal} · DB: {dbTotal}
-                            </p>
-                          </div>
-                          <div className="rounded border border-border p-2">
-                            <p className="text-xs text-muted-foreground">
-                              Paid (confirmed + completed)
-                            </p>
-                            <p className="font-mono">
-                              UI: {paidClient} · DB: {paidDb}
-                            </p>
-                          </div>
-                          <div className="rounded border border-border p-2">
-                            <p className="text-xs text-muted-foreground">Pending</p>
-                            <p className="font-mono">
-                              UI: {pendingClient} · DB: {pendingDb}
-                            </p>
-                          </div>
-                          <div className="rounded border border-border p-2">
-                            <p className="text-xs text-muted-foreground">Cancelled</p>
-                            <p className="font-mono">
-                              UI: {totalsByStatus.cancelled.count} · DB:{" "}
-                              {check.data!.byStatus.cancelled}
-                            </p>
-                          </div>
-                        </div>
-                        <p className="text-xs text-muted-foreground">
-                          UI = aggregated from rows shown above. DB = direct{" "}
-                          <code>count(*)</code> from Postgres per status.
-                        </p>
-                      </div>
-                    );
-                  })()}
-                </>
-              )}
-            </Card>
-          </section>
-
-
-          <section className="space-y-3">
-            <h2 className="text-sm font-semibold text-muted-foreground">Recent transactions</h2>
             <div className="space-y-2">
               {rows.slice(0, 50).map((b) => (
-                <Card key={b.id} className="flex items-center gap-3 p-3 text-sm">
+                <Card key={b.id} className="flex flex-wrap items-center gap-3 p-3 text-sm">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium">
-                      {b.vendors?.business_name ?? "Vendor"}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {new Date(b.event_date).toLocaleDateString()}
+                    <p className="truncate font-medium">{b.vendors?.business_name ?? "Vendor"}</p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {b.vendor_services?.name ?? "—"} · {new Date(b.event_date).toLocaleDateString()}
                     </p>
                   </div>
-                  <span
-                    className={cn(
-                      "rounded-full px-2 py-0.5 text-xs font-medium capitalize",
-                      STATUS_STYLES[b.status],
-                    )}
-                  >
+                  <span className={cn("rounded-full px-2 py-0.5 text-xs font-medium capitalize", STATUS_STYLES[b.status])}>
                     {b.status}
                   </span>
-                  <span className="w-24 text-right font-semibold">
-                    {money(Number(b.total_price))}
-                  </span>
+                  <span className="w-24 text-right font-semibold">{money(Number(b.total_price))}</span>
                 </Card>
               ))}
               {rows.length === 0 && (
                 <Card className="p-6 text-center text-sm text-muted-foreground">
-                  No transactions yet. Bookings with a price will appear here.
+                  {hasFilters
+                    ? "No bookings match these filters."
+                    : "No transactions yet. Bookings with a price will appear here."}
                 </Card>
               )}
             </div>
+            {rows.length > 0 && (
+              <p className="text-xs text-muted-foreground">
+                <CheckCircle2 className="mr-1 inline h-3 w-3 text-emerald-600" />
+                Aggregates above are computed from these {rows.length} filtered booking{rows.length === 1 ? "" : "s"}.
+              </p>
+            )}
           </section>
         </>
       )}
