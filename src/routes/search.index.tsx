@@ -417,7 +417,7 @@ function SearchPage() {
 
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">{heading}</p>
-          <p className="text-xs text-muted-foreground">{results.length} result{results.length === 1 ? "" : "s"}</p>
+          <p className="text-xs text-muted-foreground">{t("search_page.result", { count: results.length })}</p>
         </div>
 
         {loading ? (
@@ -427,7 +427,7 @@ function SearchPage() {
         ) : results.length === 0 ? (
           <Card>
             <CardContent className="py-10 text-center text-sm text-muted-foreground">
-              No vendors match your filters.
+              {t("search_page.empty")}
             </CardContent>
           </Card>
         ) : (
