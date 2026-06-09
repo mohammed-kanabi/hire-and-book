@@ -203,8 +203,10 @@
 }
 
 @layer base {
-  * {
+  *, *::before, *::after {
     border-color: var(--color-border);
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   body {
