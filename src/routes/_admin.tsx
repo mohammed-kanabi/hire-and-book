@@ -5,7 +5,7 @@ import {
   Store,
   BadgeCheck,
   CalendarCheck,
-  CreditCard,
+  Wallet,
   FileText,
   Palette,
   Settings as SettingsIcon,
