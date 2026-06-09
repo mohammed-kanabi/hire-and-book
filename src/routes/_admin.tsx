@@ -15,6 +15,7 @@ import {
   LifeBuoy,
   Briefcase,
   Layers,
+  ShieldCheck,
 
   type LucideIcon,
 } from "lucide-react";
