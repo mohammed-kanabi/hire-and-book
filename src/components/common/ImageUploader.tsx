@@ -4,6 +4,7 @@ import { toast } from "sonner";
 
 import { useUpload, type UploadBucket } from "@/hooks/useUpload";
 import { validateImage } from "@/utils/imageValidation";
+import { ImageCropDialog } from "@/components/common/ImageCropDialog";
 
 export interface ImageUploaderProps {
   value: string;
@@ -17,6 +18,10 @@ export interface ImageUploaderProps {
   className?: string;
   /** Hide the Replace/Upload button row and make preview itself clickable. */
   compact?: boolean;
+  /** Show crop & resize dialog before uploading. Defaults to true. */
+  cropBeforeUpload?: boolean;
+  /** Output max edge in pixels when cropping. Defaults to 512 (square) / 1280 (wide). */
+  outputSize?: number;
 }
 
 /**
@@ -33,10 +38,13 @@ export function ImageUploader({
   aspect = "square",
   className,
   compact = false,
+  cropBeforeUpload = true,
+  outputSize,
 }: ImageUploaderProps) {
   const { upload, uploading } = useUpload();
   const inputRef = useRef<HTMLInputElement>(null);
   const [localBusy, setLocalBusy] = useState(false);
+  const [pendingFile, setPendingFile] = useState<File | null>(null);
 
   const busy = uploading || localBusy;
 
@@ -47,16 +55,12 @@ export function ImageUploader({
         ? "min-h-32"
         : "aspect-square";
 
+  const cropAspect = aspect === "wide" ? 16 / 9 : 1;
+  const resolvedOutputSize = outputSize ?? (aspect === "wide" ? 1280 : 512);
+
   const handlePick = () => inputRef.current?.click();
 
-  const handleFile = async (file: File | undefined) => {
-    if (!file) return;
-    const check = validateImage(file);
-    if (!check.valid) {
-      toast.error(check.error!);
-      if (inputRef.current) inputRef.current.value = "";
-      return;
-    }
+  const doUpload = async (file: File) => {
     try {
       setLocalBusy(true);
       const res = await upload(bucket, file, { folder });
@@ -66,9 +70,25 @@ export function ImageUploader({
       toast.error(err instanceof Error ? err.message : "Upload failed");
     } finally {
       setLocalBusy(false);
-      if (inputRef.current) inputRef.current.value = "";
     }
   };
+
+  const handleFile = async (file: File | undefined) => {
+    if (!file) return;
+    const check = validateImage(file);
+    if (!check.valid) {
+      toast.error(check.error!);
+      if (inputRef.current) inputRef.current.value = "";
+      return;
+    }
+    if (inputRef.current) inputRef.current.value = "";
+    if (cropBeforeUpload && aspect !== "auto") {
+      setPendingFile(file);
+      return;
+    }
+    await doUpload(file);
+  };
+
 
   return (
     <div className={className}>
@@ -152,6 +172,19 @@ export function ImageUploader({
         className="hidden"
         onChange={(e) => void handleFile(e.target.files?.[0])}
       />
+
+      {pendingFile && (
+        <ImageCropDialog
+          file={pendingFile}
+          aspect={cropAspect}
+          outputSize={resolvedOutputSize}
+          onCancel={() => setPendingFile(null)}
+          onConfirm={async (cropped) => {
+            setPendingFile(null);
+            await doUpload(cropped);
+          }}
+        />
+      )}
     </div>
   );
 }
