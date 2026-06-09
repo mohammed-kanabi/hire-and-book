@@ -21,6 +21,7 @@ import {
 import { AppShell } from "@/components/layout/AppShell";
 import { supabase } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
+import { useDoctorMonitor } from "@/hooks/useDoctorMonitor";
 
 /**
  * Admin gate + admin panel shell with vertical tab rail.
