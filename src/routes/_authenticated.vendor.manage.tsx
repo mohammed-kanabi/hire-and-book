@@ -140,7 +140,7 @@ function VendorManagePage() {
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                  Your vendor profile
+                  {t("vendor_manage.your_profile")}
                 </p>
                 <h1 className="truncate text-xl font-bold">{vendor.business_name}</h1>
                 <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
@@ -153,7 +153,7 @@ function VendorManagePage() {
                     </span>
                   )}
                   <span className="inline-flex items-center gap-1 text-emerald-600">
-                    <ShieldCheck className="h-3 w-3" /> approved
+                    <ShieldCheck className="h-3 w-3" /> {t("vendor_manage.approved")}
                   </span>
                   {vendor.rating != null && (
                     <span className="inline-flex items-center gap-1">
@@ -168,7 +168,7 @@ function VendorManagePage() {
                 params={{ vendorId: vendor.id }}
                 className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-primary px-3 text-xs font-medium text-primary hover:bg-primary/10"
               >
-                View public
+                {t("vendor_manage.view_public")}
               </Link>
             </div>
           </div>
@@ -186,11 +186,11 @@ function VendorManagePage() {
           className="w-full"
         >
           <TabsList className="grid w-full grid-cols-5">
-            <TabsTrigger value="details">Details</TabsTrigger>
-            <TabsTrigger value="portfolio">Photos</TabsTrigger>
-            <TabsTrigger value="services">Services</TabsTrigger>
-            <TabsTrigger value="packages">Packages</TabsTrigger>
-            <TabsTrigger value="calendar">Calendar</TabsTrigger>
+            <TabsTrigger value="details">{t("vendor_manage.tabs.details")}</TabsTrigger>
+            <TabsTrigger value="portfolio">{t("vendor_manage.tabs.photos")}</TabsTrigger>
+            <TabsTrigger value="services">{t("vendor_manage.tabs.services")}</TabsTrigger>
+            <TabsTrigger value="packages">{t("vendor_manage.tabs.packages")}</TabsTrigger>
+            <TabsTrigger value="calendar">{t("vendor_manage.tabs.calendar")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="details" className="mt-4">
@@ -216,9 +216,6 @@ function VendorManagePage() {
       </div>
     </AppShell>
   );
-
-  // keep t lint happy
-  void t;
 }
 
 /* ------------------------------ Cover ------------------------------ */
