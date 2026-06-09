@@ -163,7 +163,7 @@ function useTopLists() {
     queryKey: ["admin", "analytics", "top"],
     queryFn: async () => {
       const [bookingsRes, vendorsRes, servicesRes] = await Promise.all([
-        supabase.from("bookings").select("vendor_id, service_id, status, total_price"),
+        supabase.from("bookings").select("vendor_id, service_id, status, total_price" as never),
         supabase.from("vendors").select("id, business_name, rating, total_reviews"),
         supabase.from("vendor_services").select("id, name, vendor_id, price"),
       ]);
