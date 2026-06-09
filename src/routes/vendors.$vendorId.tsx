@@ -351,7 +351,7 @@ function VendorProfilePage() {
                               : "border border-input hover:bg-accent"
                           }`}
                         >
-                          Choose plan
+                          {t("package_booking.choose_plan", { ns: "common" })}
                         </Link>
 
                       </div>
