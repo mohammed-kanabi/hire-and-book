@@ -20,6 +20,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useCategories } from "@/services/queries/useCategories";
 import { BUSINESS_TYPES } from "@/utils/validators";
+import { useTranslate } from "@/hooks/useTranslate";
 
 type Search = {
   q?: string;
