@@ -129,7 +129,7 @@ function NotFoundBoundary() {
 }
 
 function HomePage() {
-  const { t } = useTranslate("common");
+  const { t, currentLang } = useTranslate("common");
   const { data: heroImages } = useSuspenseQuery(heroImagesQuery);
   const { data: featuredVendors = [] } = useQuery(featuredVendorsQuery);
   const { data: realMoments = [] } = useQuery(realMomentsQuery);
