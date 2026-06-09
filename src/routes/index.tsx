@@ -103,6 +103,7 @@ export const Route = createFileRoute("/")({
     context.queryClient.prefetchQuery(realMomentsQuery);
     context.queryClient.prefetchQuery(featuredVendorsQuery);
     context.queryClient.prefetchQuery(vendorStatsQuery);
+    context.queryClient.prefetchQuery(homeTilesQuery);
   },
 
   errorComponent: ErrorBoundary,
