@@ -63,6 +63,38 @@ for (const ns of namespaces) {
       }
     }
   }
+
+  // Placeholder consistency: {{var}} tokens must match across languages for the same key.
+  const PLACEHOLDER_RE = /\{\{\s*([^{}\s]+?)\s*(?:,[^{}]*)?\}\}/g;
+  const extractPlaceholders = (s) => {
+    if (typeof s !== 'string') return null;
+    const set = new Set();
+    for (const m of s.matchAll(PLACEHOLDER_RE)) set.add(m[1]);
+    return set;
+  };
+  const allKeys = new Set();
+  for (const lang of LANGS) for (const k of Object.keys(flat[lang])) allKeys.add(k);
+  for (const key of allKeys) {
+    const perLang = {};
+    for (const lang of LANGS) {
+      const ph = extractPlaceholders(flat[lang][key]);
+      if (ph) perLang[lang] = ph;
+    }
+    const langs = Object.keys(perLang);
+    if (langs.length < 2) continue;
+    const ref = perLang[langs[0]];
+    for (let i = 1; i < langs.length; i++) {
+      const cur = perLang[langs[i]];
+      const missing = [...ref].filter((p) => !cur.has(p));
+      const extra = [...cur].filter((p) => !ref.has(p));
+      if (missing.length || extra.length) {
+        errors.push(
+          `[${ns}] placeholder mismatch for key "${key}" between ${langs[0]} and ${langs[i]}: ` +
+            `${langs[0]}={${[...ref].join(',')}} ${langs[i]}={${[...cur].join(',')}}`,
+        );
+      }
+    }
+  }
   for (const [base, { plural, langs }] of baseKeys) {
     for (const lang of LANGS) {
       if (langs.has(lang)) continue;
