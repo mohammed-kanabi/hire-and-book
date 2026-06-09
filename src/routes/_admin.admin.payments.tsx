@@ -15,12 +15,15 @@ import {
   X,
   Building2,
   Package,
+  Download,
+  FileText,
 } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
 import { Card } from "@/components/common/Card";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { cn } from "@/lib/utils";
+import { downloadCSV, downloadPDFReport } from "@/lib/exporters";
 type WalletSearch = z.infer<typeof walletSearchSchema>;
 
 
@@ -220,14 +223,120 @@ function AdminWalletPage() {
   const selectedVendor = vendorOptions.find((v) => v.id === vendorId);
   const selectedService = serviceOptions.find((s) => s.id === serviceId);
 
+  const filterStamp = [
+    from || to ? `${from || "…"} → ${to || "…"}` : null,
+    selectedVendor?.name,
+    selectedService?.name,
+  ]
+    .filter(Boolean)
+    .join(" · ") || "All time, all companies";
+
+  const exportCSV = () => {
+    downloadCSV(
+      `wallet-transactions-${new Date().toISOString().slice(0, 10)}.csv`,
+      [
+        "Booking ID",
+        "Event date",
+        "Created at",
+        "Status",
+        "Company",
+        "Package",
+        "Customer ID",
+        "Total price",
+      ],
+      rows.map((r) => [
+        r.id,
+        r.event_date,
+        r.created_at,
+        r.status,
+        r.vendors?.business_name ?? "",
+        r.vendor_services?.name ?? "",
+        r.customer_id,
+        Number(r.total_price) || 0,
+      ]),
+    );
+  };
+
+  const exportPDF = async () => {
+    await downloadPDFReport(
+      `wallet-report-${new Date().toISOString().slice(0, 10)}.pdf`,
+      "Wallet report",
+      filterStamp,
+      [
+        { type: "heading", text: "Summary" },
+        {
+          type: "kv",
+          pairs: [
+            ["Money collected", money(earned)],
+            ["Upcoming revenue", money(upcoming)],
+            ["Pending value", money(pendingValue)],
+            ["Customers served", String(servedCustomerIds.size)],
+            ["Paid bookings", String(paidBookings)],
+            ["Avg ticket size", money(avgBooking)],
+          ],
+        },
+        { type: "heading", text: "Breakdown by status" },
+        {
+          type: "table",
+          head: ["Status", "Bookings", "Value"],
+          body: STATUSES.map((s) => [s, totalsByStatus[s].count, money(totalsByStatus[s].sum)]),
+        },
+        { type: "heading", text: "Money by company" },
+        {
+          type: "table",
+          head: ["Company", "Bookings", "Customers", "Revenue"],
+          body: byCompany.map((v) => [v.name, v.bookings, v.customers.size, money(v.revenue)]),
+        },
+        { type: "heading", text: "Money by package" },
+        {
+          type: "table",
+          head: ["Package", "Bookings", "Customers", "Revenue"],
+          body: byPackage.map((s) => [s.name, s.bookings, s.customers.size, money(s.revenue)]),
+        },
+        { type: "heading", text: `Transactions (${rows.length})` },
+        {
+          type: "table",
+          head: ["Date", "Company", "Package", "Status", "Amount"],
+          body: rows.slice(0, 200).map((r) => [
+            new Date(r.event_date).toLocaleDateString(),
+            r.vendors?.business_name ?? "—",
+            r.vendor_services?.name ?? "—",
+            r.status,
+            money(Number(r.total_price)),
+          ]),
+        },
+      ],
+    );
+  };
+
   return (
     <div className="space-y-6">
-      <header>
-        <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Finance</p>
-        <h1 className="text-3xl font-bold">Wallet</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Filter by date range, company or package to see exactly how many users took a service and where the money came from.
-        </p>
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Finance</p>
+          <h1 className="text-3xl font-bold">Wallet</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Filter by date range, company or package to see exactly how many users took a service and where the money came from.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={exportCSV}
+            disabled={rows.length === 0}
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium hover:bg-accent disabled:opacity-50"
+          >
+            <Download className="h-4 w-4" /> Export CSV
+          </button>
+          <button
+            type="button"
+            onClick={exportPDF}
+            disabled={rows.length === 0}
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50"
+          >
+            <FileText className="h-4 w-4" /> Export PDF
+          </button>
+        </div>
       </header>
 
       {/* Filters */}
