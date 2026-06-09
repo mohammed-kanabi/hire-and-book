@@ -19,7 +19,7 @@ import { listActiveHeroImages } from "@/lib/api/hero-gallery.functions";
 import { listActiveRealMoments } from "@/lib/api/real-moments.functions";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { vendorsApi } from "@/services/api/vendors.api";
+import { vendorsApi } from "@/features/vendors";
 import type { BusinessType, Vendor } from "@/@types/database.types";
 
 const heroImagesQuery = queryOptions({

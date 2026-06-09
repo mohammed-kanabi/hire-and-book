@@ -25,8 +25,8 @@ import {
   useVendorPortfolio,
   useVendorReviewsPreview,
   useVendorServices,
-} from "@/services/queries/useVendors";
-import { vendorsApi } from "@/services/api/vendors.api";
+} from "@/features/vendors";
+import { vendorsApi } from "@/features/vendors";
 
 const vendorQueryOptions = (id: string) =>
   queryOptions({

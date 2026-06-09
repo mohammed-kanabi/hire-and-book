@@ -11,7 +11,7 @@ import { Button } from "@/components/common/Button";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { Input, Select, TextArea } from "@/components/forms";
 import { useAuth } from "@/hooks/useAuth";
-import { useCreateVendor, useVendorByUser } from "@/services/queries/useVendors";
+import { useCreateVendor, useVendorByUser } from "@/features/vendors";
 import {
   BUSINESS_TYPES,
   vendorBusinessSchema,
