@@ -36,11 +36,11 @@ function ComparePage() {
     queryKey: ["compare", "vendors", idList.join(",")],
     queryFn: async () => {
       const results = await Promise.all(
-        idList.map(async (id) => {
+        idList.map(async (id: string) => {
           const [vendor, services, packages] = await Promise.all([
             vendorsApi.get(id),
-            vendorsApi.services(id).catch(() => []),
-            vendorsApi.activePackages(id).catch(() => []),
+            vendorsApi.services(id).catch(() => [] as Awaited<ReturnType<typeof vendorsApi.services>>),
+            vendorsApi.activePackages(id).catch(() => [] as Awaited<ReturnType<typeof vendorsApi.activePackages>>),
           ]);
           return { id, vendor, services, packages };
         }),
