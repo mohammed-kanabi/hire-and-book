@@ -132,6 +132,7 @@ function HomePage() {
   const { data: realMoments = [] } = useQuery(realMomentsQuery);
 
   const { data: vendorStats } = useQuery(vendorStatsQuery);
+  const { data: dbTiles = [] } = useQuery(homeTilesQuery);
   const galleryImages = heroImages.map((img) => ({ src: img.image_url, alt: img.alt }));
 
   const countLabel = (type: BusinessType) => {
