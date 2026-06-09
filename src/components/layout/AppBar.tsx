@@ -107,7 +107,7 @@ export function AppBar() {
   }
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between gap-2 rounded-b-3xl border-b border-border bg-background/80 px-4 py-5 shadow-sm backdrop-blur-md">
+    <header className="sticky top-0 z-30 flex items-center justify-between gap-2 rounded-b-3xl border-b border-border bg-background/80 px-4 py-4 sm:py-5 md:py-6 shadow-sm backdrop-blur-md">
         <div className="flex min-w-0 items-center gap-2">
           <Link
             to="/"
