@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
-import { CalendarIcon, Loader2 } from "lucide-react";
+import { CalendarIcon, Check, Loader2 } from "lucide-react";
 import { format } from "date-fns";
 
 import { AppShell } from "@/components/layout/AppShell";
@@ -23,6 +23,7 @@ import { checkRateLimit } from "@/lib/rateLimit";
 
 const searchSchema = z.object({
   vendorId: z.string().optional(),
+  packageId: z.string().optional(),
 });
 
 export const Route = createFileRoute("/_authenticated/bookings/new")({
@@ -32,15 +33,26 @@ export const Route = createFileRoute("/_authenticated/bookings/new")({
 
 type VendorRow = { id: string; business_name: string };
 type ServiceRow = { id: string; name: string; price: number; vendor_id: string };
+type PackageRow = {
+  id: string;
+  name: string;
+  tier: string;
+  price: number;
+  currency: string;
+  description: string | null;
+  features: unknown;
+};
 
 function BookingsNewPage() {
-  const { vendorId: initialVendor } = Route.useSearch();
+  const { vendorId: initialVendor, packageId: initialPackage } = Route.useSearch();
   const navigate = useNavigate();
 
   const [vendors, setVendors] = useState<VendorRow[]>([]);
   const [services, setServices] = useState<ServiceRow[]>([]);
+  const [packages, setPackages] = useState<PackageRow[]>([]);
   const [vendorId, setVendorId] = useState<string>(initialVendor ?? "");
   const [serviceId, setServiceId] = useState<string>("");
+  const [packageId, setPackageId] = useState<string>(initialPackage ?? "");
   const [date, setDate] = useState<string>("");
   const [time, setTime] = useState<string>("10:00");
   const [notes, setNotes] = useState<string>("");
@@ -63,24 +75,52 @@ function BookingsNewPage() {
   useEffect(() => {
     if (!vendorId) {
       setServices([]);
+      setPackages([]);
       setServiceId("");
+      setPackageId("");
       return;
     }
     (async () => {
-      const { data } = await supabase
-        .from("vendor_services")
-        .select("id, name, price, vendor_id")
-        .eq("vendor_id", vendorId)
-        .order("name");
-      setServices(data ?? []);
+      const [{ data: svc }, { data: pkg }] = await Promise.all([
+        supabase
+          .from("vendor_services")
+          .select("id, name, price, vendor_id")
+          .eq("vendor_id", vendorId)
+          .order("name"),
+        supabase
+          .from("vendor_packages")
+          .select("id, name, tier, price, currency, description, features")
+          .eq("vendor_id", vendorId)
+          .eq("is_active", true)
+          .order("sort_order"),
+      ]);
+      setServices(svc ?? []);
+      setPackages((pkg as PackageRow[]) ?? []);
       setServiceId("");
+      // keep initial package selection if it belongs to this vendor
+      if (initialPackage && (pkg ?? []).some((p) => p.id === initialPackage)) {
+        setPackageId(initialPackage);
+      } else {
+        setPackageId("");
+      }
     })();
-  }, [vendorId]);
+  }, [vendorId, initialPackage]);
 
   const selectedService = useMemo(
     () => services.find((s) => s.id === serviceId),
     [services, serviceId],
   );
+  const selectedPackage = useMemo(
+    () => packages.find((p) => p.id === packageId),
+    [packages, packageId],
+  );
+
+  const packageFeatures = useMemo(() => {
+    if (!selectedPackage) return [] as string[];
+    return Array.isArray(selectedPackage.features)
+      ? (selectedPackage.features as string[])
+      : [];
+  }, [selectedPackage]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -101,16 +141,33 @@ function BookingsNewPage() {
       return;
     }
     const eventAt = new Date(`${date}T${time || "10:00"}:00`).toISOString();
+    // Package wins over service for pricing & service details
+    const total = selectedPackage
+      ? Number(selectedPackage.price)
+      : selectedService
+      ? Number(selectedService.price)
+      : 0;
+    const composedNotes = selectedPackage
+      ? [
+          `Package: ${selectedPackage.tier.toUpperCase()} — ${selectedPackage.name} (${selectedPackage.currency} ${Number(selectedPackage.price).toLocaleString()})`,
+          packageFeatures.length ? `Includes:\n• ${packageFeatures.join("\n• ")}` : null,
+          notes?.trim() ? `\nCustomer notes:\n${notes.trim()}` : null,
+        ]
+          .filter(Boolean)
+          .join("\n")
+      : notes || null;
+
     const { data, error } = await supabase
       .from("bookings")
       .insert({
         customer_id: user.id,
         vendor_id: vendorId,
-        service_id: serviceId || null,
+        service_id: selectedPackage ? null : serviceId || null,
+        package_id: selectedPackage?.id ?? null,
         event_date: eventAt,
-        notes: notes || null,
-        total_price: selectedService?.price ?? 0,
-      })
+        notes: composedNotes,
+        total_price: total,
+      } as never)
       .select("id")
       .single();
     setSubmitting(false);
@@ -158,12 +215,58 @@ function BookingsNewPage() {
                 </Select>
               </div>
 
+              {packages.length > 0 && (
+                <div className="space-y-2">
+                  <Label>Package</Label>
+                  <div className="grid gap-2 sm:grid-cols-3">
+                    {packages.map((p) => {
+                      const active = p.id === packageId;
+                      return (
+                        <button
+                          type="button"
+                          key={p.id}
+                          onClick={() => setPackageId(active ? "" : p.id)}
+                          className={`rounded-xl border p-3 text-left transition ${
+                            active
+                              ? "border-primary bg-primary/5 ring-2 ring-primary"
+                              : "border-border/60 hover:border-primary/40"
+                          }`}
+                        >
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                            {p.tier}
+                          </p>
+                          <p className="mt-0.5 text-sm font-semibold">{p.name}</p>
+                          <p className="mt-1 text-base font-bold text-primary">
+                            {p.currency} {Number(p.price).toLocaleString()}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {selectedPackage && packageFeatures.length > 0 && (
+                    <div className="rounded-lg border bg-muted/30 p-3">
+                      <p className="mb-1.5 text-xs font-semibold">Included in this package</p>
+                      <ul className="space-y-1">
+                        {packageFeatures.map((f, i) => (
+                          <li key={i} className="flex items-start gap-1.5 text-xs">
+                            <Check className="mt-0.5 h-3 w-3 text-emerald-600" />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              )}
+
               <div className="space-y-2">
-                <Label htmlFor="service">Service (optional)</Label>
+                <Label htmlFor="service">
+                  {selectedPackage ? "Service (disabled — package selected)" : "Service (optional)"}
+                </Label>
                 <Select
                   value={serviceId}
                   onValueChange={setServiceId}
-                  disabled={!vendorId || services.length === 0}
+                  disabled={!vendorId || services.length === 0 || !!selectedPackage}
                 >
                   <SelectTrigger id="service">
                     <SelectValue
@@ -222,6 +325,21 @@ function BookingsNewPage() {
                   onChange={(e) => setNotes(e.target.value)}
                 />
               </div>
+
+              {(selectedPackage || selectedService) && (
+                <div className="flex items-center justify-between rounded-lg border bg-primary/5 px-3 py-2 text-sm">
+                  <span className="font-medium">
+                    {selectedPackage
+                      ? `${selectedPackage.tier.toUpperCase()} · ${selectedPackage.name}`
+                      : selectedService?.name}
+                  </span>
+                  <span className="font-bold text-primary">
+                    {selectedPackage
+                      ? `${selectedPackage.currency} ${Number(selectedPackage.price).toLocaleString()}`
+                      : `$${Number(selectedService?.price ?? 0).toFixed(2)}`}
+                  </span>
+                </div>
+              )}
 
               <div className="flex items-center justify-between gap-3 pt-2">
                 <Button
