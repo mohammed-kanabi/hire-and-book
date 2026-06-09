@@ -88,12 +88,12 @@ function AdminLayout() {
 
   return (
     <AppShell fullBleed wide hideMobileTabBar>
-      <div dir="ltr" className="flex min-h-[calc(100vh-4rem)]">
+      <div dir="ltr" className="flex min-h-[calc(100vh-4rem)] flex-col md:flex-row">
 
-        {/* Vertical tab rail */}
+        {/* Tab rail: horizontal scroll on mobile, vertical on md+ */}
         <nav
           aria-label="Admin sections"
-          className="sticky top-0 z-10 flex w-[72px] shrink-0 flex-col gap-1 border-e border-border bg-card/60 px-1.5 py-3 backdrop-blur lg:w-[220px] lg:px-3 lg:py-6"
+          className="sticky top-0 z-10 flex w-full shrink-0 flex-row gap-1 overflow-x-auto border-b border-border bg-card/80 px-2 py-2 backdrop-blur md:w-[72px] md:flex-col md:overflow-visible md:border-b-0 md:border-e md:px-1.5 md:py-3 lg:w-[220px] lg:px-3 lg:py-6"
         >
           {ADMIN_TABS.map((tab) => {
             const Icon = tab.icon;
@@ -105,7 +105,7 @@ function AdminLayout() {
                 to={tab.to}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group relative flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium transition lg:flex-row lg:gap-3 lg:px-3 lg:py-2.5 lg:text-sm",
+                  "group relative flex shrink-0 flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-medium transition md:px-1 lg:flex-row lg:gap-3 lg:px-3 lg:py-2.5 lg:text-sm",
                   active
                     ? "bg-primary/10 text-primary"
                     : "text-muted-foreground hover:bg-accent hover:text-foreground",
@@ -114,7 +114,7 @@ function AdminLayout() {
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute start-0 top-1/2 h-6 w-0.5 -translate-y-1/2 rounded-e-full transition-all",
+                    "absolute bottom-0 start-1/2 h-0.5 w-6 -translate-x-1/2 rounded-t-full transition-all md:bottom-auto md:start-0 md:top-1/2 md:h-6 md:w-0.5 md:-translate-x-0 md:-translate-y-1/2 md:rounded-e-full md:rounded-t-none",
                     active ? "bg-primary opacity-100" : "opacity-0",
                   )}
                 />
@@ -158,3 +158,4 @@ function AdminLayout() {
     </AppShell>
   );
 }
+
