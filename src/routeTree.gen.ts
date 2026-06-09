@@ -53,6 +53,7 @@ import { Route as AdminAdminServicesRouteImport } from './routes/_admin.admin.se
 import { Route as AdminAdminPaymentsRouteImport } from './routes/_admin.admin.payments'
 import { Route as AdminAdminDoctorRouteImport } from './routes/_admin.admin.doctor'
 import { Route as AdminAdminContentRouteImport } from './routes/_admin.admin.content'
+import { Route as AdminAdminCategoriesRouteImport } from './routes/_admin.admin.categories'
 import { Route as AdminAdminBookingsRouteImport } from './routes/_admin.admin.bookings'
 import { Route as AdminAdminAnalyticsRouteImport } from './routes/_admin.admin.analytics'
 import { Route as AuthenticatedReviewsWriteVendorIdRouteImport } from './routes/_authenticated.reviews.write.$vendorId'
@@ -281,6 +282,11 @@ const AdminAdminContentRoute = AdminAdminContentRouteImport.update({
   path: '/admin/content',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAdminCategoriesRoute = AdminAdminCategoriesRouteImport.update({
+  id: '/admin/categories',
+  path: '/admin/categories',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminAdminBookingsRoute = AdminAdminBookingsRouteImport.update({
   id: '/admin/bookings',
   path: '/admin/bookings',
@@ -324,6 +330,7 @@ export interface FileRoutesByFullPath {
   '/vendors/': typeof VendorsIndexRoute
   '/admin/analytics': typeof AdminAdminAnalyticsRoute
   '/admin/bookings': typeof AdminAdminBookingsRoute
+  '/admin/categories': typeof AdminAdminCategoriesRoute
   '/admin/content': typeof AdminAdminContentRoute
   '/admin/doctor': typeof AdminAdminDoctorRoute
   '/admin/payments': typeof AdminAdminPaymentsRoute
@@ -370,6 +377,7 @@ export interface FileRoutesByTo {
   '/vendors': typeof VendorsIndexRoute
   '/admin/analytics': typeof AdminAdminAnalyticsRoute
   '/admin/bookings': typeof AdminAdminBookingsRoute
+  '/admin/categories': typeof AdminAdminCategoriesRoute
   '/admin/content': typeof AdminAdminContentRoute
   '/admin/doctor': typeof AdminAdminDoctorRoute
   '/admin/payments': typeof AdminAdminPaymentsRoute
@@ -420,6 +428,7 @@ export interface FileRoutesById {
   '/vendors/': typeof VendorsIndexRoute
   '/_admin/admin/analytics': typeof AdminAdminAnalyticsRoute
   '/_admin/admin/bookings': typeof AdminAdminBookingsRoute
+  '/_admin/admin/categories': typeof AdminAdminCategoriesRoute
   '/_admin/admin/content': typeof AdminAdminContentRoute
   '/_admin/admin/doctor': typeof AdminAdminDoctorRoute
   '/_admin/admin/payments': typeof AdminAdminPaymentsRoute
@@ -468,6 +477,7 @@ export interface FileRouteTypes {
     | '/vendors/'
     | '/admin/analytics'
     | '/admin/bookings'
+    | '/admin/categories'
     | '/admin/content'
     | '/admin/doctor'
     | '/admin/payments'
@@ -514,6 +524,7 @@ export interface FileRouteTypes {
     | '/vendors'
     | '/admin/analytics'
     | '/admin/bookings'
+    | '/admin/categories'
     | '/admin/content'
     | '/admin/doctor'
     | '/admin/payments'
@@ -563,6 +574,7 @@ export interface FileRouteTypes {
     | '/vendors/'
     | '/_admin/admin/analytics'
     | '/_admin/admin/bookings'
+    | '/_admin/admin/categories'
     | '/_admin/admin/content'
     | '/_admin/admin/doctor'
     | '/_admin/admin/payments'
@@ -914,6 +926,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAdminContentRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/admin/categories': {
+      id: '/_admin/admin/categories'
+      path: '/admin/categories'
+      fullPath: '/admin/categories'
+      preLoaderRoute: typeof AdminAdminCategoriesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/_admin/admin/bookings': {
       id: '/_admin/admin/bookings'
       path: '/admin/bookings'
@@ -941,6 +960,7 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminAdminAnalyticsRoute: typeof AdminAdminAnalyticsRoute
   AdminAdminBookingsRoute: typeof AdminAdminBookingsRoute
+  AdminAdminCategoriesRoute: typeof AdminAdminCategoriesRoute
   AdminAdminContentRoute: typeof AdminAdminContentRoute
   AdminAdminDoctorRoute: typeof AdminAdminDoctorRoute
   AdminAdminPaymentsRoute: typeof AdminAdminPaymentsRoute
@@ -957,6 +977,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAdminAnalyticsRoute: AdminAdminAnalyticsRoute,
   AdminAdminBookingsRoute: AdminAdminBookingsRoute,
+  AdminAdminCategoriesRoute: AdminAdminCategoriesRoute,
   AdminAdminContentRoute: AdminAdminContentRoute,
   AdminAdminDoctorRoute: AdminAdminDoctorRoute,
   AdminAdminPaymentsRoute: AdminAdminPaymentsRoute,
