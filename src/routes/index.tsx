@@ -185,13 +185,16 @@ function HomePage() {
         </motion.div>
 
         {(() => {
-          const tiles: Array<{
+          type Tile = {
             label: string;
             sub: string;
             img: string;
             span: string;
+            badge?: string;
             variant?: "featured" | "wide" | "default";
-          }> = [
+          };
+
+          const fallbackTiles: Tile[] = [
             {
               label: t("home.categories.photographers"),
               sub: countLabel("photography"),
@@ -235,6 +238,22 @@ function HomePage() {
               variant: "wide",
             },
           ];
+
+          const tiles: Tile[] =
+            dbTiles.length > 0
+              ? dbTiles.map((row) => ({
+                  label: row.label,
+                  sub: row.sub,
+                  img: row.image_url,
+                  span: row.span_class,
+                  badge: row.badge || undefined,
+                  variant:
+                    row.variant === "featured" || row.variant === "wide"
+                      ? row.variant
+                      : "default",
+                }))
+              : fallbackTiles;
+
           return (
             <div className="grid grid-cols-4 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
               {tiles.map((c, i) => (
