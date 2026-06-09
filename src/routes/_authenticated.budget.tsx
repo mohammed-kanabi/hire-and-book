@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Plus, Trash2, Wallet, Check } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { Card } from "@/components/common/Card";
@@ -43,6 +44,7 @@ const DEFAULT_CATEGORIES = [
 ];
 
 function BudgetPage() {
+  const { t } = useTranslation("common");
   const { user } = useAuth();
   const userId = user?.id;
   const qc = useQueryClient();
@@ -89,11 +91,11 @@ function BudgetPage() {
     return (
       <AppShell>
         <EmptyState
-          title="Start your wedding budget"
-          description="Create your budget to track spending across categories like venue, photography, and catering."
+          title={t("budget_page.empty_title")}
+          description={t("budget_page.empty_desc")}
           action={
             <Button onClick={() => ensure.mutate()} isLoading={ensure.isPending}>
-              <Wallet className="me-1.5 h-4 w-4" /> Create budget
+              <Wallet className="me-1.5 h-4 w-4" /> {t("budget_page.create_budget")}
             </Button>
           }
         />
@@ -109,7 +111,10 @@ function BudgetPage() {
 }
 
 function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string }) {
+  const { t } = useTranslation("common");
   const qc = useQueryClient();
+
+  const catLabel = (c: string) => t(`budget_page.categories.${c}` as never, { defaultValue: c });
 
   const itemsQ = useQuery({
     queryKey: ["budget", budget.id, "items"],
@@ -135,7 +140,7 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["budget", userId] }),
-    onError: (e) => toast.error(e instanceof Error ? e.message : "Update failed"),
+    onError: (e) => toast.error(e instanceof Error ? e.message : t("budget_page.toast_update_failed")),
   });
 
   const [draft, setDraft] = useState({
@@ -148,7 +153,7 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
 
   const addItem = useMutation({
     mutationFn: async () => {
-      if (draft.label.trim().length < 2) throw new Error("Label is required");
+      if (draft.label.trim().length < 2) throw new Error(t("budget_page.toast_label_required"));
       const est = Number(draft.estimated_cost) || 0;
       const paid = Number(draft.paid_amount) || 0;
       const { error } = await supabase.from("wedding_budget_items").insert({
@@ -166,9 +171,9 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
     onSuccess: () => {
       setDraft({ category: draft.category, label: "", estimated_cost: "", paid_amount: "", notes: "" });
       qc.invalidateQueries({ queryKey: ["budget", budget.id, "items"] });
-      toast.success("Item added");
+      toast.success(t("budget_page.toast_item_added"));
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : "Add failed"),
+    onError: (e) => toast.error(e instanceof Error ? e.message : t("budget_page.toast_add_failed")),
   });
 
   const updateItem = useMutation({
@@ -214,11 +219,11 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
       <Card className="space-y-3">
         <div className="flex items-center gap-2">
           <Wallet className="h-4 w-4 text-primary" />
-          <h1 className="text-base font-semibold">Wedding budget</h1>
+          <h1 className="text-base font-semibold">{t("budget_page.title")}</h1>
         </div>
         <div className="grid grid-cols-2 gap-2">
           <Input
-            label="Total budget"
+            label={t("budget_page.total_budget")}
             type="number"
             defaultValue={String(budget.total_budget)}
             onBlur={(e) =>
@@ -226,7 +231,7 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
             }
           />
           <Input
-            label="Currency"
+            label={t("budget_page.currency")}
             defaultValue={budget.currency}
             onBlur={(e) =>
               updateBudget.mutate({ currency: e.target.value.trim() || "USD" })
@@ -235,7 +240,7 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
           />
         </div>
         <Input
-          label="Wedding date"
+          label={t("budget_page.wedding_date")}
           type="date"
           defaultValue={budget.wedding_date ?? ""}
           onBlur={(e) => updateBudget.mutate({ wedding_date: e.target.value || null })}
@@ -243,7 +248,7 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
 
         <div className="rounded-xl border border-border bg-secondary/40 p-3">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Paid</span>
+            <span className="text-muted-foreground">{t("budget_page.paid")}</span>
             <span className="font-semibold">
               {currency} {totals.paid.toLocaleString()} / {totals.target.toLocaleString()}
             </span>
@@ -259,17 +264,17 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
           <div className="mt-2 grid grid-cols-3 gap-2 text-center text-xs">
             <div>
               <p className="font-semibold">{currency} {totals.est.toLocaleString()}</p>
-              <p className="text-muted-foreground">Estimated</p>
+              <p className="text-muted-foreground">{t("budget_page.estimated")}</p>
             </div>
             <div>
               <p className="font-semibold">{currency} {totals.paid.toLocaleString()}</p>
-              <p className="text-muted-foreground">Paid</p>
+              <p className="text-muted-foreground">{t("budget_page.paid")}</p>
             </div>
             <div>
               <p className={`font-semibold ${totals.remaining < 0 ? "text-destructive" : ""}`}>
                 {currency} {totals.remaining.toLocaleString()}
               </p>
-              <p className="text-muted-foreground">Remaining</p>
+              <p className="text-muted-foreground">{t("budget_page.remaining")}</p>
             </div>
           </div>
         </div>
@@ -277,42 +282,42 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
 
       {/* Add new */}
       <Card className="space-y-3">
-        <h2 className="text-sm font-semibold">Add line item</h2>
+        <h2 className="text-sm font-semibold">{t("budget_page.add_line_item")}</h2>
         <Select
-          label="Category"
+          label={t("budget_page.category")}
           value={draft.category}
           onChange={(e) => setDraft({ ...draft, category: e.target.value })}
-          options={DEFAULT_CATEGORIES.map((c) => ({ value: c, label: c }))}
+          options={DEFAULT_CATEGORIES.map((c) => ({ value: c, label: catLabel(c) }))}
         />
         <Input
-          label="Label"
-          placeholder="e.g. Reception venue deposit"
+          label={t("budget_page.label")}
+          placeholder={t("budget_page.label_placeholder")}
           value={draft.label}
           onChange={(e) => setDraft({ ...draft, label: e.target.value })}
         />
         <div className="grid grid-cols-2 gap-2">
           <Input
-            label="Estimated"
+            label={t("budget_page.estimated")}
             type="number"
             value={draft.estimated_cost}
             onChange={(e) => setDraft({ ...draft, estimated_cost: e.target.value })}
           />
           <Input
-            label="Paid"
+            label={t("budget_page.paid")}
             type="number"
             value={draft.paid_amount}
             onChange={(e) => setDraft({ ...draft, paid_amount: e.target.value })}
           />
         </div>
         <TextArea
-          label="Notes"
+          label={t("budget_page.notes")}
           rows={2}
           value={draft.notes}
           onChange={(e) => setDraft({ ...draft, notes: e.target.value })}
         />
         <div className="flex justify-end">
           <Button onClick={() => addItem.mutate()} isLoading={addItem.isPending} size="sm">
-            <Plus className="me-1 h-4 w-4" /> Add item
+            <Plus className="me-1 h-4 w-4" /> {t("budget_page.add_item")}
           </Button>
         </div>
       </Card>
@@ -320,7 +325,7 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
       {/* By category */}
       {totals.byCat.size > 0 && (
         <Card className="space-y-2">
-          <h2 className="text-sm font-semibold">By category</h2>
+          <h2 className="text-sm font-semibold">{t("budget_page.by_category")}</h2>
           <ul className="space-y-2">
             {Array.from(totals.byCat.entries())
               .sort((a, b) => b[1].est - a[1].est)
@@ -329,7 +334,7 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
                 return (
                   <li key={cat} className="text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-medium">{cat}</span>
+                      <span className="font-medium">{catLabel(cat)}</span>
                       <span className="text-muted-foreground">
                         {currency} {v.paid.toLocaleString()} / {v.est.toLocaleString()}
                       </span>
@@ -347,7 +352,7 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
       {/* Items list */}
       <Card className="space-y-2">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold">All items</h2>
+          <h2 className="text-sm font-semibold">{t("budget_page.all_items")}</h2>
           <span className="text-xs text-muted-foreground">{items.length}</span>
         </div>
         {itemsQ.isLoading ? (
@@ -356,7 +361,7 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
           </div>
         ) : items.length === 0 ? (
           <p className="py-6 text-center text-xs text-muted-foreground">
-            No items yet. Add your first expense above.
+            {t("budget_page.items_empty")}
           </p>
         ) : (
           <ul className="divide-y divide-border">
@@ -379,7 +384,7 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
                         ? "border-emerald-500 bg-emerald-500 text-white"
                         : "border-border bg-background"
                     }`}
-                    aria-label={done ? "Mark unpaid" : "Mark paid"}
+                    aria-label={done ? t("budget_page.mark_unpaid") : t("budget_page.mark_paid")}
                   >
                     {done && <Check className="h-3 w-3" />}
                   </button>
@@ -395,7 +400,7 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
                         </span>
                       </p>
                     </div>
-                    <p className="text-[11px] text-muted-foreground">{i.category}</p>
+                    <p className="text-[11px] text-muted-foreground">{catLabel(i.category)}</p>
                     {i.notes && (
                       <p className="mt-0.5 text-xs text-muted-foreground">{i.notes}</p>
                     )}
@@ -404,7 +409,7 @@ function BudgetView({ budget, userId }: { budget: WeddingBudget; userId: string 
                     type="button"
                     onClick={() => removeItem.mutate(i.id)}
                     className="inline-flex h-8 w-8 items-center justify-center rounded-md text-destructive hover:bg-destructive/10"
-                    aria-label="Delete item"
+                    aria-label={t("budget_page.delete_item")}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

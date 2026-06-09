@@ -39,7 +39,7 @@ type VendorManageTab = "details" | "portfolio" | "services" | "packages" | "cale
 export const Route = createFileRoute("/_authenticated/vendor/manage")({
   head: () => ({ meta: [{ title: "Manage vendor — Silav Weddings" }] }),
   validateSearch: (search): { tab: VendorManageTab } => {
-    const tab = search.tab;
+    const tab = (search as { tab?: string }).tab;
     if (
       tab === "portfolio" ||
       tab === "services" ||
@@ -53,7 +53,7 @@ export const Route = createFileRoute("/_authenticated/vendor/manage")({
 });
 
 function VendorManagePage() {
-  const { t } = useTranslation("vendors");
+  const { t } = useTranslation("common");
   const { tab } = Route.useSearch();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -81,14 +81,14 @@ function VendorManagePage() {
     return (
       <AppShell>
         <EmptyState
-          title="Become a vendor"
-          description="Submit a verification request to start listing your business. An admin will review and approve your application."
+          title={t("vendor_manage.become_title")}
+          description={t("vendor_manage.become_desc")}
           action={
             <Link
               to="/vendor/register"
               className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground"
             >
-              <PlusCircle className="h-4 w-4" /> Request verification
+              <PlusCircle className="h-4 w-4" /> {t("vendor_manage.request_verification")}
             </Link>
           }
         />
@@ -109,16 +109,16 @@ function VendorManagePage() {
             )}
           </div>
           <h1 className="text-xl font-bold">
-            {isRejected ? "Verification rejected" : "Verification in progress"}
+            {isRejected ? t("vendor_manage.verification_rejected") : t("vendor_manage.verification_in_progress")}
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
             {isRejected
-              ? "Your vendor application was not approved. Please contact support."
-              : "Your application is awaiting admin approval. You'll be able to manage your listing as soon as it's approved."}
+              ? t("vendor_manage.rejected_desc")
+              : t("vendor_manage.pending_desc")}
           </p>
           <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-xs font-medium">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Status: {vendor.verification_status}
+            {t("vendor_manage.status_label")}: {vendor.verification_status}
           </div>
         </Card>
       </AppShell>
@@ -140,7 +140,7 @@ function VendorManagePage() {
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                  Your vendor profile
+                  {t("vendor_manage.your_profile")}
                 </p>
                 <h1 className="truncate text-xl font-bold">{vendor.business_name}</h1>
                 <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
@@ -153,7 +153,7 @@ function VendorManagePage() {
                     </span>
                   )}
                   <span className="inline-flex items-center gap-1 text-emerald-600">
-                    <ShieldCheck className="h-3 w-3" /> approved
+                    <ShieldCheck className="h-3 w-3" /> {t("vendor_manage.approved")}
                   </span>
                   {vendor.rating != null && (
                     <span className="inline-flex items-center gap-1">
@@ -168,7 +168,7 @@ function VendorManagePage() {
                 params={{ vendorId: vendor.id }}
                 className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-primary px-3 text-xs font-medium text-primary hover:bg-primary/10"
               >
-                View public
+                {t("vendor_manage.view_public")}
               </Link>
             </div>
           </div>
@@ -186,11 +186,11 @@ function VendorManagePage() {
           className="w-full"
         >
           <TabsList className="grid w-full grid-cols-5">
-            <TabsTrigger value="details">Details</TabsTrigger>
-            <TabsTrigger value="portfolio">Photos</TabsTrigger>
-            <TabsTrigger value="services">Services</TabsTrigger>
-            <TabsTrigger value="packages">Packages</TabsTrigger>
-            <TabsTrigger value="calendar">Calendar</TabsTrigger>
+            <TabsTrigger value="details">{t("vendor_manage.tabs.details")}</TabsTrigger>
+            <TabsTrigger value="portfolio">{t("vendor_manage.tabs.photos")}</TabsTrigger>
+            <TabsTrigger value="services">{t("vendor_manage.tabs.services")}</TabsTrigger>
+            <TabsTrigger value="packages">{t("vendor_manage.tabs.packages")}</TabsTrigger>
+            <TabsTrigger value="calendar">{t("vendor_manage.tabs.calendar")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="details" className="mt-4">
@@ -216,9 +216,6 @@ function VendorManagePage() {
       </div>
     </AppShell>
   );
-
-  // keep t lint happy
-  void t;
 }
 
 /* ------------------------------ Cover ------------------------------ */
@@ -232,6 +229,7 @@ function CoverEditor({
   userId: string;
   onSaved: () => void;
 }) {
+  const { t } = useTranslation("common");
   const [url, setUrl] = useState(vendor.cover_image_url ?? "");
   const [saving, setSaving] = useState(false);
 
@@ -241,9 +239,9 @@ function CoverEditor({
       await vendorsApi.update(vendor.id, { cover_image_url: next || null });
       setUrl(next);
       onSaved();
-      toast.success("Cover updated");
+      toast.success(t("vendor_manage.cover_updated"));
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Update failed");
+      toast.error(e instanceof Error ? e.message : t("vendor_manage.update_failed"));
     } finally {
       setSaving(false);
     }
@@ -261,7 +259,7 @@ function CoverEditor({
       />
       {saving && (
         <div className="pointer-events-none absolute right-3 top-3 rounded-full bg-background/90 px-2 py-0.5 text-[10px] font-medium shadow">
-          Saving…
+          {t("vendor_manage.saving")}
         </div>
       )}
     </div>
@@ -288,6 +286,7 @@ function DetailsForm({
   vendor: NonNullable<Awaited<ReturnType<typeof vendorsApi.getByUser>>>;
   onSaved: () => void;
 }) {
+  const { t } = useTranslation("common");
   const [form, setForm] = useState<DetailsState>({
     business_name: vendor.business_name,
     business_type: vendor.business_type as BusinessType,
@@ -315,7 +314,7 @@ function DetailsForm({
   const save = useMutation({
     mutationFn: async () => {
       if (form.business_name.trim().length < 2) {
-        throw new Error("Business name is required");
+        throw new Error(t("vendor_manage.business_name_required"));
       }
       return vendorsApi.update(vendor.id, {
         business_name: form.business_name.trim(),
@@ -330,9 +329,9 @@ function DetailsForm({
     },
     onSuccess: () => {
       onSaved();
-      toast.success("Details saved");
+      toast.success(t("vendor_manage.details_saved"));
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : "Save failed"),
+    onError: (e) => toast.error(e instanceof Error ? e.message : t("vendor_manage.save_failed")),
   });
 
   const typeOptions = BUSINESS_TYPES.map((b) => ({ value: b, label: b }));
@@ -340,13 +339,13 @@ function DetailsForm({
   return (
     <Card className="space-y-3">
       <Input
-        label="Business name"
+        label={t("vendor_manage.business_name")}
         value={form.business_name}
         onChange={(e) => setForm({ ...form, business_name: e.target.value })}
         maxLength={120}
       />
       <Select
-        label="Category"
+        label={t("vendor_manage.category")}
         options={typeOptions}
         value={form.business_type}
         onChange={(e) =>
@@ -354,44 +353,44 @@ function DetailsForm({
         }
       />
       <TextArea
-        label="Description"
+        label={t("vendor_manage.description")}
         rows={4}
         value={form.description}
         onChange={(e) => setForm({ ...form, description: e.target.value })}
         maxLength={2000}
       />
       <Input
-        label="Address"
+        label={t("vendor_manage.address")}
         value={form.address}
         onChange={(e) => setForm({ ...form, address: e.target.value })}
       />
       <div className="grid grid-cols-2 gap-2">
         <Input
-          label="City"
+          label={t("vendor_manage.city")}
           value={form.city}
           onChange={(e) => setForm({ ...form, city: e.target.value })}
         />
         <Input
-          label="State / Region"
+          label={t("vendor_manage.state")}
           value={form.state}
           onChange={(e) => setForm({ ...form, state: e.target.value })}
         />
       </div>
       <div className="grid grid-cols-2 gap-2">
         <Input
-          label="Country"
+          label={t("vendor_manage.country")}
           value={form.country}
           onChange={(e) => setForm({ ...form, country: e.target.value })}
         />
         <Input
-          label="Postal code"
+          label={t("vendor_manage.postal_code")}
           value={form.postal_code}
           onChange={(e) => setForm({ ...form, postal_code: e.target.value })}
         />
       </div>
       <div className="flex justify-end">
         <Button onClick={() => save.mutate()} isLoading={save.isPending}>
-          <Save className="me-1.5 h-4 w-4" /> Save changes
+          <Save className="me-1.5 h-4 w-4" /> {t("vendor_manage.save_changes")}
         </Button>
       </div>
     </Card>
@@ -401,6 +400,7 @@ function DetailsForm({
 /* ------------------------------ Portfolio ------------------------------ */
 
 function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: string }) {
+  const { t } = useTranslation("common");
   const qc = useQueryClient();
   const { upload, uploading } = useUpload();
   const portfolioQ = useQuery({
@@ -431,17 +431,17 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
         added++;
       } catch (e) {
         toast.error(
-          e instanceof Error ? e.message : `Upload failed for "${file.name}"`,
+          e instanceof Error ? e.message : t("vendor_manage.upload_failed_for", { name: file.name }),
         );
         skipped++;
       }
     }
     qc.invalidateQueries({ queryKey: ["vendor", vendorId, "portfolio"] });
     if (added > 0) {
-      toast.success(`${added} photo${added === 1 ? "" : "s"} added`);
+      toast.success(t("vendor_manage.photos_added", { count: added }));
     }
     if (skipped > 0 && added === 0) {
-      toast.error("No photos were uploaded. Please fix the errors above and try again.");
+      toast.error(t("vendor_manage.no_photos_uploaded"));
     }
   };
 
@@ -450,7 +450,7 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
       await vendorsApi.deletePortfolioItem(id);
       qc.invalidateQueries({ queryKey: ["vendor", vendorId, "portfolio"] });
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Delete failed");
+      toast.error(e instanceof Error ? e.message : t("vendor_manage.delete_failed"));
     }
   };
 
@@ -458,8 +458,10 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
     <Card className="space-y-3">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-sm font-semibold">Portfolio photos</h2>
-          <p className="text-xs text-muted-foreground">{items.length} photos</p>
+          <h2 className="text-sm font-semibold">{t("vendor_manage.portfolio_title")}</h2>
+          <p className="text-xs text-muted-foreground">
+            {t("vendor_manage.photos_count", { count: items.length })}
+          </p>
         </div>
         <label
           className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90 ${
@@ -467,7 +469,7 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
           }`}
         >
           <Plus className="h-4 w-4" />
-          {uploading ? "Uploading…" : "Add photos"}
+          {uploading ? t("vendor_manage.uploading") : t("vendor_manage.add_photos")}
           <input
             type="file"
             multiple
@@ -485,7 +487,7 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
       ) : items.length === 0 ? (
         <div className="rounded-xl border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
           <ImageIcon className="mx-auto mb-2 h-6 w-6 opacity-60" />
-          No photos yet. Add some to showcase your work.
+          {t("vendor_manage.portfolio_empty")}
         </div>
       ) : (
         <div className="grid grid-cols-3 gap-2">
@@ -506,7 +508,7 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
                 type="button"
                 onClick={() => void remove(p.id)}
                 className="absolute right-1 top-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-background/90 text-destructive opacity-0 shadow transition group-hover:opacity-100"
-                aria-label="Delete photo"
+                aria-label={t("vendor_manage.delete_photo")}
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -521,6 +523,7 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
 /* ------------------------------ Services ------------------------------ */
 
 function ServicesManager({ vendorId }: { vendorId: string }) {
+  const { t } = useTranslation("common");
   const qc = useQueryClient();
   const servicesQ = useQuery({
     queryKey: ["vendor", vendorId, "services"],
@@ -533,9 +536,9 @@ function ServicesManager({ vendorId }: { vendorId: string }) {
 
   const add = useMutation({
     mutationFn: async () => {
-      if (name.trim().length < 2) throw new Error("Name is required");
+      if (name.trim().length < 2) throw new Error(t("vendor_manage.service_name_required"));
       const p = Number(price);
-      if (!Number.isFinite(p) || p < 0) throw new Error("Enter a valid price");
+      if (!Number.isFinite(p) || p < 0) throw new Error(t("vendor_manage.invalid_price"));
       return vendorsApi.addService({
         vendor_id: vendorId,
         name: name.trim(),
@@ -549,9 +552,9 @@ function ServicesManager({ vendorId }: { vendorId: string }) {
       setPrice("");
       setDescription("");
       qc.invalidateQueries({ queryKey: ["vendor", vendorId, "services"] });
-      toast.success("Service added");
+      toast.success(t("vendor_manage.service_added"));
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : "Add failed"),
+    onError: (e) => toast.error(e instanceof Error ? e.message : t("vendor_manage.add_failed")),
   });
 
   const remove = async (id: string) => {
@@ -559,7 +562,7 @@ function ServicesManager({ vendorId }: { vendorId: string }) {
       await vendorsApi.deleteService(id);
       qc.invalidateQueries({ queryKey: ["vendor", vendorId, "services"] });
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Delete failed");
+      toast.error(e instanceof Error ? e.message : t("vendor_manage.delete_failed"));
     }
   };
 
@@ -568,42 +571,42 @@ function ServicesManager({ vendorId }: { vendorId: string }) {
   return (
     <div className="space-y-3">
       <Card className="space-y-3">
-        <h2 className="text-sm font-semibold">Add a service</h2>
+        <h2 className="text-sm font-semibold">{t("vendor_manage.add_service")}</h2>
         <Input
-          label="Name"
+          label={t("vendor_manage.service_name")}
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
         <div className="grid grid-cols-2 gap-2">
           <Input
-            label="Price"
+            label={t("vendor_manage.service_price")}
             type="number"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
           />
         </div>
         <TextArea
-          label="Description"
+          label={t("vendor_manage.description")}
           rows={2}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
         <div className="flex justify-end">
           <Button onClick={() => add.mutate()} isLoading={add.isPending} size="sm">
-            <Plus className="me-1 h-4 w-4" /> Add service
+            <Plus className="me-1 h-4 w-4" /> {t("vendor_manage.add_service_btn")}
           </Button>
         </div>
       </Card>
 
       <Card>
         <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-sm font-semibold">Services</h2>
+          <h2 className="text-sm font-semibold">{t("vendor_manage.services_title")}</h2>
           <span className="text-xs text-muted-foreground">{services.length}</span>
         </div>
         {services.length === 0 ? (
           <p className="py-4 text-center text-xs text-muted-foreground">
             <Layers className="mx-auto mb-1 h-5 w-5 opacity-60" />
-            No services yet.
+            {t("vendor_manage.services_empty")}
           </p>
         ) : (
           <ul className="divide-y divide-border">
@@ -627,7 +630,7 @@ function ServicesManager({ vendorId }: { vendorId: string }) {
                     type="button"
                     onClick={() => void remove(s.id)}
                     className="inline-flex h-7 w-7 items-center justify-center rounded-full text-destructive hover:bg-destructive/10"
-                    aria-label="Delete service"
+                    aria-label={t("vendor_manage.delete_service")}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

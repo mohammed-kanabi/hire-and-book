@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Calendar, Plus, Loader2, Inbox } from "lucide-react";
 import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { supabase } from "@/integrations/supabase/client";
@@ -31,6 +32,7 @@ export const Route = createFileRoute("/_authenticated/bookings/")({
 });
 
 function BookingsPage() {
+  const { t } = useTranslation("common");
   const [bookings, setBookings] = useState<BookingRow[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -59,15 +61,15 @@ function BookingsPage() {
       <div className="mx-auto w-full max-w-3xl space-y-5 p-4 md:p-6">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">My bookings</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{t("bookings_list.title")}</h1>
             <p className="text-sm text-muted-foreground">
-              Track your appointment requests.
+              {t("bookings_list.subtitle")}
             </p>
           </div>
           <Button asChild size="sm">
             <Link to="/bookings/new">
               <Plus className="mr-1 h-4 w-4" />
-              New
+              {t("bookings_list.new")}
             </Link>
           </Button>
         </div>
@@ -83,13 +85,13 @@ function BookingsPage() {
                 <Inbox className="h-6 w-6 text-muted-foreground" />
               </div>
               <div>
-                <p className="font-medium">No bookings yet</p>
+                <p className="font-medium">{t("bookings_list.empty_title")}</p>
                 <p className="text-sm text-muted-foreground">
-                  Browse vendors and send your first request.
+                  {t("bookings_list.empty_desc")}
                 </p>
               </div>
               <Button asChild>
-                <Link to="/bookings/new">Start a booking</Link>
+                <Link to="/bookings/new">{t("bookings_list.start_booking")}</Link>
               </Button>
             </CardContent>
           </Card>
@@ -106,10 +108,10 @@ function BookingsPage() {
                   <CardContent className="flex items-start justify-between gap-3 p-4">
                     <div className="min-w-0 space-y-1">
                       <p className="truncate font-semibold">
-                        {b.vendors?.business_name ?? "Vendor"}
+                        {b.vendors?.business_name ?? t("bookings_list.fallback_vendor")}
                       </p>
                       <p className="truncate text-sm text-muted-foreground">
-                        {b.vendor_services?.name ?? "Custom request"}
+                        {b.vendor_services?.name ?? t("bookings_list.custom_request")}
                       </p>
                       <p className="flex items-center gap-1 text-xs text-muted-foreground">
                         <Calendar className="h-3.5 w-3.5" />
@@ -118,7 +120,7 @@ function BookingsPage() {
                     </div>
                     <div className="flex flex-col items-end gap-2">
                       <Badge className={statusTone[b.status]} variant="secondary">
-                        {b.status}
+                        {t(`status.${b.status}`)}
                       </Badge>
                       {b.total_price > 0 && (
                         <span className="text-sm font-medium">

@@ -3,6 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { MessageCircle } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { Card } from "@/components/common/Card";
@@ -29,6 +30,7 @@ type ConvRow = {
 };
 
 function MessagesPage() {
+  const { t } = useTranslation("common");
   const { user } = useAuth();
   const { vendorId: openVendorId } = Route.useSearch();
   const navigate = useNavigate();
@@ -65,7 +67,7 @@ function MessagesPage() {
           replace: true,
         });
       } catch (e: any) {
-        toast.error(e.message ?? "Could not open conversation");
+        toast.error(e.message ?? t("messages_page.toast_open_failed"));
         navigate({ to: "/messages", search: {}, replace: true });
       }
     })();
@@ -151,7 +153,7 @@ function MessagesPage() {
   return (
     <AppShell>
       <div className="space-y-3">
-        <h1 className="text-2xl font-bold">Messages</h1>
+        <h1 className="text-2xl font-bold">{t("messages_page.title")}</h1>
         {isLoading ? (
           <div className="flex h-40 items-center justify-center">
             <LoadingSpinner />
@@ -159,23 +161,23 @@ function MessagesPage() {
         ) : (data ?? []).length === 0 ? (
           <Card className="text-center">
             <MessageCircle className="mx-auto h-10 w-10 text-primary" />
-            <p className="mt-2 text-sm font-medium">No conversations yet</p>
+            <p className="mt-2 text-sm font-medium">{t("messages_page.empty_title")}</p>
             <p className="text-xs text-muted-foreground">
-              Open a vendor's page and tap "Message Vendor" to start chatting.
+              {t("messages_page.empty_desc")}
             </p>
             <Link
               to="/vendors"
               className="mt-3 inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground"
             >
-              Browse vendors
+              {t("messages_page.browse_vendors")}
             </Link>
           </Card>
         ) : (
           <ul className="space-y-2">
             {data!.map((c) => {
               const title = c.amVendor
-                ? c.customer?.display_name || "Customer"
-                : c.vendor?.business_name || "Vendor";
+                ? c.customer?.display_name || t("messages_page.fallback_customer")
+                : c.vendor?.business_name || t("messages_page.fallback_vendor");
               const avatar = c.amVendor ? c.customer?.avatar_url : c.vendor?.cover_image_url;
               const initial = title.charAt(0).toUpperCase();
               return (
@@ -202,7 +204,7 @@ function MessagesPage() {
                         </span>
                       </div>
                       <p className="truncate text-xs text-muted-foreground">
-                        {c.lastBody ?? "No messages yet"}
+                        {c.lastBody ?? t("messages_page.no_messages_preview")}
                       </p>
                     </div>
                     {c.unread > 0 && (
