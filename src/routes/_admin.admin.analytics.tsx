@@ -171,7 +171,7 @@ function useTopLists() {
       if (vendorsRes.error) throw vendorsRes.error;
       if (servicesRes.error) throw servicesRes.error;
 
-      const bookings = (bookingsRes.data ?? []) as Booking[];
+      const bookings = (bookingsRes.data ?? []) as unknown as Booking[];
       const vendors = (vendorsRes.data ?? []) as {
         id: string;
         business_name: string | null;
