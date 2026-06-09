@@ -236,5 +236,33 @@
       "go_to_panel": "بڕۆ بۆ پانێڵی بەڕێوەبەر",
       "support_inbox": "سندوقی پشتگیری"
     }
+  },
+  "search_page": {
+    "title": "گەڕان",
+    "filters": "فلتەرەکان",
+    "search_placeholder": "گەڕان بۆ فرۆشیار، شار، خزمەتگوزاری…",
+    "category": "هاوپۆل",
+    "all_categories": "هەموو هاوپۆلەکان",
+    "city": "شار",
+    "city_placeholder": "هەولێر، دهۆک…",
+    "sort_by": "ڕیزبەندی بەپێی",
+    "sort_rating": "بەرزترین هەڵسەنگاندن",
+    "sort_newest": "نوێترین",
+    "sort_name": "ناو ا–ی",
+    "sort_price_asc": "نرخ: لە کەم بۆ زۆر",
+    "sort_price_desc": "نرخ: لە زۆر بۆ کەم",
+    "min_rating": "کەمترین هەڵسەنگاندن: {{value}}",
+    "any": "هەر",
+    "min_price": "کەمترین نرخ",
+    "max_price": "زۆرترین نرخ",
+    "featured_only": "تەنیا تایبەتەکان",
+    "has_reviews": "هەڵسەنگاندنی هەیە",
+    "apply": "جێبەجێکردنی فلتەرەکان",
+    "clear": "سڕینەوەی فلتەرەکان",
+    "results_for": "ئەنجامەکان بۆ \"{{term}}\"",
+    "discover": "فرۆشیارەکان بدۆزەرەوە",
+    "result_one": "{{count}} ئەنجام",
+    "result_other": "{{count}} ئەنجام",
+    "empty": "هیچ فرۆشیارێک لەگەڵ ئەو فلتەرانە نییە."
   }
 }
