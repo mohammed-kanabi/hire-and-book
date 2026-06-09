@@ -153,9 +153,21 @@ function BookingsNewPage() {
       : 0;
     const composedNotes = selectedPackage
       ? [
-          `Package: ${selectedPackage.tier.toUpperCase()} — ${selectedPackage.name} (${selectedPackage.currency} ${Number(selectedPackage.price).toLocaleString()})`,
-          packageFeatures.length ? `Includes:\n• ${packageFeatures.join("\n• ")}` : null,
-          notes?.trim() ? `\nCustomer notes:\n${notes.trim()}` : null,
+          t("new_booking.notes_package" as never, {
+            defaultValue: "",
+          }) ||
+            t("package_booking.notes_package", {
+              tier: t(`package_booking.tier_${selectedPackage.tier.toLowerCase()}` as never, {
+                defaultValue: selectedPackage.tier,
+              }),
+              name: selectedPackage.name,
+              currency: selectedPackage.currency,
+              price: Number(selectedPackage.price).toLocaleString(),
+            }),
+          packageFeatures.length
+            ? `${t("package_booking.notes_includes")}\n• ${packageFeatures.join("\n• ")}`
+            : null,
+          notes?.trim() ? `\n${t("package_booking.notes_customer")}\n${notes.trim()}` : null,
         ]
           .filter(Boolean)
           .join("\n")
@@ -177,13 +189,13 @@ function BookingsNewPage() {
     setSubmitting(false);
     if (error) {
       if (error.code === "23505") {
-        toast.error("You already have a booking with this vendor at that time.");
+        toast.error(t("new_booking.duplicate"));
       } else {
         toast.error(error.message);
       }
       return;
     }
-    toast.success("Booking request sent");
+    toast.success(t("new_booking.sent"));
     navigate({ to: "/bookings/$bookingId", params: { bookingId: data.id } });
   }
 
