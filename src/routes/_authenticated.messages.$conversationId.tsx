@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Send } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
@@ -25,6 +26,7 @@ type Message = {
 };
 
 function ConversationPage() {
+  const { t } = useTranslation("common");
   const { conversationId } = Route.useParams();
   const { user } = useAuth();
   const qc = useQueryClient();
@@ -102,13 +104,15 @@ function ConversationPage() {
     },
     onError: (e: any) => {
       if (e?.message === "rate_limited") return; // toast already shown
-      toast.error(e.message ?? "Failed to send");
+      toast.error(e.message ?? t("messages_page.toast_send_failed"));
     },
   });
 
   const conv = convQ.data;
   const amVendor = conv && user && conv.vendor?.user_id === user.id;
-  const title = amVendor ? "Customer" : conv?.vendor?.business_name ?? "Conversation";
+  const title = amVendor
+    ? t("messages_page.fallback_customer")
+    : conv?.vendor?.business_name ?? t("messages_page.fallback_conversation");
 
   return (
     <AppShell fullBleed>
@@ -137,7 +141,7 @@ function ConversationPage() {
             </div>
           ) : (msgsQ.data ?? []).length === 0 ? (
             <p className="py-10 text-center text-xs text-muted-foreground">
-              No messages yet. Say hello!
+              {t("messages_page.empty_chat")}
             </p>
           ) : (
             msgsQ.data!.map((m) => {
@@ -184,7 +188,7 @@ function ConversationPage() {
           <textarea
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            placeholder="Type a message…"
+            placeholder={t("messages_page.message_placeholder")}
             rows={1}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {
@@ -199,7 +203,7 @@ function ConversationPage() {
             type="submit"
             disabled={!draft.trim() || send.isPending}
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground disabled:opacity-50"
-            aria-label="Send"
+            aria-label={t("messages_page.send_aria")}
           >
             <Send className="h-4 w-4" />
           </button>
