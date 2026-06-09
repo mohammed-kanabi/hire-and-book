@@ -77,6 +77,7 @@ function useDebounced<T>(value: T, ms = 300) {
 }
 
 function SearchPage() {
+  const { t } = useTranslate("common");
   const search = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
   const { data: categories } = useCategories();
