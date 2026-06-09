@@ -400,6 +400,7 @@ function DetailsForm({
 /* ------------------------------ Portfolio ------------------------------ */
 
 function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: string }) {
+  const { t } = useTranslation("common");
   const qc = useQueryClient();
   const { upload, uploading } = useUpload();
   const portfolioQ = useQuery({
@@ -430,17 +431,17 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
         added++;
       } catch (e) {
         toast.error(
-          e instanceof Error ? e.message : `Upload failed for "${file.name}"`,
+          e instanceof Error ? e.message : t("vendor_manage.upload_failed_for", { name: file.name }),
         );
         skipped++;
       }
     }
     qc.invalidateQueries({ queryKey: ["vendor", vendorId, "portfolio"] });
     if (added > 0) {
-      toast.success(`${added} photo${added === 1 ? "" : "s"} added`);
+      toast.success(t("vendor_manage.photos_added", { count: added }));
     }
     if (skipped > 0 && added === 0) {
-      toast.error("No photos were uploaded. Please fix the errors above and try again.");
+      toast.error(t("vendor_manage.no_photos_uploaded"));
     }
   };
 
@@ -449,7 +450,7 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
       await vendorsApi.deletePortfolioItem(id);
       qc.invalidateQueries({ queryKey: ["vendor", vendorId, "portfolio"] });
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Delete failed");
+      toast.error(e instanceof Error ? e.message : t("vendor_manage.delete_failed"));
     }
   };
 
@@ -457,8 +458,10 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
     <Card className="space-y-3">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-sm font-semibold">Portfolio photos</h2>
-          <p className="text-xs text-muted-foreground">{items.length} photos</p>
+          <h2 className="text-sm font-semibold">{t("vendor_manage.portfolio_title")}</h2>
+          <p className="text-xs text-muted-foreground">
+            {t("vendor_manage.photos_count", { count: items.length })}
+          </p>
         </div>
         <label
           className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90 ${
@@ -466,7 +469,7 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
           }`}
         >
           <Plus className="h-4 w-4" />
-          {uploading ? "Uploading…" : "Add photos"}
+          {uploading ? t("vendor_manage.uploading") : t("vendor_manage.add_photos")}
           <input
             type="file"
             multiple
@@ -484,7 +487,7 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
       ) : items.length === 0 ? (
         <div className="rounded-xl border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
           <ImageIcon className="mx-auto mb-2 h-6 w-6 opacity-60" />
-          No photos yet. Add some to showcase your work.
+          {t("vendor_manage.portfolio_empty")}
         </div>
       ) : (
         <div className="grid grid-cols-3 gap-2">
@@ -505,7 +508,7 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
                 type="button"
                 onClick={() => void remove(p.id)}
                 className="absolute right-1 top-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-background/90 text-destructive opacity-0 shadow transition group-hover:opacity-100"
-                aria-label="Delete photo"
+                aria-label={t("vendor_manage.delete_photo")}
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
