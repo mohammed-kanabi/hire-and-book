@@ -109,8 +109,11 @@ function BookingDetailsPage() {
               </div>
               <p className="text-sm text-muted-foreground">
                 {booking.vendor_packages
-                  ? `${booking.vendor_packages.tier.toUpperCase()} · ${booking.vendor_packages.name}`
-                  : booking.vendor_services?.name ?? "Custom request"}
+                  ? t("package_booking.summary", {
+                      tier: t(`package_booking.tier_${booking.vendor_packages.tier.toLowerCase()}` as never, { defaultValue: booking.vendor_packages.tier }),
+                      name: booking.vendor_packages.name,
+                    })
+                  : booking.vendor_services?.name ?? t("package_booking.custom_request")}
               </p>
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
