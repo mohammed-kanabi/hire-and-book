@@ -151,19 +151,19 @@ function BookingsNewPage() {
       : selectedService
       ? Number(selectedService.price)
       : 0;
+    const tierLabel = selectedPackage
+      ? t(`package_booking.tier_${selectedPackage.tier.toLowerCase()}` as never, {
+          defaultValue: selectedPackage.tier,
+        })
+      : "";
     const composedNotes = selectedPackage
       ? [
-          t("new_booking.notes_package" as never, {
-            defaultValue: "",
-          }) ||
-            t("package_booking.notes_package", {
-              tier: t(`package_booking.tier_${selectedPackage.tier.toLowerCase()}` as never, {
-                defaultValue: selectedPackage.tier,
-              }),
-              name: selectedPackage.name,
-              currency: selectedPackage.currency,
-              price: Number(selectedPackage.price).toLocaleString(),
-            }),
+          t("package_booking.notes_package", {
+            tier: tierLabel,
+            name: selectedPackage.name,
+            currency: selectedPackage.currency,
+            price: Number(selectedPackage.price).toLocaleString(),
+          }),
           packageFeatures.length
             ? `${t("package_booking.notes_includes")}\n• ${packageFeatures.join("\n• ")}`
             : null,
