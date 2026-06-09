@@ -122,6 +122,23 @@ export function HomeTilesEditor() {
   );
 }
 
+function extractStoragePath(url: string, bucket: string): string | null {
+  try {
+    const u = new URL(url);
+    const signedPrefix = `/storage/v1/object/sign/${bucket}/`;
+    if (u.pathname.includes(signedPrefix)) {
+      return u.pathname.split(signedPrefix)[1];
+    }
+    const publicPrefix = `/storage/v1/object/public/${bucket}/`;
+    if (u.pathname.includes(publicPrefix)) {
+      return u.pathname.split(publicPrefix)[1];
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 function TileEditDialog({
   tile,
   onClose,
@@ -134,8 +151,44 @@ function TileEditDialog({
   saving: boolean;
 }) {
   const [form, setForm] = useState<HomeTile>(tile);
+  const [currentImageUrl, setCurrentImageUrl] = useState(tile.image_url);
+  const { remove } = useUpload();
+
   const set = <K extends keyof HomeTile>(k: K, v: HomeTile[K]) =>
     setForm((p) => ({ ...p, [k]: v }));
+
+  const handleImageChange = async (newUrl: string) => {
+    if (currentImageUrl && currentImageUrl !== newUrl) {
+      const oldPath = extractStoragePath(currentImageUrl, "covers");
+      if (oldPath) {
+        try {
+          await remove("covers", oldPath);
+          toast.success("Old image removed from storage");
+        } catch (e) {
+          console.warn("Failed to delete old image:", e);
+        }
+      }
+    }
+    setCurrentImageUrl(newUrl);
+    set("image_url", newUrl);
+  };
+
+  const handleRemoveImage = async () => {
+    if (!currentImageUrl) return;
+    const oldPath = extractStoragePath(currentImageUrl, "covers");
+    if (oldPath) {
+      try {
+        await remove("covers", oldPath);
+        toast.success("Image deleted from storage");
+      } catch (e) {
+        toast.error("Failed to delete image from storage");
+        console.warn("Storage delete failed:", e);
+        return;
+      }
+    }
+    setCurrentImageUrl("");
+    set("image_url", "");
+  };
 
   return (
     <div
@@ -170,12 +223,22 @@ function TileEditDialog({
             <div className="mt-1">
               <ImageUploader
                 value={form.image_url}
-                onChange={(url) => set("image_url", url)}
+                onChange={handleImageChange}
                 bucket="covers"
                 folder="home-tiles"
                 aspect="wide"
               />
             </div>
+            {form.image_url && (
+              <button
+                type="button"
+                onClick={handleRemoveImage}
+                className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-destructive/30 px-2.5 py-1 text-[11px] font-medium text-destructive hover:bg-destructive/10"
+              >
+                <Trash2 className="h-3 w-3" />
+                Delete image from storage
+              </button>
+            )}
           </label>
 
           <label className="block">
