@@ -46,8 +46,10 @@ type PackageRow = {
 };
 
 function BookingsNewPage() {
+  const { t } = useTranslation("common");
   const { vendorId: initialVendor, packageId: initialPackage } = Route.useSearch();
   const navigate = useNavigate();
+
 
   const [vendors, setVendors] = useState<VendorRow[]>([]);
   const [services, setServices] = useState<ServiceRow[]>([]);
