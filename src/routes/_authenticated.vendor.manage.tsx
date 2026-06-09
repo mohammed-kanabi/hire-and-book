@@ -53,7 +53,7 @@ export const Route = createFileRoute("/_authenticated/vendor/manage")({
 });
 
 function VendorManagePage() {
-  const { t } = useTranslation("vendors");
+  const { t } = useTranslation("common");
   const { tab } = Route.useSearch();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -81,14 +81,14 @@ function VendorManagePage() {
     return (
       <AppShell>
         <EmptyState
-          title="Become a vendor"
-          description="Submit a verification request to start listing your business. An admin will review and approve your application."
+          title={t("vendor_manage.become_title")}
+          description={t("vendor_manage.become_desc")}
           action={
             <Link
               to="/vendor/register"
               className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground"
             >
-              <PlusCircle className="h-4 w-4" /> Request verification
+              <PlusCircle className="h-4 w-4" /> {t("vendor_manage.request_verification")}
             </Link>
           }
         />
@@ -109,16 +109,16 @@ function VendorManagePage() {
             )}
           </div>
           <h1 className="text-xl font-bold">
-            {isRejected ? "Verification rejected" : "Verification in progress"}
+            {isRejected ? t("vendor_manage.verification_rejected") : t("vendor_manage.verification_in_progress")}
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
             {isRejected
-              ? "Your vendor application was not approved. Please contact support."
-              : "Your application is awaiting admin approval. You'll be able to manage your listing as soon as it's approved."}
+              ? t("vendor_manage.rejected_desc")
+              : t("vendor_manage.pending_desc")}
           </p>
           <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-xs font-medium">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Status: {vendor.verification_status}
+            {t("vendor_manage.status_label")}: {vendor.verification_status}
           </div>
         </Card>
       </AppShell>
