@@ -20,34 +20,36 @@ function useLivePresence() {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    let me: string | null = null;
-    supabase.auth.getUser().then(({ data }) => {
-      me = data.user?.id ?? `anon-${Math.random().toString(36).slice(2, 9)}`;
-      const channel = supabase.channel("presence:admin-analytics", {
+    let cancelled = false;
+    let channel: ReturnType<typeof supabase.channel> | null = null;
+
+    (async () => {
+      const { data } = await supabase.auth.getUser();
+      if (cancelled) return;
+      const me = data.user?.id ?? `anon-${Math.random().toString(36).slice(2, 9)}`;
+      // Remove any stale channel from a previous mount (StrictMode double-invoke)
+      for (const ch of supabase.getChannels()) {
+        if (ch.topic === "realtime:presence:admin-analytics") {
+          await supabase.removeChannel(ch);
+        }
+      }
+      channel = supabase.channel("presence:admin-analytics", {
         config: { presence: { key: me } },
       });
-      channel
-        .on("presence", { event: "sync" }, () => {
-          const state = channel.presenceState();
-          setCount(Object.keys(state).length);
-        })
-        .subscribe(async (status) => {
-          if (status === "SUBSCRIBED") {
-            await channel.track({ at: new Date().toISOString() });
-          }
-        });
-      // store for cleanup
-      (window as unknown as { __presenceCh?: unknown }).__presenceCh = channel;
-    });
+      channel.on("presence", { event: "sync" }, () => {
+        const state = channel!.presenceState();
+        setCount(Object.keys(state).length);
+      });
+      channel.subscribe(async (status) => {
+        if (status === "SUBSCRIBED" && channel) {
+          await channel.track({ at: new Date().toISOString() });
+        }
+      });
+    })();
 
     return () => {
-      const ch = (window as unknown as { __presenceCh?: { unsubscribe: () => void } })
-        .__presenceCh;
-      try {
-        ch?.unsubscribe();
-      } catch {
-        /* ignore */
-      }
+      cancelled = true;
+      if (channel) void supabase.removeChannel(channel);
     };
   }, []);
 
