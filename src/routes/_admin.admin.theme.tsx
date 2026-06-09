@@ -7,7 +7,7 @@ import {
   Type,
   Square,
   LayoutPanelLeft,
-  Sparkles,
+  Briefcase,
   CircleAlert,
   Brush,
   Eye,
@@ -274,7 +274,7 @@ function AdminThemePage() {
 
       {/* Presets */}
       <Section
-        icon={<Sparkles className="h-4 w-4" />}
+        icon={<Briefcase className="h-4 w-4" />}
         title="Quick presets"
         subtitle="Start from a curated palette, then fine-tune below."
       >
