@@ -104,7 +104,9 @@ function BookingDetailsPage() {
                 </Badge>
               </div>
               <p className="text-sm text-muted-foreground">
-                {booking.vendor_services?.name ?? "Custom request"}
+                {booking.vendor_packages
+                  ? `${booking.vendor_packages.tier.toUpperCase()} · ${booking.vendor_packages.name}`
+                  : booking.vendor_services?.name ?? "Custom request"}
               </p>
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
@@ -120,6 +122,41 @@ function BookingDetailsPage() {
                     .join(", ")}
                 </div>
               )}
+              {booking.vendor_packages && (
+                <div className="rounded-xl border border-primary/30 bg-primary/5 p-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <PackageIcon className="h-4 w-4 text-primary" />
+                      <div>
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          {booking.vendor_packages.tier} package
+                        </p>
+                        <p className="font-semibold">{booking.vendor_packages.name}</p>
+                      </div>
+                    </div>
+                    <span className="text-sm font-bold text-primary">
+                      {booking.vendor_packages.currency}{" "}
+                      {Number(booking.vendor_packages.price).toLocaleString()}
+                    </span>
+                  </div>
+                  {booking.vendor_packages.description && (
+                    <p className="mt-2 text-xs text-muted-foreground">
+                      {booking.vendor_packages.description}
+                    </p>
+                  )}
+                  {Array.isArray(booking.vendor_packages.features) &&
+                    (booking.vendor_packages.features as string[]).length > 0 && (
+                      <ul className="mt-2 space-y-1">
+                        {(booking.vendor_packages.features as string[]).map((f, i) => (
+                          <li key={i} className="flex items-start gap-1.5 text-xs">
+                            <Check className="mt-0.5 h-3 w-3 text-emerald-600" />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                </div>
+              )}
               {booking.notes && (
                 <div className="flex gap-2">
                   <StickyNote className="mt-0.5 h-4 w-4 text-muted-foreground" />
@@ -130,9 +167,12 @@ function BookingDetailsPage() {
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Total</span>
                 <span className="text-base font-semibold">
-                  ${Number(booking.total_price).toFixed(2)}
+                  {booking.vendor_packages
+                    ? `${booking.vendor_packages.currency} ${Number(booking.total_price).toLocaleString()}`
+                    : `$${Number(booking.total_price).toFixed(2)}`}
                 </span>
               </div>
+
               <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
                 <Button asChild variant="outline" size="sm">
                   <Link
