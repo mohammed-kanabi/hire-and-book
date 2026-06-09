@@ -385,7 +385,7 @@ function AdminWalletPage() {
                       <Link
                         key={v.id}
                         from={Route.fullPath}
-                        search={(prev) => ({ ...prev, vendorId: isActive ? "" : v.id, serviceId: "" })}
+                        search={(prev: WalletSearch) => ({ ...prev, vendorId: isActive ? "" : v.id, serviceId: "" })}
                         className={cn(
                           "flex items-center justify-between p-3 text-sm transition hover:bg-accent",
                           isActive && "bg-primary/5",
