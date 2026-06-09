@@ -316,9 +316,10 @@ function VendorProfilePage() {
                       >
                         {isFeatured && (
                           <span className="absolute -top-2 left-4 rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary-foreground">
-                            Popular
+                            {t("package_booking.popular", { ns: "common" })}
                           </span>
                         )}
+
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                           {p.tier}
                         </p>
@@ -350,7 +351,7 @@ function VendorProfilePage() {
                               : "border border-input hover:bg-accent"
                           }`}
                         >
-                          Choose plan
+                          {t("package_booking.choose_plan", { ns: "common" })}
                         </Link>
 
                       </div>

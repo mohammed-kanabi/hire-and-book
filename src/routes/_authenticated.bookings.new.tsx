@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { CalendarIcon, Check, Loader2 } from "lucide-react";
+
 import { format } from "date-fns";
 
 import { AppShell } from "@/components/layout/AppShell";
@@ -44,8 +46,10 @@ type PackageRow = {
 };
 
 function BookingsNewPage() {
+  const { t } = useTranslation("common");
   const { vendorId: initialVendor, packageId: initialPackage } = Route.useSearch();
   const navigate = useNavigate();
+
 
   const [vendors, setVendors] = useState<VendorRow[]>([]);
   const [services, setServices] = useState<ServiceRow[]>([]);
@@ -217,7 +221,7 @@ function BookingsNewPage() {
 
               {packages.length > 0 && (
                 <div className="space-y-2">
-                  <Label>Package</Label>
+                  <Label>{t("package_booking.package")}</Label>
                   <div className="grid gap-2 sm:grid-cols-3">
                     {packages.map((p) => {
                       const active = p.id === packageId;
@@ -245,7 +249,7 @@ function BookingsNewPage() {
                   </div>
                   {selectedPackage && packageFeatures.length > 0 && (
                     <div className="rounded-lg border bg-muted/30 p-3">
-                      <p className="mb-1.5 text-xs font-semibold">Included in this package</p>
+                      <p className="mb-1.5 text-xs font-semibold">{t("package_booking.included")}</p>
                       <ul className="space-y-1">
                         {packageFeatures.map((f, i) => (
                           <li key={i} className="flex items-start gap-1.5 text-xs">
@@ -261,7 +265,7 @@ function BookingsNewPage() {
 
               <div className="space-y-2">
                 <Label htmlFor="service">
-                  {selectedPackage ? "Service (disabled — package selected)" : "Service (optional)"}
+                  {selectedPackage ? t("package_booking.service_locked") : "Service (optional)"}
                 </Label>
                 <Select
                   value={serviceId}

@@ -1,5 +1,14 @@
 {
+  "package_booking": {
+    "choose_plan": "Choose plan",
+    "popular": "Popular",
+    "package": "Package",
+    "service_locked": "Service (disabled — package selected)",
+    "included": "Included in this package",
+    "tier_package": "{{tier}} package"
+  },
   "app_name": "Silav Weddings",
+
   "tagline": "Plan unforgettable moments with trusted vendors",
   "save": "Save",
   "cancel": "Cancel",

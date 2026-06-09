@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 import { Calendar, Check, Loader2, MapPin, Package as PackageIcon, StickyNote, Trash2 } from "lucide-react";
+
 import { format } from "date-fns";
 import { toast } from "sonner";
 
@@ -45,7 +47,9 @@ export const Route = createFileRoute("/_authenticated/bookings/$bookingId")({
 });
 
 function BookingDetailsPage() {
+  const { t } = useTranslation("common");
   const { bookingId } = Route.useParams();
+
   
   const [booking, setBooking] = useState<BookingDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -129,7 +133,7 @@ function BookingDetailsPage() {
                       <PackageIcon className="h-4 w-4 text-primary" />
                       <div>
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          {booking.vendor_packages.tier} package
+                          {t("package_booking.tier_package", { tier: booking.vendor_packages.tier })}
                         </p>
                         <p className="font-semibold">{booking.vendor_packages.name}</p>
                       </div>
