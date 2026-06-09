@@ -30,6 +30,7 @@ type ConvRow = {
 };
 
 function MessagesPage() {
+  const { t } = useTranslation("common");
   const { user } = useAuth();
   const { vendorId: openVendorId } = Route.useSearch();
   const navigate = useNavigate();
