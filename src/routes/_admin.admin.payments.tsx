@@ -42,19 +42,57 @@ function money(n: number) {
   return n.toLocaleString(undefined, { maximumFractionDigits: 2 });
 }
 
+const STATUSES: BookingRow["status"][] = ["pending", "confirmed", "completed", "cancelled"];
+
 function AdminWalletPage() {
   const q = useQuery({
     queryKey: ["admin", "wallet"],
     queryFn: async () => {
-      const { data, error } = await supabase
+      // Page through ALL bookings (Supabase caps each request at 1000 rows)
+      const pageSize = 1000;
+      let from = 0;
+      const all: BookingRow[] = [];
+      // eslint-disable-next-line no-constant-condition
+      while (true) {
+        const { data, error } = await supabase
+          .from("bookings")
+          .select(
+            "id, customer_id, event_date, status, total_price, created_at, vendors(business_name)",
+          )
+          .order("created_at", { ascending: false })
+          .range(from, from + pageSize - 1);
+        if (error) throw error;
+        const batch = (data ?? []) as unknown as BookingRow[];
+        all.push(...batch);
+        if (batch.length < pageSize) break;
+        from += pageSize;
+      }
+      return all;
+    },
+  });
+
+  // Backend cross-check: ask Postgres directly for counts per status
+  const check = useQuery({
+    queryKey: ["admin", "wallet", "check"],
+    queryFn: async () => {
+      const results = await Promise.all(
+        STATUSES.map(async (s) => {
+          const { count, error } = await supabase
+            .from("bookings")
+            .select("id", { count: "exact", head: true })
+            .eq("status", s);
+          if (error) throw error;
+          return [s, count ?? 0] as const;
+        }),
+      );
+      const { count: total, error: totalErr } = await supabase
         .from("bookings")
-        .select(
-          "id, customer_id, event_date, status, total_price, created_at, vendors(business_name)",
-        )
-        .order("created_at", { ascending: false })
-        .limit(500);
-      if (error) throw error;
-      return (data ?? []) as unknown as BookingRow[];
+        .select("id", { count: "exact", head: true });
+      if (totalErr) throw totalErr;
+      return {
+        total: total ?? 0,
+        byStatus: Object.fromEntries(results) as Record<BookingRow["status"], number>,
+      };
     },
   });
 
