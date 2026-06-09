@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
-    "build:dev": "vite build --mode development",
+    "build": "node scripts/check-i18n.mjs && vite build",
+    "build:dev": "node scripts/check-i18n.mjs && vite build --mode development",
     "preview": "vite preview",
+    "check:i18n": "node scripts/check-i18n.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "test:visual": "playwright test",
