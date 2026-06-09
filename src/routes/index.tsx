@@ -242,14 +242,25 @@ function HomePage() {
             },
           ];
 
+          const pickI18n = (
+            map: Record<string, string> | null | undefined,
+            fallback: string,
+          ): string => {
+            const v = map?.[currentLang];
+            if (v && v.trim()) return v;
+            const en = map?.en;
+            if (en && en.trim()) return en;
+            return fallback;
+          };
+
           const tiles: Tile[] =
             dbTiles.length > 0
               ? dbTiles.map((row) => ({
-                  label: row.label,
-                  sub: row.sub,
+                  label: pickI18n(row.label_i18n, row.label),
+                  sub: pickI18n(row.sub_i18n, row.sub),
                   img: row.image_url,
                   span: row.span_class,
-                  badge: row.badge || undefined,
+                  badge: pickI18n(row.badge_i18n, row.badge) || undefined,
                   variant:
                     row.variant === "featured" || row.variant === "wide"
                       ? row.variant
