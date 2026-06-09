@@ -145,6 +145,21 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const required = [
+      { rel: "icon", selector: 'link[rel="icon"]' },
+      { rel: "shortcut icon", selector: 'link[rel="shortcut icon"]' },
+      { rel: "manifest", selector: 'link[rel="manifest"]' },
+    ];
+    const missing = required.filter((r) => !document.head.querySelector(r.selector));
+    if (missing.length) {
+      const names = missing.map((m) => m.rel).join(", ");
+      console.warn(`[favicon-check] Missing head <link> tags: ${names}`);
+      reportLovableError(new Error(`Missing head <link> tags: ${names}`), { boundary: "favicon_runtime_check" });
+    }
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
