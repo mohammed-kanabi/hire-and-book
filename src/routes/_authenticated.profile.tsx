@@ -154,20 +154,11 @@ function ProfileHero({
       <div className="absolute -left-12 top-6 h-32 w-32 rounded-full bg-accent/40 blur-3xl" />
 
       <div className="relative px-5 pb-5 pt-6">
-        {/* Top row: role badge + sign out */}
-        <div className="flex items-center justify-between">
+        {/* Top row: role badge */}
+        <div className="flex items-center justify-start">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-background/70 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-primary shadow-sm ring-1 ring-border/60 backdrop-blur">
             <ShieldCheck className="h-3 w-3" /> {roleLabel}
           </span>
-          <button
-            type="button"
-            onClick={onSignOut}
-            aria-label={t("profile_page.log_out")}
-            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-background/70 px-3 text-xs font-medium text-foreground shadow-sm ring-1 ring-border/60 backdrop-blur hover:bg-background"
-          >
-            <LogOut className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">{t("profile_page.log_out")}</span>
-          </button>
         </div>
 
         {/* Avatar centered */}
@@ -240,6 +231,17 @@ function ProfileHero({
             <Mail className="h-3.5 w-3.5" />
             <span className="truncate">{user.email}</span>
           </p>
+
+          {/* Log out — old-style pill under profile */}
+          <button
+            type="button"
+            onClick={onSignOut}
+            aria-label={t("profile_page.log_out")}
+            className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-background px-5 text-sm font-medium text-foreground shadow-sm ring-1 ring-border/70 transition hover:bg-background/80 hover:shadow"
+          >
+            <LogOut className="h-4 w-4" />
+            <span>{t("profile_page.log_out")}</span>
+          </button>
         </div>
       </div>
     </div>
