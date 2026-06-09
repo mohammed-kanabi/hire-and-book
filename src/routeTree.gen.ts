@@ -53,6 +53,7 @@ import { Route as AdminAdminServicesRouteImport } from './routes/_admin.admin.se
 import { Route as AdminAdminPaymentsRouteImport } from './routes/_admin.admin.payments'
 import { Route as AdminAdminContentRouteImport } from './routes/_admin.admin.content'
 import { Route as AdminAdminBookingsRouteImport } from './routes/_admin.admin.bookings'
+import { Route as AdminAdminAnalyticsRouteImport } from './routes/_admin.admin.analytics'
 import { Route as AuthenticatedReviewsWriteVendorIdRouteImport } from './routes/_authenticated.reviews.write.$vendorId'
 
 const UnauthorizedRoute = UnauthorizedRouteImport.update({
@@ -279,6 +280,11 @@ const AdminAdminBookingsRoute = AdminAdminBookingsRouteImport.update({
   path: '/admin/bookings',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAdminAnalyticsRoute = AdminAdminAnalyticsRouteImport.update({
+  id: '/admin/analytics',
+  path: '/admin/analytics',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AuthenticatedReviewsWriteVendorIdRoute =
   AuthenticatedReviewsWriteVendorIdRouteImport.update({
     id: '/reviews/write/$vendorId',
@@ -310,6 +316,7 @@ export interface FileRoutesByFullPath {
   '/vendors/$vendorId': typeof VendorsVendorIdRoute
   '/search/': typeof SearchIndexRoute
   '/vendors/': typeof VendorsIndexRoute
+  '/admin/analytics': typeof AdminAdminAnalyticsRoute
   '/admin/bookings': typeof AdminAdminBookingsRoute
   '/admin/content': typeof AdminAdminContentRoute
   '/admin/payments': typeof AdminAdminPaymentsRoute
@@ -354,6 +361,7 @@ export interface FileRoutesByTo {
   '/vendors/$vendorId': typeof VendorsVendorIdRoute
   '/search': typeof SearchIndexRoute
   '/vendors': typeof VendorsIndexRoute
+  '/admin/analytics': typeof AdminAdminAnalyticsRoute
   '/admin/bookings': typeof AdminAdminBookingsRoute
   '/admin/content': typeof AdminAdminContentRoute
   '/admin/payments': typeof AdminAdminPaymentsRoute
@@ -402,6 +410,7 @@ export interface FileRoutesById {
   '/vendors/$vendorId': typeof VendorsVendorIdRoute
   '/search/': typeof SearchIndexRoute
   '/vendors/': typeof VendorsIndexRoute
+  '/_admin/admin/analytics': typeof AdminAdminAnalyticsRoute
   '/_admin/admin/bookings': typeof AdminAdminBookingsRoute
   '/_admin/admin/content': typeof AdminAdminContentRoute
   '/_admin/admin/payments': typeof AdminAdminPaymentsRoute
@@ -448,6 +457,7 @@ export interface FileRouteTypes {
     | '/vendors/$vendorId'
     | '/search/'
     | '/vendors/'
+    | '/admin/analytics'
     | '/admin/bookings'
     | '/admin/content'
     | '/admin/payments'
@@ -492,6 +502,7 @@ export interface FileRouteTypes {
     | '/vendors/$vendorId'
     | '/search'
     | '/vendors'
+    | '/admin/analytics'
     | '/admin/bookings'
     | '/admin/content'
     | '/admin/payments'
@@ -539,6 +550,7 @@ export interface FileRouteTypes {
     | '/vendors/$vendorId'
     | '/search/'
     | '/vendors/'
+    | '/_admin/admin/analytics'
     | '/_admin/admin/bookings'
     | '/_admin/admin/content'
     | '/_admin/admin/payments'
@@ -890,6 +902,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAdminBookingsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/admin/analytics': {
+      id: '/_admin/admin/analytics'
+      path: '/admin/analytics'
+      fullPath: '/admin/analytics'
+      preLoaderRoute: typeof AdminAdminAnalyticsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/_authenticated/reviews/write/$vendorId': {
       id: '/_authenticated/reviews/write/$vendorId'
       path: '/reviews/write/$vendorId'
@@ -901,6 +920,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminAdminAnalyticsRoute: typeof AdminAdminAnalyticsRoute
   AdminAdminBookingsRoute: typeof AdminAdminBookingsRoute
   AdminAdminContentRoute: typeof AdminAdminContentRoute
   AdminAdminPaymentsRoute: typeof AdminAdminPaymentsRoute
@@ -915,6 +935,7 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminAdminAnalyticsRoute: AdminAdminAnalyticsRoute,
   AdminAdminBookingsRoute: AdminAdminBookingsRoute,
   AdminAdminContentRoute: AdminAdminContentRoute,
   AdminAdminPaymentsRoute: AdminAdminPaymentsRoute,
