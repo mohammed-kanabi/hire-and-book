@@ -19,7 +19,6 @@ import {
   Pencil,
   ChevronRight,
   X,
-  Sparkles,
 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
@@ -475,7 +474,7 @@ function AdminPanelLink() {
       >
         <span className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/10 blur-2xl" />
         <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur">
-          <Sparkles className="h-5 w-5" />
+          <Briefcase className="h-5 w-5" />
         </span>
         <span className="relative flex-1">
           <span className="block text-sm font-bold">{t("profile_page.admin.go_to_panel")}</span>

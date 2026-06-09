@@ -12,7 +12,7 @@ import {
   Quote,
   Share2,
   ShieldCheck,
-  Sparkles,
+  Briefcase,
   Star,
 } from "lucide-react";
 
@@ -191,7 +191,7 @@ function VendorProfilePage() {
                       )}
                       {minPrice != null && (
                         <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-                          <Sparkles className="h-3.5 w-3.5 text-primary" />
+                          <Briefcase className="h-3.5 w-3.5 text-primary" />
                           {t("profile.from_price", {
                             amount: minPrice.toLocaleString(),
                           })}
