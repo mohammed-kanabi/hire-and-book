@@ -59,6 +59,32 @@ const vendorStatsQuery = queryOptions({
   staleTime: 60_000,
 });
 
+type HomeTileRow = {
+  id: string;
+  tile_key: string;
+  label: string;
+  sub: string;
+  badge: string;
+  image_url: string;
+  variant: string;
+  span_class: string;
+  sort_order: number;
+  is_active: boolean;
+};
+
+const homeTilesQuery = queryOptions({
+  queryKey: ["home-tiles"],
+  queryFn: async (): Promise<HomeTileRow[]> => {
+    const { data, error } = await (supabase.from("home_category_tiles") as any)
+      .select("*")
+      .eq("is_active", true)
+      .order("sort_order", { ascending: true });
+    if (error) throw error;
+    return (data ?? []) as HomeTileRow[];
+  },
+  staleTime: 60_000,
+});
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -77,6 +103,7 @@ export const Route = createFileRoute("/")({
     context.queryClient.prefetchQuery(realMomentsQuery);
     context.queryClient.prefetchQuery(featuredVendorsQuery);
     context.queryClient.prefetchQuery(vendorStatsQuery);
+    context.queryClient.prefetchQuery(homeTilesQuery);
   },
 
   errorComponent: ErrorBoundary,
@@ -105,6 +132,7 @@ function HomePage() {
   const { data: realMoments = [] } = useQuery(realMomentsQuery);
 
   const { data: vendorStats } = useQuery(vendorStatsQuery);
+  const { data: dbTiles = [] } = useQuery(homeTilesQuery);
   const galleryImages = heroImages.map((img) => ({ src: img.image_url, alt: img.alt }));
 
   const countLabel = (type: BusinessType) => {
@@ -157,13 +185,16 @@ function HomePage() {
         </motion.div>
 
         {(() => {
-          const tiles: Array<{
+          type Tile = {
             label: string;
             sub: string;
             img: string;
             span: string;
+            badge?: string;
             variant?: "featured" | "wide" | "default";
-          }> = [
+          };
+
+          const fallbackTiles: Tile[] = [
             {
               label: t("home.categories.photographers"),
               sub: countLabel("photography"),
@@ -207,6 +238,22 @@ function HomePage() {
               variant: "wide",
             },
           ];
+
+          const tiles: Tile[] =
+            dbTiles.length > 0
+              ? dbTiles.map((row) => ({
+                  label: row.label,
+                  sub: row.sub,
+                  img: row.image_url,
+                  span: row.span_class,
+                  badge: row.badge || undefined,
+                  variant:
+                    row.variant === "featured" || row.variant === "wide"
+                      ? row.variant
+                      : "default",
+                }))
+              : fallbackTiles;
+
           return (
             <div className="grid grid-cols-4 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
               {tiles.map((c, i) => (
@@ -232,7 +279,7 @@ function HomePage() {
                         <div className="absolute inset-0 flex flex-col justify-between gap-4 p-5 text-primary-foreground sm:gap-6 sm:p-10 sm:flex-row sm:items-end">
                           <div className="max-w-xl">
                             <span className="mb-2 inline-block rounded-full bg-background/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur sm:mb-3 sm:text-xs">
-                              {t("home.categories.featured_badge")}
+                              {c.badge || t("home.categories.featured_badge")}
                             </span>
                             <p className="text-xl font-bold sm:text-3xl md:text-4xl">{c.label}</p>
                             <p className="mt-1 text-sm text-primary-foreground/80 sm:mt-2 sm:text-base">{c.sub}</p>
@@ -249,7 +296,7 @@ function HomePage() {
                         <div className="absolute bottom-3 left-3 right-3 text-primary-foreground sm:bottom-6 sm:left-6 sm:right-auto">
                           {c.variant === "featured" && (
                             <span className="mb-1.5 inline-block rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary-foreground sm:mb-3 sm:px-3 sm:py-1 sm:text-xs">
-                              {t("home.categories.popular_badge")}
+                              {c.badge || t("home.categories.popular_badge")}
                             </span>
                           )}
                           <p

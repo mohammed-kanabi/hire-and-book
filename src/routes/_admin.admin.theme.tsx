@@ -11,10 +11,12 @@ import {
   CircleAlert,
   Brush,
   Eye,
+  Image as ImageIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Card } from "@/components/common/Card";
+import { HomeTilesEditor } from "@/components/admin/HomeTilesEditor";
 import {
   DEFAULT_THEME,
   useSiteSettings,
@@ -417,6 +419,15 @@ function AdminThemePage() {
             );
           })}
         </div>
+      </Section>
+
+      {/* Homepage category tiles */}
+      <Section
+        icon={<ImageIcon className="h-4 w-4" />}
+        title="Homepage category tiles"
+        subtitle="Upload photos and edit the label, subtitle, and badge for each tile shown on the homepage."
+      >
+        <HomeTilesEditor />
       </Section>
 
       {/* Live preview */}
