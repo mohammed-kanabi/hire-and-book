@@ -266,14 +266,99 @@ function AdminAnalyticsPage() {
   const vitals = useWebVitals();
   const top = useTopLists();
 
+  const vitalRows: [string, string, string][] = (["LCP", "FCP", "INP", "CLS", "TTFB"] as const).map((k) => {
+    const v = vitals[k];
+    const display =
+      k === "CLS" ? (v.value == null ? "—" : v.value.toFixed(3)) : fmtMs(v.value);
+    return [k, display, v.rating ?? "—"];
+  });
+
+  const exportCSV = () => {
+    downloadCSV(
+      `analytics-${new Date().toISOString().slice(0, 10)}.csv`,
+      ["Section", "Name", "Bookings", "Revenue / Value", "Extra"],
+      [
+        ["Live", "Users right now", "", String(live), ""],
+        ["Counts", "Vendors", "", String(top.data?.vendorCount ?? 0), ""],
+        ["Counts", "Services", "", String(top.data?.serviceCount ?? 0), ""],
+        ...vitalRows.map(([k, val, rating]) => ["Web Vitals", k, "", val, rating] as (string | number)[]),
+        ...(top.data?.topVendors ?? []).map((v) => ["Top vendor", v.name, v.bookings, money(v.revenue), v.rating ?? ""] as (string | number)[]),
+        ...(top.data?.topServices ?? []).map((s) => ["Top service", s.name, s.bookings, money(s.revenue), s.vendor] as (string | number)[]),
+        ...(top.data?.topRated ?? []).map((v) => ["Top rated", v.business_name ?? "", v.total_reviews ?? 0, (v.rating ?? 0).toFixed(2), ""] as (string | number)[]),
+      ],
+    );
+  };
+
+  const exportPDF = async () => {
+    await downloadPDFReport(
+      `analytics-report-${new Date().toISOString().slice(0, 10)}.pdf`,
+      "Analytics report",
+      "Live presence, page speed, top vendors and services",
+      [
+        { type: "heading", text: "Overview" },
+        {
+          type: "kv",
+          pairs: [
+            ["Live users right now", String(live)],
+            ["Vendors", String(top.data?.vendorCount ?? 0)],
+            ["Services", String(top.data?.serviceCount ?? 0)],
+            ["Page LCP", fmtMs(vitals.LCP.value)],
+          ],
+        },
+        { type: "heading", text: "Core Web Vitals (this session)" },
+        {
+          type: "table",
+          head: ["Metric", "Value", "Rating"],
+          body: vitalRows,
+        },
+        { type: "heading", text: "Top vendors by revenue" },
+        {
+          type: "table",
+          head: ["Vendor", "Bookings", "Revenue"],
+          body: (top.data?.topVendors ?? []).map((v) => [v.name, v.bookings, money(v.revenue)]),
+        },
+        { type: "heading", text: "Top services by revenue" },
+        {
+          type: "table",
+          head: ["Service", "Vendor", "Bookings", "Revenue"],
+          body: (top.data?.topServices ?? []).map((s) => [s.name, s.vendor, s.bookings, money(s.revenue)]),
+        },
+        { type: "heading", text: "Top rated vendors" },
+        {
+          type: "table",
+          head: ["Vendor", "Reviews", "Rating"],
+          body: (top.data?.topRated ?? []).map((v) => [v.business_name ?? "—", v.total_reviews ?? 0, (v.rating ?? 0).toFixed(2)]),
+        },
+      ],
+    );
+  };
+
   return (
     <div className="space-y-6">
-      <header>
-        <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Insights</p>
-        <h1 className="text-3xl font-bold">Analytics</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Live presence, page speed and the vendors / services driving the most business.
-        </p>
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Insights</p>
+          <h1 className="text-3xl font-bold">Analytics</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Live presence, page speed and the vendors / services driving the most business.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={exportCSV}
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium hover:bg-accent"
+          >
+            <Download className="h-4 w-4" /> Export CSV
+          </button>
+          <button
+            type="button"
+            onClick={exportPDF}
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+          >
+            <FileText className="h-4 w-4" /> Export PDF
+          </button>
+        </div>
       </header>
 
       {/* Live presence */}
