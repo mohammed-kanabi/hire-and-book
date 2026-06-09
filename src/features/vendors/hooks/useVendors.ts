@@ -5,7 +5,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 
-import { vendorsApi } from "@/services/api/vendors.api";
+import { vendorsApi } from "@/features/vendors/services/vendors.service";
 import type {
   VendorFilters,
   VendorInsert,
