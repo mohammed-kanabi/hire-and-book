@@ -208,42 +208,51 @@ export type Database = {
       home_category_tiles: {
         Row: {
           badge: string
+          badge_i18n: Json
           created_at: string
           id: string
           image_url: string
           is_active: boolean
           label: string
+          label_i18n: Json
           sort_order: number
           span_class: string
           sub: string
+          sub_i18n: Json
           tile_key: string
           updated_at: string
           variant: string
         }
         Insert: {
           badge?: string
+          badge_i18n?: Json
           created_at?: string
           id?: string
           image_url?: string
           is_active?: boolean
           label: string
+          label_i18n?: Json
           sort_order?: number
           span_class?: string
           sub?: string
+          sub_i18n?: Json
           tile_key: string
           updated_at?: string
           variant?: string
         }
         Update: {
           badge?: string
+          badge_i18n?: Json
           created_at?: string
           id?: string
           image_url?: string
           is_active?: boolean
           label?: string
+          label_i18n?: Json
           sort_order?: number
           span_class?: string
           sub?: string
+          sub_i18n?: Json
           tile_key?: string
           updated_at?: string
           variant?: string
