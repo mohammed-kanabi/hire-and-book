@@ -180,6 +180,82 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["vendor_availability"]["Insert"]>;
         Relationships: [];
       };
+      vendor_packages: {
+        Row: Timestamps & {
+          id: string;
+          vendor_id: string;
+          tier: "basic" | "standard" | "premium";
+          name: string;
+          description: string | null;
+          price: number;
+          currency: string;
+          features: unknown;
+          is_active: boolean;
+          sort_order: number;
+        };
+        Insert: Partial<Timestamps> & {
+          id?: string;
+          vendor_id: string;
+          tier: "basic" | "standard" | "premium";
+          name: string;
+          description?: string | null;
+          price: number;
+          currency?: string;
+          features?: unknown;
+          is_active?: boolean;
+          sort_order?: number;
+        };
+        Update: Partial<Database["public"]["Tables"]["vendor_packages"]["Insert"]>;
+        Relationships: [];
+      };
+      wedding_budgets: {
+        Row: Timestamps & {
+          id: string;
+          user_id: string;
+          total_budget: number;
+          currency: string;
+          wedding_date: string | null;
+          notes: string | null;
+        };
+        Insert: Partial<Timestamps> & {
+          id?: string;
+          user_id: string;
+          total_budget?: number;
+          currency?: string;
+          wedding_date?: string | null;
+          notes?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["wedding_budgets"]["Insert"]>;
+        Relationships: [];
+      };
+      wedding_budget_items: {
+        Row: Timestamps & {
+          id: string;
+          budget_id: string;
+          user_id: string;
+          category: string;
+          vendor_id: string | null;
+          label: string;
+          estimated_cost: number;
+          paid_amount: number;
+          is_paid: boolean;
+          notes: string | null;
+        };
+        Insert: Partial<Timestamps> & {
+          id?: string;
+          budget_id: string;
+          user_id: string;
+          category: string;
+          vendor_id?: string | null;
+          label: string;
+          estimated_cost?: number;
+          paid_amount?: number;
+          is_paid?: boolean;
+          notes?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["wedding_budget_items"]["Insert"]>;
+        Relationships: [];
+      };
       bookings: {
         Row: Timestamps & {
           id: string;
