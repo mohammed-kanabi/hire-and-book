@@ -523,6 +523,7 @@ function PortfolioManager({ vendorId, userId }: { vendorId: string; userId: stri
 /* ------------------------------ Services ------------------------------ */
 
 function ServicesManager({ vendorId }: { vendorId: string }) {
+  const { t } = useTranslation("common");
   const qc = useQueryClient();
   const servicesQ = useQuery({
     queryKey: ["vendor", vendorId, "services"],
@@ -535,9 +536,9 @@ function ServicesManager({ vendorId }: { vendorId: string }) {
 
   const add = useMutation({
     mutationFn: async () => {
-      if (name.trim().length < 2) throw new Error("Name is required");
+      if (name.trim().length < 2) throw new Error(t("vendor_manage.service_name_required"));
       const p = Number(price);
-      if (!Number.isFinite(p) || p < 0) throw new Error("Enter a valid price");
+      if (!Number.isFinite(p) || p < 0) throw new Error(t("vendor_manage.invalid_price"));
       return vendorsApi.addService({
         vendor_id: vendorId,
         name: name.trim(),
@@ -551,9 +552,9 @@ function ServicesManager({ vendorId }: { vendorId: string }) {
       setPrice("");
       setDescription("");
       qc.invalidateQueries({ queryKey: ["vendor", vendorId, "services"] });
-      toast.success("Service added");
+      toast.success(t("vendor_manage.service_added"));
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : "Add failed"),
+    onError: (e) => toast.error(e instanceof Error ? e.message : t("vendor_manage.add_failed")),
   });
 
   const remove = async (id: string) => {
@@ -561,7 +562,7 @@ function ServicesManager({ vendorId }: { vendorId: string }) {
       await vendorsApi.deleteService(id);
       qc.invalidateQueries({ queryKey: ["vendor", vendorId, "services"] });
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Delete failed");
+      toast.error(e instanceof Error ? e.message : t("vendor_manage.delete_failed"));
     }
   };
 
@@ -570,42 +571,42 @@ function ServicesManager({ vendorId }: { vendorId: string }) {
   return (
     <div className="space-y-3">
       <Card className="space-y-3">
-        <h2 className="text-sm font-semibold">Add a service</h2>
+        <h2 className="text-sm font-semibold">{t("vendor_manage.add_service")}</h2>
         <Input
-          label="Name"
+          label={t("vendor_manage.service_name")}
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
         <div className="grid grid-cols-2 gap-2">
           <Input
-            label="Price"
+            label={t("vendor_manage.service_price")}
             type="number"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
           />
         </div>
         <TextArea
-          label="Description"
+          label={t("vendor_manage.description")}
           rows={2}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
         <div className="flex justify-end">
           <Button onClick={() => add.mutate()} isLoading={add.isPending} size="sm">
-            <Plus className="me-1 h-4 w-4" /> Add service
+            <Plus className="me-1 h-4 w-4" /> {t("vendor_manage.add_service_btn")}
           </Button>
         </div>
       </Card>
 
       <Card>
         <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-sm font-semibold">Services</h2>
+          <h2 className="text-sm font-semibold">{t("vendor_manage.services_title")}</h2>
           <span className="text-xs text-muted-foreground">{services.length}</span>
         </div>
         {services.length === 0 ? (
           <p className="py-4 text-center text-xs text-muted-foreground">
             <Layers className="mx-auto mb-1 h-5 w-5 opacity-60" />
-            No services yet.
+            {t("vendor_manage.services_empty")}
           </p>
         ) : (
           <ul className="divide-y divide-border">
@@ -629,7 +630,7 @@ function ServicesManager({ vendorId }: { vendorId: string }) {
                     type="button"
                     onClick={() => void remove(s.id)}
                     className="inline-flex h-7 w-7 items-center justify-center rounded-full text-destructive hover:bg-destructive/10"
-                    aria-label="Delete service"
+                    aria-label={t("vendor_manage.delete_service")}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
