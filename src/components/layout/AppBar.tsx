@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import silavLockup from "@/assets/silav-lockup.png";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 
 // Pages that hide the full AppBar (detail views).
 const MINIMAL_BAR_PREFIXES = ["/vendors/", "/bookings/", "/reviews/"];
@@ -111,8 +112,8 @@ export function AppBar() {
             aria-label="Silav Weddings — home"
           >
             <img
-              src={silavLockup}
-              alt="Silav Weddings"
+              src={logoSrc}
+              alt={siteName}
               dir="ltr"
               className="h-14 max-w-[180px] object-contain sm:h-16 sm:max-w-[220px] md:h-20 md:max-w-[300px]"
             />
