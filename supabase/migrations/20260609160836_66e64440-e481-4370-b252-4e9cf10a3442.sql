@@ -1,0 +1,1 @@
+CREATE POLICY "Admins can delete covers images" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'covers' AND public.is_admin(auth.uid()));
