@@ -270,40 +270,67 @@ function TileEditDialog({
             )}
           </label>
 
-          <label className="block">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-              Label
-            </span>
-            <input
-              value={form.label}
-              onChange={(e) => set("label", e.target.value)}
-              className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
-            />
-          </label>
+          <div className="rounded-lg border border-border bg-muted/30 p-2">
+            <div className="mb-2 flex gap-1">
+              {LOCALES.map((loc) => (
+                <button
+                  key={loc.code}
+                  type="button"
+                  onClick={() => setActiveLocale(loc.code)}
+                  className={`flex-1 rounded-md px-2 py-1.5 text-[11px] font-medium transition ${
+                    activeLocale === loc.code
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-background text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {loc.name}
+                </button>
+              ))}
+            </div>
 
-          <label className="block">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-              Subtitle / description
-            </span>
-            <textarea
-              value={form.sub}
-              onChange={(e) => set("sub", e.target.value)}
-              rows={2}
-              className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-            />
-          </label>
+            {LOCALES.filter((l) => l.code === activeLocale).map((loc) => (
+              <div key={loc.code} className="space-y-3" dir={loc.dir}>
+                <label className="block">
+                  <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                    Label ({loc.name})
+                    {loc.code !== "en" && (
+                      <span className="ms-1 text-muted-foreground/60">— falls back to English if empty</span>
+                    )}
+                  </span>
+                  <input
+                    value={form.label_i18n[loc.code] ?? ""}
+                    onChange={(e) => setI18n("label_i18n", loc.code, e.target.value)}
+                    className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                  />
+                </label>
 
-          <label className="block">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-              Badge (optional)
-            </span>
-            <input
-              value={form.badge}
-              onChange={(e) => set("badge", e.target.value)}
-              placeholder="Popular, Featured…"
-              className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
-            />
-          </label>
+                <label className="block">
+                  <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                    Subtitle ({loc.name})
+                  </span>
+                  <textarea
+                    value={form.sub_i18n[loc.code] ?? ""}
+                    onChange={(e) => setI18n("sub_i18n", loc.code, e.target.value)}
+                    rows={2}
+                    className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                    Badge ({loc.name})
+                  </span>
+                  <input
+                    value={form.badge_i18n[loc.code] ?? ""}
+                    onChange={(e) => setI18n("badge_i18n", loc.code, e.target.value)}
+                    placeholder="Popular, Featured…"
+                    className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                  />
+                </label>
+              </div>
+            ))}
+          </div>
+
 
           <label className="flex items-center gap-2 text-sm">
             <input
