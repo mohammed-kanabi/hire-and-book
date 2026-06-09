@@ -1,72 +1,82 @@
 #!/usr/bin/env node
-// Fails if any locale is missing keys present in another locale, or has empty string values.
+// Fails if any locale is missing keys present in another locale, has empty values,
+// or has mismatched {{placeholders}} across languages.
 import { readdirSync, readFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const LOCALES_DIR = join(__dirname, '..', 'src', 'i18n', 'locales');
+const ROOT = join(__dirname, '..');
+const LOCALES_DIR = join(ROOT, 'src', 'i18n', 'locales');
 const LANGS = ['en', 'ar', 'ckb'];
+const PLURAL_SUFFIXES = ['_zero', '_one', '_two', '_few', '_many', '_other'];
+const stripPlural = (k) => {
+  for (const s of PLURAL_SUFFIXES) if (k.endsWith(s)) return { base: k.slice(0, -s.length), suffix: s };
+  return { base: k, suffix: null };
+};
+const localePath = (lang, ns) => relative(ROOT, join(LOCALES_DIR, lang, ns));
 
 function flatten(obj, prefix = '') {
   const out = {};
   for (const [k, v] of Object.entries(obj)) {
     const key = prefix ? `${prefix}.${k}` : k;
-    if (v && typeof v === 'object' && !Array.isArray(v)) {
-      Object.assign(out, flatten(v, key));
-    } else {
-      out[key] = v;
-    }
+    if (v && typeof v === 'object' && !Array.isArray(v)) Object.assign(out, flatten(v, key));
+    else out[key] = v;
   }
   return out;
 }
 
-const errors = [];
+const issues = []; // { type, ns, key, langs, detail }
 const namespaces = new Set();
-for (const lang of LANGS) {
-  for (const f of readdirSync(join(LOCALES_DIR, lang))) {
-    if (f.endsWith('.json')) namespaces.add(f);
-  }
-}
+for (const lang of LANGS)
+  for (const f of readdirSync(join(LOCALES_DIR, lang))) if (f.endsWith('.json')) namespaces.add(f);
 
 for (const ns of namespaces) {
   const flat = {};
   for (const lang of LANGS) {
-    const path = join(LOCALES_DIR, lang, ns);
     try {
-      flat[lang] = flatten(JSON.parse(readFileSync(path, 'utf8')));
+      flat[lang] = flatten(JSON.parse(readFileSync(join(LOCALES_DIR, lang, ns), 'utf8')));
     } catch (e) {
-      errors.push(`[${lang}/${ns}] cannot read: ${e.message}`);
+      issues.push({ type: 'parse', ns, key: '-', langs: [lang], detail: e.message });
       flat[lang] = {};
     }
   }
-  // i18next plural suffixes — each language declares its own plural forms,
-  // so we compare base keys and require at least one plural form per language.
-  const PLURAL_SUFFIXES = ['_zero', '_one', '_two', '_few', '_many', '_other'];
-  const stripPlural = (k) => {
-    for (const s of PLURAL_SUFFIXES) if (k.endsWith(s)) return { base: k.slice(0, -s.length), plural: true };
-    return { base: k, plural: false };
-  };
 
-  const baseKeys = new Map(); // base -> { plural: bool, langs: Set }
+  // base -> { suffixesByLang: { lang: Set<suffix|null> } }
+  const baseKeys = new Map();
   for (const lang of LANGS) {
     for (const key of Object.keys(flat[lang])) {
-      const { base, plural } = stripPlural(key);
-      if (!baseKeys.has(base)) baseKeys.set(base, { plural: false, langs: new Set() });
+      const { base, suffix } = stripPlural(key);
+      if (!baseKeys.has(base)) baseKeys.set(base, { suffixesByLang: {} });
       const entry = baseKeys.get(base);
-      if (plural) entry.plural = true;
-      entry.langs.add(lang);
+      (entry.suffixesByLang[lang] ??= new Set()).add(suffix);
 
       const v = flat[lang][key];
       if (typeof v === 'string' && v.trim() === '') {
-        errors.push(`[${lang}/${ns}] empty value for key: ${key}`);
+        issues.push({ type: 'empty', ns, key, langs: [lang] });
       }
     }
   }
 
-  // Placeholder consistency: {{var}} tokens must match across languages for the same key.
+  // Missing keys / plural forms
+  for (const [base, { suffixesByLang }] of baseKeys) {
+    const isPlural = Object.values(suffixesByLang).some((set) => [...set].some((s) => s !== null));
+    const presentLangs = LANGS.filter((l) => suffixesByLang[l]);
+    const missingLangs = LANGS.filter((l) => !suffixesByLang[l]);
+    if (missingLangs.length) {
+      issues.push({
+        type: isPlural ? 'missing-plural' : 'missing',
+        ns,
+        key: isPlural ? `${base}_*` : base,
+        langs: missingLangs,
+        detail: `present in: ${presentLangs.join(', ') || 'none'}`,
+      });
+    }
+  }
+
+  // Placeholder consistency
   const PLACEHOLDER_RE = /\{\{\s*([^{}\s]+?)\s*(?:,[^{}]*)?\}\}/g;
-  const extractPlaceholders = (s) => {
+  const extract = (s) => {
     if (typeof s !== 'string') return null;
     const set = new Set();
     for (const m of s.matchAll(PLACEHOLDER_RE)) set.add(m[1]);
@@ -77,7 +87,7 @@ for (const ns of namespaces) {
   for (const key of allKeys) {
     const perLang = {};
     for (const lang of LANGS) {
-      const ph = extractPlaceholders(flat[lang][key]);
+      const ph = extract(flat[lang][key]);
       if (ph) perLang[lang] = ph;
     }
     const langs = Object.keys(perLang);
@@ -88,33 +98,54 @@ for (const ns of namespaces) {
       const missing = [...ref].filter((p) => !cur.has(p));
       const extra = [...cur].filter((p) => !ref.has(p));
       if (missing.length || extra.length) {
-        errors.push(
-          `[${ns}] placeholder mismatch for key "${key}" between ${langs[0]} and ${langs[i]}: ` +
-            `${langs[0]}={${[...ref].join(',')}} ${langs[i]}={${[...cur].join(',')}}`,
-        );
-      }
-    }
-  }
-  for (const [base, { plural, langs }] of baseKeys) {
-    for (const lang of LANGS) {
-      if (langs.has(lang)) continue;
-      if (plural) {
-        // require at least one plural form for this base in this language
-        const hasAny = Object.keys(flat[lang]).some(
-          (k) => stripPlural(k).base === base,
-        );
-        if (!hasAny) errors.push(`[${lang}/${ns}] missing plural key: ${base}_*`);
-      } else {
-        errors.push(`[${lang}/${ns}] missing key: ${base}`);
+        issues.push({
+          type: 'placeholder',
+          ns,
+          key,
+          langs: [langs[i]],
+          detail:
+            `${langs[0]} has {${[...ref].join(',') || '∅'}}, ` +
+            `${langs[i]} has {${[...cur].join(',') || '∅'}}` +
+            (missing.length ? ` — missing: ${missing.join(',')}` : '') +
+            (extra.length ? ` — extra: ${extra.join(',')}` : ''),
+        });
       }
     }
   }
 }
 
-if (errors.length) {
-  console.error(`\n❌ i18n check failed (${errors.length} issue${errors.length === 1 ? '' : 's'}):\n`);
-  for (const e of errors) console.error('  - ' + e);
-  console.error('');
+if (issues.length) {
+  // Group: ns -> key -> issues[]
+  const byNs = new Map();
+  for (const i of issues) {
+    if (!byNs.has(i.ns)) byNs.set(i.ns, new Map());
+    const m = byNs.get(i.ns);
+    if (!m.has(i.key)) m.set(i.key, []);
+    m.get(i.key).push(i);
+  }
+
+  const LABEL = {
+    parse: 'parse error',
+    empty: 'empty value',
+    missing: 'missing key',
+    'missing-plural': 'missing plural forms',
+    placeholder: 'placeholder mismatch',
+  };
+
+  console.error(`\n❌ i18n check failed (${issues.length} issue${issues.length === 1 ? '' : 's'}):\n`);
+  for (const [ns, keys] of byNs) {
+    console.error(`── ${ns} ──`);
+    for (const [key, list] of keys) {
+      console.error(`  • ${key}`);
+      for (const it of list) {
+        const paths = it.langs.map((l) => localePath(l, ns)).join(', ');
+        console.error(`      [${LABEL[it.type]}] ${it.langs.join(', ')}`);
+        console.error(`        files: ${paths}`);
+        if (it.detail) console.error(`        ${it.detail}`);
+      }
+    }
+    console.error('');
+  }
   process.exit(1);
 }
 console.log(`✅ i18n check passed for [${LANGS.join(', ')}] across ${namespaces.size} namespace(s).`);
