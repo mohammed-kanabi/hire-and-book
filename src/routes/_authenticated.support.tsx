@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { MessageCircle, Send, Plus, ShieldCheck, Trash2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { AppShell } from "@/components/layout/AppShell";
 import { Card } from "@/components/common/Card";
@@ -36,6 +37,7 @@ type Msg = {
 };
 
 function SupportPage() {
+  const { t } = useTranslation("common");
   const { user } = useAuth();
   const qc = useQueryClient();
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -66,7 +68,7 @@ function SupportPage() {
     if (!(await checkRateLimit("support_thread"))) return;
     const { data, error } = await supabase
       .from("support_threads" as never)
-      .insert({ user_id: user.id, subject: "Support request" } as never)
+      .insert({ user_id: user.id, subject: t("support_page.subject_default") } as never)
       .select()
       .single();
     if (error) {
@@ -79,7 +81,7 @@ function SupportPage() {
 
   async function deleteThread(id: string) {
     if (!user) return;
-    if (!confirm("Delete this conversation? This cannot be undone.")) return;
+    if (!confirm(t("support_page.confirm_delete"))) return;
     const { error } = await supabase
       .from("support_threads" as never)
       .delete()
@@ -88,7 +90,7 @@ function SupportPage() {
       toast.error(error.message);
       return;
     }
-    toast.success("Conversation deleted");
+    toast.success(t("support_page.toast_deleted"));
     if (activeId === id) setActiveId(null);
     await qc.invalidateQueries({ queryKey: ["support-threads", user.id] });
   }
@@ -97,7 +99,7 @@ function SupportPage() {
     <AppShell wide>
       <div className="mb-4 flex items-center gap-2">
         <MessageCircle className="h-5 w-5 text-primary" />
-        <h1 className="text-xl font-bold">Chat with us</h1>
+        <h1 className="text-xl font-bold">{t("support_page.title")}</h1>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[320px_1fr]">
@@ -108,7 +110,7 @@ function SupportPage() {
             onClick={createThread}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90"
           >
-            <Plus className="h-4 w-4" /> New conversation
+            <Plus className="h-4 w-4" /> {t("support_page.new_conversation")}
           </button>
 
           {threadsQ.isLoading ? (
@@ -117,43 +119,43 @@ function SupportPage() {
             <Card className="text-center">
               <MessageCircle className="mx-auto h-8 w-8 text-primary" />
               <p className="mt-2 text-sm text-muted-foreground">
-                No conversations yet. Start one to chat with our team.
+                {t("support_page.empty_threads")}
               </p>
             </Card>
           ) : (
             <ul className="space-y-2">
-              {(threadsQ.data ?? []).map((t) => (
-                <li key={t.id}>
+              {(threadsQ.data ?? []).map((th) => (
+                <li key={th.id}>
                   <div
                     className={cn(
                       "group flex items-stretch rounded-xl border text-sm transition",
-                      activeId === t.id
+                      activeId === th.id
                         ? "border-primary bg-primary/10"
                         : "border-border bg-card hover:bg-accent",
                     )}
                   >
                     <button
-                      onClick={() => setActiveId(t.id)}
+                      onClick={() => setActiveId(th.id)}
                       className="flex-1 px-3 py-2.5 text-left"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-medium truncate">{t.subject}</span>
+                        <span className="font-medium truncate">{th.subject}</span>
                         <span className={cn(
                           "ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold",
-                          t.status === "open" ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" : "bg-muted text-muted-foreground",
+                          th.status === "open" ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" : "bg-muted text-muted-foreground",
                         )}>
-                          {t.status}
+                          {t(`status.${th.status === "open" ? "in_progress" : "completed"}`)}
                         </span>
                       </div>
                       <div className="mt-1 text-[11px] text-muted-foreground">
-                        {new Date(t.last_message_at).toLocaleString()}
+                        {new Date(th.last_message_at).toLocaleString()}
                       </div>
                     </button>
                     <button
-                      onClick={() => deleteThread(t.id)}
+                      onClick={() => deleteThread(th.id)}
                       className="flex items-center justify-center px-3 text-muted-foreground transition hover:text-destructive"
-                      aria-label="Delete conversation"
-                      title="Delete conversation"
+                      aria-label={t("support_page.delete_conversation")}
+                      title={t("support_page.delete_conversation")}
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -171,9 +173,9 @@ function SupportPage() {
           ) : (
             <Card className="flex h-full min-h-[60vh] flex-col items-center justify-center text-center">
               <ShieldCheck className="h-10 w-10 text-primary" />
-              <h3 className="mt-3 text-base font-semibold">Need help with anything?</h3>
+              <h3 className="mt-3 text-base font-semibold">{t("support_page.no_active_title")}</h3>
               <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-                Start a new conversation and our admin team will get back to you here.
+                {t("support_page.no_active_desc")}
               </p>
             </Card>
           )}
@@ -194,6 +196,7 @@ export function ChatPane({
   userId: string;
   isAdmin: boolean;
 }) {
+  const { t } = useTranslation("common");
   const qc = useQueryClient();
   const [body, setBody] = useState("");
   const [sending, setSending] = useState(false);
@@ -246,7 +249,7 @@ export function ChatPane({
           <div className="flex justify-center py-8"><LoadingSpinner /></div>
         ) : (msgsQ.data ?? []).length === 0 ? (
           <p className="py-10 text-center text-sm text-muted-foreground">
-            No messages yet. Send the first one!
+            {t("support_page.empty_messages")}
           </p>
         ) : (
           (msgsQ.data ?? []).map((m) => {
@@ -263,7 +266,7 @@ export function ChatPane({
                 >
                   {!mine && m.is_admin && (
                     <div className="mb-0.5 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide opacity-80">
-                      <ShieldCheck className="h-3 w-3" /> Admin
+                      <ShieldCheck className="h-3 w-3" /> {t("support_page.admin_label")}
                     </div>
                   )}
                   <div className="whitespace-pre-wrap break-words">{m.body}</div>
@@ -289,14 +292,14 @@ export function ChatPane({
           }}
           rows={1}
           maxLength={2000}
-          placeholder="Type a message…"
+          placeholder={t("support_page.message_placeholder")}
           className="min-h-[42px] max-h-32 flex-1 resize-none rounded-xl border border-border bg-background px-3 py-2.5 text-sm focus:border-primary focus:outline-none"
         />
         <button
           type="submit"
           disabled={sending || !body.trim()}
           className="flex h-[42px] w-[42px] items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition disabled:opacity-50"
-          aria-label="Send"
+          aria-label={t("support_page.send_aria")}
         >
           <Send className="h-4 w-4" />
         </button>
