@@ -6,6 +6,7 @@ import {
   BadgeCheck,
   CalendarCheck,
   Wallet,
+  Activity,
   FileText,
   Palette,
   Settings as SettingsIcon,
