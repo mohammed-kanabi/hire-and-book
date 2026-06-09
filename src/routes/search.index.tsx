@@ -234,8 +234,8 @@ function SearchPage() {
   ]);
 
   const heading = useMemo(
-    () => (term ? `Results for "${term}"` : "Discover vendors"),
-    [term],
+    () => (term ? t("search_page.results_for", { term }) : t("search_page.discover")),
+    [term, t],
   );
 
   const activeCount =
