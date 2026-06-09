@@ -14,6 +14,15 @@ export type VendorPortfolioInsert = T["vendor_portfolio"]["Insert"];
 
 export type VendorAvailability = T["vendor_availability"]["Row"];
 
+export type VendorPackage = T["vendor_packages"]["Row"];
+export type VendorPackageInsert = T["vendor_packages"]["Insert"];
+export type VendorPackageUpdate = T["vendor_packages"]["Update"];
+
+export type WeddingBudget = T["wedding_budgets"]["Row"];
+export type WeddingBudgetInsert = T["wedding_budgets"]["Insert"];
+export type WeddingBudgetItem = T["wedding_budget_items"]["Row"];
+export type WeddingBudgetItemInsert = T["wedding_budget_items"]["Insert"];
+
 export type Category = T["categories"]["Row"];
 
 export type BusinessType = Vendor["business_type"];

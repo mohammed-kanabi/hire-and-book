@@ -19,6 +19,7 @@ import {
   Pencil,
   ChevronRight,
   X,
+  Wallet,
 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
@@ -363,6 +364,7 @@ function CustomerTabs({ userId }: { userId: string }) {
       <Section title={t("profile_page.menu")}>
         <QuickRow to="/bookings" icon={<CalendarCheck className="h-4 w-4" />} label={t("profile_page.links.bookings")} />
         <QuickRow to="/saved" icon={<Heart className="h-4 w-4" />} iconTone="rose" label={t("profile_page.links.saved_vendors")} />
+        <QuickRow to="/budget" icon={<Wallet className="h-4 w-4" />} iconTone="amber" label="Wedding budget" />
         <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label={t("profile_page.links.messages")} badge={unread} />
         <QuickRow to="/support" icon={<LifeBuoy className="h-4 w-4" />} label={t("profile_page.links.support")} />
         <QuickRow to="/vendor/register" icon={<Briefcase className="h-4 w-4" />} iconTone="amber" label={t("profile_page.links.become_vendor")} />

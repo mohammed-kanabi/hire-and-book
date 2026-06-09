@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { MobileTabBar } from "./MobileTabBar";
 import { AppBar } from "./AppBar";
+import { CompareDock } from "@/components/vendors/CompareDock";
 
 export interface AppShellProps {
   children: ReactNode;
@@ -36,6 +37,7 @@ export function AppShell({
             {children}
           </div>
         </main>
+        {!hideMobileTabBar && <CompareDock />}
         {!hideMobileTabBar && <MobileTabBar />}
       </div>
     </div>

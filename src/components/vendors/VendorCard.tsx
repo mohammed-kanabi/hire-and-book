@@ -1,12 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { MapPin, ShieldCheck, Award, Star, ArrowUpRight } from "lucide-react";
+import { MapPin, ShieldCheck, Award, Star, ArrowUpRight, GitCompareArrows } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import type { Vendor } from "@/@types/vendor.types";
+import { useCompareList } from "@/hooks/useCompareList";
 
 export function VendorCard({ vendor }: { vendor: Vendor }) {
   const { t } = useTranslation("vendors");
   const rating = Number(vendor.rating) || 0;
+  const { toggle, has } = useCompareList();
+  const inCompare = has(vendor.id);
 
   return (
     <Link
@@ -46,9 +49,27 @@ export function VendorCard({ vendor }: { vendor: Vendor }) {
               </span>
             )}
           </div>
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-foreground opacity-0 shadow-md transition-all duration-300 group-hover:opacity-100 group-hover:rotate-45">
-            <ArrowUpRight className="h-4 w-4" />
-          </span>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                toggle(vendor.id);
+              }}
+              aria-label={inCompare ? "Remove from compare" : "Add to compare"}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-full shadow-md transition-colors ${
+                inCompare
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-white/95 text-foreground hover:bg-primary hover:text-primary-foreground"
+              }`}
+            >
+              <GitCompareArrows className="h-4 w-4" />
+            </button>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-foreground opacity-0 shadow-md transition-all duration-300 group-hover:opacity-100 group-hover:rotate-45">
+              <ArrowUpRight className="h-4 w-4" />
+            </span>
+          </div>
         </div>
 
         {/* Bottom overlay info */}

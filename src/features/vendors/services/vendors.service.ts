@@ -240,4 +240,52 @@ export const vendorsApi = {
     const { error } = await supabase.from("vendor_availability").delete().eq("id", id);
     if (error) throw error;
   },
+
+  // ---- packages ----
+  async packages(vendorId: string) {
+    const { data, error } = await supabase
+      .from("vendor_packages")
+      .select("*")
+      .eq("vendor_id", vendorId)
+      .order("sort_order", { ascending: true })
+      .order("price", { ascending: true });
+    if (error) throw error;
+    return data ?? [];
+  },
+  async activePackages(vendorId: string) {
+    const { data, error } = await supabase
+      .from("vendor_packages")
+      .select("*")
+      .eq("vendor_id", vendorId)
+      .eq("is_active", true)
+      .order("price", { ascending: true });
+    if (error) throw error;
+    return data ?? [];
+  },
+  async addPackage(payload: Database["public"]["Tables"]["vendor_packages"]["Insert"]) {
+    const { data, error } = await supabase
+      .from("vendor_packages")
+      .insert(payload)
+      .select()
+      .single();
+    if (error) throw error;
+    return data;
+  },
+  async updatePackage(
+    id: string,
+    patch: Database["public"]["Tables"]["vendor_packages"]["Update"],
+  ) {
+    const { data, error } = await supabase
+      .from("vendor_packages")
+      .update(patch)
+      .eq("id", id)
+      .select()
+      .single();
+    if (error) throw error;
+    return data;
+  },
+  async deletePackage(id: string): Promise<void> {
+    const { error } = await supabase.from("vendor_packages").delete().eq("id", id);
+    if (error) throw error;
+  },
 };

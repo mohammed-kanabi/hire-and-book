@@ -31,14 +31,22 @@ import { vendorsApi } from "@/features/vendors";
 import { BUSINESS_TYPES } from "@/utils/validators";
 import { validateImage } from "@/utils/imageValidation";
 import type { BusinessType } from "@/@types/vendor.types";
+import { AvailabilityCalendar } from "@/components/vendors/AvailabilityCalendar";
+import { PackagesManager } from "@/components/vendors/PackagesManager";
 
-type VendorManageTab = "details" | "portfolio" | "services";
+type VendorManageTab = "details" | "portfolio" | "services" | "packages" | "calendar";
 
 export const Route = createFileRoute("/_authenticated/vendor/manage")({
   head: () => ({ meta: [{ title: "Manage vendor — Silav Weddings" }] }),
   validateSearch: (search): { tab: VendorManageTab } => {
     const tab = search.tab;
-    if (tab === "portfolio" || tab === "services") return { tab };
+    if (
+      tab === "portfolio" ||
+      tab === "services" ||
+      tab === "packages" ||
+      tab === "calendar"
+    )
+      return { tab };
     return { tab: "details" };
   },
   component: VendorManagePage,
@@ -177,10 +185,12 @@ function VendorManagePage() {
           }
           className="w-full"
         >
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="details">Details</TabsTrigger>
             <TabsTrigger value="portfolio">Photos</TabsTrigger>
             <TabsTrigger value="services">Services</TabsTrigger>
+            <TabsTrigger value="packages">Packages</TabsTrigger>
+            <TabsTrigger value="calendar">Calendar</TabsTrigger>
           </TabsList>
 
           <TabsContent value="details" className="mt-4">
@@ -193,6 +203,14 @@ function VendorManagePage() {
 
           <TabsContent value="services" className="mt-4">
             <ServicesManager vendorId={vendor.id} />
+          </TabsContent>
+
+          <TabsContent value="packages" className="mt-4">
+            <PackagesManager vendorId={vendor.id} />
+          </TabsContent>
+
+          <TabsContent value="calendar" className="mt-4">
+            <AvailabilityCalendar vendorId={vendor.id} />
           </TabsContent>
         </Tabs>
       </div>
