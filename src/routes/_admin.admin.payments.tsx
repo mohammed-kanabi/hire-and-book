@@ -80,7 +80,7 @@ function AdminWalletPage() {
           const { count, error } = await supabase
             .from("bookings")
             .select("id", { count: "exact", head: true })
-            .eq("status", s);
+            .eq("status", s as never);
           if (error) throw error;
           return [s, count ?? 0] as const;
         }),
