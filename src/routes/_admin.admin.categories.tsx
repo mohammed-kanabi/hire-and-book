@@ -67,14 +67,14 @@ function AdminCategoriesPage() {
   const q = useQuery({
     queryKey: ["admin", "categories"],
     queryFn: async (): Promise<CategoryRow[]> => {
-      const { data, error } = await supabase
-        .from("categories")
+      const { data, error } = await (supabase.from("categories") as any)
         .select("*")
         .order("sort_order", { ascending: true });
       if (error) throw error;
       return (data ?? []) as CategoryRow[];
     },
   });
+
 
   const save = useMutation({
     mutationFn: async (form: FormState) => {
