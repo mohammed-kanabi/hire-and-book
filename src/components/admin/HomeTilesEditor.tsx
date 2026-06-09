@@ -7,6 +7,9 @@ import { supabase } from "@/lib/supabase";
 import { useUpload } from "@/hooks/useUpload";
 import { ImageUploader } from "@/components/common/ImageUploader";
 
+export type LocaleCode = "en" | "ar" | "ckb";
+export type I18nMap = Partial<Record<LocaleCode, string>>;
+
 export type HomeTile = {
   id: string;
   tile_key: string;
@@ -18,7 +21,16 @@ export type HomeTile = {
   span_class: string;
   sort_order: number;
   is_active: boolean;
+  label_i18n: I18nMap;
+  sub_i18n: I18nMap;
+  badge_i18n: I18nMap;
 };
+
+const LOCALES: { code: LocaleCode; name: string; dir: "ltr" | "rtl" }[] = [
+  { code: "en", name: "English", dir: "ltr" },
+  { code: "ar", name: "العربية", dir: "rtl" },
+  { code: "ckb", name: "کوردی (Sorani)", dir: "rtl" },
+];
 
 const QUERY_KEY = ["admin", "home-tiles"] as const;
 
@@ -42,11 +54,14 @@ export function HomeTilesEditor() {
     mutationFn: async (tile: HomeTile) => {
       const { error } = await (supabase.from("home_category_tiles") as any)
         .update({
-          label: tile.label,
-          sub: tile.sub,
-          badge: tile.badge,
+          label: tile.label_i18n.en || tile.label,
+          sub: tile.sub_i18n.en || tile.sub,
+          badge: tile.badge_i18n.en || tile.badge,
           image_url: tile.image_url,
           is_active: tile.is_active,
+          label_i18n: tile.label_i18n,
+          sub_i18n: tile.sub_i18n,
+          badge_i18n: tile.badge_i18n,
         })
         .eq("id", tile.id);
       if (error) throw error;
@@ -150,12 +165,26 @@ function TileEditDialog({
   onSave: (tile: HomeTile) => void;
   saving: boolean;
 }) {
-  const [form, setForm] = useState<HomeTile>(tile);
+  const initialForm: HomeTile = {
+    ...tile,
+    label_i18n: { en: tile.label, ...(tile.label_i18n ?? {}) },
+    sub_i18n: { en: tile.sub, ...(tile.sub_i18n ?? {}) },
+    badge_i18n: { en: tile.badge, ...(tile.badge_i18n ?? {}) },
+  };
+  const [form, setForm] = useState<HomeTile>(initialForm);
   const [currentImageUrl, setCurrentImageUrl] = useState(tile.image_url);
+  const [activeLocale, setActiveLocale] = useState<LocaleCode>("en");
   const { remove } = useUpload();
 
   const set = <K extends keyof HomeTile>(k: K, v: HomeTile[K]) =>
     setForm((p) => ({ ...p, [k]: v }));
+
+  const setI18n = (
+    field: "label_i18n" | "sub_i18n" | "badge_i18n",
+    locale: LocaleCode,
+    value: string,
+  ) =>
+    setForm((p) => ({ ...p, [field]: { ...(p[field] ?? {}), [locale]: value } }));
 
   const handleImageChange = async (newUrl: string) => {
     if (currentImageUrl && currentImageUrl !== newUrl) {
@@ -241,40 +270,67 @@ function TileEditDialog({
             )}
           </label>
 
-          <label className="block">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-              Label
-            </span>
-            <input
-              value={form.label}
-              onChange={(e) => set("label", e.target.value)}
-              className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
-            />
-          </label>
+          <div className="rounded-lg border border-border bg-muted/30 p-2">
+            <div className="mb-2 flex gap-1">
+              {LOCALES.map((loc) => (
+                <button
+                  key={loc.code}
+                  type="button"
+                  onClick={() => setActiveLocale(loc.code)}
+                  className={`flex-1 rounded-md px-2 py-1.5 text-[11px] font-medium transition ${
+                    activeLocale === loc.code
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-background text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {loc.name}
+                </button>
+              ))}
+            </div>
 
-          <label className="block">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-              Subtitle / description
-            </span>
-            <textarea
-              value={form.sub}
-              onChange={(e) => set("sub", e.target.value)}
-              rows={2}
-              className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-            />
-          </label>
+            {LOCALES.filter((l) => l.code === activeLocale).map((loc) => (
+              <div key={loc.code} className="space-y-3" dir={loc.dir}>
+                <label className="block">
+                  <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                    Label ({loc.name})
+                    {loc.code !== "en" && (
+                      <span className="ms-1 text-muted-foreground/60">— falls back to English if empty</span>
+                    )}
+                  </span>
+                  <input
+                    value={form.label_i18n[loc.code] ?? ""}
+                    onChange={(e) => setI18n("label_i18n", loc.code, e.target.value)}
+                    className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                  />
+                </label>
 
-          <label className="block">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-              Badge (optional)
-            </span>
-            <input
-              value={form.badge}
-              onChange={(e) => set("badge", e.target.value)}
-              placeholder="Popular, Featured…"
-              className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
-            />
-          </label>
+                <label className="block">
+                  <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                    Subtitle ({loc.name})
+                  </span>
+                  <textarea
+                    value={form.sub_i18n[loc.code] ?? ""}
+                    onChange={(e) => setI18n("sub_i18n", loc.code, e.target.value)}
+                    rows={2}
+                    className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                    Badge ({loc.name})
+                  </span>
+                  <input
+                    value={form.badge_i18n[loc.code] ?? ""}
+                    onChange={(e) => setI18n("badge_i18n", loc.code, e.target.value)}
+                    placeholder="Popular, Featured…"
+                    className="mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                  />
+                </label>
+              </div>
+            ))}
+          </div>
+
 
           <label className="flex items-center gap-2 text-sm">
             <input
@@ -296,7 +352,7 @@ function TileEditDialog({
           </button>
           <button
             type="button"
-            disabled={saving || !form.label.trim()}
+            disabled={saving || !(form.label_i18n.en ?? "").trim()}
             onClick={() => onSave(form)}
             className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-50"
           >

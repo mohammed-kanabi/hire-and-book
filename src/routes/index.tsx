@@ -70,6 +70,9 @@ type HomeTileRow = {
   span_class: string;
   sort_order: number;
   is_active: boolean;
+  label_i18n?: Record<string, string> | null;
+  sub_i18n?: Record<string, string> | null;
+  badge_i18n?: Record<string, string> | null;
 };
 
 const homeTilesQuery = queryOptions({
@@ -126,7 +129,7 @@ function NotFoundBoundary() {
 }
 
 function HomePage() {
-  const { t } = useTranslate("common");
+  const { t, currentLang } = useTranslate("common");
   const { data: heroImages } = useSuspenseQuery(heroImagesQuery);
   const { data: featuredVendors = [] } = useQuery(featuredVendorsQuery);
   const { data: realMoments = [] } = useQuery(realMomentsQuery);
@@ -239,14 +242,25 @@ function HomePage() {
             },
           ];
 
+          const pickI18n = (
+            map: Record<string, string> | null | undefined,
+            fallback: string,
+          ): string => {
+            const v = map?.[currentLang];
+            if (v && v.trim()) return v;
+            const en = map?.en;
+            if (en && en.trim()) return en;
+            return fallback;
+          };
+
           const tiles: Tile[] =
             dbTiles.length > 0
               ? dbTiles.map((row) => ({
-                  label: row.label,
-                  sub: row.sub,
+                  label: pickI18n(row.label_i18n, row.label),
+                  sub: pickI18n(row.sub_i18n, row.sub),
                   img: row.image_url,
                   span: row.span_class,
-                  badge: row.badge || undefined,
+                  badge: pickI18n(row.badge_i18n, row.badge) || undefined,
                   variant:
                     row.variant === "featured" || row.variant === "wide"
                       ? row.variant
