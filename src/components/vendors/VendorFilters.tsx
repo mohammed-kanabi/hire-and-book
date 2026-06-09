@@ -2,9 +2,9 @@ import { useTranslation } from "react-i18next";
 
 import { Input, Select } from "@/components/forms";
 import { Button } from "@/components/common/Button";
-import { useCategories } from "@/services/queries/useCategories";
+import { useCategories } from "@/features/categories";
 import { BUSINESS_TYPES } from "@/utils/validators";
-import { localizedCategoryName } from "@/services/api/categories.api";
+import { localizedCategoryName } from "@/features/categories";
 import type { VendorFilters, VendorSort } from "@/@types/vendor.types";
 
 export interface VendorFiltersProps {

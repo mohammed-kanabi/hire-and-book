@@ -18,7 +18,7 @@ import {
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { useCategories } from "@/services/queries/useCategories";
+import { useCategories } from "@/features/categories";
 import { BUSINESS_TYPES } from "@/utils/validators";
 import { useTranslate } from "@/hooks/useTranslate";
 
