@@ -279,7 +279,7 @@ function HomePage() {
                         <div className="absolute inset-0 flex flex-col justify-between gap-4 p-5 text-primary-foreground sm:gap-6 sm:p-10 sm:flex-row sm:items-end">
                           <div className="max-w-xl">
                             <span className="mb-2 inline-block rounded-full bg-background/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur sm:mb-3 sm:text-xs">
-                              {t("home.categories.featured_badge")}
+                              {c.badge || t("home.categories.featured_badge")}
                             </span>
                             <p className="text-xl font-bold sm:text-3xl md:text-4xl">{c.label}</p>
                             <p className="mt-1 text-sm text-primary-foreground/80 sm:mt-2 sm:text-base">{c.sub}</p>
@@ -296,7 +296,7 @@ function HomePage() {
                         <div className="absolute bottom-3 left-3 right-3 text-primary-foreground sm:bottom-6 sm:left-6 sm:right-auto">
                           {c.variant === "featured" && (
                             <span className="mb-1.5 inline-block rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary-foreground sm:mb-3 sm:px-3 sm:py-1 sm:text-xs">
-                              {t("home.categories.popular_badge")}
+                              {c.badge || t("home.categories.popular_badge")}
                             </span>
                           )}
                           <p
