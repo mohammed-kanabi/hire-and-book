@@ -89,13 +89,15 @@ function AdminCategoriesPage() {
         sort_order: form.sort_order,
         is_active: form.is_active,
       };
+      const tbl = supabase.from("categories") as any;
       if (form.id) {
-        const { error } = await supabase.from("categories").update(payload).eq("id", form.id);
+        const { error } = await tbl.update(payload).eq("id", form.id);
         if (error) throw error;
       } else {
-        const { error } = await supabase.from("categories").insert(payload);
+        const { error } = await tbl.insert(payload);
         if (error) throw error;
       }
+
     },
     onSuccess: () => {
       toast.success("Category saved");
