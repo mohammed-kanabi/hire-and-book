@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
+    "dev:fresh": "rm -rf node_modules/.vite && bun install && vite dev",
     "build": "node scripts/check-i18n.mjs && vite build",
     "build:dev": "node scripts/check-i18n.mjs && vite build --mode development",
     "preview": "vite preview",
