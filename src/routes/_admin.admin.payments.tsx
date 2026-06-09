@@ -263,6 +263,91 @@ function AdminWalletPage() {
           </div>
 
           <section className="space-y-3">
+            <h2 className="text-sm font-semibold text-muted-foreground">
+              Backend consistency check
+            </h2>
+            <Card className="p-4 text-sm">
+              {check.isLoading ? (
+                <p className="text-muted-foreground">Cross-checking with database…</p>
+              ) : check.error ? (
+                <p className="text-rose-700">
+                  Check failed: {(check.error as Error).message}
+                </p>
+              ) : (
+                <>
+                  {(() => {
+                    const clientTotal = rows.length;
+                    const dbTotal = check.data!.total;
+                    const paidClient =
+                      totalsByStatus.completed.count + totalsByStatus.confirmed.count;
+                    const pendingClient = totalsByStatus.pending.count;
+                    const paidDb =
+                      check.data!.byStatus.completed + check.data!.byStatus.confirmed;
+                    const pendingDb = check.data!.byStatus.pending;
+                    const ok =
+                      clientTotal === dbTotal &&
+                      paidClient === paidDb &&
+                      pendingClient === pendingDb &&
+                      STATUSES.every(
+                        (s) => totalsByStatus[s].count === check.data!.byStatus[s],
+                      );
+                    return (
+                      <div className="space-y-2">
+                        <div
+                          className={cn(
+                            "rounded px-3 py-2 font-medium",
+                            ok
+                              ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200"
+                              : "bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200",
+                          )}
+                        >
+                          {ok
+                            ? "✓ Wallet totals match the database exactly."
+                            : "⚠ Mismatch between displayed totals and database counts."}
+                        </div>
+                        <div className="grid gap-2 sm:grid-cols-2">
+                          <div className="rounded border border-border p-2">
+                            <p className="text-xs text-muted-foreground">Total bookings</p>
+                            <p className="font-mono">
+                              UI: {clientTotal} · DB: {dbTotal}
+                            </p>
+                          </div>
+                          <div className="rounded border border-border p-2">
+                            <p className="text-xs text-muted-foreground">
+                              Paid (confirmed + completed)
+                            </p>
+                            <p className="font-mono">
+                              UI: {paidClient} · DB: {paidDb}
+                            </p>
+                          </div>
+                          <div className="rounded border border-border p-2">
+                            <p className="text-xs text-muted-foreground">Pending</p>
+                            <p className="font-mono">
+                              UI: {pendingClient} · DB: {pendingDb}
+                            </p>
+                          </div>
+                          <div className="rounded border border-border p-2">
+                            <p className="text-xs text-muted-foreground">Cancelled</p>
+                            <p className="font-mono">
+                              UI: {totalsByStatus.cancelled.count} · DB:{" "}
+                              {check.data!.byStatus.cancelled}
+                            </p>
+                          </div>
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                          UI = aggregated from rows shown above. DB = direct{" "}
+                          <code>count(*)</code> from Postgres per status.
+                        </p>
+                      </div>
+                    );
+                  })()}
+                </>
+              )}
+            </Card>
+          </section>
+
+
+          <section className="space-y-3">
             <h2 className="text-sm font-semibold text-muted-foreground">Recent transactions</h2>
             <div className="space-y-2">
               {rows.slice(0, 50).map((b) => (
