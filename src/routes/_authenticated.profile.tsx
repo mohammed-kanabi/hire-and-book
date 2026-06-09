@@ -231,6 +231,17 @@ function ProfileHero({
             <Mail className="h-3.5 w-3.5" />
             <span className="truncate">{user.email}</span>
           </p>
+
+          {/* Log out — old-style pill under profile */}
+          <button
+            type="button"
+            onClick={onSignOut}
+            aria-label={t("profile_page.log_out")}
+            className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-background px-5 text-sm font-medium text-foreground shadow-sm ring-1 ring-border/70 transition hover:bg-background/80 hover:shadow"
+          >
+            <LogOut className="h-4 w-4" />
+            <span>{t("profile_page.log_out")}</span>
+          </button>
         </div>
       </div>
     </div>
