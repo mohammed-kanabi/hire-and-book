@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabase";
 import { Card } from "@/components/common/Card";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { cn } from "@/lib/utils";
+import { downloadCSV, downloadPDFReport } from "@/lib/exporters";
 
 export const Route = createFileRoute("/_admin/admin/analytics")({
   head: () => ({ meta: [{ title: "Analytics — Admin" }] }),
