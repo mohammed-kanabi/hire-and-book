@@ -190,8 +190,8 @@ function AdminWalletPage() {
   const byCompany = useMemo(() => groupBy("vendor_id"), [rows]);
   const byPackage = useMemo(() => groupBy("service_id"), [rows]);
 
-  const setSearch = (patch: Partial<typeof search>) =>
-    navigate({ search: (prev) => ({ ...prev, ...patch }) });
+  const setSearch = (patch: Partial<WalletSearch>) =>
+    navigate({ search: (prev: WalletSearch) => ({ ...prev, ...patch }) });
 
   const hasFilters = !!(from || to || vendorId || serviceId);
 
