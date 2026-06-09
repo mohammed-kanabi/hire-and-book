@@ -286,6 +286,7 @@ function DetailsForm({
   vendor: NonNullable<Awaited<ReturnType<typeof vendorsApi.getByUser>>>;
   onSaved: () => void;
 }) {
+  const { t } = useTranslation("common");
   const [form, setForm] = useState<DetailsState>({
     business_name: vendor.business_name,
     business_type: vendor.business_type as BusinessType,
@@ -313,7 +314,7 @@ function DetailsForm({
   const save = useMutation({
     mutationFn: async () => {
       if (form.business_name.trim().length < 2) {
-        throw new Error("Business name is required");
+        throw new Error(t("vendor_manage.business_name_required"));
       }
       return vendorsApi.update(vendor.id, {
         business_name: form.business_name.trim(),
@@ -328,9 +329,9 @@ function DetailsForm({
     },
     onSuccess: () => {
       onSaved();
-      toast.success("Details saved");
+      toast.success(t("vendor_manage.details_saved"));
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : "Save failed"),
+    onError: (e) => toast.error(e instanceof Error ? e.message : t("vendor_manage.save_failed")),
   });
 
   const typeOptions = BUSINESS_TYPES.map((b) => ({ value: b, label: b }));
@@ -338,13 +339,13 @@ function DetailsForm({
   return (
     <Card className="space-y-3">
       <Input
-        label="Business name"
+        label={t("vendor_manage.business_name")}
         value={form.business_name}
         onChange={(e) => setForm({ ...form, business_name: e.target.value })}
         maxLength={120}
       />
       <Select
-        label="Category"
+        label={t("vendor_manage.category")}
         options={typeOptions}
         value={form.business_type}
         onChange={(e) =>
@@ -352,44 +353,44 @@ function DetailsForm({
         }
       />
       <TextArea
-        label="Description"
+        label={t("vendor_manage.description")}
         rows={4}
         value={form.description}
         onChange={(e) => setForm({ ...form, description: e.target.value })}
         maxLength={2000}
       />
       <Input
-        label="Address"
+        label={t("vendor_manage.address")}
         value={form.address}
         onChange={(e) => setForm({ ...form, address: e.target.value })}
       />
       <div className="grid grid-cols-2 gap-2">
         <Input
-          label="City"
+          label={t("vendor_manage.city")}
           value={form.city}
           onChange={(e) => setForm({ ...form, city: e.target.value })}
         />
         <Input
-          label="State / Region"
+          label={t("vendor_manage.state")}
           value={form.state}
           onChange={(e) => setForm({ ...form, state: e.target.value })}
         />
       </div>
       <div className="grid grid-cols-2 gap-2">
         <Input
-          label="Country"
+          label={t("vendor_manage.country")}
           value={form.country}
           onChange={(e) => setForm({ ...form, country: e.target.value })}
         />
         <Input
-          label="Postal code"
+          label={t("vendor_manage.postal_code")}
           value={form.postal_code}
           onChange={(e) => setForm({ ...form, postal_code: e.target.value })}
         />
       </div>
       <div className="flex justify-end">
         <Button onClick={() => save.mutate()} isLoading={save.isPending}>
-          <Save className="me-1.5 h-4 w-4" /> Save changes
+          <Save className="me-1.5 h-4 w-4" /> {t("vendor_manage.save_changes")}
         </Button>
       </div>
     </Card>
