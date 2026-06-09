@@ -172,6 +172,19 @@ export function ImageUploader({
         className="hidden"
         onChange={(e) => void handleFile(e.target.files?.[0])}
       />
+
+      {pendingFile && (
+        <ImageCropDialog
+          file={pendingFile}
+          aspect={cropAspect}
+          outputSize={resolvedOutputSize}
+          onCancel={() => setPendingFile(null)}
+          onConfirm={async (cropped) => {
+            setPendingFile(null);
+            await doUpload(cropped);
+          }}
+        />
+      )}
     </div>
   );
 }
