@@ -9,6 +9,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
 import { cn } from "@/lib/utils";
 import silavLockup from "@/assets/silav-lockup.png";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 
 interface NavLink {
   to: string;
@@ -19,6 +20,9 @@ interface NavLink {
 export function Navbar() {
   const { t } = useTranslate("common");
   const { isAuthenticated, isAdmin, signOut, profile, user } = useAuth();
+  const { website } = useSiteSettings();
+  const logoSrc = website.logo_url || silavLockup;
+  const siteName = website.site_name || "Silav Weddings";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -81,8 +85,8 @@ export function Navbar() {
           aria-label="Silav Weddings — home"
         >
           <img
-            src={silavLockup}
-            alt="Silav Weddings"
+            src={logoSrc}
+            alt={siteName}
             dir="ltr"
             className="h-10 max-w-[140px] object-contain sm:h-16 sm:max-w-[260px] md:h-20 md:max-w-[320px]"
           />
