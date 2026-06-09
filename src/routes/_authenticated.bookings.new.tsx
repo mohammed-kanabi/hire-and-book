@@ -249,7 +249,7 @@ function BookingsNewPage() {
                   </div>
                   {selectedPackage && packageFeatures.length > 0 && (
                     <div className="rounded-lg border bg-muted/30 p-3">
-                      <p className="mb-1.5 text-xs font-semibold">Included in this package</p>
+                      <p className="mb-1.5 text-xs font-semibold">{t("package_booking.included")}</p>
                       <ul className="space-y-1">
                         {packageFeatures.map((f, i) => (
                           <li key={i} className="flex items-start gap-1.5 text-xs">
