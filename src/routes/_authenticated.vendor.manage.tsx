@@ -39,7 +39,7 @@ type VendorManageTab = "details" | "portfolio" | "services" | "packages" | "cale
 export const Route = createFileRoute("/_authenticated/vendor/manage")({
   head: () => ({ meta: [{ title: "Manage vendor — Silav Weddings" }] }),
   validateSearch: (search): { tab: VendorManageTab } => {
-    const tab = (search as { tab?: string })?.tab;
+    const tab = (search as { tab?: string }).tab;
     if (
       tab === "portfolio" ||
       tab === "services" ||
