@@ -13,12 +13,13 @@ import {
   Save,
   Briefcase,
   Award,
-  Users,
-  CreditCard,
   FileText,
-  BadgeCheck,
   LifeBuoy,
   Settings as SettingsIcon,
+  Pencil,
+  ChevronRight,
+  X,
+  Sparkles,
 } from "lucide-react";
 
 import { AppShell } from "@/components/layout/AppShell";
@@ -36,7 +37,6 @@ export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({ meta: [{ title: "Profile — Silav Weddings" }] }),
   component: ProfilePage,
 });
-
 
 function ProfilePage() {
   const { user, profile, loading, signOut, refreshProfile } = useAuth();
@@ -56,7 +56,7 @@ function ProfilePage() {
 
   return (
     <AppShell>
-      <div className="space-y-5">
+      <div className="space-y-6 pb-4">
         <ProfileHero
           user={user}
           profile={profile}
@@ -79,7 +79,7 @@ function ProfilePage() {
   );
 }
 
-/* ---------------------- Unified hero + edit card ----------------------- */
+/* ---------------------- Hero with gradient backdrop --------------------- */
 
 function ProfileHero({
   user,
@@ -110,12 +110,6 @@ function ProfileHero({
   useEffect(() => setAvatar(profile?.avatar_url ?? ""), [profile?.avatar_url]);
 
   const displayName = name || emailName || "Member";
-  const initials = displayName
-    .split(" ")
-    .map((s: string) => s[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
   const roleLabel =
     role === "admin"
       ? t("profile_page.role_admin")
@@ -153,45 +147,64 @@ function ProfileHero({
   };
 
   return (
-    <Card padded={false} className="overflow-hidden border-border/60 select-none">
-      <div className="p-5">
-        <div className="flex items-start gap-4">
-          {/* Avatar */}
-          <div className="shrink-0">
-            <div className="w-24 overflow-hidden rounded-2xl ring-1 ring-border">
-              <ImageUploader
-                value={avatar}
-                onChange={handleAvatarChange}
-                bucket="avatars"
-                folder={user.id}
-                aspect="square"
-                compact
-              />
+    <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-card shadow-sm">
+      {/* Decorative gradient backdrop */}
+      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-br from-primary/25 via-primary/10 to-accent/40" />
+      <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl" />
+      <div className="absolute -left-12 top-6 h-32 w-32 rounded-full bg-accent/40 blur-3xl" />
+
+      <div className="relative px-5 pb-5 pt-6">
+        {/* Top row: role badge + sign out */}
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-background/70 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-primary shadow-sm ring-1 ring-border/60 backdrop-blur">
+            <ShieldCheck className="h-3 w-3" /> {roleLabel}
+          </span>
+          <button
+            type="button"
+            onClick={onSignOut}
+            aria-label={t("profile_page.log_out")}
+            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-background/70 px-3 text-xs font-medium text-foreground shadow-sm ring-1 ring-border/60 backdrop-blur hover:bg-background"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">{t("profile_page.log_out")}</span>
+          </button>
+        </div>
+
+        {/* Avatar centered */}
+        <div className="mt-6 flex flex-col items-center text-center">
+          <div className="relative">
+            <div className="h-28 w-28 overflow-hidden rounded-full bg-background p-1 shadow-xl ring-4 ring-background">
+              <div className="h-full w-full overflow-hidden rounded-full ring-1 ring-border/60">
+                <ImageUploader
+                  value={avatar}
+                  onChange={handleAvatarChange}
+                  bucket="avatars"
+                  folder={user.id}
+                  aspect="square"
+                  compact
+                />
+              </div>
             </div>
           </div>
 
-          {/* Identity block */}
-          <div className="min-w-0 flex-1 flex flex-col gap-1">
-            <span className="inline-flex w-fit items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
-              <ShieldCheck className="h-3 w-3" /> {roleLabel}
-            </span>
-
-            {editing ? (
-              <div className="mt-1 flex flex-wrap items-center gap-2">
-                <input
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder={t("profile_page.your_name")}
-                  autoFocus
-                  className="h-9 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-primary"
-                />
+          {/* Name */}
+          {editing ? (
+            <div className="mt-4 flex w-full max-w-sm flex-col items-stretch gap-2">
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={t("profile_page.your_name")}
+                autoFocus
+                className="h-11 w-full rounded-xl border border-input bg-background px-4 text-center text-base font-medium outline-none focus:border-primary"
+              />
+              <div className="flex items-center justify-center gap-2">
                 <button
                   type="button"
                   onClick={handleNameSave}
                   disabled={saving}
-                  className="inline-flex h-9 items-center gap-1 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground disabled:opacity-50"
+                  className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm disabled:opacity-50"
                 >
-                  <Save className="h-3.5 w-3.5" />
+                  <Save className="h-4 w-4" />
                   {saving ? "…" : t("profile_page.save")}
                 </button>
                 <button
@@ -200,48 +213,38 @@ function ProfileHero({
                     setEditing(false);
                     setName(initialName);
                   }}
-                  className="text-xs font-medium text-muted-foreground hover:text-foreground"
+                  className="inline-flex h-10 items-center justify-center gap-1 rounded-xl border border-border bg-background px-3 text-sm font-medium text-muted-foreground hover:text-foreground"
                 >
+                  <X className="h-4 w-4" />
                   {t("profile_page.cancel")}
                 </button>
               </div>
-            ) : (
-              <div className="flex items-center justify-between gap-2">
-                <h1 className="truncate text-lg font-bold text-foreground">
-                  {displayName}
-                </h1>
-                <button
-                  type="button"
-                  onClick={() => setEditing(true)}
-                  className="shrink-0 text-sm font-medium text-primary hover:underline"
-                >
-                  {t("profile_page.edit")}
-                </button>
-              </div>
-            )}
+            </div>
+          ) : (
+            <div className="mt-4 flex items-center gap-2">
+              <h1 className="truncate text-xl font-bold tracking-tight text-foreground">
+                {displayName}
+              </h1>
+              <button
+                type="button"
+                onClick={() => setEditing(true)}
+                aria-label={t("profile_page.edit")}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-background text-primary shadow-sm ring-1 ring-border/60 hover:bg-primary hover:text-primary-foreground"
+              >
+                <Pencil className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
 
-            <p className="flex items-center gap-1.5 truncate text-sm text-muted-foreground">
-              <Mail className="h-4 w-4 shrink-0" /> {user.email}
-            </p>
-          </div>
+          <p className="mt-1.5 flex items-center justify-center gap-1.5 text-sm text-muted-foreground">
+            <Mail className="h-3.5 w-3.5" />
+            <span className="truncate">{user.email}</span>
+          </p>
         </div>
-
-        {/* Log out at bottom */}
-        <button
-          type="button"
-          onClick={onSignOut}
-          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
-        >
-          <LogOut className="h-4 w-4" /> {t("profile_page.log_out")}
-        </button>
-
-        <span className="sr-only">{initials}</span>
       </div>
-    </Card>
+    </div>
   );
 }
-
-
 
 /* ----------------------------- Stat tile -------------------------------- */
 
@@ -260,19 +263,17 @@ function Stat({
 }) {
   const tone =
     iconTone === "rose"
-      ? "bg-rose-50 text-rose-600"
+      ? "bg-rose-500/15 text-rose-600"
       : iconTone === "amber"
-        ? "bg-amber-50 text-amber-600"
-        : "bg-primary/10 text-primary";
+        ? "bg-amber-500/15 text-amber-600"
+        : "bg-primary/15 text-primary";
   const body = (
-    <div className="h-full rounded-2xl border border-border/60 bg-card p-4 shadow-sm transition hover:border-primary/40 hover:shadow-md">
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-muted-foreground">{label}</span>
-        <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${tone}`}>
-          {icon}
-        </span>
-      </div>
-      <p className="mt-2 text-2xl font-bold text-foreground">{value}</p>
+    <div className="group h-full rounded-2xl border border-border/60 bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
+      <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${tone}`}>
+        {icon}
+      </span>
+      <p className="mt-3 text-2xl font-bold leading-none text-foreground">{value}</p>
+      <p className="mt-1 text-xs font-medium text-muted-foreground">{label}</p>
     </div>
   );
   return to ? (
@@ -283,7 +284,6 @@ function Stat({
     body
   );
 }
-
 
 /* ------------------------------ Helpers --------------------------------- */
 
@@ -296,6 +296,21 @@ const safeCount = async (
     return 0;
   }
 };
+
+/* ------------------------------ Section --------------------------------- */
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="space-y-2">
+      <h3 className="px-1 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+        {title}
+      </h3>
+      <div className="overflow-hidden rounded-2xl border border-border/60 bg-card shadow-sm divide-y divide-border/60">
+        {children}
+      </div>
+    </div>
+  );
+}
 
 /* --------------------------- Customer tabs ------------------------------ */
 
@@ -327,7 +342,7 @@ function CustomerTabs({ userId }: { userId: string }) {
   const unread = unreadMsgs.data ?? 0;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="grid grid-cols-2 gap-3">
         <Stat
           icon={<CalendarCheck className="h-4 w-4" />}
@@ -344,18 +359,14 @@ function CustomerTabs({ userId }: { userId: string }) {
         />
       </div>
 
-      <div className="space-y-2">
-        <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-          {t("profile_page.menu")}
-        </h3>
+      <Section title={t("profile_page.menu")}>
         <QuickRow to="/bookings" icon={<CalendarCheck className="h-4 w-4" />} label={t("profile_page.links.bookings")} />
-        <QuickRow to="/saved" icon={<Heart className="h-4 w-4" />} label={t("profile_page.links.saved_vendors")} />
+        <QuickRow to="/saved" icon={<Heart className="h-4 w-4" />} iconTone="rose" label={t("profile_page.links.saved_vendors")} />
         <QuickRow to="/messages" icon={<MessageCircle className="h-4 w-4" />} label={t("profile_page.links.messages")} badge={unread} />
         <QuickRow to="/support" icon={<LifeBuoy className="h-4 w-4" />} label={t("profile_page.links.support")} />
-        <QuickRow to="/vendor/register" icon={<Briefcase className="h-4 w-4" />} label={t("profile_page.links.become_vendor")} />
+        <QuickRow to="/vendor/register" icon={<Briefcase className="h-4 w-4" />} iconTone="amber" label={t("profile_page.links.become_vendor")} />
         <QuickRow to="/settings" icon={<SettingsIcon className="h-4 w-4" />} label={t("profile_page.links.settings")} />
-
-      </div>
+      </Section>
     </div>
   );
 }
@@ -382,7 +393,6 @@ function VendorTabs({ userId }: { userId: string }) {
     queryFn: () => vendorsApi.services(vendor!.id),
   });
 
-
   if (!vendor) {
     return (
       <Card className="text-center">
@@ -405,42 +415,48 @@ function VendorTabs({ userId }: { userId: string }) {
   const services = servicesQ.data ?? [];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="grid grid-cols-2 gap-3">
         <Stat
-          icon={<Briefcase className="h-4 w-4 text-primary" />}
+          icon={<Briefcase className="h-4 w-4" />}
           label={t("profile_page.stats.portfolio_items")}
           value={portfolio.length}
         />
         <Stat
-          icon={<Award className="h-4 w-4 text-amber-500" />}
+          icon={<Award className="h-4 w-4" />}
+          iconTone="amber"
           label={t("profile_page.stats.services")}
           value={services.length}
         />
       </div>
 
-      <Card>
-        <h3 className="mb-1 text-sm font-semibold">{vendor.business_name}</h3>
-        <p className="text-xs text-muted-foreground capitalize">
-          {vendor.business_type} · {t("profile_page.vendor.status")}: {vendor.verification_status}
-        </p>
-        <Link
-          to="/vendors/$vendorId"
-          params={{ vendorId: vendor.id }}
-          className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium hover:bg-accent"
-        >
-          {t("profile_page.vendor.view_public")}
-        </Link>
-      </Card>
-
-      <div className="space-y-2">
-        <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-          {t("profile_page.vendor.tools")}
-        </h3>
-        <QuickRow to="/vendor/manage" search={{ tab: "details" }} icon={<Briefcase className="h-4 w-4" />} label={t("profile_page.links.manage_listing")} />
-        <QuickRow to="/vendor/manage" search={{ tab: "portfolio" }} icon={<Award className="h-4 w-4" />} label={t("profile_page.links.photos_portfolio")} />
-        <QuickRow to="/vendor/manage" search={{ tab: "services" }} icon={<FileText className="h-4 w-4" />} label={t("profile_page.links.services_pricing")} />
+      <div className="overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-primary/10 via-card to-accent/20 p-5 shadow-sm">
+        <div className="flex items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+            <Store className="h-5 w-5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h3 className="truncate text-sm font-bold text-foreground">{vendor.business_name}</h3>
+            <p className="mt-0.5 text-xs capitalize text-muted-foreground">
+              {vendor.business_type} · {t("profile_page.vendor.status")}: {vendor.verification_status}
+            </p>
+            <Link
+              to="/vendors/$vendorId"
+              params={{ vendorId: vendor.id }}
+              className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90"
+            >
+              {t("profile_page.vendor.view_public")}
+              <ChevronRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
       </div>
+
+      <Section title={t("profile_page.vendor.tools")}>
+        <QuickRow to="/vendor/manage" search={{ tab: "details" }} icon={<Briefcase className="h-4 w-4" />} label={t("profile_page.links.manage_listing")} />
+        <QuickRow to="/vendor/manage" search={{ tab: "portfolio" }} icon={<Award className="h-4 w-4" />} iconTone="amber" label={t("profile_page.links.photos_portfolio")} />
+        <QuickRow to="/vendor/manage" search={{ tab: "services" }} icon={<FileText className="h-4 w-4" />} label={t("profile_page.links.services_pricing")} />
+      </Section>
     </div>
   );
 }
@@ -453,83 +469,63 @@ function AdminPanelLink() {
     <div className="space-y-3">
       <Link
         to="/admin"
-        className="flex items-center justify-center gap-2 rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/15 via-primary/10 to-accent/30 px-4 py-4 shadow-sm transition hover:shadow-md"
+        className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-primary/40 bg-gradient-to-br from-primary via-primary to-primary/80 px-5 py-4 text-primary-foreground shadow-lg shadow-primary/20 transition hover:shadow-xl"
       >
-        <ShieldCheck className="h-5 w-5 text-primary" />
-        <span className="text-sm font-semibold">{t("profile_page.admin.go_to_panel")}</span>
+        <span className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/10 blur-2xl" />
+        <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur">
+          <Sparkles className="h-5 w-5" />
+        </span>
+        <span className="relative flex-1">
+          <span className="block text-sm font-bold">{t("profile_page.admin.go_to_panel")}</span>
+        </span>
+        <ChevronRight className="relative h-5 w-5 transition group-hover:translate-x-1" />
       </Link>
-      <QuickRow to="/admin/support" icon={<LifeBuoy className="h-4 w-4" />} label={t("profile_page.admin.support_inbox")} />
+      <Section title={t("profile_page.menu")}>
+        <QuickRow to="/admin/support" icon={<LifeBuoy className="h-4 w-4" />} label={t("profile_page.admin.support_inbox")} />
+      </Section>
     </div>
   );
 }
 
-
 /* --------------------------- Small components --------------------------- */
-
-function QuickLink({
-  to,
-  icon,
-  variant = "default",
-  children,
-}: {
-  to: string;
-  icon: React.ReactNode;
-  variant?: "default" | "primary";
-  children: React.ReactNode;
-}) {
-  if (variant === "primary") {
-    return (
-      <Link
-        to={to}
-        className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-primary p-4 text-primary-foreground shadow-lg shadow-primary/20 transition active:scale-95"
-      >
-        <span className="[&_svg]:h-6 [&_svg]:w-6">{icon}</span>
-        <span className="text-xs font-semibold">{children}</span>
-      </Link>
-    );
-  }
-  return (
-    <Link
-      to={to}
-      className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-border/60 bg-card p-4 text-foreground shadow-sm transition hover:border-primary/40 hover:shadow-md active:scale-95"
-    >
-      <span className="text-primary [&_svg]:h-6 [&_svg]:w-6">{icon}</span>
-      <span className="text-xs font-semibold">{children}</span>
-    </Link>
-  );
-}
-
 
 function QuickRow({
   to,
   icon,
+  iconTone = "primary",
   label,
   badge,
   search,
 }: {
   to: string;
   icon: React.ReactNode;
+  iconTone?: "primary" | "rose" | "amber";
   label: string;
   badge?: number;
   search?: Record<string, string>;
 }) {
-  const { t } = useTranslate("common");
+  const tone =
+    iconTone === "rose"
+      ? "bg-rose-500/15 text-rose-600"
+      : iconTone === "amber"
+        ? "bg-amber-500/15 text-amber-600"
+        : "bg-primary/15 text-primary";
   return (
     <Link
       to={to}
       search={search}
-      className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium shadow-sm transition hover:bg-accent hover:shadow-md"
+      className="group flex items-center gap-3 bg-card px-4 py-3.5 text-sm font-medium transition hover:bg-accent/40"
     >
-      <span className="flex items-center gap-2.5">
-        <span className="text-primary">{icon}</span>
-        {label}
-        {badge && badge > 0 ? (
-          <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
-            {badge > 9 ? "9+" : badge}
-          </span>
-        ) : null}
+      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${tone}`}>
+        {icon}
       </span>
-      <span className="text-xs text-muted-foreground">{t("profile_page.links.open")}</span>
+      <span className="flex-1 truncate text-foreground">{label}</span>
+      {badge && badge > 0 ? (
+        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1.5 text-[10px] font-bold leading-none text-white">
+          {badge > 9 ? "9+" : badge}
+        </span>
+      ) : null}
+      <ChevronRight className="h-4 w-4 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-foreground" />
     </Link>
   );
 }
