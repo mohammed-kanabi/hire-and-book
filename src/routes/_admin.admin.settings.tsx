@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Settings as SettingsIcon, Save } from "lucide-react";
+import { Settings as SettingsIcon, Save, Image as ImageIcon, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { Card } from "@/components/common/Card";
+import { ImageUploader } from "@/components/common/ImageUploader";
+import { useAuth } from "@/hooks/useAuth";
 import { useSiteSettings, type WebsiteSettings } from "@/context/SiteSettingsContext";
 
 export const Route = createFileRoute("/_admin/admin/settings")({
@@ -20,12 +22,12 @@ const FIELDS: Array<{
   { key: "tagline", label: "Tagline", placeholder: "Short description" },
   { key: "contact_email", label: "Contact email", placeholder: "hello@example.com", type: "email" },
   { key: "support_phone", label: "Support phone", placeholder: "+1 555 0100" },
-  { key: "logo_url", label: "Logo URL", placeholder: "https://...", type: "url" },
   { key: "footer_text", label: "Footer text", placeholder: "© Your brand", type: "textarea" },
 ];
 
 function AdminSettingsPage() {
   const { website, updateWebsite, loading } = useSiteSettings();
+  const { user } = useAuth();
   const [form, setForm] = useState<WebsiteSettings>(website);
   const [saving, setSaving] = useState(false);
 
