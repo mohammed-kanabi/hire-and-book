@@ -8,6 +8,7 @@ import { Layers, Plus, Pencil, Trash2, Search, Eye, EyeOff, Sparkles } from "luc
 
 import { supabase } from "@/lib/supabase";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
+import { ImageUploader } from "@/components/common/ImageUploader";
 import { cn } from "@/lib/utils";
 import { translateCategoryName } from "@/lib/api/translate.functions";
 
@@ -415,11 +416,12 @@ function CategoryDialog({
             </Field>
           </div>
           <Field label={t("categories.image_url")}>
-            <input
+            <ImageUploader
               value={form.image_url}
-              onChange={(e) => set("image_url", e.target.value)}
-              placeholder="https://…"
-              className={input}
+              onChange={(url) => set("image_url", url)}
+              bucket="covers"
+              folder="categories"
+              aspect="wide"
             />
           </Field>
           <label className="mt-1 flex items-center gap-2 text-sm text-[#3A3335]">
