@@ -129,7 +129,7 @@ function AdminLayout() {
                 {showBadge ? (
                   <span
                     className={cn(
-                      "ml-auto hidden rounded-full px-1.5 py-0.5 text-[10px] font-semibold lg:inline-flex",
+                      "ms-auto hidden rounded-full px-1.5 py-0.5 text-[10px] font-semibold lg:inline-flex",
                       hasFail
                         ? "bg-rose-100 text-rose-700"
                         : "bg-amber-100 text-amber-800",
