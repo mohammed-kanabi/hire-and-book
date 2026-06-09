@@ -42,19 +42,57 @@ function money(n: number) {
   return n.toLocaleString(undefined, { maximumFractionDigits: 2 });
 }
 
+const STATUSES: BookingRow["status"][] = ["pending", "confirmed", "completed", "cancelled"];
+
 function AdminWalletPage() {
   const q = useQuery({
     queryKey: ["admin", "wallet"],
     queryFn: async () => {
-      const { data, error } = await supabase
+      // Page through ALL bookings (Supabase caps each request at 1000 rows)
+      const pageSize = 1000;
+      let from = 0;
+      const all: BookingRow[] = [];
+      // eslint-disable-next-line no-constant-condition
+      while (true) {
+        const { data, error } = await supabase
+          .from("bookings")
+          .select(
+            "id, customer_id, event_date, status, total_price, created_at, vendors(business_name)",
+          )
+          .order("created_at", { ascending: false })
+          .range(from, from + pageSize - 1);
+        if (error) throw error;
+        const batch = (data ?? []) as unknown as BookingRow[];
+        all.push(...batch);
+        if (batch.length < pageSize) break;
+        from += pageSize;
+      }
+      return all;
+    },
+  });
+
+  // Backend cross-check: ask Postgres directly for counts per status
+  const check = useQuery({
+    queryKey: ["admin", "wallet", "check"],
+    queryFn: async () => {
+      const results = await Promise.all(
+        STATUSES.map(async (s) => {
+          const { count, error } = await supabase
+            .from("bookings")
+            .select("id", { count: "exact", head: true })
+            .eq("status", s as never);
+          if (error) throw error;
+          return [s, count ?? 0] as const;
+        }),
+      );
+      const { count: total, error: totalErr } = await supabase
         .from("bookings")
-        .select(
-          "id, customer_id, event_date, status, total_price, created_at, vendors(business_name)",
-        )
-        .order("created_at", { ascending: false })
-        .limit(500);
-      if (error) throw error;
-      return (data ?? []) as unknown as BookingRow[];
+        .select("id", { count: "exact", head: true });
+      if (totalErr) throw totalErr;
+      return {
+        total: total ?? 0,
+        byStatus: Object.fromEntries(results) as Record<BookingRow["status"], number>,
+      };
     },
   });
 
@@ -223,6 +261,91 @@ function AdminWalletPage() {
               </Card>
             </section>
           </div>
+
+          <section className="space-y-3">
+            <h2 className="text-sm font-semibold text-muted-foreground">
+              Backend consistency check
+            </h2>
+            <Card className="p-4 text-sm">
+              {check.isLoading ? (
+                <p className="text-muted-foreground">Cross-checking with database…</p>
+              ) : check.error ? (
+                <p className="text-rose-700">
+                  Check failed: {(check.error as Error).message}
+                </p>
+              ) : (
+                <>
+                  {(() => {
+                    const clientTotal = rows.length;
+                    const dbTotal = check.data!.total;
+                    const paidClient =
+                      totalsByStatus.completed.count + totalsByStatus.confirmed.count;
+                    const pendingClient = totalsByStatus.pending.count;
+                    const paidDb =
+                      check.data!.byStatus.completed + check.data!.byStatus.confirmed;
+                    const pendingDb = check.data!.byStatus.pending;
+                    const ok =
+                      clientTotal === dbTotal &&
+                      paidClient === paidDb &&
+                      pendingClient === pendingDb &&
+                      STATUSES.every(
+                        (s) => totalsByStatus[s].count === check.data!.byStatus[s],
+                      );
+                    return (
+                      <div className="space-y-2">
+                        <div
+                          className={cn(
+                            "rounded px-3 py-2 font-medium",
+                            ok
+                              ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200"
+                              : "bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200",
+                          )}
+                        >
+                          {ok
+                            ? "✓ Wallet totals match the database exactly."
+                            : "⚠ Mismatch between displayed totals and database counts."}
+                        </div>
+                        <div className="grid gap-2 sm:grid-cols-2">
+                          <div className="rounded border border-border p-2">
+                            <p className="text-xs text-muted-foreground">Total bookings</p>
+                            <p className="font-mono">
+                              UI: {clientTotal} · DB: {dbTotal}
+                            </p>
+                          </div>
+                          <div className="rounded border border-border p-2">
+                            <p className="text-xs text-muted-foreground">
+                              Paid (confirmed + completed)
+                            </p>
+                            <p className="font-mono">
+                              UI: {paidClient} · DB: {paidDb}
+                            </p>
+                          </div>
+                          <div className="rounded border border-border p-2">
+                            <p className="text-xs text-muted-foreground">Pending</p>
+                            <p className="font-mono">
+                              UI: {pendingClient} · DB: {pendingDb}
+                            </p>
+                          </div>
+                          <div className="rounded border border-border p-2">
+                            <p className="text-xs text-muted-foreground">Cancelled</p>
+                            <p className="font-mono">
+                              UI: {totalsByStatus.cancelled.count} · DB:{" "}
+                              {check.data!.byStatus.cancelled}
+                            </p>
+                          </div>
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                          UI = aggregated from rows shown above. DB = direct{" "}
+                          <code>count(*)</code> from Postgres per status.
+                        </p>
+                      </div>
+                    );
+                  })()}
+                </>
+              )}
+            </Card>
+          </section>
+
 
           <section className="space-y-3">
             <h2 className="text-sm font-semibold text-muted-foreground">Recent transactions</h2>
