@@ -93,6 +93,9 @@ function AdminLink() {
 
 export function AppBar() {
   const { mode, setTheme } = useTheme();
+  const { website } = useSiteSettings();
+  const logoSrc = website.logo_url || silavLockup;
+  const siteName = website.site_name || "Silav Weddings";
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const minimal = MINIMAL_BAR_PREFIXES.some(
     (p) => pathname.startsWith(p) && pathname !== p.replace(/\/$/, ""),
