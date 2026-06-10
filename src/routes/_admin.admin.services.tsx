@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Briefcase, Search, Trash2, Clock, DollarSign, Store } from "lucide-react";
 
@@ -29,18 +28,16 @@ type ServiceRow = {
 
 function AdminServicesPage() {
   const qc = useQueryClient();
-  const listFn = useServerFn(adminListServices);
-  const deleteFn = useServerFn(adminDeleteService);
   const [search, setSearch] = useState("");
   const [pending, setPending] = useState<string | null>(null);
 
   const q = useQuery({
     queryKey: ["admin", "services"],
-    queryFn: async () => (await listFn()) as { services: ServiceRow[] },
+    queryFn: async () => (await adminListServices()) as { services: ServiceRow[] },
   });
 
   const del = useMutation({
-    mutationFn: async (id: string) => deleteFn({ data: { id } }),
+    mutationFn: async (id: string) => adminDeleteService({ id }),
     onMutate: (id) => setPending(id),
     onSettled: () => setPending(null),
     onSuccess: () => {

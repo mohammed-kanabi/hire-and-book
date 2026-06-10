@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import {
   Users as UsersIcon,
@@ -68,7 +67,6 @@ const ROLE_META: Record<
 function AdminUsersPage() {
   const qc = useQueryClient();
   const { user: currentUser } = useAuth();
-  const deleteUserFn = useServerFn(adminDeleteUser);
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<"all" | RoleKey>("all");
   const [sortBy, setSortBy] = useState<"newest" | "oldest" | "name">("newest");
@@ -118,7 +116,7 @@ function AdminUsersPage() {
   });
 
   const deleteUser = useMutation({
-    mutationFn: async (id: string) => deleteUserFn({ data: { userId: id } }),
+    mutationFn: async (id: string) => adminDeleteUser({ userId: id }),
     onMutate: (id) => setDeletingId(id),
     onSettled: () => setDeletingId(null),
     onSuccess: () => {

@@ -11,10 +11,10 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "Learn about Silav Weddings, the premier marketplace for finding and booking trusted wedding vendors across Kurdistan and Iraq." },
       { property: "og:title", content: "About — Silav Weddings" },
       { property: "og:description", content: "Learn about Silav Weddings, the premier marketplace for finding and booking trusted wedding vendors across Kurdistan and Iraq." },
-      { property: "og:url", content: "https://hubble-book.lovable.app/about" },
+      { property: "og:url", content: "https://silavweddings.com/about" },
     ],
     links: [
-      { rel: "canonical", href: "https://hubble-book.lovable.app/about" },
+      { rel: "canonical", href: "https://silavweddings.com/about" },
     ],
   }),
   component: AboutPage,

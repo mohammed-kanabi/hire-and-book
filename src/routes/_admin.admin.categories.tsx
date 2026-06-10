@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Layers, Plus, Pencil, Trash2, Search, Eye, EyeOff, Sparkles } from "lucide-react";
@@ -310,7 +309,6 @@ function CategoryDialog({
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) =>
     onChange({ ...form, [k]: v });
 
-  const translate = useServerFn(translateCategoryName);
   const [translating, setTranslating] = useState(false);
 
   const handleAiTranslate = async () => {
@@ -321,7 +319,7 @@ function CategoryDialog({
     }
     setTranslating(true);
     try {
-      const result = await translate({ data: { text } });
+      const result = await translateCategoryName({ text });
       onChange({
         ...form,
         name_ar: result.ar || form.name_ar,

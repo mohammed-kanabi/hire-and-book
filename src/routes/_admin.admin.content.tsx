@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { Plus, Save, Trash2 } from "lucide-react";
 
 import { ImageUploader } from "@/components/common/ImageUploader";
@@ -71,28 +70,25 @@ function AdminContentPage() {
 /* ============================== HERO GALLERY ============================== */
 
 function HeroGallerySection() {
-  const list = useServerFn(listAllHeroImages);
-  const upsert = useServerFn(upsertHeroImage);
-  const remove = useServerFn(deleteHeroImage);
   const qc = useQueryClient();
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["hero-gallery", "all"],
-    queryFn: () => list(),
+    queryFn: () => listAllHeroImages(),
   });
 
   const [draft, setDraft] = useState<HeroDraft>(emptyHero);
   const invalidate = () => qc.invalidateQueries({ queryKey: ["hero-gallery"] });
 
   const saveMutation = useMutation({
-    mutationFn: (row: HeroDraft) => upsert({ data: row }),
+    mutationFn: (row: HeroDraft) => upsertHeroImage(row),
     onSuccess: () => {
       invalidate();
       setDraft(emptyHero);
     },
   });
   const deleteMutation = useMutation({
-    mutationFn: (id: string) => remove({ data: { id } }),
+    mutationFn: (id: string) => deleteHeroImage({ id }),
     onSuccess: invalidate,
   });
 
@@ -130,7 +126,7 @@ function HeroGallerySection() {
             <li key={row.id} className="rounded-2xl border bg-card p-3">
               <HeroEditableRow
                 row={row}
-                onSave={(next) => upsert({ data: { ...next, id: row.id } }).then(invalidate)}
+                onSave={(next) => upsertHeroImage({ ...next, id: row.id }).then(invalidate)}
                 onDelete={() => deleteMutation.mutate(row.id)}
               />
             </li>
@@ -266,28 +262,25 @@ function HeroEditableRow({
 /* ============================== REAL MOMENTS ============================== */
 
 function RealMomentsSection() {
-  const list = useServerFn(listAllRealMoments);
-  const upsert = useServerFn(upsertRealMoment);
-  const remove = useServerFn(deleteRealMoment);
   const qc = useQueryClient();
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["real-moments", "all"],
-    queryFn: () => list(),
+    queryFn: () => listAllRealMoments(),
   });
 
   const [draft, setDraft] = useState<MomentDraft>(emptyMoment);
   const invalidate = () => qc.invalidateQueries({ queryKey: ["real-moments"] });
 
   const saveMutation = useMutation({
-    mutationFn: (row: MomentDraft) => upsert({ data: row }),
+    mutationFn: (row: MomentDraft) => upsertRealMoment(row),
     onSuccess: () => {
       invalidate();
       setDraft(emptyMoment);
     },
   });
   const deleteMutation = useMutation({
-    mutationFn: (id: string) => remove({ data: { id } }),
+    mutationFn: (id: string) => deleteRealMoment({ id }),
     onSuccess: invalidate,
   });
 
@@ -325,7 +318,7 @@ function RealMomentsSection() {
             <li key={row.id} className="rounded-2xl border bg-card p-3">
               <MomentEditableRow
                 row={row}
-                onSave={(next) => upsert({ data: { ...next, id: row.id } }).then(invalidate)}
+                onSave={(next) => upsertHeroImage({ ...next, id: row.id }).then(invalidate)}
                 onDelete={() => deleteMutation.mutate(row.id)}
               />
             </li>

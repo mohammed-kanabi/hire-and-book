@@ -11,10 +11,10 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Get in touch with Silav Weddings for support, partnerships, or vendor inquiries." },
       { property: "og:title", content: "Contact — Silav Weddings" },
       { property: "og:description", content: "Get in touch with Silav Weddings for support, partnerships, or vendor inquiries." },
-      { property: "og:url", content: "https://hubble-book.lovable.app/contact" },
+      { property: "og:url", content: "https://silavweddings.com/contact" },
     ],
     links: [
-      { rel: "canonical", href: "https://hubble-book.lovable.app/contact" },
+      { rel: "canonical", href: "https://silavweddings.com/contact" },
     ],
   }),
   component: ContactPage,

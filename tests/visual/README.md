@@ -15,7 +15,7 @@ bun run test:visual
 bun run test:visual:update
 
 # Run against a deployed preview
-PLAYWRIGHT_BASE_URL=https://your-preview.lovable.app bun run test:visual
+PLAYWRIGHT_BASE_URL=https://silavweddings.com bun run test:visual
 ```
 
 Baselines are stored next to the spec under `pages.spec.ts-snapshots/`.

@@ -95,10 +95,10 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Browse trusted wedding vendors and book in minutes." },
       { property: "og:title", content: "Silav Weddings — Vendor Marketplace & Bookings" },
       { property: "og:description", content: "Browse trusted wedding vendors, view portfolios, and book your perfect team in minutes." },
-      { property: "og:url", content: "https://hubble-book.lovable.app/" },
+      { property: "og:url", content: "https://silavweddings.com/" },
     ],
     links: [
-      { rel: "canonical", href: "https://hubble-book.lovable.app/" },
+      { rel: "canonical", href: "https://silavweddings.com/" },
     ],
   }),
   loader: ({ context }) => {
@@ -202,7 +202,7 @@ function HomePage() {
               label: t("home.categories.photographers"),
               sub: countLabel("photography"),
               img: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&q=80&w=800",
-              span: "h-56 sm:h-72",
+              span: "col-span-1 h-52 sm:h-64",
             },
             {
               label: t("home.categories.venues"),
@@ -210,26 +210,26 @@ function HomePage() {
                 ? t("home.categories.verified_venues", { count: vendorStats.venue })
                 : t("home.categories.venues_default_sub"),
               img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1200",
-              span: "col-span-2 h-56 sm:h-72 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[576px]",
+              span: "col-span-2 h-60 sm:h-72 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[576px]",
               variant: "featured",
             },
             {
               label: t("home.categories.entertainment"),
               sub: countLabel("entertainment"),
               img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=800",
-              span: "h-56 sm:h-72",
+              span: "col-span-1 h-52 sm:h-64",
             },
             {
               label: t("home.categories.caterers"),
               sub: countLabel("catering"),
               img: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=800",
-              span: "col-span-2 h-56 sm:h-80 lg:col-span-2",
+              span: "col-span-2 h-56 sm:h-72 lg:col-span-2",
             },
             {
               label: t("home.categories.decoration"),
               sub: countLabel("decoration"),
               img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=800",
-              span: "col-span-2 h-56 sm:h-80 md:col-span-1 lg:col-span-2",
+              span: "col-span-1 h-52 sm:h-64 md:col-span-1 lg:col-span-2",
             },
             {
               label: t("home.categories.other"),
@@ -237,7 +237,7 @@ function HomePage() {
                 ? t("home.categories.more_pros", { count: vendorStats.other })
                 : t("home.categories.other_default_sub"),
               img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1200",
-              span: "col-span-4 h-72 sm:h-80 md:col-span-3 lg:col-span-4",
+              span: "col-span-2 h-64 sm:h-80 md:col-span-3 lg:col-span-4",
               variant: "wide",
             },
           ];
@@ -269,7 +269,7 @@ function HomePage() {
               : fallbackTiles;
 
           return (
-            <div className="grid grid-cols-4 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-2 grid-flow-dense gap-3 sm:gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
               {tiles.map((c, i) => (
                 <motion.div
                   key={c.label}
@@ -307,24 +307,24 @@ function HomePage() {
                     ) : (
                       <>
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
-                        <div className="absolute bottom-3 left-3 right-3 text-primary-foreground sm:bottom-6 sm:left-6 sm:right-auto">
+                        <div className="absolute bottom-3 left-3 right-3 text-primary-foreground sm:bottom-5 sm:left-5">
                           {c.variant === "featured" && (
                             <span className="mb-1.5 inline-block rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary-foreground sm:mb-3 sm:px-3 sm:py-1 sm:text-xs">
                               {c.badge || t("home.categories.popular_badge")}
                             </span>
                           )}
                           <p
-                            className={`font-semibold ${
-                              c.variant === "featured" ? "text-xs font-bold leading-tight sm:text-3xl" : "text-xs leading-tight sm:text-xl"
+                            className={`font-semibold leading-tight ${
+                              c.variant === "featured" ? "text-sm sm:text-2xl" : "text-xs sm:text-base"
                             }`}
                           >
                             {c.label}
                           </p>
                           <p
-                            className={`text-primary-foreground/80 ${
+                            className={`mt-0.5 text-primary-foreground/80 ${
                               c.variant === "featured"
-                                ? "line-clamp-2 text-[11px] leading-snug sm:line-clamp-none sm:text-lg"
-                                : "line-clamp-2 text-[11px] leading-snug sm:line-clamp-none sm:text-sm"
+                                ? "line-clamp-2 text-[10px] leading-snug sm:text-sm"
+                                : "hidden sm:block line-clamp-2 text-[10px] leading-snug sm:text-xs"
                             }`}
                           >
                             {c.sub}

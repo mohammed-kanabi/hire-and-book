@@ -1,14 +1,10 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "silav-weddings",
   "private": true,
   "sideEffects": false,
   "type": "module",
   "scripts": {
-    "predev": "rm -rf node_modules/.vite",
-    "dev": "node scripts/dev-with-watchdog.mjs",
-    "dev:plain": "vite dev",
-    "dev:fresh": "rm -rf node_modules/.vite && bun install && vite dev",
-    "dev:clean-install": "rm -rf node_modules package-lock.json yarn.lock && bun install && rm -rf node_modules/.vite && vite dev",
+    "dev": "vite dev",
     "build": "node scripts/check-i18n.mjs && vite build",
     "build:dev": "node scripts/check-i18n.mjs && vite build --mode development",
     "preview": "vite preview",
@@ -51,7 +47,6 @@
     "@tailwindcss/vite": "^4.2.1",
     "@tanstack/react-query": "^5.83.0",
     "@tanstack/react-router": "^1.168.25",
-    "@tanstack/react-start": "^1.167.50",
     "@tanstack/router-plugin": "^1.167.28",
     "@tanstack/zod-adapter": "^1.167.0",
     "@use-gesture/react": "^10.3.1",
@@ -83,8 +78,8 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^0.55.0",
     "@eslint/js": "^9.32.0",
-    "@lovable.dev/vite-tanstack-config": "2.3.2",
     "@playwright/test": "^1.60.0",
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
@@ -98,7 +93,6 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^15.15.0",
-    "nitro": "3.0.260603-beta",
     "prettier": "^3.7.3",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",

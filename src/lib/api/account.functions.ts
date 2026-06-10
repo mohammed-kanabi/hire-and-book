@@ -1,15 +1,10 @@
-import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { supabase } from "@/integrations/supabase/client";
 
-/**
- * Permanently delete the signed-in user's auth record.
- * `profiles` and dependent rows cascade via FK ON DELETE.
- */
-export const deleteMyAccount = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.auth.admin.deleteUser(context.userId);
-    if (error) throw new Error(error.message);
-    return { ok: true };
+/** Permanently delete the signed-in user via the delete-user Edge Function. */
+export async function deleteMyAccount() {
+  const { data, error } = await supabase.functions.invoke("delete-user", {
+    body: { deleteCurrentUser: true },
   });
+  if (error) throw new Error(error.message);
+  return data as { ok: boolean };
+}

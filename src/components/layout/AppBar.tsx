@@ -131,7 +131,7 @@ export function AppBar() {
               <button
                 type="button"
                 aria-label="Theme"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent outline-none focus:outline-none"
               >
                 {mode === "system" ? (
                   <Monitor className="h-[1.15rem] w-[1.15rem]" />

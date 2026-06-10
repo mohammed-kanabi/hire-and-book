@@ -53,10 +53,10 @@ export const Route = createFileRoute("/vendors/$vendorId")({
         { property: "og:title", content: `${name} — Silav Weddings` },
         { property: "og:description", content: description },
         { property: "og:type", content: "profile" },
-        { property: "og:url", content: `https://hubble-book.lovable.app/vendors/${params.vendorId}` },
+        { property: "og:url", content: `https://silavweddings.com/vendors/${params.vendorId}` },
       ],
       links: [
-        { rel: "canonical", href: `https://hubble-book.lovable.app/vendors/${params.vendorId}` },
+        { rel: "canonical", href: `https://silavweddings.com/vendors/${params.vendorId}` },
       ],
     };
   },

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import {
   KeyRound,
@@ -467,8 +466,6 @@ function DangerZone() {
   const [confirmText, setConfirmText] = useState("");
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
-  const deleteFn = useServerFn(deleteMyAccount);
-
   const onConfirm = async () => {
     if (confirmText !== "DELETE") {
       toast.error(t("settings_page.toast_type_delete"));
@@ -476,7 +473,7 @@ function DangerZone() {
     }
     setBusy(true);
     try {
-      await deleteFn({});
+      await deleteMyAccount();
       await supabase.auth.signOut();
       toast.success(t("settings_page.toast_account_deleted"));
       navigate({ to: "/" });
