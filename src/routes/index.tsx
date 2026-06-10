@@ -260,18 +260,23 @@ function HomePage() {
           // generates CSS for class names it can see in source files — a span
           // string coming from the database would be purged and break the grid.
           // Mobile: row 1 = 3 tiles, row 2 = 2 tiles, row 3 = 1 full-width tile.
+          // This page always renders inside the fixed ~430px mobile frame
+          // (AppShell max-w), so the grid must stay 2 columns at EVERY screen
+          // size. md:/lg: prefixes respond to the browser window, not the
+          // frame, so they would wrongly cram 3–4 tiny columns into the frame
+          // on desktop. Keep spans breakpoint-free.
           const LAYOUT: { span: string; variant: "default" | "featured" | "wide" }[] = [
-            { span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[230px]", variant: "default" },
-            { span: "col-span-2 h-44 sm:col-span-2 sm:h-64 md:col-span-2 md:h-[230px]", variant: "featured" },
-            { span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[230px]", variant: "default" },
-            { span: "col-span-3 h-44 sm:col-span-2 sm:h-52 md:col-span-1 md:h-[230px] lg:col-span-2", variant: "default" },
-            { span: "col-span-3 h-44 sm:col-span-1 sm:h-52 md:col-span-1 md:h-[230px] lg:col-span-2", variant: "default" },
-            { span: "col-span-6 h-52 sm:col-span-2 sm:h-64 md:col-span-3 md:h-[230px] lg:col-span-4", variant: "wide" },
+            { span: "col-span-1 h-48", variant: "default" },
+            { span: "col-span-2 h-60", variant: "featured" },
+            { span: "col-span-1 h-48", variant: "default" },
+            { span: "col-span-1 h-48", variant: "default" },
+            { span: "col-span-1 h-48", variant: "default" },
+            { span: "col-span-2 h-52", variant: "wide" },
           ];
-          const fallbackLayout = { span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[230px]", variant: "default" as const };
+          const fallbackLayout = { span: "col-span-1 h-48", variant: "default" as const };
 
           return (
-            <div className="grid grid-flow-dense grid-cols-6 gap-2 sm:grid-cols-2 sm:gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
+            <div className="grid grid-flow-dense grid-cols-2 gap-3">
               {tiles.map((c, i) => {
                 const layout = LAYOUT[i] ?? fallbackLayout;
                 return (
@@ -311,7 +316,7 @@ function HomePage() {
                     ) : (
                       <>
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
-                        <div className="absolute bottom-3 left-3 right-3 text-primary-foreground sm:bottom-6 sm:left-6 sm:right-auto">
+                        <div className="absolute bottom-3 left-3 right-3 text-primary-foreground sm:bottom-5 sm:left-5 sm:right-5">
                           {layout.variant === "featured" && (
                             <span className="mb-1.5 inline-block rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary-foreground sm:mb-3 sm:px-3 sm:py-1 sm:text-xs">
                               {c.badge || t("home.categories.popular_badge")}
@@ -319,7 +324,9 @@ function HomePage() {
                           )}
                           <p
                             className={`font-semibold leading-tight ${
-                              layout.variant === "featured" ? "text-sm sm:text-2xl" : "text-xs sm:text-sm"
+                              layout.variant === "featured"
+                                ? "text-2xl"
+                                : "truncate text-base"
                             }`}
                           >
                             {c.label}
@@ -327,8 +334,8 @@ function HomePage() {
                           <p
                             className={`mt-0.5 text-primary-foreground/80 ${
                               layout.variant === "featured"
-                                ? "line-clamp-2 text-[11px] leading-snug sm:text-sm"
-                                : "hidden sm:block text-[10px] leading-snug"
+                                ? "line-clamp-2 text-sm leading-snug"
+                                : "truncate text-xs leading-snug"
                             }`}
                           >
                             {c.sub}
