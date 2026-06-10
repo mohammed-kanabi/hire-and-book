@@ -185,12 +185,12 @@ function VendorManagePage() {
           }
           className="w-full"
         >
-          <TabsList className="grid w-full grid-cols-5">
-            <TabsTrigger value="details">{t("vendor_manage.tabs.details")}</TabsTrigger>
-            <TabsTrigger value="portfolio">{t("vendor_manage.tabs.photos")}</TabsTrigger>
-            <TabsTrigger value="services">{t("vendor_manage.tabs.services")}</TabsTrigger>
-            <TabsTrigger value="packages">{t("vendor_manage.tabs.packages")}</TabsTrigger>
-            <TabsTrigger value="calendar">{t("vendor_manage.tabs.calendar")}</TabsTrigger>
+          <TabsList className="flex w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-5">
+            <TabsTrigger value="details" className="shrink-0 sm:shrink">{t("vendor_manage.tabs.details")}</TabsTrigger>
+            <TabsTrigger value="portfolio" className="shrink-0 sm:shrink">{t("vendor_manage.tabs.photos")}</TabsTrigger>
+            <TabsTrigger value="services" className="shrink-0 sm:shrink">{t("vendor_manage.tabs.services")}</TabsTrigger>
+            <TabsTrigger value="packages" className="shrink-0 sm:shrink">{t("vendor_manage.tabs.packages")}</TabsTrigger>
+            <TabsTrigger value="calendar" className="shrink-0 sm:shrink">{t("vendor_manage.tabs.calendar")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="details" className="mt-4">

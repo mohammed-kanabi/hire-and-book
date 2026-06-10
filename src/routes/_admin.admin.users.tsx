@@ -206,7 +206,7 @@ function AdminUsersPage() {
 
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative flex-1 min-w-[220px]">
+        <div className="relative flex-1 min-w-[140px] sm:min-w-[220px]">
           <Search
             className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C857D]"
             strokeWidth={1.5}
@@ -296,7 +296,7 @@ function AdminUsersPage() {
               <div
                 key={u.id}
                 className={cn(
-                  "group flex items-center gap-4 px-4 py-4 transition hover:bg-white sm:px-5",
+                  "group flex items-center gap-2 px-3 py-3 transition hover:bg-white sm:gap-4 sm:px-4 sm:py-4",
                   i !== 0 && "border-t border-[#E8E2DA]",
                 )}
               >

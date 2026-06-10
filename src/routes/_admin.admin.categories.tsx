@@ -208,7 +208,7 @@ function AdminCategoriesPage() {
             <div
               key={c.id}
               className={cn(
-                "flex items-start gap-4 px-4 py-4 transition hover:bg-white sm:px-5",
+                "flex items-start gap-2 px-3 py-3 transition hover:bg-white sm:gap-4 sm:px-4 sm:py-4",
                 i !== 0 && "border-t border-[#E8E2DA]",
                 !c.is_active && "opacity-60",
               )}

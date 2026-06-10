@@ -399,7 +399,7 @@ function VendorProfilePage() {
             {/* Portfolio */}
             <Section id="portfolio" title={t("profile.portfolio")}>
               {portfolio && portfolio.length > 0 ? (
-                <div className="grid grid-cols-4 grid-rows-2 gap-2 sm:gap-3">
+                <div className="grid grid-cols-2 grid-rows-2 gap-2 sm:grid-cols-4 sm:gap-3">
                   {portfolio.slice(0, 7).map((p, idx) => {
                     const span =
                       idx === 0

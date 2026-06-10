@@ -202,7 +202,7 @@ function HomePage() {
               label: t("home.categories.photographers"),
               sub: countLabel("photography"),
               img: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&q=80&w=800",
-              span: "col-span-1 h-48 sm:h-56 md:h-[170px]",
+              span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[170px]",
             },
             {
               label: t("home.categories.venues"),
@@ -210,26 +210,26 @@ function HomePage() {
                 ? t("home.categories.verified_venues", { count: vendorStats.venue })
                 : t("home.categories.venues_default_sub"),
               img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1200",
-              span: "col-span-2 h-56 sm:h-64 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[356px]",
+              span: "col-span-2 h-44 sm:col-span-2 sm:h-64 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[356px]",
               variant: "featured",
             },
             {
               label: t("home.categories.entertainment"),
               sub: countLabel("entertainment"),
               img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=800",
-              span: "col-span-1 h-48 sm:h-56 md:h-[170px]",
+              span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[170px]",
             },
             {
               label: t("home.categories.caterers"),
               sub: countLabel("catering"),
               img: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=800",
-              span: "col-span-2 h-48 sm:h-56 lg:col-span-2",
+              span: "col-span-3 h-44 sm:col-span-2 sm:h-52 lg:col-span-2",
             },
             {
               label: t("home.categories.decoration"),
               sub: countLabel("decoration"),
               img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=800",
-              span: "col-span-1 h-48 sm:h-56 md:col-span-1 lg:col-span-2",
+              span: "col-span-3 h-44 sm:col-span-1 sm:h-52 md:col-span-1 lg:col-span-2",
             },
             {
               label: t("home.categories.other"),
@@ -237,7 +237,7 @@ function HomePage() {
                 ? t("home.categories.more_pros", { count: vendorStats.other })
                 : t("home.categories.other_default_sub"),
               img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1200",
-              span: "col-span-2 h-52 sm:h-64 md:col-span-3 lg:col-span-4",
+              span: "col-span-6 h-52 sm:col-span-2 sm:h-64 md:col-span-3 lg:col-span-4",
               variant: "wide",
             },
           ];
@@ -269,7 +269,7 @@ function HomePage() {
               : fallbackTiles;
 
           return (
-            <div className="grid grid-cols-2 grid-flow-dense gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
+            <div className="grid grid-flow-dense grid-cols-6 gap-2 sm:grid-cols-2 sm:gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
               {tiles.map((c, i) => (
                 <motion.div
                   key={c.label}
@@ -373,7 +373,7 @@ function HomePage() {
             transition={{ duration: 0.55 }}
             className="flex justify-center"
           >
-            <div className="w-[300px] h-[380px] sm:w-[380px] sm:h-[460px] md:w-[420px] md:h-[520px]">
+            <div className="w-[min(300px,90vw)] h-[380px] sm:w-[380px] sm:h-[460px] md:w-[420px] md:h-[520px]">
               {realMoments.length > 0 ? (
                 <Stack
                   randomRotation

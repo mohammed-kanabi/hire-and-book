@@ -71,7 +71,7 @@ function SettingsPage() {
         </header>
 
         <Tabs defaultValue="account" className="w-full">
-          <TabsList className="grid h-auto w-full grid-cols-4 rounded-2xl bg-muted p-1">
+          <TabsList className="grid h-auto w-full grid-cols-2 gap-1 rounded-2xl bg-muted p-1 sm:grid-cols-4">
             <TabsTrigger value="account" className="rounded-xl py-2 text-xs sm:text-sm">
               <UserIcon className="mr-1.5 h-3.5 w-3.5" /> {t("settings_page.tabs.account")}
             </TabsTrigger>

@@ -477,7 +477,7 @@ function AdminWalletPage() {
           </section>
 
           {/* Drill-down by company and package */}
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-4 lg:gap-6 lg:grid-cols-2">
             <section className="space-y-3">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                 <Building2 className="h-4 w-4" /> Money by company

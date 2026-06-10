@@ -395,7 +395,7 @@ function AdminThemePage() {
         title="Corner radius"
         subtitle="Controls roundness of buttons, cards, and inputs."
       >
-        <div className="grid grid-cols-5 gap-2">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
           {RADIUS_OPTIONS.map((r) => {
             const active = form.radius === r.value;
             return (

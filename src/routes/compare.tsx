@@ -104,10 +104,10 @@ function ComparePage() {
           <span className="w-12" />
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto pb-2">
           <div
             className="grid gap-3"
-            style={{ gridTemplateColumns: `repeat(${data.length}, minmax(220px, 1fr))` }}
+            style={{ gridTemplateColumns: `repeat(${data.length}, minmax(280px, 1fr))` }}
           >
             {data.map(({ id, vendor, services, packages }: { id: string; vendor: Awaited<ReturnType<typeof vendorsApi.get>>; services: VendorService[]; packages: VendorPackage[] }) => {
               if (!vendor) {

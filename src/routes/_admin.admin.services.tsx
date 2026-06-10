@@ -136,7 +136,7 @@ function AdminServicesPage() {
             <div
               key={s.id}
               className={cn(
-                "group flex items-start gap-4 px-4 py-4 transition hover:bg-white sm:px-5",
+                "group flex items-start gap-2 px-3 py-3 transition hover:bg-white sm:gap-4 sm:px-4 sm:py-4",
                 i !== 0 && "border-t border-[#E8E2DA]",
               )}
             >

@@ -164,7 +164,7 @@ function VendorsPage() {
               {t("card.verified")} · Collective
             </span>
             <h1
-              className="text-[64px] italic leading-[0.85] tracking-tight text-foreground sm:text-7xl"
+              className="text-[38px] italic leading-[0.9] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-[64px]"
               style={{ fontFamily: "var(--font-editorial)" }}
             >
               {t("page_title")}
@@ -332,7 +332,7 @@ function VendorsPage() {
           />
         ) : (
           <>
-            <div className="grid grid-cols-2 auto-rows-[200px] gap-4 sm:auto-rows-[220px] sm:gap-5 lg:auto-rows-[240px]">
+            <div className="grid grid-cols-2 auto-rows-[160px] gap-3 sm:auto-rows-[200px] sm:gap-4 lg:auto-rows-[240px] lg:gap-5">
               {data.data.map((v, i) => (
                 <VendorBentoCard
                   key={v.id}
