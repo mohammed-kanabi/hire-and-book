@@ -171,7 +171,7 @@ function HomePage() {
       </section>
 
       {/* ===== CATEGORIES — bento with imagery ===== */}
-      <section className="pt-24 selection:bg-primary/15">
+      <section className="px-2 pt-24 selection:bg-primary/15 sm:px-3">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
