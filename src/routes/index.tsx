@@ -188,13 +188,13 @@ function HomePage() {
         </motion.div>
 
         {(() => {
+          // Tiles only carry CONTENT. Layout (span/variant) is fixed in code
+          // below via LAYOUT so the Vercel build matches local exactly.
           type Tile = {
             label: string;
             sub: string;
             img: string;
-            span: string;
             badge?: string;
-            variant?: "featured" | "wide" | "default";
           };
 
           const fallbackTiles: Tile[] = [
@@ -202,7 +202,6 @@ function HomePage() {
               label: t("home.categories.photographers"),
               sub: countLabel("photography"),
               img: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&q=80&w=800",
-              span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[170px]",
             },
             {
               label: t("home.categories.venues"),
@@ -210,26 +209,21 @@ function HomePage() {
                 ? t("home.categories.verified_venues", { count: vendorStats.venue })
                 : t("home.categories.venues_default_sub"),
               img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1200",
-              span: "col-span-2 h-44 sm:col-span-2 sm:h-64 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[356px]",
-              variant: "featured",
             },
             {
               label: t("home.categories.entertainment"),
               sub: countLabel("entertainment"),
               img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=800",
-              span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[170px]",
             },
             {
               label: t("home.categories.caterers"),
               sub: countLabel("catering"),
               img: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=800",
-              span: "col-span-3 h-44 sm:col-span-2 sm:h-52 lg:col-span-2",
             },
             {
               label: t("home.categories.decoration"),
               sub: countLabel("decoration"),
               img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=800",
-              span: "col-span-3 h-44 sm:col-span-1 sm:h-52 md:col-span-1 lg:col-span-2",
             },
             {
               label: t("home.categories.other"),
@@ -237,8 +231,6 @@ function HomePage() {
                 ? t("home.categories.more_pros", { count: vendorStats.other })
                 : t("home.categories.other_default_sub"),
               img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1200",
-              span: "col-span-6 h-52 sm:col-span-2 sm:h-64 md:col-span-3 lg:col-span-4",
-              variant: "wide",
             },
           ];
 
@@ -259,25 +251,37 @@ function HomePage() {
                   label: pickI18n(row.label_i18n, row.label),
                   sub: pickI18n(row.sub_i18n, row.sub),
                   img: row.image_url,
-                  span: row.span_class,
                   badge: pickI18n(row.badge_i18n, row.badge) || undefined,
-                  variant:
-                    row.variant === "featured" || row.variant === "wide"
-                      ? row.variant
-                      : "default",
                 }))
               : fallbackTiles;
 
+          // Layout is FIXED in code (never from the DB) so the production
+          // build on Vercel renders identically to local dev. Tailwind only
+          // generates CSS for class names it can see in source files — a span
+          // string coming from the database would be purged and break the grid.
+          // Mobile: row 1 = 3 tiles, row 2 = 2 tiles, row 3 = 1 full-width tile.
+          const LAYOUT: { span: string; variant: "default" | "featured" | "wide" }[] = [
+            { span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[170px]", variant: "default" },
+            { span: "col-span-2 h-44 sm:col-span-2 sm:h-64 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[356px]", variant: "featured" },
+            { span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[170px]", variant: "default" },
+            { span: "col-span-3 h-44 sm:col-span-2 sm:h-52 lg:col-span-2", variant: "default" },
+            { span: "col-span-3 h-44 sm:col-span-1 sm:h-52 md:col-span-1 lg:col-span-2", variant: "default" },
+            { span: "col-span-6 h-52 sm:col-span-2 sm:h-64 md:col-span-3 lg:col-span-4", variant: "wide" },
+          ];
+          const fallbackLayout = { span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[170px]", variant: "default" as const };
+
           return (
             <div className="grid grid-flow-dense grid-cols-6 gap-2 sm:grid-cols-2 sm:gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
-              {tiles.map((c, i) => (
+              {tiles.map((c, i) => {
+                const layout = LAYOUT[i] ?? fallbackLayout;
+                return (
                 <motion.div
                   key={c.label}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.5, delay: i * 0.06 }}
-                  className={c.span}
+                  className={layout.span}
                 >
                   <Link
                     to="/vendors"
@@ -287,7 +291,7 @@ function HomePage() {
                       className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
                       style={{ backgroundImage: `url(${c.img})` }}
                     />
-                    {c.variant === "wide" ? (
+                    {layout.variant === "wide" ? (
                       <>
                         <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/25 to-transparent" />
                         <div className="absolute inset-0 flex flex-col justify-between gap-4 p-5 text-primary-foreground sm:gap-6 sm:p-10 sm:flex-row sm:items-end">
@@ -308,21 +312,21 @@ function HomePage() {
                       <>
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
                         <div className="absolute bottom-3 left-3 right-3 text-primary-foreground sm:bottom-6 sm:left-6 sm:right-auto">
-                          {c.variant === "featured" && (
+                          {layout.variant === "featured" && (
                             <span className="mb-1.5 inline-block rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary-foreground sm:mb-3 sm:px-3 sm:py-1 sm:text-xs">
                               {c.badge || t("home.categories.popular_badge")}
                             </span>
                           )}
                           <p
                             className={`font-semibold leading-tight ${
-                              c.variant === "featured" ? "text-sm sm:text-2xl" : "text-xs sm:text-sm"
+                              layout.variant === "featured" ? "text-sm sm:text-2xl" : "text-xs sm:text-sm"
                             }`}
                           >
                             {c.label}
                           </p>
                           <p
                             className={`mt-0.5 text-primary-foreground/80 ${
-                              c.variant === "featured"
+                              layout.variant === "featured"
                                 ? "line-clamp-2 text-[11px] leading-snug sm:text-sm"
                                 : "hidden sm:block text-[10px] leading-snug"
                             }`}
@@ -334,7 +338,8 @@ function HomePage() {
                     )}
                   </Link>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
           );
         })()}
