@@ -261,14 +261,14 @@ function HomePage() {
           // string coming from the database would be purged and break the grid.
           // Mobile: row 1 = 3 tiles, row 2 = 2 tiles, row 3 = 1 full-width tile.
           const LAYOUT: { span: string; variant: "default" | "featured" | "wide" }[] = [
-            { span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[170px]", variant: "default" },
-            { span: "col-span-2 h-44 sm:col-span-2 sm:h-64 md:col-span-2 md:row-span-2 md:h-auto md:min-h-[356px]", variant: "featured" },
-            { span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[170px]", variant: "default" },
-            { span: "col-span-3 h-44 sm:col-span-2 sm:h-52 lg:col-span-2", variant: "default" },
-            { span: "col-span-3 h-44 sm:col-span-1 sm:h-52 md:col-span-1 lg:col-span-2", variant: "default" },
-            { span: "col-span-6 h-52 sm:col-span-2 sm:h-64 md:col-span-3 lg:col-span-4", variant: "wide" },
+            { span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[230px]", variant: "default" },
+            { span: "col-span-2 h-44 sm:col-span-2 sm:h-64 md:col-span-2 md:h-[230px]", variant: "featured" },
+            { span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[230px]", variant: "default" },
+            { span: "col-span-3 h-44 sm:col-span-2 sm:h-52 md:col-span-1 md:h-[230px] lg:col-span-2", variant: "default" },
+            { span: "col-span-3 h-44 sm:col-span-1 sm:h-52 md:col-span-1 md:h-[230px] lg:col-span-2", variant: "default" },
+            { span: "col-span-6 h-52 sm:col-span-2 sm:h-64 md:col-span-3 md:h-[230px] lg:col-span-4", variant: "wide" },
           ];
-          const fallbackLayout = { span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[170px]", variant: "default" as const };
+          const fallbackLayout = { span: "col-span-2 h-44 sm:col-span-1 sm:h-56 md:h-[230px]", variant: "default" as const };
 
           return (
             <div className="grid grid-flow-dense grid-cols-6 gap-2 sm:grid-cols-2 sm:gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
