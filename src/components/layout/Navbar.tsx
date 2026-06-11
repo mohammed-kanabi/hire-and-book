@@ -5,6 +5,7 @@ import { Menu, X, User, LogOut, ChevronDown, ShieldCheck } from "lucide-react";
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { Avatar } from "@/components/common/Avatar";
 import { NotificationBell } from "@/components/common/NotificationBell";
+import { InstallButton } from "@/components/common/InstallButton";
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
 import { cn } from "@/lib/utils";
@@ -114,6 +115,7 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
+          <div className="hidden md:block"><InstallButton /></div>
           <div className="hidden md:block"><LanguageSwitcher /></div>
           {isAuthenticated && (
             <div className="hidden md:block"><NotificationBell /></div>
@@ -228,6 +230,7 @@ export function Navbar() {
               </Link>
             ))}
             <div className="my-2 border-t border-border" />
+            <div className="px-3 py-2"><InstallButton block /></div>
             <div className="px-3 py-2"><LanguageSwitcher /></div>
             {isAuthenticated ? (
               <>

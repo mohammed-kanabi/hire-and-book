@@ -65,6 +65,11 @@
   "edit": "Edit",
   "confirm": "Confirm",
   "close": "Close",
+  "install": {
+    "button": "Install app",
+    "ios_hint": "Add Silav Weddings to your home screen for quick access.",
+    "ios_share": "Tap Share, then \"Add to Home Screen\""
+  },
   "back": "Back",
   "next": "Next",
   "previous": "Previous",
