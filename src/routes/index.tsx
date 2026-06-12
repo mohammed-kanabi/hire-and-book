@@ -230,7 +230,7 @@ function HomePage() {
               sub: vendorStats?.other
                 ? t("home.categories.more_pros", { count: vendorStats.other })
                 : t("home.categories.other_default_sub"),
-              img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1200",
+              img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=1200",
             },
           ];
 
@@ -298,35 +298,35 @@ function HomePage() {
                     />
                     {layout.variant === "wide" ? (
                       <>
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/25 to-transparent" />
-                        <div className="absolute inset-0 flex flex-col justify-between gap-4 p-5 text-primary-foreground sm:gap-6 sm:p-10 sm:flex-row sm:items-end">
-                          <div className="max-w-xl">
-                            <span className="mb-2 inline-block rounded-full bg-background/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur sm:mb-3 sm:text-xs">
+                        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/10" />
+                        <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 text-primary-foreground">
+                          <div className="min-w-0">
+                            <span className="mb-1.5 inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider backdrop-blur">
                               {c.badge || t("home.categories.featured_badge")}
                             </span>
-                            <p className="text-xl font-bold sm:text-3xl md:text-4xl">{c.label}</p>
-                            <p className="mt-1 text-sm text-primary-foreground/80 sm:mt-2 sm:text-base">{c.sub}</p>
+                            <p className="text-lg font-bold leading-tight">{c.label}</p>
+                            <p className="mt-0.5 line-clamp-1 text-xs text-primary-foreground/80">{c.sub}</p>
                           </div>
-                          <div className="inline-flex items-center gap-2 self-start rounded-full bg-card px-4 py-2 text-xs font-semibold text-foreground shadow-lg transition-transform group-hover:translate-x-1 sm:px-5 sm:py-3 sm:text-sm sm:self-auto">
+                          <div className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-card px-3.5 py-2 text-xs font-semibold text-foreground shadow-lg transition-transform group-hover:translate-x-1">
                             <span>{t("home.categories.view_all_planners")}</span>
-                            <ArrowRight className="h-4 w-4" />
+                            <ArrowRight className="h-3.5 w-3.5" />
                           </div>
                         </div>
                       </>
                     ) : (
                       <>
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
-                        <div className="absolute bottom-3 left-3 right-3 text-primary-foreground sm:bottom-5 sm:left-5 sm:right-5">
+                        <div className="absolute bottom-3 left-3 right-3 text-primary-foreground">
                           {layout.variant === "featured" && (
-                            <span className="mb-1.5 inline-block rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary-foreground sm:mb-3 sm:px-3 sm:py-1 sm:text-xs">
+                            <span className="mb-1.5 inline-block rounded-full bg-primary px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary-foreground">
                               {c.badge || t("home.categories.popular_badge")}
                             </span>
                           )}
                           <p
-                            className={`font-semibold leading-tight ${
+                            className={`font-bold leading-tight ${
                               layout.variant === "featured"
-                                ? "text-2xl"
-                                : "truncate text-base"
+                                ? "text-xl"
+                                : "truncate text-sm"
                             }`}
                           >
                             {c.label}
@@ -334,7 +334,7 @@ function HomePage() {
                           <p
                             className={`mt-0.5 text-primary-foreground/80 ${
                               layout.variant === "featured"
-                                ? "line-clamp-2 text-sm leading-snug"
+                                ? "line-clamp-2 text-xs leading-snug"
                                 : "truncate text-xs leading-snug"
                             }`}
                           >

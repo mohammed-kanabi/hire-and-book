@@ -80,11 +80,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let mounted = true;
 
+    const log = (...args: unknown[]) => {
+      if (import.meta.env.DEV) console.info("[auth]", ...args);
+    };
+
     // 1) Subscribe FIRST so we don't miss events.
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, newSession) => {
       if (!mounted) return;
+      log(_event, { userId: newSession?.user?.id ?? null, at: new Date().toISOString() });
       setSession(newSession);
       // Defer profile fetch + cache invalidation so we never block the
       // auth callback (Supabase guidance — avoid awaiting inside listener).
@@ -98,6 +103,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // 2) Then read existing session.
     void supabase.auth.getSession().then(({ data }) => {
       if (!mounted) return;
+      log("RESTORE", {
+        hasSession: !!data.session,
+        userId: data.session?.user?.id ?? null,
+        expiresAt: data.session?.expires_at ?? null,
+      });
       setSession(data.session);
       void loadProfileFor(data.session?.user.id ?? null).finally(() => {
         if (mounted) setLoading(false);

@@ -13,6 +13,7 @@ import {
   Save,
   Briefcase,
   Award,
+  Camera,
   FileText,
   LifeBuoy,
   Settings as SettingsIcon,
@@ -56,11 +57,14 @@ function ProfilePage() {
 
   return (
     <AppShell>
-      <div className="space-y-6 pb-4">
-        <ProfileHero
-          user={user}
-          profile={profile}
-          role={role}
+      <div className="space-y-5 pb-6">
+        <IdentityCard user={user} profile={profile} role={role} onSaved={refreshProfile} />
+
+        {role === "admin" && <AdminPanelLink />}
+        {role === "vendor" && <VendorTabs userId={user.id} />}
+        <CustomerTabs userId={user.id} />
+
+        <SignOutCard
           onSignOut={async () => {
             try {
               await signOut();
@@ -68,36 +72,31 @@ function ProfilePage() {
               toast.error(t("profile_page.sign_out_failed"));
             }
           }}
-          onSaved={refreshProfile}
         />
-
-        {role === "admin" && <AdminPanelLink />}
-        {role === "vendor" && <VendorTabs userId={user.id} />}
-        <CustomerTabs userId={user.id} />
       </div>
     </AppShell>
   );
 }
 
-/* ---------------------- Hero with gradient backdrop --------------------- */
+/* ------------------- Identity card with gradient banner ------------------ */
 
-function ProfileHero({
+function IdentityCard({
   user,
   profile,
   role,
-  onSignOut,
   onSaved,
 }: {
   user: { id: string; email?: string | null };
   profile: any;
   role: "customer" | "vendor" | "admin";
-  onSignOut: () => void;
   onSaved: () => Promise<void> | void;
 }) {
   const { t } = useTranslate("common");
   const emailName = user.email?.split("@")[0] ?? "";
+  // Never show the raw email as the display name (some profiles default to it).
+  const storedName = profile?.display_name === user.email ? "" : profile?.display_name;
   const initialName =
-    profile?.display_name ||
+    storedName ||
     [profile?.first_name, profile?.last_name].filter(Boolean).join(" ") ||
     emailName ||
     "";
@@ -147,25 +146,23 @@ function ProfileHero({
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-card shadow-sm">
-      {/* Decorative gradient backdrop */}
-      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-br from-primary/25 via-primary/10 to-accent/40" />
-      <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl" />
-      <div className="absolute -left-12 top-6 h-32 w-32 rounded-full bg-accent/40 blur-3xl" />
+    <section className="relative overflow-hidden rounded-[1.75rem] border border-border/60 bg-card shadow-sm">
+      {/* Gradient banner */}
+      <div className="relative h-24 overflow-hidden bg-gradient-brand">
+        <div className="pointer-events-none absolute -end-10 -top-12 h-36 w-36 rounded-full bg-white/20 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-10 -start-8 h-28 w-28 rounded-full bg-fuchsia-300/30 blur-2xl" />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:18px_18px]" />
+        <span className="absolute end-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white ring-1 ring-white/30 backdrop-blur-md">
+          <ShieldCheck className="h-3 w-3" /> {roleLabel}
+        </span>
+      </div>
 
-      <div className="relative px-5 pb-5 pt-6">
-        {/* Top row: role badge */}
-        <div className="flex items-center justify-start">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-background/70 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-primary shadow-sm ring-1 ring-border/60 backdrop-blur">
-            <ShieldCheck className="h-3 w-3" /> {roleLabel}
-          </span>
-        </div>
-
-        {/* Avatar centered */}
-        <div className="mt-6 flex flex-col items-center text-center">
+      <div className="relative px-5 pb-6">
+        {/* Avatar overlapping the banner */}
+        <div className="-mt-12 flex justify-center">
           <div className="relative">
-            <div className="h-28 w-28 overflow-hidden rounded-full bg-background p-1 shadow-xl ring-4 ring-background">
-              <div className="h-full w-full overflow-hidden rounded-full ring-1 ring-border/60">
+            <div className="h-24 w-24 overflow-hidden rounded-full bg-card p-1 shadow-xl ring-1 ring-border/60">
+              <div className="h-full w-full overflow-hidden rounded-full [&_button_span]:hidden">
                 <ImageUploader
                   value={avatar}
                   onChange={handleAvatarChange}
@@ -176,11 +173,18 @@ function ProfileHero({
                 />
               </div>
             </div>
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -bottom-0.5 -end-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-brand text-white shadow-md ring-2 ring-card"
+            >
+              <Camera className="h-3.5 w-3.5" />
+            </span>
           </div>
+        </div>
 
-          {/* Name */}
+        <div className="mt-3 flex flex-col items-center text-center">
           {editing ? (
-            <div className="mt-4 flex w-full max-w-sm flex-col items-stretch gap-2">
+            <div className="flex w-full max-w-sm flex-col items-stretch gap-2">
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -193,7 +197,7 @@ function ProfileHero({
                   type="button"
                   onClick={handleNameSave}
                   disabled={saving}
-                  className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm disabled:opacity-50"
+                  className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-brand px-4 text-sm font-semibold text-primary-foreground shadow-sm disabled:opacity-50"
                 >
                   <Save className="h-4 w-4" />
                   {saving ? "…" : t("profile_page.save")}
@@ -204,7 +208,7 @@ function ProfileHero({
                     setEditing(false);
                     setName(initialName);
                   }}
-                  className="inline-flex h-10 items-center justify-center gap-1 rounded-xl border border-border bg-background px-3 text-sm font-medium text-muted-foreground hover:text-foreground"
+                  className="inline-flex h-10 items-center justify-center gap-1 rounded-full border border-border bg-background px-4 text-sm font-medium text-muted-foreground hover:text-foreground"
                 >
                   <X className="h-4 w-4" />
                   {t("profile_page.cancel")}
@@ -212,39 +216,28 @@ function ProfileHero({
               </div>
             </div>
           ) : (
-            <div className="mt-4 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setEditing(true)}
+              className="group inline-flex max-w-full items-center gap-2"
+              aria-label={t("profile_page.edit")}
+            >
               <h1 className="truncate text-xl font-bold tracking-tight text-foreground">
                 {displayName}
               </h1>
-              <button
-                type="button"
-                onClick={() => setEditing(true)}
-                aria-label={t("profile_page.edit")}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-background text-primary shadow-sm ring-1 ring-border/60 hover:bg-primary hover:text-primary-foreground"
-              >
-                <Pencil className="h-3.5 w-3.5" />
-              </button>
-            </div>
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition group-hover:bg-primary group-hover:text-primary-foreground">
+                <Pencil className="h-3 w-3" />
+              </span>
+            </button>
           )}
 
-          <p className="mt-1.5 flex items-center justify-center gap-1.5 text-sm text-muted-foreground">
-            <Mail className="h-3.5 w-3.5" />
+          <p className="mt-1.5 flex max-w-full items-center justify-center gap-1.5 text-sm text-muted-foreground">
+            <Mail className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{user.email}</span>
           </p>
-
-          {/* Log out — old-style pill under profile */}
-          <button
-            type="button"
-            onClick={onSignOut}
-            aria-label={t("profile_page.log_out")}
-            className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-background px-5 text-sm font-medium text-foreground shadow-sm ring-1 ring-border/70 transition hover:bg-background/80 hover:shadow"
-          >
-            <LogOut className="h-4 w-4" />
-            <span>{t("profile_page.log_out")}</span>
-          </button>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -270,12 +263,17 @@ function Stat({
         ? "bg-amber-500/15 text-amber-600"
         : "bg-primary/15 text-primary";
   const body = (
-    <div className="group h-full rounded-2xl border border-border/60 bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
-      <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${tone}`}>
-        {icon}
-      </span>
-      <p className="mt-3 text-2xl font-bold leading-none text-foreground">{value}</p>
-      <p className="mt-1 text-xs font-medium text-muted-foreground">{label}</p>
+    <div className="group relative h-full overflow-hidden rounded-3xl border border-border/60 bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
+      <div className="flex items-start justify-between">
+        <span className={`flex h-10 w-10 items-center justify-center rounded-2xl ${tone}`}>
+          {icon}
+        </span>
+        {to && (
+          <ChevronRight className="h-4 w-4 text-muted-foreground/50 transition group-hover:translate-x-0.5 group-hover:text-primary rtl:rotate-180" />
+        )}
+      </div>
+      <p className="mt-3 text-3xl font-bold leading-none tracking-tight text-foreground">{value}</p>
+      <p className="mt-1.5 text-xs font-medium text-muted-foreground">{label}</p>
     </div>
   );
   return to ? (
@@ -304,10 +302,10 @@ const safeCount = async (
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="space-y-2">
-      <h3 className="px-1 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+      <h3 className="px-2 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
         {title}
       </h3>
-      <div className="overflow-hidden rounded-2xl border border-border/60 bg-card shadow-sm divide-y divide-border/60">
+      <div className="overflow-hidden rounded-3xl border border-border/60 bg-card shadow-sm divide-y divide-border/50">
         {children}
       </div>
     </div>
@@ -344,16 +342,16 @@ function CustomerTabs({ userId }: { userId: string }) {
   const unread = unreadMsgs.data ?? 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="grid grid-cols-2 gap-3">
         <Stat
-          icon={<CalendarCheck className="h-4 w-4" />}
+          icon={<CalendarCheck className="h-[18px] w-[18px]" />}
           label={t("profile_page.stats.my_bookings")}
           value={counts.data?.bookings ?? 0}
           to="/bookings"
         />
         <Stat
-          icon={<Heart className="h-4 w-4" />}
+          icon={<Heart className="h-[18px] w-[18px]" />}
           iconTone="rose"
           label={t("profile_page.stats.saved_vendors")}
           value={counts.data?.saved ?? 0}
@@ -406,7 +404,7 @@ function VendorTabs({ userId }: { userId: string }) {
         </p>
         <Link
           to="/vendor/register"
-          className="mt-3 inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground"
+          className="mt-3 inline-flex h-10 items-center gap-2 rounded-full bg-gradient-brand px-5 text-sm font-semibold text-primary-foreground"
         >
           {t("profile_page.vendor.create_profile")}
         </Link>
@@ -418,24 +416,24 @@ function VendorTabs({ userId }: { userId: string }) {
   const services = servicesQ.data ?? [];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="grid grid-cols-2 gap-3">
         <Stat
-          icon={<Briefcase className="h-4 w-4" />}
+          icon={<Briefcase className="h-[18px] w-[18px]" />}
           label={t("profile_page.stats.portfolio_items")}
           value={portfolio.length}
         />
         <Stat
-          icon={<Award className="h-4 w-4" />}
+          icon={<Award className="h-[18px] w-[18px]" />}
           iconTone="amber"
           label={t("profile_page.stats.services")}
           value={services.length}
         />
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-primary/10 via-card to-accent/20 p-5 shadow-sm">
+      <div className="overflow-hidden rounded-3xl border border-border/60 bg-gradient-to-br from-primary/10 via-card to-accent/20 p-5 shadow-sm">
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary/15 text-primary">
             <Store className="h-5 w-5" />
           </span>
           <div className="min-w-0 flex-1">
@@ -446,10 +444,10 @@ function VendorTabs({ userId }: { userId: string }) {
             <Link
               to="/vendors/$vendorId"
               params={{ vendorId: vendor.id }}
-              className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90"
+              className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90"
             >
               {t("profile_page.vendor.view_public")}
-              <ChevronRight className="h-3.5 w-3.5" />
+              <ChevronRight className="h-3.5 w-3.5 rtl:rotate-180" />
             </Link>
           </div>
         </div>
@@ -469,21 +467,36 @@ function VendorTabs({ userId }: { userId: string }) {
 function AdminPanelLink() {
   const { t } = useTranslate("common");
   return (
-    <div className="space-y-3">
-      <Link
-        to="/admin"
-        className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-primary/40 bg-gradient-to-br from-primary via-primary to-primary/80 px-5 py-4 text-primary-foreground shadow-lg shadow-primary/20 transition hover:shadow-xl"
-      >
-        <span className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/10 blur-2xl" />
-        <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur">
-          <Briefcase className="h-5 w-5" />
-        </span>
-        <span className="relative flex-1">
-          <span className="block text-sm font-bold">{t("profile_page.admin.go_to_panel")}</span>
-        </span>
-        <ChevronRight className="relative h-5 w-5 transition group-hover:translate-x-1" />
-      </Link>
-    </div>
+    <Link
+      to="/admin"
+      className="group relative flex items-center gap-3 overflow-hidden rounded-3xl bg-gradient-brand px-5 py-4 text-primary-foreground shadow-lg shadow-primary/25 transition hover:shadow-xl active:scale-[0.99]"
+    >
+      <span className="pointer-events-none absolute -end-6 -top-6 h-24 w-24 rounded-full bg-white/15 blur-2xl" />
+      <span className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-white/15 backdrop-blur">
+        <ShieldCheck className="h-5 w-5" />
+      </span>
+      <span className="relative flex-1 text-sm font-bold">{t("profile_page.admin.go_to_panel")}</span>
+      <ChevronRight className="relative h-5 w-5 transition group-hover:translate-x-1 rtl:rotate-180" />
+    </Link>
+  );
+}
+
+/* ------------------------------ Sign out -------------------------------- */
+
+function SignOutCard({ onSignOut }: { onSignOut: () => void }) {
+  const { t } = useTranslate("common");
+  return (
+    <button
+      type="button"
+      onClick={onSignOut}
+      className="flex w-full items-center gap-3 rounded-3xl border border-destructive/20 bg-destructive/5 px-4 py-3.5 text-sm font-semibold text-destructive transition hover:bg-destructive/10 active:scale-[0.99]"
+    >
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-destructive/10">
+        <LogOut className="h-4 w-4" />
+      </span>
+      <span className="flex-1 text-start">{t("profile_page.log_out")}</span>
+      <ChevronRight className="h-4 w-4 opacity-50 rtl:rotate-180" />
+    </button>
   );
 }
 
@@ -514,9 +527,9 @@ function QuickRow({
     <Link
       to={to}
       search={search}
-      className="group flex items-center gap-3 bg-card px-4 py-3.5 text-sm font-medium transition hover:bg-accent/40"
+      className="group flex items-center gap-3 bg-card px-4 py-3.5 text-sm font-medium transition hover:bg-accent/40 active:bg-accent/60"
     >
-      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${tone}`}>
+      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl ${tone}`}>
         {icon}
       </span>
       <span className="flex-1 truncate text-foreground">{label}</span>
@@ -525,7 +538,7 @@ function QuickRow({
           {badge > 9 ? "9+" : badge}
         </span>
       ) : null}
-      <ChevronRight className="h-4 w-4 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-foreground" />
+      <ChevronRight className="h-4 w-4 text-muted-foreground/60 transition group-hover:translate-x-0.5 group-hover:text-foreground rtl:rotate-180" />
     </Link>
   );
 }
