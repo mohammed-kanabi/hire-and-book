@@ -1,6 +1,7 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { ArrowRight, Mail, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -9,6 +10,9 @@ import { Input } from "@/components/forms";
 import { Button } from "@/components/common/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
+
+import { GoogleIcon } from "./GoogleIcon";
+import { PasswordInput } from "./PasswordInput";
 
 const schema = z
   .object({
@@ -31,6 +35,9 @@ const schema = z
     message: "passwords_mismatch",
   });
 type FormValues = z.infer<typeof schema>;
+
+const FIELD_CLASSES =
+  "h-11 rounded-2xl border-transparent bg-muted/50 transition-colors focus-visible:border-ring focus-visible:bg-background";
 
 export function RegisterPage() {
   const { t } = useTranslate(["auth", "common"]);
@@ -72,33 +79,32 @@ export function RegisterPage() {
     key ? t(`auth:validation.${key}`, { defaultValue: fallback ?? key }) : undefined;
 
   return (
-    <AuthLayout
-      title={t("auth:create_account")}
-      subtitle={t("auth:create_account_subtitle")}
-      footer={
-        <>
-          {t("auth:have_account")}{" "}
-          <Link to="/login" className="font-medium text-primary hover:underline">
-            {t("auth:sign_in")}
-          </Link>
-        </>
-      }
-    >
-      <Button variant="outline" fullWidth type="button" onClick={() => void signInWithGoogle()}>
+    <AuthLayout title={t("auth:create_account")} subtitle={t("auth:create_account_subtitle")}>
+      <Button
+        variant="outline"
+        fullWidth
+        type="button"
+        onClick={() => void signInWithGoogle()}
+        leftIcon={<GoogleIcon className="h-[18px] w-[18px]" />}
+        className="h-11 rounded-full border-border bg-card text-foreground hover:bg-muted/60"
+      >
         {t("auth:continue_with_google")}
       </Button>
-      <div className="my-2 flex items-center gap-3 text-xs text-muted-foreground">
+
+      <div className="my-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
         <span className="h-px flex-1 bg-border" />
         {t("auth:or")}
         <span className="h-px flex-1 bg-border" />
       </div>
-      <form onSubmit={onSubmit} className="space-y-4" noValidate>
+
+      <form onSubmit={onSubmit} className="space-y-3.5" noValidate>
         <div className="grid grid-cols-2 gap-3">
           <Input
             label={t("auth:first_name")}
             autoComplete="given-name"
             error={errors.first_name && t("auth:validation.first_name_required")}
             required
+            className={FIELD_CLASSES}
             {...register("first_name")}
           />
           <Input
@@ -106,41 +112,56 @@ export function RegisterPage() {
             autoComplete="family-name"
             error={errors.last_name && t("auth:validation.last_name_required")}
             required
+            className={FIELD_CLASSES}
             {...register("last_name")}
           />
         </div>
         <Input
           label={t("auth:email")}
           type="email"
+          inputMode="email"
           autoComplete="email"
+          leftIcon={<Mail className="h-4 w-4" />}
           error={errors.email && t("auth:validation.email_invalid")}
           required
+          className={FIELD_CLASSES}
           {...register("email")}
         />
         <Input
           label={t("auth:phone")}
           type="tel"
+          inputMode="tel"
           autoComplete="tel"
+          leftIcon={<Phone className="h-4 w-4" />}
           error={errMsg(errors.phone?.message)}
+          className={FIELD_CLASSES}
           {...register("phone")}
         />
-        <Input
+        <PasswordInput
           label={t("auth:password")}
-          type="password"
           autoComplete="new-password"
+          hint={t("auth:validation.password_min")}
           error={errors.password && t("auth:validation.password_min")}
           required
+          className={FIELD_CLASSES}
           {...register("password")}
         />
-        <Input
+        <PasswordInput
           label={t("auth:confirm_password")}
-          type="password"
           autoComplete="new-password"
           error={errMsg(errors.confirm?.message)}
           required
+          className={FIELD_CLASSES}
           {...register("confirm")}
         />
-        <Button type="submit" fullWidth isLoading={isSubmitting}>
+        <Button
+          type="submit"
+          variant="gradient"
+          fullWidth
+          isLoading={isSubmitting}
+          rightIcon={<ArrowRight className="h-4 w-4 rtl:rotate-180" />}
+          className="h-12 rounded-full text-[15px] font-semibold"
+        >
           {t("auth:sign_up")}
         </Button>
       </form>

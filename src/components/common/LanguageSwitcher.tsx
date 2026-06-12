@@ -72,7 +72,7 @@ export function LanguageSwitcher() {
         <button
           type="button"
           aria-label={active.label}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="relative block h-5 w-5 overflow-hidden rounded-full shadow-sm ring-1 ring-border/60">
             {active.svg}

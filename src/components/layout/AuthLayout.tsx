@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { Link, useRouter } from "@tanstack/react-router";
-import { ShieldCheck, Heart, Star, ArrowLeft } from "lucide-react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { ArrowLeft, BadgeCheck, Lock, ShieldCheck } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
-import { AppBar } from "@/components/layout/AppBar";
 import { useTranslate } from "@/hooks/useTranslate";
+import { cn } from "@/lib/utils";
 import silavLockup from "@/assets/silav-lockup.png";
 
 export interface AuthLayoutProps {
@@ -16,128 +16,109 @@ export interface AuthLayoutProps {
 
 export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProps) {
   const { t } = useTranslate(["auth", "common"]);
-  const router = useRouter();
-  const goBack = () => {
-    if (typeof window !== "undefined" && window.history.length > 1) {
-      router.history.back();
-    } else {
-      router.navigate({ to: "/" });
-    }
-  };
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  const isLogin = pathname.startsWith("/login");
+  const isRegister = pathname.startsWith("/register");
+  const showSwitcher = isLogin || isRegister;
 
   return (
-    <div className="relative grid min-h-dvh overflow-hidden bg-background text-foreground lg:grid-cols-[1.05fr_1fr]">
-      {/* Branding panel */}
-      <aside
-        className="relative hidden overflow-hidden text-primary-foreground lg:flex lg:flex-col lg:justify-between lg:p-12"
-      >
-        {/* Layered gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-accent" />
-        <div className="pointer-events-none absolute -end-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-white/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -start-32 h-[24rem] w-[24rem] rounded-full bg-accent/40 blur-3xl" />
-        <div className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:24px_24px]" />
+    <div className="relative flex min-h-dvh flex-col overflow-hidden bg-background text-foreground">
+      {/* ===== Full-bleed aurora background ===== */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-44 left-1/2 h-[34rem] w-[46rem] -translate-x-1/2 rounded-full bg-primary/20 blur-[110px] animate-[orb-drift_12s_ease-in-out_infinite]" />
+        <div className="absolute -bottom-48 -start-36 h-[30rem] w-[30rem] rounded-full bg-amber-400/15 blur-[100px] animate-[orb-drift_14s_ease-in-out_infinite_reverse]" />
+        <div className="absolute -end-36 top-1/3 h-[26rem] w-[26rem] rounded-full bg-fuchsia-400/15 blur-[100px] animate-[orb-drift_10s_ease-in-out_infinite]" />
+        <div className="absolute inset-0 opacity-[0.35] [background-image:radial-gradient(color-mix(in_oklch,var(--foreground)_8%,transparent)_1px,transparent_1px)] [background-size:26px_26px]" />
+      </div>
 
-        {/* Floating decorative chips */}
-        <div className="pointer-events-none absolute end-16 top-32 hidden xl:flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium backdrop-blur-md ring-1 ring-white/20 animate-[float_6s_ease-in-out_infinite]">
-          <Star className="h-3.5 w-3.5 fill-current" /> 4.9 vendor rating
-        </div>
-        <div className="pointer-events-none absolute start-16 bottom-40 hidden xl:flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium backdrop-blur-md ring-1 ring-white/20 animate-[float_7s_ease-in-out_infinite_reverse]">
-          <Heart className="h-3.5 w-3.5 fill-current" /> 10k+ happy events
-        </div>
-
-        <Link to="/" className="relative z-10 inline-flex min-w-0 items-center text-lg font-semibold">
-          <span className="inline-flex items-center rounded-xl bg-white/95 px-3 py-2 ring-1 ring-white/25 backdrop-blur-md">
-            <img src={silavLockup} alt="Silav Weddings" dir="ltr" className="h-11 max-w-[180px] object-contain lg:h-12 lg:max-w-[240px]" />
-          </span>
-        </Link>
-
-        <div className="relative z-10 space-y-6">
-          <h2 className="text-5xl font-bold leading-[1.05] tracking-tight">
-            {t("auth:branding.tagline")}
-          </h2>
-          <p className="max-w-md text-base/relaxed opacity-90">
-            {t("auth:branding.subtitle")}
-          </p>
-          <div className="flex items-center gap-2 pt-2 text-xs opacity-80">
-            <ShieldCheck className="h-4 w-4" />
-            Secure sign-in · End-to-end encrypted
-          </div>
-        </div>
-
-        <div className="relative z-10 text-xs opacity-70">© {new Date().getFullYear()} Silav Weddings</div>
-      </aside>
-
-      {/* Form panel */}
-      <main className="relative flex min-h-dvh flex-col">
-        {/* Standard AppBar — consistent across all pages */}
-        <div className="lg:hidden [&>header]:rounded-none [&>header]:border-b-0 [&>header]:shadow-none [&>header]:m-0 [&>header]:mb-0 [&>header]:static">
-          <AppBar />
-        </div>
-
-
-        {/* Desktop-only floating back button (mobile uses in-hero back) */}
-        <button
-          type="button"
-          onClick={goBack}
-          aria-label="Go back"
-          className="fixed left-6 top-6 z-[60] hidden h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-md transition hover:bg-muted lg:inline-flex"
+      {/* ===== Top bar: back · logo · language ===== */}
+      <header className="relative z-10 flex items-center justify-between px-4 pt-[max(env(safe-area-inset-top),0.75rem)] sm:px-8">
+        <Link
+          to="/"
+          aria-label="Go to home page"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/70 bg-card/70 shadow-sm backdrop-blur-md transition hover:bg-muted active:scale-95 rtl:rotate-180"
         >
-          <ArrowLeft className="h-5 w-5" />
-        </button>
+          <ArrowLeft className="h-4.5 w-4.5" />
+        </Link>
+        <Link to="/" className="transition hover:opacity-80">
+          <img
+            src={silavLockup}
+            alt="Silav Weddings"
+            dir="ltr"
+            className="h-9 max-w-[160px] object-contain sm:h-10 sm:max-w-[190px]"
+          />
+        </Link>
+        <LanguageSwitcher />
+      </header>
 
-        {/* Mobile branded hero — tagline section */}
-        <div className="relative overflow-hidden text-primary-foreground lg:hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-accent" />
-          <div className="pointer-events-none absolute -end-24 -top-24 h-64 w-64 rounded-full bg-white/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-20 -start-20 h-56 w-56 rounded-full bg-accent/40 blur-3xl" />
-          <div className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]" />
-
-          <div className="relative z-10 px-6 pb-10 pt-6 space-y-3">
-            <button
-              type="button"
-              onClick={goBack}
-              aria-label="Go back"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-primary-foreground ring-1 ring-white/25 backdrop-blur-md transition hover:bg-white/25 rtl:rotate-180"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </button>
-            <h2 className="text-3xl font-bold leading-tight tracking-tight">
-              {t("auth:branding.tagline")}
-            </h2>
-            <p className="max-w-sm text-sm/relaxed opacity-90">
-              {t("auth:branding.subtitle")}
-            </p>
-            <div className="flex items-center gap-2 pt-1 text-xs opacity-80">
-              <ShieldCheck className="h-4 w-4" />
-              Secure sign-in · End-to-end encrypted
-            </div>
-          </div>
-        </div>
-
-
-        {/* Desktop header (language switcher only) */}
-        <header className="relative z-10 hidden items-center justify-end px-6 py-5 lg:flex lg:px-10">
-          <div>
-            <LanguageSwitcher />
-          </div>
-        </header>
-
-        <div className="relative z-10 -mt-8 flex flex-1 items-start justify-center px-4 pb-10 sm:px-6 lg:mt-0 lg:items-center lg:px-10">
-          <div className="w-full max-w-md">
-            <div className="rounded-3xl border border-border/60 bg-card/80 p-8 shadow-auth-panel backdrop-blur-xl sm:p-10">
-              <div className="mb-7 space-y-2 text-center lg:text-start">
-                <h1 className="bg-gradient-brand bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-4xl">
-                  {title}
-                </h1>
-                {subtitle && (
-                  <p className="text-sm text-muted-foreground">{subtitle}</p>
+      {/* ===== Centered content ===== */}
+      <main className="relative z-10 flex flex-1 items-start justify-center px-4 pb-[max(env(safe-area-inset-bottom),1.25rem)] pt-4 sm:px-6 sm:pt-6 lg:items-center lg:pb-6 lg:pt-2">
+        <div className="w-full max-w-[26.5rem]">
+          {/* Sign in / Sign up pill switcher */}
+          {showSwitcher && (
+            <div className="mx-auto mb-4 flex max-w-xs rounded-full border border-border/70 bg-muted/50 p-1 shadow-sm backdrop-blur-md animate-[fade-up_0.5s_ease-out_both]">
+              <Link
+                to="/login"
+                className={cn(
+                  "flex-1 rounded-full py-2 text-center text-sm font-semibold transition-all duration-300",
+                  isLogin
+                    ? "bg-gradient-brand text-primary-foreground shadow-md"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
-              </div>
-              {children}
-              {footer && (
-                <div className="mt-6 text-center text-sm text-muted-foreground">{footer}</div>
+              >
+                {t("auth:sign_in")}
+              </Link>
+              <Link
+                to="/register"
+                className={cn(
+                  "flex-1 rounded-full py-2 text-center text-sm font-semibold transition-all duration-300",
+                  isRegister
+                    ? "bg-gradient-brand text-primary-foreground shadow-md"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {t("auth:sign_up")}
+              </Link>
+            </div>
+          )}
+
+          {/* Form card */}
+          <div className="rounded-[2.25rem] border border-border/70 bg-card p-5 shadow-auth-panel animate-[fade-up_0.5s_ease-out_100ms_both] sm:p-7">
+            <div className="mb-5 text-center">
+              <span aria-hidden className="mx-auto mb-4 block h-1 w-12 rounded-full bg-gradient-brand" />
+              <h1 className="text-2xl font-bold leading-tight tracking-tight sm:text-[1.75rem]">
+                {title}
+              </h1>
+              {subtitle && (
+                <p className="mx-auto mt-1.5 max-w-[19rem] text-sm text-muted-foreground">
+                  {subtitle}
+                </p>
               )}
             </div>
+
+            {children}
+
+            {footer && (
+              <div className="mt-7 border-t border-border/60 pt-5 text-center text-sm text-muted-foreground">
+                {footer}
+              </div>
+            )}
+          </div>
+
+          {/* Trust strip */}
+          <div className="mt-4 flex items-center justify-center gap-5 text-[11px] font-medium text-muted-foreground animate-[fade-up_0.5s_ease-out_200ms_both] lg:[@media(max-height:800px)]:hidden">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-primary" /> SSL secured
+            </span>
+            <span className="h-3 w-px bg-border" aria-hidden />
+            <span className="inline-flex items-center gap-1.5">
+              <Lock className="h-3.5 w-3.5 text-primary" /> Encrypted
+            </span>
+            <span className="h-3 w-px bg-border" aria-hidden />
+            <span className="inline-flex items-center gap-1.5">
+              <BadgeCheck className="h-3.5 w-3.5 text-primary" /> Free to join
+            </span>
           </div>
         </div>
       </main>

@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Mail, Lock } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -12,12 +12,18 @@ import { Button } from "@/components/common/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslate } from "@/hooks/useTranslate";
 
+import { GoogleIcon } from "./GoogleIcon";
+import { PasswordInput } from "./PasswordInput";
+
 const schema = z.object({
   email: z.string().email(),
   password: z.string().min(1),
   remember: z.boolean().optional(),
 });
 type FormValues = z.infer<typeof schema>;
+
+const FIELD_CLASSES =
+  "h-11 rounded-2xl border-transparent bg-muted/50 transition-colors focus-visible:border-ring focus-visible:bg-background";
 
 export function LoginPage() {
   const { t } = useTranslate(["auth", "common"]);
@@ -43,16 +49,6 @@ export function LoginPage() {
     }
   });
 
-  const demoLogin = async (email: string, password: string) => {
-    try {
-      await signIn(email, password);
-      toast.success(t("auth:welcome_back"));
-      navigate({ to: "/dashboard" });
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : t("common:errors.generic"));
-    }
-  };
-
   const onGoogle = async () => {
     try {
       await signInWithGoogle();
@@ -62,46 +58,45 @@ export function LoginPage() {
   };
 
   return (
-    <AuthLayout
-      title={t("auth:welcome_back")}
-      subtitle={t("auth:sign_in_to_continue")}
-      footer={
-        <>
-          {t("auth:no_account")}{" "}
-          <Link to="/register" className="font-medium text-primary hover:underline">
-            {t("auth:sign_up")}
-          </Link>
-        </>
-      }
-    >
-      <Button variant="outline" fullWidth onClick={onGoogle} type="button">
+    <AuthLayout title={t("auth:welcome_back")} subtitle={t("auth:sign_in_to_continue")}>
+      <Button
+        variant="outline"
+        fullWidth
+        onClick={onGoogle}
+        type="button"
+        leftIcon={<GoogleIcon className="h-[18px] w-[18px]" />}
+        className="h-11 rounded-full border-border bg-card text-foreground hover:bg-muted/60"
+      >
         {t("auth:continue_with_google")}
       </Button>
-      <div className="my-2 flex items-center gap-3 text-xs text-muted-foreground">
+
+      <div className="my-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
         <span className="h-px flex-1 bg-border" />
         {t("auth:or")}
         <span className="h-px flex-1 bg-border" />
       </div>
-      <form onSubmit={onSubmit} className="space-y-4" noValidate>
+
+      <form onSubmit={onSubmit} className="space-y-3.5" noValidate>
         <Input
           label={t("auth:email")}
           type="email"
+          inputMode="email"
           autoComplete="email"
           leftIcon={<Mail className="h-4 w-4" />}
           error={errors.email && t("auth:validation.email_invalid")}
           required
+          className={FIELD_CLASSES}
           {...register("email")}
         />
-        <Input
+        <PasswordInput
           label={t("auth:password")}
-          type="password"
           autoComplete="current-password"
-          leftIcon={<Lock className="h-4 w-4" />}
           error={errors.password && t("auth:validation.password_required")}
           required
+          className={FIELD_CLASSES}
           {...register("password")}
         />
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <Checkbox label={t("auth:remember_me")} {...register("remember")} />
           <Link
             to="/forgot-password"
@@ -110,41 +105,17 @@ export function LoginPage() {
             {t("auth:forgot_password")}
           </Link>
         </div>
-        <Button type="submit" fullWidth isLoading={isSubmitting}>
+        <Button
+          type="submit"
+          variant="gradient"
+          fullWidth
+          isLoading={isSubmitting}
+          rightIcon={<ArrowRight className="h-4 w-4 rtl:rotate-180" />}
+          className="h-12 rounded-full text-[15px] font-semibold"
+        >
           {t("auth:sign_in")}
         </Button>
       </form>
-      <div className="mt-6 rounded-xl border border-dashed border-border bg-muted/30 p-4">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          Demo accounts
-        </p>
-        <div className="grid grid-cols-1 gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            type="button"
-            onClick={() => demoLogin("admin@demo.silav.app", "DemoAdmin123!")}
-          >
-            Sign in as Admin
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            type="button"
-            onClick={() => demoLogin("vendor@demo.silav.app", "DemoVendor123!")}
-          >
-            Sign in as Vendor
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            type="button"
-            onClick={() => demoLogin("user@demo.silav.app", "DemoUser123!")}
-          >
-            Sign in as User
-          </Button>
-        </div>
-      </div>
     </AuthLayout>
   );
 }

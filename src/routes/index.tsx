@@ -156,7 +156,7 @@ function HomePage() {
           initial={{ opacity: 0, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 h-[65vh] min-h-[460px] w-full overflow-hidden rounded-[2.5rem] bg-background shadow-gallery"
+          className="relative z-10 h-[46vh] min-h-[320px] max-h-[520px] w-full overflow-hidden rounded-3xl bg-background shadow-gallery sm:h-[52vh] sm:rounded-[2.5rem]"
         >
           <PersistedDomeGallery galleryImages={galleryImages} />
           {/* Visually hidden H1 retained for SEO/accessibility */}
@@ -171,18 +171,18 @@ function HomePage() {
       </section>
 
       {/* ===== CATEGORIES — bento with imagery ===== */}
-      <section className="px-2 pt-24 selection:bg-primary/15 sm:px-3">
+      <section className="px-2 pt-12 selection:bg-primary/15 sm:px-3 sm:pt-16">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-16 flex flex-col items-center text-center"
+          className="mb-10 flex flex-col items-center text-center sm:mb-14"
         >
-          <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {t("home.categories.title")}
           </h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-base text-muted-foreground sm:text-lg">
             {t("home.categories.subtitle")}
           </p>
         </motion.div>
