@@ -338,6 +338,25 @@
   50% { transform: translate(16px, -20px) scale(1.06); }
 }
 
+/* ===== Disable right-click context menu and text selection ===== */
+* {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Re-enable selection inside inputs, textareas, and contenteditable */
+input,
+textarea,
+[contenteditable="true"],
+[contenteditable=""] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
 /* ===== Hide scrollbars globally (keep scrolling functional) ===== */
 html {
   scrollbar-width: none; /* Firefox */
