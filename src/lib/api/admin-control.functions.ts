@@ -25,3 +25,20 @@ export async function adminDeleteUser(input: { userId: string }) {
   if (error) throw new Error(error.message);
   return data as { ok: boolean };
 }
+
+/** Requires service role — delegated to the create-user Edge Function. */
+export async function adminCreateUser(input: {
+  email: string;
+  password?: string;
+  displayName?: string;
+  role?: "customer" | "vendor" | "admin";
+  sendInvite?: boolean;
+}) {
+  const { data, error } = await supabase.functions.invoke("create-user", {
+    body: input,
+  });
+  if (error) throw new Error(error.message);
+  const result = data as { ok?: boolean; error?: string; userId?: string };
+  if (result?.error) throw new Error(result.error);
+  return result as { ok: boolean; userId: string };
+}

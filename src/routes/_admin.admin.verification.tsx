@@ -1,12 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { BadgeCheck, Check, X, Clock } from "lucide-react";
+import { BadgeCheck, Check, X, Clock, Building2 } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
-import { Card } from "@/components/common/Card";
-import { Button } from "@/components/common/Button";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_admin/admin/verification")({
   component: AdminVerificationPage,
@@ -54,54 +53,95 @@ function AdminVerificationPage() {
     onError: (e) => toast.error(e instanceof Error ? e.message : "Failed"),
   });
 
-  return (
-    <div className="space-y-4">
-      <header className="flex items-center gap-2">
-        <BadgeCheck className="h-5 w-5 text-primary" />
-        <h1 className="text-2xl font-bold">Verification queue</h1>
-        <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-1 text-xs font-medium text-amber-600">
-          <Clock className="h-3 w-3" /> {q.data?.length ?? 0} pending
-        </span>
-      </header>
+  const count = q.data?.length ?? 0;
 
+  return (
+    <div className="mx-auto max-w-3xl space-y-6">
+
+      {/* Hero */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-brand p-6 text-primary-foreground shadow-lg shadow-primary/20 sm:p-8">
+        <div className="pointer-events-none absolute -end-12 -top-14 h-44 w-44 rounded-full bg-white/15 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-12 start-1/3 h-36 w-36 rounded-full bg-fuchsia-300/25 blur-2xl" />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]" />
+        <div className="relative flex items-start justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest opacity-75">Approvals</p>
+            <h1 className="mt-1 text-2xl font-bold sm:text-3xl">Verification Queue</h1>
+            <p className="mt-1.5 text-sm opacity-80">Review and approve new vendor applications.</p>
+          </div>
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20">
+            <BadgeCheck className="h-6 w-6" />
+          </span>
+        </div>
+        {count > 0 && (
+          <div className="relative mt-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1.5 text-xs font-semibold">
+              <Clock className="h-3.5 w-3.5" />
+              {count} vendor{count === 1 ? "" : "s"} awaiting review
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Queue */}
       {q.isLoading ? (
         <div className="flex justify-center py-10"><LoadingSpinner /></div>
-      ) : q.data?.length === 0 ? (
-        <Card className="p-8 text-center text-sm text-muted-foreground">
-          No vendors waiting for review.
-        </Card>
+      ) : count === 0 ? (
+        <div className="rounded-3xl border border-dashed border-border/60 bg-muted/20 py-16 text-center">
+          <BadgeCheck className="mx-auto h-9 w-9 text-emerald-500/60" />
+          <p className="mt-3 text-sm font-medium text-muted-foreground">Queue is empty</p>
+          <p className="mt-1 text-xs text-muted-foreground">No vendors waiting for review.</p>
+        </div>
       ) : (
         <div className="space-y-3">
           {q.data?.map((v) => (
-            <Card key={v.id} className="space-y-3 p-4">
-              <div>
-                <p className="text-base font-semibold">{v.business_name}</p>
-                <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                  {v.business_type}
-                  {(v.city || v.country) && ` · ${[v.city, v.country].filter(Boolean).join(", ")}`}
-                </p>
+            <div key={v.id} className="rounded-3xl border border-border/60 bg-card p-5 shadow-sm">
+              <div className="flex items-start gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/12 text-primary">
+                  <Building2 className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold">{v.business_name}</p>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                    <span className="rounded-full border border-border bg-muted/40 px-2 py-0.5 font-medium capitalize">
+                      {v.business_type}
+                    </span>
+                    {(v.city || v.country) && (
+                      <span>{[v.city, v.country].filter(Boolean).join(", ")}</span>
+                    )}
+                    <span>Applied {new Date(v.created_at).toLocaleDateString()}</span>
+                  </div>
+                  {v.description && (
+                    <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{v.description}</p>
+                  )}
+                </div>
               </div>
-              {v.description && (
-                <p className="text-sm text-muted-foreground">{v.description}</p>
-              )}
-              <div className="flex gap-2">
-                <Button
-                  size="sm"
+
+              <div className="mt-4 flex gap-2 border-t border-border/50 pt-4">
+                <button
+                  type="button"
                   onClick={() => decide.mutate({ id: v.id, status: "approved" })}
                   disabled={decide.isPending}
+                  className={cn(
+                    "inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-500/12 px-4 py-2.5 text-sm font-semibold text-emerald-600 transition",
+                    "hover:bg-emerald-500/20 disabled:opacity-50",
+                  )}
                 >
-                  <Check className="me-1 h-4 w-4" /> Approve
-                </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
+                  <Check className="h-4 w-4" /> Approve
+                </button>
+                <button
+                  type="button"
                   onClick={() => decide.mutate({ id: v.id, status: "rejected" })}
                   disabled={decide.isPending}
+                  className={cn(
+                    "inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-rose-500/12 px-4 py-2.5 text-sm font-semibold text-rose-600 transition",
+                    "hover:bg-rose-500/20 disabled:opacity-50",
+                  )}
                 >
-                  <X className="me-1 h-4 w-4" /> Reject
-                </Button>
+                  <X className="h-4 w-4" /> Reject
+                </button>
               </div>
-            </Card>
+            </div>
           ))}
         </div>
       )}

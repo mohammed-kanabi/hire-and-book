@@ -1,10 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { Activity, Gauge, Users, Store, Briefcase, Zap, Download, FileText } from "lucide-react";
+import { Activity, Gauge, Users, Store, Briefcase, Zap, Download, FileText, BarChart3 } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
-import { Card } from "@/components/common/Card";
 import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { cn } from "@/lib/utils";
 import { downloadCSV, downloadPDFReport } from "@/lib/exporters";
@@ -27,7 +26,6 @@ function useLivePresence() {
       const { data } = await supabase.auth.getUser();
       if (cancelled) return;
       const me = data.user?.id ?? `anon-${Math.random().toString(36).slice(2, 9)}`;
-      // Remove any stale channel from a previous mount (StrictMode double-invoke)
       for (const ch of supabase.getChannels()) {
         if (ch.topic === "realtime:presence:admin-analytics") {
           await supabase.removeChannel(ch);
@@ -61,21 +59,20 @@ function useLivePresence() {
 type Vital = { name: string; value: number | null; rating?: "good" | "ni" | "poor" };
 
 function rate(name: string, v: number): Vital["rating"] {
-  if (name === "LCP") return v <= 2500 ? "good" : v <= 4000 ? "ni" : "poor";
-  if (name === "FID" || name === "INP")
-    return v <= 200 ? "good" : v <= 500 ? "ni" : "poor";
-  if (name === "CLS") return v <= 0.1 ? "good" : v <= 0.25 ? "ni" : "poor";
-  if (name === "FCP") return v <= 1800 ? "good" : v <= 3000 ? "ni" : "poor";
-  if (name === "TTFB") return v <= 800 ? "good" : v <= 1800 ? "ni" : "poor";
+  if (name === "LCP")                return v <= 2500 ? "good" : v <= 4000 ? "ni" : "poor";
+  if (name === "FID" || name === "INP") return v <= 200  ? "good" : v <= 500  ? "ni" : "poor";
+  if (name === "CLS")                return v <= 0.1  ? "good" : v <= 0.25 ? "ni" : "poor";
+  if (name === "FCP")                return v <= 1800 ? "good" : v <= 3000 ? "ni" : "poor";
+  if (name === "TTFB")               return v <= 800  ? "good" : v <= 1800 ? "ni" : "poor";
   return undefined;
 }
 
 function useWebVitals() {
   const [vitals, setVitals] = useState<Record<string, Vital>>({
-    LCP: { name: "LCP", value: null },
-    FCP: { name: "FCP", value: null },
-    CLS: { name: "CLS", value: null },
-    INP: { name: "INP", value: null },
+    LCP:  { name: "LCP",  value: null },
+    FCP:  { name: "FCP",  value: null },
+    CLS:  { name: "CLS",  value: null },
+    INP:  { name: "INP",  value: null },
     TTFB: { name: "TTFB", value: null },
   });
 
@@ -83,17 +80,13 @@ function useWebVitals() {
     const update = (name: string, value: number) =>
       setVitals((p) => ({ ...p, [name]: { name, value, rating: rate(name, value) } }));
 
-    // TTFB & FCP from Navigation/Paint timing
     try {
       const [nav] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
       if (nav?.responseStart) update("TTFB", nav.responseStart);
       const fcp = performance.getEntriesByName("first-contentful-paint")[0];
       if (fcp) update("FCP", fcp.startTime);
-    } catch {
-      /* ignore */
-    }
+    } catch { /* ignore */ }
 
-    // LCP
     let lcpObs: PerformanceObserver | undefined;
     try {
       lcpObs = new PerformanceObserver((list) => {
@@ -103,50 +96,32 @@ function useWebVitals() {
         if (t) update("LCP", t);
       });
       lcpObs.observe({ type: "largest-contentful-paint", buffered: true } as never);
-    } catch {
-      /* ignore */
-    }
+    } catch { /* ignore */ }
 
-    // CLS
     let cls = 0;
     let clsObs: PerformanceObserver | undefined;
     try {
       clsObs = new PerformanceObserver((list) => {
-        for (const e of list.getEntries() as (PerformanceEntry & {
-          value: number;
-          hadRecentInput: boolean;
-        })[]) {
+        for (const e of list.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) {
           if (!e.hadRecentInput) cls += e.value;
         }
         update("CLS", cls);
       });
       clsObs.observe({ type: "layout-shift", buffered: true } as never);
-    } catch {
-      /* ignore */
-    }
+    } catch { /* ignore */ }
 
-    // INP (approximation: longest event duration)
     let inp = 0;
     let evtObs: PerformanceObserver | undefined;
     try {
       evtObs = new PerformanceObserver((list) => {
         for (const e of list.getEntries() as (PerformanceEntry & { duration: number })[]) {
-          if (e.duration > inp) {
-            inp = e.duration;
-            update("INP", inp);
-          }
+          if (e.duration > inp) { inp = e.duration; update("INP", inp); }
         }
       });
       evtObs.observe({ type: "event", buffered: true, durationThreshold: 40 } as never);
-    } catch {
-      /* ignore */
-    }
+    } catch { /* ignore */ }
 
-    return () => {
-      lcpObs?.disconnect();
-      clsObs?.disconnect();
-      evtObs?.disconnect();
-    };
+    return () => { lcpObs?.disconnect(); clsObs?.disconnect(); evtObs?.disconnect(); };
   }, []);
 
   return vitals;
@@ -175,21 +150,10 @@ function useTopLists() {
       if (servicesRes.error) throw servicesRes.error;
 
       const bookings = (bookingsRes.data ?? []) as unknown as Booking[];
-      const vendors = (vendorsRes.data ?? []) as {
-        id: string;
-        business_name: string | null;
-        rating: number | null;
-        total_reviews: number | null;
-      }[];
-      const services = (servicesRes.data ?? []) as {
-        id: string;
-        name: string | null;
-        vendor_id: string | null;
-        price: number | null;
-      }[];
+      const vendors  = (vendorsRes.data  ?? []) as { id: string; business_name: string | null; rating: number | null; total_reviews: number | null }[];
+      const services = (servicesRes.data ?? []) as { id: string; name: string | null; vendor_id: string | null; price: number | null }[];
 
       const paid = (b: Booking) => b.status === "completed" || b.status === "confirmed";
-
       const vMap = new Map(vendors.map((v) => [v.id, v]));
       const sMap = new Map(services.map((s) => [s.id, s]));
 
@@ -200,40 +164,24 @@ function useTopLists() {
         const amount = Number(b.total_price) || 0;
         if (b.vendor_id) {
           const cur = vendorAgg.get(b.vendor_id) ?? { bookings: 0, revenue: 0 };
-          cur.bookings += 1;
-          cur.revenue += amount;
+          cur.bookings += 1; cur.revenue += amount;
           vendorAgg.set(b.vendor_id, cur);
         }
         if (b.service_id) {
           const cur = serviceAgg.get(b.service_id) ?? { bookings: 0, revenue: 0 };
-          cur.bookings += 1;
-          cur.revenue += amount;
+          cur.bookings += 1; cur.revenue += amount;
           serviceAgg.set(b.service_id, cur);
         }
       }
 
       const topVendors = [...vendorAgg.entries()]
-        .map(([id, v]) => ({
-          id,
-          name: vMap.get(id)?.business_name ?? "Unknown",
-          rating: vMap.get(id)?.rating ?? null,
-          ...v,
-        }))
-        .sort((a, b) => b.revenue - a.revenue)
-        .slice(0, 5);
+        .map(([id, v]) => ({ id, name: vMap.get(id)?.business_name ?? "Unknown", rating: vMap.get(id)?.rating ?? null, ...v }))
+        .sort((a, b) => b.revenue - a.revenue).slice(0, 5);
 
       const topServices = [...serviceAgg.entries()]
-        .map(([id, v]) => ({
-          id,
-          name: sMap.get(id)?.name ?? "Unknown",
-          vendor:
-            vMap.get(sMap.get(id)?.vendor_id ?? "")?.business_name ?? "—",
-          ...v,
-        }))
-        .sort((a, b) => b.revenue - a.revenue)
-        .slice(0, 5);
+        .map(([id, v]) => ({ id, name: sMap.get(id)?.name ?? "Unknown", vendor: vMap.get(sMap.get(id)?.vendor_id ?? "")?.business_name ?? "—", ...v }))
+        .sort((a, b) => b.revenue - a.revenue).slice(0, 5);
 
-      // Top vendors by rating (fallback when no paid bookings)
       const topRated = [...vendors]
         .filter((v) => (v.total_reviews ?? 0) > 0)
         .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
@@ -246,10 +194,10 @@ function useTopLists() {
 
 /* ---------------- Page ---------------- */
 
-const RATING_COLOR: Record<NonNullable<Vital["rating"]>, string> = {
-  good: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200",
-  ni: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200",
-  poor: "bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-200",
+const RATING_PILL: Record<NonNullable<Vital["rating"]>, string> = {
+  good: "bg-emerald-500/12 text-emerald-600 border-emerald-500/20",
+  ni:   "bg-amber-500/12 text-amber-600 border-amber-500/20",
+  poor: "bg-rose-500/12 text-rose-600 border-rose-500/20",
 };
 
 function fmtMs(v: number | null) {
@@ -264,14 +212,13 @@ function money(n: number) {
 }
 
 function AdminAnalyticsPage() {
-  const live = useLivePresence();
+  const live   = useLivePresence();
   const vitals = useWebVitals();
-  const top = useTopLists();
+  const top    = useTopLists();
 
   const vitalRows: [string, string, string][] = (["LCP", "FCP", "INP", "CLS", "TTFB"] as const).map((k) => {
     const v = vitals[k];
-    const display =
-      k === "CLS" ? (v.value == null ? "—" : v.value.toFixed(3)) : fmtMs(v.value);
+    const display = k === "CLS" ? (v.value == null ? "—" : v.value.toFixed(3)) : fmtMs(v.value);
     return [k, display, v.rating ?? "—"];
   });
 
@@ -281,12 +228,12 @@ function AdminAnalyticsPage() {
       ["Section", "Name", "Bookings", "Revenue / Value", "Extra"],
       [
         ["Live", "Users right now", "", String(live), ""],
-        ["Counts", "Vendors", "", String(top.data?.vendorCount ?? 0), ""],
+        ["Counts", "Vendors",  "", String(top.data?.vendorCount  ?? 0), ""],
         ["Counts", "Services", "", String(top.data?.serviceCount ?? 0), ""],
         ...vitalRows.map(([k, val, rating]) => ["Web Vitals", k, "", val, rating] as (string | number)[]),
-        ...(top.data?.topVendors ?? []).map((v) => ["Top vendor", v.name, v.bookings, money(v.revenue), v.rating ?? ""] as (string | number)[]),
+        ...(top.data?.topVendors  ?? []).map((v) => ["Top vendor",  v.name, v.bookings, money(v.revenue), v.rating ?? ""] as (string | number)[]),
         ...(top.data?.topServices ?? []).map((s) => ["Top service", s.name, s.bookings, money(s.revenue), s.vendor] as (string | number)[]),
-        ...(top.data?.topRated ?? []).map((v) => ["Top rated", v.business_name ?? "", v.total_reviews ?? 0, (v.rating ?? 0).toFixed(2), ""] as (string | number)[]),
+        ...(top.data?.topRated    ?? []).map((v) => ["Top rated",   v.business_name ?? "", v.total_reviews ?? 0, (v.rating ?? 0).toFixed(2), ""] as (string | number)[]),
       ],
     );
   };
@@ -295,250 +242,158 @@ function AdminAnalyticsPage() {
     await downloadPDFReport(
       `analytics-report-${new Date().toISOString().slice(0, 10)}.pdf`,
       "Analytics report",
-      "Live presence, page speed, top vendors and services",
+      "Live presence, page speed and top vendors / services",
       [
         { type: "heading", text: "Overview" },
-        {
-          type: "kv",
-          pairs: [
-            ["Live users right now", String(live)],
-            ["Vendors", String(top.data?.vendorCount ?? 0)],
-            ["Services", String(top.data?.serviceCount ?? 0)],
-            ["Page LCP", fmtMs(vitals.LCP.value)],
-          ],
-        },
+        { type: "kv", pairs: [["Live users right now", String(live)], ["Vendors", String(top.data?.vendorCount ?? 0)], ["Services", String(top.data?.serviceCount ?? 0)], ["Page LCP", fmtMs(vitals.LCP.value)]] },
         { type: "heading", text: "Core Web Vitals (this session)" },
-        {
-          type: "table",
-          head: ["Metric", "Value", "Rating"],
-          body: vitalRows,
-        },
+        { type: "table", head: ["Metric", "Value", "Rating"], body: vitalRows },
         { type: "heading", text: "Top vendors by revenue" },
-        {
-          type: "table",
-          head: ["Vendor", "Bookings", "Revenue"],
-          body: (top.data?.topVendors ?? []).map((v) => [v.name, v.bookings, money(v.revenue)]),
-        },
+        { type: "table", head: ["Vendor", "Bookings", "Revenue"], body: (top.data?.topVendors ?? []).map((v) => [v.name, v.bookings, money(v.revenue)]) },
         { type: "heading", text: "Top services by revenue" },
-        {
-          type: "table",
-          head: ["Service", "Vendor", "Bookings", "Revenue"],
-          body: (top.data?.topServices ?? []).map((s) => [s.name, s.vendor, s.bookings, money(s.revenue)]),
-        },
+        { type: "table", head: ["Service", "Vendor", "Bookings", "Revenue"], body: (top.data?.topServices ?? []).map((s) => [s.name, s.vendor, s.bookings, money(s.revenue)]) },
         { type: "heading", text: "Top rated vendors" },
-        {
-          type: "table",
-          head: ["Vendor", "Reviews", "Rating"],
-          body: (top.data?.topRated ?? []).map((v) => [v.business_name ?? "—", v.total_reviews ?? 0, (v.rating ?? 0).toFixed(2)]),
-        },
+        { type: "table", head: ["Vendor", "Reviews", "Rating"], body: (top.data?.topRated ?? []).map((v) => [v.business_name ?? "—", v.total_reviews ?? 0, (v.rating ?? 0).toFixed(2)]) },
       ],
     );
   };
 
   return (
-    <div className="space-y-6">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Insights</p>
-          <h1 className="text-3xl font-bold">Analytics</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Live presence, page speed and the vendors / services driving the most business.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={exportCSV}
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium hover:bg-accent"
-          >
-            <Download className="h-4 w-4" /> Export CSV
-          </button>
-          <button
-            type="button"
-            onClick={exportPDF}
-            className="inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:opacity-90"
-          >
-            <FileText className="h-4 w-4" /> Export PDF
-          </button>
-        </div>
-      </header>
+    <div className="mx-auto max-w-5xl space-y-6">
 
-      {/* Live presence */}
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Card className="p-4">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <p className="text-sm text-muted-foreground">Live users right now</p>
-              <p className="mt-1 flex items-baseline gap-2 text-3xl font-bold">
-                {live}
-                <span className="relative flex h-2.5 w-2.5">
+      {/* Hero */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-brand p-6 text-primary-foreground shadow-lg shadow-primary/20 sm:p-8">
+        <div className="pointer-events-none absolute -end-12 -top-14 h-44 w-44 rounded-full bg-white/15 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-12 start-1/3 h-36 w-36 rounded-full bg-fuchsia-300/25 blur-2xl" />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]" />
+        <div className="relative flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest opacity-75">Insights</p>
+            <h1 className="mt-1 text-2xl font-bold sm:text-3xl">Analytics</h1>
+            <p className="mt-1.5 text-sm opacity-80">
+              Live presence, page speed and the vendors driving the most business.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={exportCSV}
+              className="inline-flex h-10 items-center gap-2 rounded-2xl bg-white/20 px-4 text-sm font-semibold transition hover:bg-white/30"
+            >
+              <Download className="h-4 w-4" /> CSV
+            </button>
+            <button
+              type="button"
+              onClick={exportPDF}
+              className="inline-flex h-10 items-center gap-2 rounded-2xl bg-white/20 px-4 text-sm font-semibold transition hover:bg-white/30"
+            >
+              <FileText className="h-4 w-4" /> PDF
+            </button>
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20">
+              <BarChart3 className="h-6 w-6" />
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Overview stat cards */}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { label: "Live users right now", value: live,                          sub: "Realtime presence",    icon: <Users className="h-5 w-5" />, tone: "emerald" },
+          { label: "Vendors",              value: top.data?.vendorCount  ?? "—", sub: "Registered companies", icon: <Store className="h-5 w-5" />, tone: "primary" },
+          { label: "Services",             value: top.data?.serviceCount ?? "—", sub: "Listed packages",      icon: <Briefcase className="h-5 w-5" />, tone: "violet" },
+          { label: "Page LCP",             value: fmtMs(vitals.LCP.value),        sub: "Largest Contentful Paint", icon: <Zap className="h-5 w-5" />, tone: "amber" },
+        ].map((s) => (
+          <div key={s.label} className="rounded-3xl border border-border/60 bg-card p-5 shadow-sm">
+            <div className="flex items-start justify-between">
+              <span className={cn("flex h-11 w-11 items-center justify-center rounded-2xl", {
+                "bg-emerald-500/12 text-emerald-600": s.tone === "emerald",
+                "bg-primary/12 text-primary":          s.tone === "primary",
+                "bg-violet-500/12 text-violet-600":    s.tone === "violet",
+                "bg-amber-500/15 text-amber-600":      s.tone === "amber",
+              })}>
+                {s.icon}
+              </span>
+              {s.tone === "emerald" && (
+                <span className="relative flex h-2.5 w-2.5 mt-1">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
                 </span>
-              </p>
+              )}
             </div>
-            <span className="rounded-full bg-accent/40 p-2">
-              <Users className="h-5 w-5 text-emerald-600" />
-            </span>
+            <p className="mt-4 text-3xl font-bold leading-none">{s.value}</p>
+            <p className="mt-1.5 text-xs font-medium text-muted-foreground">{s.label}</p>
+            <p className="text-[11px] text-muted-foreground/70">{s.sub}</p>
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">Realtime presence on this admin channel.</p>
-        </Card>
-
-        <Card className="p-4">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <p className="text-sm text-muted-foreground">Vendors</p>
-              <p className="mt-1 text-3xl font-bold">{top.data?.vendorCount ?? "—"}</p>
-            </div>
-            <span className="rounded-full bg-accent/40 p-2">
-              <Store className="h-5 w-5 text-primary" />
-            </span>
-          </div>
-        </Card>
-
-        <Card className="p-4">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <p className="text-sm text-muted-foreground">Services</p>
-              <p className="mt-1 text-3xl font-bold">{top.data?.serviceCount ?? "—"}</p>
-            </div>
-            <span className="rounded-full bg-accent/40 p-2">
-              <Briefcase className="h-5 w-5 text-primary" />
-            </span>
-          </div>
-        </Card>
-
-        <Card className="p-4">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <p className="text-sm text-muted-foreground">Page load</p>
-              <p className="mt-1 text-3xl font-bold">{fmtMs(vitals.LCP.value)}</p>
-            </div>
-            <span className="rounded-full bg-accent/40 p-2">
-              <Zap className="h-5 w-5 text-amber-600" />
-            </span>
-          </div>
-          <p className="mt-2 text-xs text-muted-foreground">Largest Contentful Paint on this page.</p>
-        </Card>
-      </section>
+        ))}
+      </div>
 
       {/* Web Vitals */}
       <section className="space-y-3">
-        <h2 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-          <Gauge className="h-4 w-4" /> Core Web Vitals (this session)
-        </h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="flex items-center gap-2 px-1">
+          <Gauge className="h-4 w-4 text-muted-foreground" />
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Core Web Vitals (this session)</h2>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {(["LCP", "FCP", "INP", "CLS", "TTFB"] as const).map((k) => {
             const v = vitals[k];
             return (
-              <Card key={k} className="p-4">
-                <p className="text-xs uppercase tracking-wide text-muted-foreground">{k}</p>
-                <p className="mt-1 text-2xl font-bold">
-                  {k === "CLS"
-                    ? v.value == null
-                      ? "—"
-                      : v.value.toFixed(3)
-                    : fmtMs(v.value)}
+              <div key={k} className="rounded-3xl border border-border/60 bg-card p-5 shadow-sm">
+                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{k}</p>
+                <p className="mt-2 text-2xl font-bold">
+                  {k === "CLS" ? (v.value == null ? "—" : v.value.toFixed(3)) : fmtMs(v.value)}
                 </p>
                 {v.rating ? (
-                  <span
-                    className={cn(
-                      "mt-2 inline-block rounded-full px-2 py-0.5 text-xs font-medium capitalize",
-                      RATING_COLOR[v.rating],
-                    )}
-                  >
+                  <span className={cn("mt-2 inline-flex rounded-full border px-2 py-0.5 text-[10px] font-semibold capitalize", RATING_PILL[v.rating])}>
                     {v.rating === "ni" ? "needs improvement" : v.rating}
                   </span>
                 ) : (
-                  <span className="mt-2 inline-block text-xs text-muted-foreground">measuring…</span>
+                  <span className="mt-2 inline-block text-[10px] text-muted-foreground">measuring…</span>
                 )}
-              </Card>
+              </div>
             );
           })}
         </div>
       </section>
 
-      {/* Top lists */}
+      {/* Top performers */}
       <section className="space-y-3">
-        <h2 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-          <Activity className="h-4 w-4" /> Top performers
-        </h2>
+        <div className="flex items-center gap-2 px-1">
+          <Activity className="h-4 w-4 text-muted-foreground" />
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Top performers</h2>
+        </div>
         {top.isLoading ? (
-          <div className="flex justify-center py-8">
-            <LoadingSpinner />
-          </div>
+          <div className="flex justify-center py-8"><LoadingSpinner /></div>
         ) : top.error ? (
-          <Card className="p-4 text-sm text-rose-700">
+          <div className="rounded-3xl border border-rose-500/30 bg-rose-500/8 p-4 text-sm text-rose-600">
             Couldn't load: {(top.error as Error).message}
-          </Card>
+          </div>
         ) : (
-          <div className="grid gap-6 lg:grid-cols-3">
-            <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                Top vendors by revenue
-              </p>
-              <Card className="divide-y divide-border">
-                {top.data!.topVendors.length === 0 ? (
-                  <p className="p-4 text-sm text-muted-foreground">No paid bookings yet.</p>
-                ) : (
-                  top.data!.topVendors.map((v) => (
-                    <div key={v.id} className="flex items-center justify-between p-3 text-sm">
-                      <div className="min-w-0">
-                        <p className="truncate font-medium">{v.name}</p>
-                        <p className="text-xs text-muted-foreground">{v.bookings} bookings</p>
+          <div className="grid gap-4 lg:grid-cols-3">
+            {[
+              { title: "Top vendors by revenue", rows: top.data!.topVendors.map((v) => ({ key: v.id, primary: v.name, secondary: `${v.bookings} bookings`, value: money(v.revenue) })) },
+              { title: "Top services by revenue", rows: top.data!.topServices.map((s) => ({ key: s.id, primary: s.name, secondary: s.vendor, value: money(s.revenue) })) },
+              { title: "Top rated vendors", rows: top.data!.topRated.map((v) => ({ key: v.id, primary: v.business_name ?? "Vendor", secondary: `${v.total_reviews ?? 0} reviews`, value: `★ ${(v.rating ?? 0).toFixed(1)}` })) },
+            ].map((section) => (
+              <div key={section.title} className="space-y-2">
+                <p className="px-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground">{section.title}</p>
+                <div className="overflow-hidden rounded-3xl border border-border/60 bg-card shadow-sm">
+                  {section.rows.length === 0 ? (
+                    <p className="p-5 text-sm text-muted-foreground">No data yet.</p>
+                  ) : (
+                    section.rows.map((row, i) => (
+                      <div key={row.key} className={cn("flex items-center justify-between px-4 py-3 text-sm transition hover:bg-muted/30", i !== 0 && "border-t border-border/50")}>
+                        <div className="min-w-0">
+                          <p className="truncate font-medium">{row.primary}</p>
+                          <p className="text-xs text-muted-foreground">{row.secondary}</p>
+                        </div>
+                        <span className="ml-2 font-semibold tabular-nums">{row.value}</span>
                       </div>
-                      <span className="font-semibold">{money(v.revenue)}</span>
-                    </div>
-                  ))
-                )}
-              </Card>
-            </div>
-
-            <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                Top services by revenue
-              </p>
-              <Card className="divide-y divide-border">
-                {top.data!.topServices.length === 0 ? (
-                  <p className="p-4 text-sm text-muted-foreground">No paid bookings yet.</p>
-                ) : (
-                  top.data!.topServices.map((s) => (
-                    <div key={s.id} className="flex items-center justify-between p-3 text-sm">
-                      <div className="min-w-0">
-                        <p className="truncate font-medium">{s.name}</p>
-                        <p className="truncate text-xs text-muted-foreground">{s.vendor}</p>
-                      </div>
-                      <span className="font-semibold">{money(s.revenue)}</span>
-                    </div>
-                  ))
-                )}
-              </Card>
-            </div>
-
-            <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                Top rated vendors
-              </p>
-              <Card className="divide-y divide-border">
-                {top.data!.topRated.length === 0 ? (
-                  <p className="p-4 text-sm text-muted-foreground">No rated vendors yet.</p>
-                ) : (
-                  top.data!.topRated.map((v) => (
-                    <div key={v.id} className="flex items-center justify-between p-3 text-sm">
-                      <div className="min-w-0">
-                        <p className="truncate font-medium">{v.business_name ?? "Vendor"}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {v.total_reviews ?? 0} reviews
-                        </p>
-                      </div>
-                      <span className="font-semibold">
-                        ★ {(v.rating ?? 0).toFixed(1)}
-                      </span>
-                    </div>
-                  ))
-                )}
-              </Card>
-            </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         )}
       </section>
