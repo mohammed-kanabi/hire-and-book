@@ -20,7 +20,7 @@ export interface ImageUploaderProps {
   compact?: boolean;
   /** Show crop & resize dialog before uploading. Defaults to true. */
   cropBeforeUpload?: boolean;
-  /** Output max edge in pixels when cropping. Defaults to 512 (square) / 1280 (wide). */
+  /** Output max edge in pixels when cropping. Defaults to 1200 (square) / 1920 (wide). */
   outputSize?: number;
 }
 
@@ -56,7 +56,7 @@ export function ImageUploader({
         : "aspect-square";
 
   const cropAspect = aspect === "wide" ? 16 / 9 : 1;
-  const resolvedOutputSize = outputSize ?? (aspect === "wide" ? 1280 : 512);
+  const resolvedOutputSize = outputSize ?? (aspect === "wide" ? 1920 : 1200);
 
   const handlePick = () => inputRef.current?.click();
 

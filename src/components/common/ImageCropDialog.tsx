@@ -7,9 +7,9 @@ export interface ImageCropDialogProps {
   aspect?: number;
   /** Output max edge (long side) in pixels. Defaults to 512. */
   outputSize?: number;
-  /** Output mime. Defaults to image/jpeg for smaller files. */
+  /** Output mime. Defaults to image/webp for best quality-to-size ratio. */
   outputType?: "image/jpeg" | "image/webp" | "image/png";
-  /** JPEG/WEBP quality 0-1. Defaults to 0.9. */
+  /** JPEG/WEBP quality 0-1. Defaults to 0.92. */
   quality?: number;
   onConfirm: (file: File) => void | Promise<void>;
   onCancel: () => void;
@@ -25,8 +25,8 @@ export function ImageCropDialog({
   file,
   aspect = 1,
   outputSize = 512,
-  outputType = "image/jpeg",
-  quality = 0.9,
+  outputType = "image/webp",
+  quality = 0.92,
   onConfirm,
   onCancel,
 }: ImageCropDialogProps) {
