@@ -23,9 +23,11 @@ import { Route as AdminRouteImport } from './routes/_admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as VendorsIndexRouteImport } from './routes/vendors.index'
 import { Route as SearchIndexRouteImport } from './routes/search.index'
+import { Route as EventPlannersIndexRouteImport } from './routes/event-planners.index'
 import { Route as VendorsVendorIdRouteImport } from './routes/vendors.$vendorId'
 import { Route as SearchAdvancedRouteImport } from './routes/search.advanced'
 import { Route as ReviewsVendorIdRouteImport } from './routes/reviews.$vendorId'
+import { Route as EventPlannersPlannerIdRouteImport } from './routes/event-planners.$plannerId'
 import { Route as PublicVerifyEmailRouteImport } from './routes/_public.verify-email'
 import { Route as PublicRegisterRouteImport } from './routes/_public.register'
 import { Route as PublicLoginRouteImport } from './routes/_public.login'
@@ -53,6 +55,7 @@ import { Route as AdminAdminSettingsRouteImport } from './routes/_admin.admin.se
 import { Route as AdminAdminServicesRouteImport } from './routes/_admin.admin.services'
 import { Route as AdminAdminSecurityRouteImport } from './routes/_admin.admin.security'
 import { Route as AdminAdminPaymentsRouteImport } from './routes/_admin.admin.payments'
+import { Route as AdminAdminEventPlannersRouteImport } from './routes/_admin.admin.event-planners'
 import { Route as AdminAdminDoctorRouteImport } from './routes/_admin.admin.doctor'
 import { Route as AdminAdminContentRouteImport } from './routes/_admin.admin.content'
 import { Route as AdminAdminCategoriesRouteImport } from './routes/_admin.admin.categories'
@@ -127,6 +130,11 @@ const SearchIndexRoute = SearchIndexRouteImport.update({
   path: '/search/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EventPlannersIndexRoute = EventPlannersIndexRouteImport.update({
+  id: '/event-planners/',
+  path: '/event-planners/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VendorsVendorIdRoute = VendorsVendorIdRouteImport.update({
   id: '/vendors/$vendorId',
   path: '/vendors/$vendorId',
@@ -140,6 +148,11 @@ const SearchAdvancedRoute = SearchAdvancedRouteImport.update({
 const ReviewsVendorIdRoute = ReviewsVendorIdRouteImport.update({
   id: '/reviews/$vendorId',
   path: '/reviews/$vendorId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventPlannersPlannerIdRoute = EventPlannersPlannerIdRouteImport.update({
+  id: '/event-planners/$plannerId',
+  path: '/event-planners/$plannerId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublicVerifyEmailRoute = PublicVerifyEmailRouteImport.update({
@@ -284,6 +297,11 @@ const AdminAdminPaymentsRoute = AdminAdminPaymentsRouteImport.update({
   path: '/admin/payments',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAdminEventPlannersRoute = AdminAdminEventPlannersRouteImport.update({
+  id: '/admin/event-planners',
+  path: '/admin/event-planners',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminAdminDoctorRoute = AdminAdminDoctorRouteImport.update({
   id: '/admin/doctor',
   path: '/admin/doctor',
@@ -336,9 +354,11 @@ export interface FileRoutesByFullPath {
   '/login': typeof PublicLoginRoute
   '/register': typeof PublicRegisterRoute
   '/verify-email': typeof PublicVerifyEmailRoute
+  '/event-planners/$plannerId': typeof EventPlannersPlannerIdRoute
   '/reviews/$vendorId': typeof ReviewsVendorIdRoute
   '/search/advanced': typeof SearchAdvancedRoute
   '/vendors/$vendorId': typeof VendorsVendorIdRoute
+  '/event-planners/': typeof EventPlannersIndexRoute
   '/search/': typeof SearchIndexRoute
   '/vendors/': typeof VendorsIndexRoute
   '/admin/analytics': typeof AdminAdminAnalyticsRoute
@@ -346,6 +366,7 @@ export interface FileRoutesByFullPath {
   '/admin/categories': typeof AdminAdminCategoriesRoute
   '/admin/content': typeof AdminAdminContentRoute
   '/admin/doctor': typeof AdminAdminDoctorRoute
+  '/admin/event-planners': typeof AdminAdminEventPlannersRoute
   '/admin/payments': typeof AdminAdminPaymentsRoute
   '/admin/security': typeof AdminAdminSecurityRoute
   '/admin/services': typeof AdminAdminServicesRoute
@@ -385,9 +406,11 @@ export interface FileRoutesByTo {
   '/login': typeof PublicLoginRoute
   '/register': typeof PublicRegisterRoute
   '/verify-email': typeof PublicVerifyEmailRoute
+  '/event-planners/$plannerId': typeof EventPlannersPlannerIdRoute
   '/reviews/$vendorId': typeof ReviewsVendorIdRoute
   '/search/advanced': typeof SearchAdvancedRoute
   '/vendors/$vendorId': typeof VendorsVendorIdRoute
+  '/event-planners': typeof EventPlannersIndexRoute
   '/search': typeof SearchIndexRoute
   '/vendors': typeof VendorsIndexRoute
   '/admin/analytics': typeof AdminAdminAnalyticsRoute
@@ -395,6 +418,7 @@ export interface FileRoutesByTo {
   '/admin/categories': typeof AdminAdminCategoriesRoute
   '/admin/content': typeof AdminAdminContentRoute
   '/admin/doctor': typeof AdminAdminDoctorRoute
+  '/admin/event-planners': typeof AdminAdminEventPlannersRoute
   '/admin/payments': typeof AdminAdminPaymentsRoute
   '/admin/security': typeof AdminAdminSecurityRoute
   '/admin/services': typeof AdminAdminServicesRoute
@@ -438,9 +462,11 @@ export interface FileRoutesById {
   '/_public/login': typeof PublicLoginRoute
   '/_public/register': typeof PublicRegisterRoute
   '/_public/verify-email': typeof PublicVerifyEmailRoute
+  '/event-planners/$plannerId': typeof EventPlannersPlannerIdRoute
   '/reviews/$vendorId': typeof ReviewsVendorIdRoute
   '/search/advanced': typeof SearchAdvancedRoute
   '/vendors/$vendorId': typeof VendorsVendorIdRoute
+  '/event-planners/': typeof EventPlannersIndexRoute
   '/search/': typeof SearchIndexRoute
   '/vendors/': typeof VendorsIndexRoute
   '/_admin/admin/analytics': typeof AdminAdminAnalyticsRoute
@@ -448,6 +474,7 @@ export interface FileRoutesById {
   '/_admin/admin/categories': typeof AdminAdminCategoriesRoute
   '/_admin/admin/content': typeof AdminAdminContentRoute
   '/_admin/admin/doctor': typeof AdminAdminDoctorRoute
+  '/_admin/admin/event-planners': typeof AdminAdminEventPlannersRoute
   '/_admin/admin/payments': typeof AdminAdminPaymentsRoute
   '/_admin/admin/security': typeof AdminAdminSecurityRoute
   '/_admin/admin/services': typeof AdminAdminServicesRoute
@@ -489,9 +516,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/verify-email'
+    | '/event-planners/$plannerId'
     | '/reviews/$vendorId'
     | '/search/advanced'
     | '/vendors/$vendorId'
+    | '/event-planners/'
     | '/search/'
     | '/vendors/'
     | '/admin/analytics'
@@ -499,6 +528,7 @@ export interface FileRouteTypes {
     | '/admin/categories'
     | '/admin/content'
     | '/admin/doctor'
+    | '/admin/event-planners'
     | '/admin/payments'
     | '/admin/security'
     | '/admin/services'
@@ -538,9 +568,11 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/verify-email'
+    | '/event-planners/$plannerId'
     | '/reviews/$vendorId'
     | '/search/advanced'
     | '/vendors/$vendorId'
+    | '/event-planners'
     | '/search'
     | '/vendors'
     | '/admin/analytics'
@@ -548,6 +580,7 @@ export interface FileRouteTypes {
     | '/admin/categories'
     | '/admin/content'
     | '/admin/doctor'
+    | '/admin/event-planners'
     | '/admin/payments'
     | '/admin/security'
     | '/admin/services'
@@ -590,9 +623,11 @@ export interface FileRouteTypes {
     | '/_public/login'
     | '/_public/register'
     | '/_public/verify-email'
+    | '/event-planners/$plannerId'
     | '/reviews/$vendorId'
     | '/search/advanced'
     | '/vendors/$vendorId'
+    | '/event-planners/'
     | '/search/'
     | '/vendors/'
     | '/_admin/admin/analytics'
@@ -600,6 +635,7 @@ export interface FileRouteTypes {
     | '/_admin/admin/categories'
     | '/_admin/admin/content'
     | '/_admin/admin/doctor'
+    | '/_admin/admin/event-planners'
     | '/_admin/admin/payments'
     | '/_admin/admin/security'
     | '/_admin/admin/services'
@@ -633,9 +669,11 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   TermsRoute: typeof TermsRoute
   UnauthorizedRoute: typeof UnauthorizedRoute
+  EventPlannersPlannerIdRoute: typeof EventPlannersPlannerIdRoute
   ReviewsVendorIdRoute: typeof ReviewsVendorIdRoute
   SearchAdvancedRoute: typeof SearchAdvancedRoute
   VendorsVendorIdRoute: typeof VendorsVendorIdRoute
+  EventPlannersIndexRoute: typeof EventPlannersIndexRoute
   SearchIndexRoute: typeof SearchIndexRoute
   VendorsIndexRoute: typeof VendorsIndexRoute
 }
@@ -740,6 +778,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SearchIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/event-planners/': {
+      id: '/event-planners/'
+      path: '/event-planners'
+      fullPath: '/event-planners/'
+      preLoaderRoute: typeof EventPlannersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/vendors/$vendorId': {
       id: '/vendors/$vendorId'
       path: '/vendors/$vendorId'
@@ -759,6 +804,13 @@ declare module '@tanstack/react-router' {
       path: '/reviews/$vendorId'
       fullPath: '/reviews/$vendorId'
       preLoaderRoute: typeof ReviewsVendorIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/event-planners/$plannerId': {
+      id: '/event-planners/$plannerId'
+      path: '/event-planners/$plannerId'
+      fullPath: '/event-planners/$plannerId'
+      preLoaderRoute: typeof EventPlannersPlannerIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_public/verify-email': {
@@ -950,6 +1002,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAdminPaymentsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/admin/event-planners': {
+      id: '/_admin/admin/event-planners'
+      path: '/admin/event-planners'
+      fullPath: '/admin/event-planners'
+      preLoaderRoute: typeof AdminAdminEventPlannersRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/_admin/admin/doctor': {
       id: '/_admin/admin/doctor'
       path: '/admin/doctor'
@@ -1001,6 +1060,7 @@ interface AdminRouteChildren {
   AdminAdminCategoriesRoute: typeof AdminAdminCategoriesRoute
   AdminAdminContentRoute: typeof AdminAdminContentRoute
   AdminAdminDoctorRoute: typeof AdminAdminDoctorRoute
+  AdminAdminEventPlannersRoute: typeof AdminAdminEventPlannersRoute
   AdminAdminPaymentsRoute: typeof AdminAdminPaymentsRoute
   AdminAdminSecurityRoute: typeof AdminAdminSecurityRoute
   AdminAdminServicesRoute: typeof AdminAdminServicesRoute
@@ -1019,6 +1079,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAdminCategoriesRoute: AdminAdminCategoriesRoute,
   AdminAdminContentRoute: AdminAdminContentRoute,
   AdminAdminDoctorRoute: AdminAdminDoctorRoute,
+  AdminAdminEventPlannersRoute: AdminAdminEventPlannersRoute,
   AdminAdminPaymentsRoute: AdminAdminPaymentsRoute,
   AdminAdminSecurityRoute: AdminAdminSecurityRoute,
   AdminAdminServicesRoute: AdminAdminServicesRoute,
@@ -1103,9 +1164,11 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   TermsRoute: TermsRoute,
   UnauthorizedRoute: UnauthorizedRoute,
+  EventPlannersPlannerIdRoute: EventPlannersPlannerIdRoute,
   ReviewsVendorIdRoute: ReviewsVendorIdRoute,
   SearchAdvancedRoute: SearchAdvancedRoute,
   VendorsVendorIdRoute: VendorsVendorIdRoute,
+  EventPlannersIndexRoute: EventPlannersIndexRoute,
   SearchIndexRoute: SearchIndexRoute,
   VendorsIndexRoute: VendorsIndexRoute,
 }

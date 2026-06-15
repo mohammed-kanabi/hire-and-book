@@ -289,7 +289,7 @@ function HomePage() {
                   className={layout.span}
                 >
                   <Link
-                    to="/vendors"
+                    to={layout.variant === "wide" ? "/event-planners" : "/vendors"}
                     className="group relative block h-full w-full overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2"
                   >
                     <div

@@ -16,6 +16,7 @@ import {
   Briefcase,
   Layers,
   ShieldCheck,
+  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 
@@ -68,6 +69,7 @@ const ADMIN_GROUPS: AdminGroup[] = [
     tabs: [
       { to: "/admin/users", label: "Users", icon: Users },
       { to: "/admin/vendors", label: "Vendors", icon: Store },
+      { to: "/admin/event-planners", label: "Planners", icon: Sparkles },
       { to: "/admin/services", label: "Services", icon: Briefcase },
       { to: "/admin/categories", label: "Categories", icon: Layers },
       { to: "/admin/verification", label: "Verify", icon: BadgeCheck },
