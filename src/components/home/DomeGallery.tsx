@@ -44,16 +44,6 @@ export interface DomeGalleryHandle {
   getRotation: () => { x: number; y: number };
 }
 
-const DEFAULT_IMAGES: ImageItem[] = [
-  { src: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=800&auto=format&fit=crop", alt: "" },
-  { src: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=800&auto=format&fit=crop", alt: "" },
-  { src: "https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?q=80&w=800&auto=format&fit=crop", alt: "" },
-  { src: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=800&auto=format&fit=crop", alt: "" },
-  { src: "https://images.unsplash.com/photo-1525772764200-be829a350797?q=80&w=800&auto=format&fit=crop", alt: "" },
-  { src: "https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=800&auto=format&fit=crop", alt: "" },
-  { src: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?q=80&w=800&auto=format&fit=crop", alt: "" },
-  { src: "https://images.unsplash.com/photo-1530023367847-a683933f4172?q=80&w=800&auto=format&fit=crop", alt: "" },
-];
 
 const DEFAULTS = { maxVerticalRotationDeg: 5, dragSensitivity: 20, enlargeTransitionMs: 300, segments: 35 };
 
@@ -111,7 +101,7 @@ function computeItemBaseRotation(offsetX: number, offsetY: number, sizeX: number
 }
 
 const DomeGallery = forwardRef<DomeGalleryHandle, DomeGalleryProps>(function DomeGallery({
-  images = DEFAULT_IMAGES,
+  images = [],
   fit = 0.5,
   fitBasis = "auto",
   minRadius = 600,

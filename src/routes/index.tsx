@@ -695,7 +695,7 @@ function PersistedDomeGallery({ galleryImages }: { galleryImages: GalleryImage[]
     <>
       <DomeGallery
         ref={galleryRef}
-        images={galleryImages.length > 0 ? galleryImages : undefined}
+        images={galleryImages}
         grayscale={false}
         fit={0.62}
         minRadius={420}
