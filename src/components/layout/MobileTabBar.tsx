@@ -20,7 +20,7 @@ export function MobileTabBar() {
   const tabs: Tab[] = [
     { to: "/", label: t("nav.home"), icon: House },
     { to: "/vendors", label: t("nav.vendors"), icon: Store },
-    { to: "/search", label: t("nav.search", { defaultValue: "Search" }), icon: Search },
+    { to: "/search", label: t("nav.search"), icon: Search },
     {
       to: isAuthenticated ? "/bookings" : "/login",
       label: t("nav.my_bookings"),

@@ -30,6 +30,7 @@ import {
 } from "@/features/vendors";
 import { vendorsApi } from "@/features/vendors";
 import { useCompareList } from "@/hooks/useCompareList";
+import { useTranslate } from "@/hooks/useTranslate";
 
 const plannerQueryOptions = (id: string) =>
   queryOptions({
@@ -68,6 +69,7 @@ export const Route = createFileRoute("/event-planners/$plannerId")({
 });
 
 function PlannerProfilePage() {
+  const { t } = useTranslate("common");
   const { plannerId } = Route.useParams();
   const { data: planner, isLoading } = useVendor(plannerId);
   const { data: services } = useVendorServices(plannerId);
@@ -91,7 +93,7 @@ function PlannerProfilePage() {
   if (!planner) {
     return (
       <AppShell>
-        <EmptyState title="Event planner not found" />
+        <EmptyState title={t("event_planner_detail.not_found")} />
       </AppShell>
     );
   }
@@ -106,11 +108,11 @@ function PlannerProfilePage() {
   const initial = planner.business_name.charAt(0).toUpperCase();
 
   const sections = [
-    { id: "about", label: "About" },
-    { id: "packages", label: "Packages" },
-    { id: "services", label: "Services" },
-    { id: "portfolio", label: "Portfolio" },
-    { id: "reviews", label: "Reviews" },
+    { id: "about", label: t("event_planner_detail.about") },
+    { id: "packages", label: t("package_booking.packages_title") },
+    { id: "services", label: t("event_planner_detail.services") },
+    { id: "portfolio", label: t("event_planner_detail.portfolio") },
+    { id: "reviews", label: t("event_planner_detail.reviews") },
   ];
 
   return (
@@ -121,7 +123,7 @@ function PlannerProfilePage() {
           to="/event-planners"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition hover:text-foreground"
         >
-          <ArrowLeft className="h-4 w-4" /> All Event Planners
+          <ArrowLeft className="h-4 w-4" /> {t("event_planner_detail.all_planners")}
         </Link>
 
         {/* Hero */}
@@ -143,12 +145,12 @@ function PlannerProfilePage() {
             <div className="absolute right-5 top-5 flex flex-wrap items-center gap-2">
               {planner.is_featured && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-primary/95 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-primary-foreground shadow-lg backdrop-blur">
-                  <Award className="h-3 w-3" /> Featured
+                  <Award className="h-3 w-3" /> {t("home.categories.featured_badge")}
                 </span>
               )}
               {planner.verification_status === "approved" && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-background/95 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-foreground shadow-lg backdrop-blur">
-                  <ShieldCheck className="h-3 w-3 text-emerald-600" /> Verified
+                  <ShieldCheck className="h-3 w-3 text-emerald-600" /> {t("event_planners.verified")}
                 </span>
               )}
             </div>
@@ -168,7 +170,7 @@ function PlannerProfilePage() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-primary">
-                      Event Planner
+                      {t("event_planners.singular")}
                     </p>
                     <h1 className="mt-1.5 truncate text-3xl font-bold tracking-tight sm:text-4xl">
                       {planner.business_name}
@@ -187,7 +189,7 @@ function PlannerProfilePage() {
                       {minPrice != null && (
                         <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
                           <Briefcase className="h-3.5 w-3.5 text-primary" />
-                          from {minPrice.toLocaleString()}
+                          {t("event_planner_detail.from_price", { price: minPrice.toLocaleString() })}
                         </span>
                       )}
                     </div>
@@ -196,13 +198,13 @@ function PlannerProfilePage() {
 
                 <div className="flex flex-wrap items-center gap-2">
                   <button
-                    aria-label="Save"
+                    aria-label={t("event_planner_detail.save")}
                     className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-input bg-background transition-colors hover:bg-accent hover:text-rose-600"
                   >
                     <Heart className="h-4 w-4" />
                   </button>
                   <button
-                    aria-label="Share"
+                    aria-label={t("event_planner_detail.share")}
                     className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-input bg-background transition-colors hover:bg-accent"
                   >
                     <Share2 className="h-4 w-4" />
@@ -210,7 +212,7 @@ function PlannerProfilePage() {
                   <button
                     type="button"
                     onClick={() => compare.toggle(planner.id)}
-                    aria-label={compare.has(planner.id) ? "Remove from compare" : "Add to compare"}
+                    aria-label={compare.has(planner.id) ? t("event_planner_detail.remove_compare") : t("event_planner_detail.add_compare")}
                     className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${
                       compare.has(planner.id)
                         ? "border-primary bg-primary text-primary-foreground"
@@ -224,24 +226,24 @@ function PlannerProfilePage() {
                     search={{ vendorId: planner.id }}
                     className="inline-flex h-11 items-center gap-2 rounded-full border border-input bg-background px-5 text-sm font-semibold transition-colors hover:bg-accent"
                   >
-                    <MessageCircle className="h-4 w-4" /> Message
+                    <MessageCircle className="h-4 w-4" /> {t("event_planner_detail.message")}
                   </Link>
                   <Link
                     to="/bookings/new"
                     search={{ vendorId: planner.id }}
                     className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-md transition-all hover:bg-primary/90 hover:shadow-lg"
                   >
-                    <CalendarCheck className="h-4 w-4" /> Book Now
+                    <CalendarCheck className="h-4 w-4" /> {t("event_planner_detail.book_now")}
                   </Link>
                 </div>
               </div>
 
               {/* Stats strip */}
               <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border/60 bg-border/60 sm:grid-cols-4">
-                <Stat label="Rating" value={rating.toFixed(1)} sub={`${planner.total_reviews ?? 0} reviews`} />
-                <Stat label="Services" value={String(services?.length ?? 0)} sub={minPrice != null ? `from ${minPrice.toLocaleString()}` : "—"} />
-                <Stat label="Portfolio" value={String(portfolio?.length ?? 0)} sub="photos" />
-                <Stat label="Open dates" value={String(available.length)} sub="available" />
+                <Stat label={t("event_planner_detail.rating")} value={rating.toFixed(1)} sub={t("event_planner_detail.reviews_count", { count: planner.total_reviews ?? 0 })} />
+                <Stat label={t("event_planner_detail.services")} value={String(services?.length ?? 0)} sub={minPrice != null ? t("event_planner_detail.from_price", { price: minPrice.toLocaleString() }) : "—"} />
+                <Stat label={t("event_planner_detail.portfolio")} value={String(portfolio?.length ?? 0)} sub={t("event_planner_detail.photos")} />
+                <Stat label={t("event_planner_detail.open_dates")} value={String(available.length)} sub={t("event_planner_detail.available")} />
               </div>
             </div>
           </div>
@@ -264,7 +266,7 @@ function PlannerProfilePage() {
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="space-y-8 lg:col-span-2">
             {/* About */}
-            <Section id="about" title="About">
+            <Section id="about" title={t("event_planner_detail.about")}>
               {planner.description ? (
                 <div className="relative">
                   <Quote className="absolute -left-1 -top-2 h-8 w-8 text-primary/15" />
@@ -273,13 +275,13 @@ function PlannerProfilePage() {
                   </p>
                 </div>
               ) : (
-                <EmptyHint message="No description added yet." />
+                <EmptyHint message={t("event_planner_detail.no_description")} />
               )}
             </Section>
 
             {/* Packages */}
             {packages && packages.length > 0 && (
-              <Section id="packages" title="Packages">
+              <Section id="packages" title={t("package_booking.packages_title")}>
                 <div className="grid gap-3 sm:grid-cols-3">
                   {packages.map((p, idx) => {
                     const features = Array.isArray(p.features) ? (p.features as string[]) : [];
@@ -293,7 +295,7 @@ function PlannerProfilePage() {
                       >
                         {isFeatured && (
                           <span className="absolute -top-2 left-4 rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary-foreground">
-                            Popular
+                            {t("package_booking.popular")}
                           </span>
                         )}
                         <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{p.tier}</p>
@@ -319,7 +321,7 @@ function PlannerProfilePage() {
                             isFeatured ? "bg-primary text-primary-foreground" : "border border-input hover:bg-accent"
                           }`}
                         >
-                          Choose plan
+                          {t("package_booking.choose_plan")}
                         </Link>
                       </div>
                     );
@@ -329,7 +331,7 @@ function PlannerProfilePage() {
             )}
 
             {/* Services */}
-            <Section id="services" title="Services">
+            <Section id="services" title={t("event_planner_detail.services")}>
               {services && services.length > 0 ? (
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {services.map((s) => (
@@ -351,12 +353,12 @@ function PlannerProfilePage() {
                   ))}
                 </ul>
               ) : (
-                <EmptyHint message="No services listed yet." />
+                <EmptyHint message={t("event_planner_detail.no_services")} />
               )}
             </Section>
 
             {/* Portfolio */}
-            <Section id="portfolio" title="Portfolio">
+            <Section id="portfolio" title={t("event_planner_detail.portfolio")}>
               {portfolio && portfolio.length > 0 ? (
                 <>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -390,12 +392,12 @@ function PlannerProfilePage() {
                   )}
                 </>
               ) : (
-                <EmptyHint message="No portfolio photos added yet." />
+                <EmptyHint message={t("event_planner_detail.no_portfolio")} />
               )}
             </Section>
 
             {/* Reviews */}
-            <Section id="reviews" title="Reviews">
+            <Section id="reviews" title={t("event_planner_detail.reviews")}>
               {reviews && reviews.length > 0 ? (
                 <div className="space-y-4">
                   {reviews.map((r) => (
@@ -420,7 +422,7 @@ function PlannerProfilePage() {
                   ))}
                 </div>
               ) : (
-                <EmptyHint message="No reviews yet." />
+                <EmptyHint message={t("event_planner_detail.no_reviews")} />
               )}
             </Section>
           </div>
@@ -428,29 +430,29 @@ function PlannerProfilePage() {
           {/* Sidebar */}
           <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-3xl border border-border/60 bg-card p-6 shadow-sm">
-              <p className="text-sm font-bold text-foreground">Book this planner</p>
+              <p className="text-sm font-bold text-foreground">{t("event_planner_detail.book_this")}</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Send a booking request directly to {planner.business_name}.
+                {t("event_planner_detail.book_desc", { name: planner.business_name })}
               </p>
               <Link
                 to="/bookings/new"
                 search={{ vendorId: planner.id }}
                 className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary py-3 text-sm font-semibold text-primary-foreground shadow-md transition-all hover:bg-primary/90 hover:shadow-lg"
               >
-                <CalendarCheck className="h-4 w-4" /> Request Booking
+                <CalendarCheck className="h-4 w-4" /> {t("event_planner_detail.request_booking")}
               </Link>
               <Link
                 to="/messages"
                 search={{ vendorId: planner.id }}
                 className="mt-2.5 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-input bg-background py-3 text-sm font-semibold transition-colors hover:bg-accent"
               >
-                <MessageCircle className="h-4 w-4" /> Send Message
+                <MessageCircle className="h-4 w-4" /> {t("event_planner_detail.send_message")}
               </Link>
             </div>
 
             {available.length > 0 && (
               <div className="rounded-3xl border border-border/60 bg-card p-6 shadow-sm">
-                <p className="text-sm font-bold text-foreground">Available dates</p>
+                <p className="text-sm font-bold text-foreground">{t("event_planner_detail.available_dates")}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {available.slice(0, 12).map((a) => (
                     <span key={a.id} className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
@@ -459,7 +461,7 @@ function PlannerProfilePage() {
                     </span>
                   ))}
                   {available.length > 12 && (
-                    <span className="text-xs text-muted-foreground">+{available.length - 12} more</span>
+                    <span className="text-xs text-muted-foreground">{t("event_planner_detail.more_dates", { count: available.length - 12 })}</span>
                   )}
                 </div>
               </div>

@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Check, Moon, Search, Sun, Monitor, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useRealtimeNotifications } from "@/hooks/useRealtimeNotifications";
+import { useTranslate } from "@/hooks/useTranslate";
 
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { NotificationBell } from "@/components/common/NotificationBell";
@@ -111,12 +112,13 @@ function useHideOnScroll() {
 }
 
 function AdminLink() {
+  const { t } = useTranslate("common");
   const { isAdmin } = useAuth();
   if (!isAdmin) return null;
   return (
     <Link
       to="/admin"
-      aria-label="Admin dashboard"
+      aria-label={t("pages.admin_dashboard")}
       className="inline-flex h-10 w-10 items-center justify-center rounded-full text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <ShieldCheck className="h-5 w-5" />
@@ -125,6 +127,7 @@ function AdminLink() {
 }
 
 export function AppBar() {
+  const { t } = useTranslate("common");
   const { mode, setTheme } = useTheme();
   const hidden = useHideOnScroll();
   useRealtimeNotifications();
@@ -171,7 +174,7 @@ export function AppBar() {
         <div className="flex items-center gap-0.5">
           <Link
             to="/search"
-            aria-label="Search vendors"
+            aria-label={t("search_page.title")}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Search className="h-[1.15rem] w-[1.15rem]" />
@@ -197,9 +200,9 @@ export function AppBar() {
             <DropdownMenuContent align="end" className="min-w-[10rem] rounded-xl p-1.5">
               {(
                 [
-                  { value: "light", icon: Sun, label: "Light" },
-                  { value: "dark", icon: Moon, label: "Dark" },
-                  { value: "system", icon: Monitor, label: "System" },
+                  { value: "light", icon: Sun, label: t("theme.light") },
+                  { value: "dark", icon: Moon, label: t("theme.dark") },
+                  { value: "system", icon: Monitor, label: t("theme.system") },
                 ] as const
               ).map(({ value, icon: Icon, label }) => (
                 <DropdownMenuItem

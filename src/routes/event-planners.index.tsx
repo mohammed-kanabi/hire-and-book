@@ -8,6 +8,7 @@ import { LoadingSpinner } from "@/components/common/LoadingSpinner";
 import { Pagination } from "@/components/common/Pagination";
 import { useVendorList } from "@/features/vendors";
 import type { VendorSort, VendorFilters } from "@/@types/vendor.types";
+import { useTranslate } from "@/hooks/useTranslate";
 import { cn } from "@/lib/utils";
 
 type Search = {
@@ -47,6 +48,7 @@ const BENTO_PATTERN: ("hero" | "regular" | "wide" | "tall")[] = [
 ];
 
 function EventPlannersPage() {
+  const { t } = useTranslate("common");
   const search = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
 
@@ -95,16 +97,16 @@ function EventPlannersPage() {
           <div aria-hidden className="pointer-events-none absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-primary/20 blur-[60px]" />
           <div className="relative space-y-4">
             <span className="inline-block rounded-full bg-muted px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground">
-              Verified · Event Planners
+              {t("event_planners.eyebrow")}
             </span>
             <h1
               className="text-[38px] italic leading-[0.9] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-[64px]"
               style={{ fontFamily: "var(--font-editorial)" }}
             >
-              Event Planners
+              {t("event_planners.title")}
             </h1>
             <p className="max-w-[280px] text-base leading-snug text-muted-foreground sm:text-lg">
-              The masterminds behind every seamless celebration.
+              {t("event_planners.subtitle")}
             </p>
           </div>
 
@@ -114,7 +116,8 @@ function EventPlannersPage() {
                 type="search"
                 value={filters.query ?? ""}
                 onChange={(e) => update({ q: e.target.value, page: 1 })}
-                placeholder="Search event planners…"
+                placeholder={t("event_planners.search_placeholder")}
+                aria-label={t("event_planners.search_placeholder")}
                 className="h-14 w-full border-b-2 border-border bg-transparent pe-10 ps-0 text-lg text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-foreground focus:outline-none"
               />
               <Search className="pointer-events-none absolute bottom-4 end-0 h-5 w-5 text-muted-foreground" />
@@ -124,7 +127,8 @@ function EventPlannersPage() {
                 type="text"
                 value={filters.city ?? ""}
                 onChange={(e) => update({ city: e.target.value, page: 1 })}
-                placeholder="City or region…"
+                placeholder={t("event_planners.city_placeholder")}
+                aria-label={t("event_planners.city_placeholder")}
                 className="h-14 w-full border-b-2 border-border bg-transparent pe-10 ps-0 text-lg text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-foreground focus:outline-none"
               />
               <MapPin className="pointer-events-none absolute bottom-4 end-0 h-5 w-5 text-muted-foreground" />
@@ -142,7 +146,7 @@ function EventPlannersPage() {
               {data ? data.total : "—"}
             </span>
             <span className="text-sm text-muted-foreground">
-              {data ? `planner${data.total === 1 ? "" : "s"} found` : "—"}
+              {data ? t("event_planners.found", { count: data.total }) : "—"}
             </span>
             {hasActiveFilters && (
               <button
@@ -150,7 +154,7 @@ function EventPlannersPage() {
                 onClick={reset}
                 className="ms-2 inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground transition hover:border-destructive/40 hover:text-destructive"
               >
-                <X className="h-3 w-3" /> Clear
+                <X className="h-3 w-3" /> {t("clear")}
               </button>
             )}
           </div>
@@ -160,9 +164,9 @@ function EventPlannersPage() {
               onChange={(e) => update({ sort: e.target.value as VendorSort, page: 1 })}
               className="h-11 cursor-pointer appearance-none bg-transparent pe-6 text-sm font-medium text-foreground focus:outline-none"
             >
-              <option value="rating">Top rated</option>
-              <option value="newest">Newest</option>
-              <option value="name">Name A–Z</option>
+              <option value="rating">{t("search_page.sort_rating")}</option>
+              <option value="newest">{t("search_page.sort_newest")}</option>
+              <option value="name">{t("search_page.sort_name")}</option>
             </select>
             <ChevronDown className="pointer-events-none absolute end-3 h-4 w-4 text-foreground/70" />
           </div>
@@ -175,16 +179,16 @@ function EventPlannersPage() {
           </div>
         ) : isError ? (
           <EmptyState
-            title="Could not load planners"
-            description={error instanceof Error ? error.message : "Try again later."}
+            title={t("event_planners.load_failed")}
+            description={error instanceof Error ? error.message : t("errors.generic")}
           />
         ) : !data || data.data.length === 0 ? (
           <EmptyState
-            title={hasActiveFilters ? "No planners match" : "No event planners yet"}
+            title={hasActiveFilters ? t("event_planners.empty_filtered_title") : t("event_planners.empty_title")}
             description={
               hasActiveFilters
-                ? "Try adjusting your search or city."
-                : "Event planners will appear here once added by the admin."
+                ? t("event_planners.empty_filtered_desc")
+                : t("event_planners.empty_desc")
             }
           />
         ) : (
@@ -222,18 +226,18 @@ function EventPlannersPage() {
                     <div className="absolute inset-x-3 top-3 flex flex-wrap items-start gap-1.5">
                       {planner.is_featured && (
                         <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-secondary-foreground shadow-sm">
-                          <Award className="h-2.5 w-2.5" /> Featured
+                          <Award className="h-2.5 w-2.5" /> {t("home.categories.featured_badge")}
                         </span>
                       )}
                       {planner.verification_status === "approved" && (
                         <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-neutral-900 shadow-sm backdrop-blur">
-                          <ShieldCheck className="h-2.5 w-2.5 text-emerald-600" /> Verified
+                          <ShieldCheck className="h-2.5 w-2.5 text-emerald-600" /> {t("event_planners.verified")}
                         </span>
                       )}
                     </div>
                     <div className={cn("absolute inset-x-0 bottom-0 text-white", isLarge ? "p-5" : "p-3.5")}>
                       <p className="text-[9px] font-medium uppercase tracking-[0.18em] text-white/75">
-                        Event Planner
+                        {t("event_planners.singular")}
                       </p>
                       <h3
                         className={cn(
