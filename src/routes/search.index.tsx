@@ -431,31 +431,31 @@ function SearchPage() {
             </CardContent>
           </Card>
         ) : (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3">
             {results.map((v) => (
-              <Link key={v.id} to="/vendors/$vendorId" params={{ vendorId: v.id }} className="block">
-                <Card className="overflow-hidden transition hover:shadow-md">
+              <Link key={v.id} to="/vendors/$vendorId" params={{ vendorId: v.id }} className="block min-w-0">
+                <Card className="h-full overflow-hidden transition hover:shadow-md">
                   {v.cover_image_url && (
                     <div className="aspect-[16/9] w-full overflow-hidden bg-muted">
                       <img src={v.cover_image_url} alt={v.business_name} className="h-full w-full object-cover" loading="lazy" />
                     </div>
                   )}
-                  <CardContent className="space-y-1.5 p-4">
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="truncate font-semibold">{v.business_name}</p>
-                      <Badge variant="secondary" className="capitalize">
-                        {v.business_type.replace(/_/g, " ")}
-                      </Badge>
-                    </div>
-                    <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                  <CardContent className="space-y-1.5 p-3">
+                    <p className="truncate text-sm font-semibold" title={v.business_name}>
+                      {v.business_name}
+                    </p>
+                    <Badge variant="secondary" className="max-w-full px-2 py-0 text-[10px] capitalize">
+                      <span className="truncate">{v.business_type.replace(/_/g, " ")}</span>
+                    </Badge>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
                       {v.city && (
-                        <span className="flex items-center gap-1">
-                          <MapPin className="h-3.5 w-3.5" />
-                          {v.city}
+                        <span className="flex min-w-0 items-center gap-1">
+                          <MapPin className="h-3 w-3 shrink-0" />
+                          <span className="truncate">{v.city}</span>
                         </span>
                       )}
-                      <span className="flex items-center gap-1">
-                        <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                      <span className="flex shrink-0 items-center gap-1">
+                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                         {Number(v.rating).toFixed(1)} ({v.total_reviews})
                       </span>
                     </div>
